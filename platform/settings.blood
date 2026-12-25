@@ -1,0 +1,134 @@
+/// Settings in layers: defaults, extensions, the user's file and the folder's file, each with
+/// parts for single languages such as `"[python]"`.
+namespace platform
+
+pub struct Settings { priv layers: Vec<(str, std.json.Value)> }
+
+pub fn Settings.new(defaults: std.json.Value) -> Settings { Settings { layers: [("default", defaults.clone())] } }
+
+/// Replaces the layer of this name, or adds it on top.
+pub fn Settings.set_layer(mut s: Settings, name: str, value: std.json.Value) {
+    for i in 0..s.layers.len() { if s.layers[i].0 == name { s.layers[i].1 = value.clone(); return } }
+    s.layers.push((name.clone(), value.clone()))
+}
+
+/// Whether the `[a][b]` key of a language part names this language.
+fn names_language(key: str, language: str) -> bool { language.len() > 0 && key.starts_with("[") && key.contains("[$language]") }
+
+/// The value of a setting. A part for the language wins over the plain value in every layer.
+pub fn Settings.get(s: Settings, key: str, language: str) -> Option<std.json.Value> {
+    if language.len() > 0 {
+        let i = s.layers.len()
+        while i > 0 {
+            i -= 1
+            if s.layers[i].1 is .Object { keys, values } {
+                for k in 0..keys.len() {
+                    if names_language(keys[k], language) { if values[k].get_view(key) is .Some(v) { return .Some(v.to_owned()) } }
+                }
+            }
+        }
+    }
+    let i = s.layers.len()
+    while i > 0 { i -= 1; if s.layers[i].1.get_view(key) is .Some(v) { return .Some(v.to_owned()) } }
+    .None
+}
+
+pub fn Settings.text(s: Settings, key: str, language: str) -> str { if s.get(key, language) is .Some(v) { base.text_of(v) ?? "" } else { "" } }
+pub fn Settings.number(s: Settings, key: str, language: str, otherwise: f64) -> f64 { if s.get(key, language) is .Some(v) { base.number_of(v) ?? otherwise } else { otherwise } }
+
+/// A switch. Settings that take words count as on unless they say `off`, `never` or `false`.
+pub fn Settings.on(s: Settings, key: str, language: str) -> bool {
+    if s.get(key, language) is .Some(v) { match v { .Bool(b) => b, .Str(t) => t != "off" && t != "never" && t != "false" && t != "none", _ => false } } else { false }
+}
+
+/// Every name in the defaults, for the settings page and for completion.
+pub fn Settings.names(s: Settings) -> Vec<str> {
+    let out: Vec<str> = []
+    if s.layers[0].1 is .Object { keys, .. } { for i in 0..keys.len() { if !keys[i].starts_with("[") { out.push(keys[i].clone()) } } }
+    out
+}
+
+/// Changes one key at the top level of a settings file and leaves comments and layout alone.
+/// `value` is JSON; without one the key goes. `None` if the file is broken.
+pub fn edit_setting(text: str, key: str, value: Option<str>) -> Option<str> {
+    if base.parse_jsonc(std.bytes.of_str(text)) is .None { return .None }
+    let s = base.plain_json(std.bytes.of_str(text))
+    let i: u64 = 0
+    while i < s.len() && s[i] != '{' { i += 1 }
+    if i >= s.len() { return .Some(if value is .Some(v) { "{\n    ${std.json.encode(key)}: $v\n}\n" } else { text.clone() }) }
+    let open = i
+    let depth: u64 = 0
+    let last = open
+    let at_key: Option<(u64, u64)> = .None
+    let k = open
+    let close = s.len()
+    while k < s.len() {
+        let c = s[k]
+        if c == '"' {
+            let from = k
+            k += 1
+            while k < s.len() && s[k] != '"' { k += if s[k] == '\\' { 2 } else { 1 } }
+            k += 1
+            if depth == 1 && at_key is .None {
+                let after = k
+                while after < s.len() && std.text.is_ascii_space(s[after]) { after += 1 }
+                if after < s.len() && s[after] == ':' && std.text.from_utf8_lossy(s[from..k]) == std.json.encode(key) {
+                    let v = after + 1
+                    while v < s.len() && std.text.is_ascii_space(s[v]) { v += 1 }
+                    at_key = .Some((from, v))
+                }
+            }
+            last = k
+            continue
+        }
+        if c == '{' || c == '[' { depth += 1 }
+        if c == '}' || c == ']' { depth -= 1; if depth == 0 { close = k; break } }
+        if c == ',' && depth == 1 && at_key is .Some((from, v)) { if k > v { return .Some(replaced(text, from, v, last, k + 1, value)) } }
+        if !std.text.is_ascii_space(c) && c != ',' { last = k + 1 }
+        k += 1
+    }
+    if at_key is .Some((from, v)) { return .Some(replaced(text, from, v, last, last, value)) }
+    let .Some(new) = value else { return .Some(text.clone()) }
+    let empty = last == open + 1
+    let line = "\n    ${std.json.encode(key)}: $new"
+    if empty { return .Some("${text[..last]}$line\n${text[close..]}") }
+    // A trailing comma was blanked in `s` but is still in the text.
+    let comma = text[last..close].trim_start_view().starts_with(",")
+    let cut = last + if comma { comma_len(text[last..close]) } else { 0 }
+    .Some("${text[..cut]}${if comma { "" } else { "," }}$line${text[cut..]}")
+}
+
+fn comma_len(s: str) -> u64 { let at: Option<u64> = try s.find(","); (at ?? 0) + 1 }
+
+fn replaced(text: str, from: u64, v: u64, end: u64, next: u64, value: Option<str>) -> str {
+    if value is .Some(new) { return "${text[..v]}$new${text[end..]}" }
+    // The line break and indentation before the key go too.
+    let a = from
+    while a > 0 && (text.byte(a - 1) == ' ' || text.byte(a - 1) == '\t') { a -= 1 }
+    if a > 0 && text.byte(a - 1) == '\n' { a -= 1 }
+    "${text[..a]}${text[next..]}"
+}
+
+test "layers and languages" {
+    let s = Settings.new(base.parse_jsonc("{\"editor.tabSize\": 4, \"editor.wordWrap\": \"off\", \"[python]\": {\"editor.tabSize\": 3}}") ?? .Null)
+    s.set_layer("user", base.parse_jsonc("{\"editor.tabSize\": 2, \"[go][make]\": {\"editor.tabSize\": 8}}") ?? .Null)
+    assert s.number("editor.tabSize", "", 0.0) == 2.0
+    assert s.number("editor.tabSize", "go", 0.0) == 8.0
+    assert s.number("editor.tabSize", "python", 0.0) == 3.0
+    assert !s.on("editor.wordWrap", "")
+    s.set_layer("user", .Null)
+    assert s.number("editor.tabSize", "", 0.0) == 4.0
+}
+
+test "changing one setting keeps the rest of the file" {
+    let t = "{\n    // size\n    \"a\": 1, // one\n    \"b\": {\"a\": 2}\n}\n"
+    assert edit_setting(t, "a", .Some("5")) == .Some("{\n    // size\n    \"a\": 5, // one\n    \"b\": {\"a\": 2}\n}\n")
+    assert edit_setting(t, "b", .Some("[1]")) == .Some("{\n    // size\n    \"a\": 1, // one\n    \"b\": [1]\n}\n")
+    assert edit_setting(t, "c", .Some("true")) == .Some("{\n    // size\n    \"a\": 1, // one\n    \"b\": {\"a\": 2},\n    \"c\": true\n}\n")
+    assert edit_setting("{}", "c", .Some("true")) == .Some("{\n    \"c\": true\n}")
+    assert edit_setting("", "c", .Some("true")) == .Some("{\n    \"c\": true\n}\n")
+    let u = "{\n    \"a\": 1,\n}"
+    assert edit_setting(u, "c", .Some("2")) == .Some("{\n    \"a\": 1,\n    \"c\": 2\n}")
+    assert edit_setting(t, "a", .None) == .Some("{\n    // size // one\n    \"b\": {\"a\": 2}\n}\n")
+    assert edit_setting("{ \"a\": ", "a", .Some("1")) is .None
+}

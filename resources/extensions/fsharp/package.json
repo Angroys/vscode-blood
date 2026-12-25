@@ -1,0 +1,45 @@
+{
+ "name": "fsharp",
+ "displayName": "F# Language Basics",
+ "description": "Provides snippets, syntax highlighting, bracket matching and folding in F# files.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "fsharp",
+    "extensions": [
+     ".fs",
+     ".fsi",
+     ".fsx",
+     ".fsscript"
+    ],
+    "aliases": [
+     "F#",
+     "FSharp",
+     "fsharp"
+    ],
+    "configuration": "./language-configuration.json"
+   }
+  ],
+  "grammars": [
+   {
+    "language": "fsharp",
+    "scopeName": "source.fsharp",
+    "path": "./syntaxes/fsharp.tmLanguage.json"
+   }
+  ],
+  "snippets": [
+   {
+    "language": "fsharp",
+    "path": "./snippets/fsharp.code-snippets"
+   }
+  ],
+  "configurationDefaults": {
+   "[fsharp]": {
+    "diffEditor.ignoreTrimWhitespace": false
+   }
+  }
+ }
+}

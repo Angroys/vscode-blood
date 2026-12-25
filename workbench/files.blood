@@ -1,0 +1,219 @@
+/// The file explorer's tree, and the walk through a folder for quick open and search.
+namespace workbench
+
+pub struct Entry { pub path: str, pub name: str, pub depth: u64, pub folder: bool, pub open: bool = false }
+
+pub struct Explorer {
+    pub root: str
+    /// The rows in order: a folder is followed by what is in it while it is open.
+    pub rows: Vec<Entry>
+    pub at: Option<u64>
+    pub top: f64
+    pub hidden: Vec<platform.Glob>
+}
+
+fn no_zeros(s: str) -> str { let i: u64 = 0; while i + 1 < s.len() && s.byte(i) == '0' { i += 1 }; s[i..].clone() }
+
+/// Names in the order of the explorer: numbers by value, letters without regard to case.
+pub fn natural(a: str, b: str) -> std.Ordering {
+    let x = std.text.lower(a)
+    let y = std.text.lower(b)
+    let i: u64 = 0
+    let j: u64 = 0
+    while i < x.len() && j < y.len() {
+        let c = x.byte(i)
+        let e = y.byte(j)
+        if std.text.is_ascii_digit(c) && std.text.is_ascii_digit(e) {
+            let i0 = i
+            let j0 = j
+            while i < x.len() && std.text.is_ascii_digit(x.byte(i)) { i += 1 }
+            while j < y.len() && std.text.is_ascii_digit(y.byte(j)) { j += 1 }
+            let m = no_zeros(x[i0..i])
+            let n = no_zeros(y[j0..j])
+            if m.len() != n.len() { return m.len().cmp(n.len()) }
+            if m != n { return std.text.cmp(m, n) }
+            continue
+        }
+        if c != e { return c.cmp(e) }
+        i += 1
+        j += 1
+    }
+    let left = (x.len() - i).cmp(y.len() - j)
+    if left is .Equal { std.text.cmp(a, b) } else { left }
+}
+
+pub fn base_name(path: str) -> str {
+    let at: Option<u64> = try path.rfind("/")
+    if at is .Some(i) { path[i + 1..].clone() } else { path.clone() }
+}
+
+pub fn folder_of(path: str) -> str {
+    let at: Option<u64> = try path.rfind("/")
+    if at is .Some(i) { if i == 0 { "/" } else { path[..i].clone() } } else { "" }
+}
+
+/// `path` without the folder in front of it.
+pub fn relative(root: str, path: str) -> str {
+    if root.len() > 0 && path.len() > root.len() + 1 && path.starts_with(root) && path.byte(root.len()) == '/' { path[root.len() + 1..].clone() } else { path.clone() }
+}
+
+fn is_folder(dir: str, e: std.sys.DirEntry) -> bool needs { std.sys.Fs } {
+    match e.kind {
+        .Dir => true
+        .Symlink => if (try std.sys.Fs.list("$dir/${e.name}")) is .Ok(_) { true } else { false }
+        _ => false
+    }
+}
+
+pub fn Explorer.new(root: str, move hidden: Vec<platform.Glob>) -> Explorer needs { std.sys.Fs } {
+    let x = Explorer { root: root.clone(), rows: [], at: .None, top: 0.0, hidden }
+    if root.len() > 0 { x.rows = x.list(root, 0) }
+    x
+}
+
+fn Explorer.list(x: Explorer, dir: str, depth: u64) -> Vec<Entry> needs { std.sys.Fs } {
+    let out: Vec<Entry> = []
+    let found = std.sys.Fs.list(dir) ?? return out
+    for e in found {
+        let path = "$dir/${e.name}"
+        if platform.any_glob(x.hidden, relative(x.root, path)) { continue }
+        out.push(Entry { path, name: e.name.clone(), depth, folder: is_folder(dir, e) })
+    }
+    out.sort_by { a, b => if a.folder != b.folder { if a.folder { .Less } else { .Greater } } else { natural(a.name, b.name) } }
+    out
+}
+
+pub fn Explorer.find(x: Explorer, path: str) -> Option<u64> {
+    for i in 0..x.rows.len() { if x.rows[i].path == path { return .Some(i) } }
+    .None
+}
+
+fn tail_of(mut v: Vec<Entry>, at: u64) -> Vec<Entry> {
+    let out: Vec<Entry> = []
+    while v.len() > at { if v.try_pop() is .Some(e) { out.push(e) } }
+    out.reverse()
+    out
+}
+
+pub fn Explorer.expand(mut x: Explorer, i: u64) needs { std.sys.Fs } {
+    if !x.rows[i].folder || x.rows[i].open { return }
+    x.rows[i].open = true
+    let inner = x.list(x.rows[i].path, x.rows[i].depth + 1)
+    let tail = tail_of(mut x.rows, i + 1)
+    x.rows.append_move(move inner)
+    x.rows.append_move(move tail)
+}
+
+pub fn Explorer.collapse(mut x: Explorer, i: u64) {
+    if !x.rows[i].open { return }
+    x.rows[i].open = false
+    let end = i + 1
+    while end < x.rows.len() && x.rows[end].depth > x.rows[i].depth { end += 1 }
+    let tail = tail_of(mut x.rows, end)
+    x.rows.truncate(i + 1)
+    x.rows.append_move(move tail)
+    if x.at is .Some(a) { if a > i { x.at = .Some(if a >= end { a - (end - i - 1) } else { i }) } }
+}
+
+/// Opens the folders around `path` and selects it.
+pub fn Explorer.reveal(mut x: Explorer, path: str) needs { std.sys.Fs } {
+    let rest = relative(x.root, path)
+    if rest == path || x.root.len() == 0 { return }
+    let at = x.root.clone()
+    for part in rest.split("/") {
+        at = "$at/$part"
+        let i = x.find(at) ?? return
+        x.at = .Some(i)
+        if at != path { x.expand(i) }
+    }
+}
+
+/// Reads the folders again and keeps what was open and selected.
+pub fn Explorer.refresh(mut x: Explorer) needs { std.sys.Fs } {
+    if x.root.len() == 0 { return }
+    let open: Vec<str> = []
+    for r in x.rows { if r.open { open.push(r.path.clone()) } }
+    let chosen = if x.at is .Some(i) { x.rows[i].path.clone() } else { "" }
+    x.rows = x.list(x.root, 0)
+    x.at = .None
+    for p in open { if x.find(p) is .Some(i) { x.expand(i) } }
+    x.at = x.find(chosen)
+}
+
+/// Goes through a folder a little at a time, so that the window never waits for the disk.
+pub struct Walk {
+    root: str
+    waiting: Vec<str>
+    hidden: Vec<platform.Glob>
+    /// `.gitignore` files by their folder.
+    ignores: Vec<(str, platform.Ignore)>
+    use_ignore: bool
+}
+
+pub fn Walk.new(root: str, move hidden: Vec<platform.Glob>, use_ignore: bool) -> Walk {
+    Walk { root: root.clone(), waiting: if root.len() > 0 { [root.clone()] } else { [] }, hidden, ignores: [], use_ignore }
+}
+
+pub fn Walk.done(w: Walk) -> bool { w.waiting.len() == 0 }
+
+/// Reads one folder and returns the files in it.
+pub fn Walk.step(mut w: Walk) -> Vec<str> needs { std.sys.Fs } {
+    let out: Vec<str> = []
+    let dir = w.waiting.try_pop() ?? return out
+    let found = std.sys.Fs.list(dir) ?? return out
+    found.sort_by { a, b => natural(a.name, b.name) }
+    if w.use_ignore && found.any({ e => e.name == ".gitignore" }) {
+        if (try std.sys.Fs.read("$dir/.gitignore")) is .Ok(t) { w.ignores.push((dir.clone(), platform.Ignore.new(std.text.from_utf8_lossy(t)))) }
+    }
+    let folders: Vec<str> = []
+    for e in found {
+        let path = "$dir/${e.name}"
+        // Links are not followed, so a walk always ends.
+        let folder = e.kind is .Dir
+        if e.kind is .Symlink { continue }
+        if platform.any_glob(w.hidden, relative(w.root, path)) { continue }
+        let skip = false
+        for g in w.ignores { if path.starts_with("${g.0}/") && g.1.hides(relative(g.0, path), folder) { skip = true; break } }
+        if skip { continue }
+        if folder { folders.push(path) } else { out.push(path) }
+    }
+    folders.reverse()
+    w.waiting.append_move(move folders)
+    out
+}
+
+fn sample(dir: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$dir/src/deep")?
+    std.sys.Fs.make_dir_all("$dir/.git")?
+    std.sys.Fs.make_dir_all("$dir/node_modules/x")?
+    std.sys.Fs.write("$dir/file10.txt", std.bytes.of_str("ten"))?
+    std.sys.Fs.write("$dir/File2.txt", std.bytes.of_str("two"))?
+    std.sys.Fs.write("$dir/.gitignore", std.bytes.of_str("*.log\n"))?
+    std.sys.Fs.write("$dir/a.log", std.bytes.of_str("log"))?
+    std.sys.Fs.write("$dir/src/main.py", std.bytes.of_str("print(1)\n"))?
+    std.sys.Fs.write("$dir/src/deep/x.c", std.bytes.of_str("int x;\n"))?
+}
+
+fn shown(x: Explorer) -> str { std.text.join(["${r.depth}${r.name}" for r in x.rows], " ") }
+
+test "the explorer lists, opens and keeps folders" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("explorer")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample(dir)?
+        let x = Explorer.new(dir, [platform.Glob.new("**/.git")])
+        assert shown(x) == "0node_modules 0src 0.gitignore 0a.log 0File2.txt 0file10.txt"
+        x.reveal("$dir/src/deep/x.c")
+        assert shown(x) == "0node_modules 0src 1deep 2x.c 1main.py 0.gitignore 0a.log 0File2.txt 0file10.txt"
+        assert x.at == .Some(3)
+        std.sys.Fs.write("$dir/src/new.txt", [])?
+        x.refresh()
+        assert shown(x) == "0node_modules 0src 1deep 2x.c 1main.py 1new.txt 0.gitignore 0a.log 0File2.txt 0file10.txt"
+        x.collapse(1)
+        assert shown(x) == "0node_modules 0src 0.gitignore 0a.log 0File2.txt 0file10.txt" && x.at == .Some(1)
+        let w = Walk.new(dir, [platform.Glob.new("**/.git"), platform.Glob.new("**/node_modules")], true)
+        let all: Vec<str> = []
+        while !w.done() { for f in w.step() { all.push(relative(dir, f)) } }
+        assert std.text.join(all, " ") == ".gitignore File2.txt file10.txt src/main.py src/new.txt src/deep/x.c"
+    }
+}

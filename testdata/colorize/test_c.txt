@@ -1,0 +1,254 @@
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.begin.c	/*
+8B949E 6E7781 6A9955	source.c comment.block.c	 C Program to find roots of a quadratic equation when coefficients are entered by user. 
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.end.c	*/
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.begin.c	/*
+8B949E 6E7781 6A9955	source.c comment.block.c	 Library function sqrt() computes the square root. 
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.end.c	*/
+C586C0 AF00DB C586C0	source.c meta.preprocessor.include.c keyword.control.directive.include.c punctuation.definition.directive.c	#
+C586C0 AF00DB C586C0	source.c meta.preprocessor.include.c keyword.control.directive.include.c	include
+569CD6 0000FF 569CD6	source.c meta.preprocessor.include.c	 
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.begin.c	<
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c	stdio.h
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.end.c	>
+C586C0 AF00DB C586C0	source.c meta.preprocessor.include.c keyword.control.directive.include.c punctuation.definition.directive.c	#
+C586C0 AF00DB C586C0	source.c meta.preprocessor.include.c keyword.control.directive.include.c	include
+569CD6 0000FF 569CD6	source.c meta.preprocessor.include.c	 
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.begin.c	<
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c	math.h
+A5D6FF 0A3069 CE9178	source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.end.c	>
+569CD6 0000FF 569CD6	source.c meta.preprocessor.include.c	 
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.begin.c	/*
+8B949E 6E7781 6A9955	source.c comment.block.c	 This is needed to use sqrt() function.
+8B949E 6E7781 6A9955	source.c comment.block.c punctuation.definition.comment.end.c	*/
+FF7B72 CF222E 569CD6	source.c storage.type.built-in.primitive.c	int
+BBBEBF 202020 CCCCCC	source.c	 
+D2A8FF 8250DF DCDCAA	source.c meta.function.c meta.function.definition.parameters.c entity.name.function.c	main
+BBBEBF 202020 CCCCCC	source.c meta.function.c meta.function.definition.parameters.c punctuation.section.parameters.begin.bracket.round.c	(
+BBBEBF 202020 CCCCCC	source.c meta.function.c meta.function.definition.parameters.c punctuation.section.parameters.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.begin.bracket.curly.c	{
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+FF7B72 CF222E 569CD6	source.c meta.block.c storage.type.built-in.primitive.c	float
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 b
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 c
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 determinant
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 r1
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	r2
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 real
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 imag
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	printf
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c	"
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	Enter coefficients a, b and c: 
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c	"
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	scanf
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c	"
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%f%f%f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c	"
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.function-call.c keyword.operator.c	&
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.function-call.c keyword.operator.c	&
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	b
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.function-call.c keyword.operator.c	&
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	c
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  determinant
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	-
+B5CEA8 098658 B5CEA8	source.c meta.block.c constant.numeric.decimal.c	4
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	a
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	c
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C586C0 AF00DB C586C0	source.c meta.block.c keyword.control.c	if
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	determinant
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.comparison.c	>
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	0
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.begin.bracket.curly.c	{
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	      r1
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	-
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	+
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.parens.block.c meta.function-call.c entity.name.function.c	sqrt
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c	determinant
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	/
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	2
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	      r2
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	-
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	-
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.parens.block.c meta.function-call.c entity.name.function.c	sqrt
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c	determinant
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	/
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	2
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	      
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	printf
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c	"
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	Roots are: 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	 and 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c	"
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	r1 
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 r2
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.end.bracket.curly.c	}
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C586C0 AF00DB C586C0	source.c meta.block.c keyword.control.c	else
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+C586C0 AF00DB C586C0	source.c meta.block.c keyword.control.c	if
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	determinant
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.comparison.c	==
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	0
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.begin.bracket.curly.c	{
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	    r1 
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 r2 
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	-
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	/
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	2
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	    
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	printf
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c	"
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	Roots are: 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	 and 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c	"
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 r1
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 r2
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.end.bracket.curly.c	}
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C586C0 AF00DB C586C0	source.c meta.block.c keyword.control.c	else
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.begin.bracket.curly.c	{
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	    real
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	-
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	b
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	/
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	2
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	    imag 
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.assignment.c	=
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	sqrt
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.function-call.c keyword.operator.c	-
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	determinant
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+D4D4D4 000000 D4D4D4	source.c meta.block.c keyword.operator.c	/
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c	(
+B5CEA8 098658 B5CEA8	source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c	2
+D4D4D4 000000 D4D4D4	source.c meta.block.c meta.parens.block.c keyword.operator.c	*
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c	a
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	    
+D2A8FF 8250DF DCDCAA	source.c meta.block.c meta.function-call.c entity.name.function.c	printf
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c	(
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c	"
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	Roots are: 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	+
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	i and 
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	-
+FF7B72 CF222E 9CDCFE	source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c	%.2f
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c	i
+A5D6FF 0A3069 CE9178	source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c	"
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 real
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 imag
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 real
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c	,
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c	 imag
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c	)
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.end.bracket.curly.c	}
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	  
+C586C0 AF00DB C586C0	source.c meta.block.c keyword.control.c	return
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c	 
+B5CEA8 098658 B5CEA8	source.c meta.block.c constant.numeric.decimal.c	0
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.terminator.statement.c	;
+C9D1D9 1F2328 CCCCCC	source.c meta.block.c punctuation.section.block.end.bracket.curly.c	}

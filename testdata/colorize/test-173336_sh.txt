@@ -1,0 +1,59 @@
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell meta.shebang.shell punctuation.definition.comment.shebang.shell	#!
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell meta.shebang.shell	/usr/bin/env bash
+C9D1D9 1F2328 9CDCFE	source.shell variable.other.assignment.shell	cmd
+D4D4D4 000000 D4D4D4	source.shell keyword.operator.assignment.shell	=
+BBBEBF 202020 CCCCCC	source.shell punctuation.definition.array.shell	(
+BBBEBF 202020 CCCCCC	source.shell	 
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell	ls
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell punctuation.definition.string.end.shell	'
+BBBEBF 202020 CCCCCC	source.shell	 
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell	-la
+A5D6FF 0A3069 CE9178	source.shell string.quoted.single.shell punctuation.definition.string.end.shell	'
+BBBEBF 202020 CCCCCC	source.shell	 
+BBBEBF 202020 CCCCCC	source.shell punctuation.definition.array.shell	)
+C586C0 AF00DB C586C0	source.shell meta.scope.if-block.shell keyword.control.if.shell	if
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell	 
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell punctuation.section.arithmetic.double.shell	((
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell	 
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell punctuation.definition.variable.shell	$
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell punctuation.section.bracket.curly.variable.begin.shell punctuation.definition.variable.shell	{
+D4D4D4 000000 D4D4D4	source.shell meta.scope.if-block.shell meta.arithmetic.shell meta.parameter-expansion keyword.operator.expansion.shell	#
+C9D1D9 1F2328 9CDCFE	source.shell meta.scope.if-block.shell meta.arithmetic.shell meta.parameter-expansion variable.other.normal.shell	cmd
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell meta.parameter-expansion punctuation.section.array.shell	[
+D4D4D4 000000 D4D4D4	source.shell meta.scope.if-block.shell meta.arithmetic.shell meta.parameter-expansion keyword.operator.expansion.shell	@
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell meta.parameter-expansion punctuation.section.array.shell	]
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell punctuation.section.bracket.curly.variable.end.shell punctuation.definition.variable.shell	}
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell	 
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.arithmetic.shell punctuation.section.arithmetic.double.shell	))
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell punctuation.terminator.statement.semicolon.shell	;
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell	 
+C586C0 AF00DB C586C0	source.shell meta.scope.if-block.shell keyword.control.then.shell	then
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.statement.shell	
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.quoted.shell string.quoted.double.shell punctuation.definition.string.begin.shell entity.name.function.call.shell entity.name.command.shell	"
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command punctuation.definition.variable.shell	$
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command punctuation.section.bracket.curly.variable.begin.shell punctuation.definition.variable.shell	{
+C9D1D9 1F2328 9CDCFE	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command meta.parameter-expansion variable.other.normal.shell	cmd
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command meta.parameter-expansion punctuation.section.array.shell	[
+D4D4D4 000000 D4D4D4	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command meta.parameter-expansion keyword.operator.expansion.shell	@
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command meta.parameter-expansion punctuation.section.array.shell	]
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell meta.statement.command.name.continuation string.quoted.double entity.name.function.call entity.name.command punctuation.section.bracket.curly.variable.end.shell punctuation.definition.variable.shell	}
+FFA657 953800 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell string.quoted.double.shell punctuation.definition.string.end.shell entity.name.function.call.shell entity.name.command.shell	"
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.statement.shell	
+DCDCAA 795E26 DCDCAA	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell entity.name.function.call.shell entity.name.command.shell support.function.builtin.shell	printf
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell	 
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.single.shell	%s
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.single.shell punctuation.definition.string.end.shell	'
+BBBEBF 202020 CCCCCC	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell	 
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.string.begin.shell	"
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.variable.shell	$
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.section.bracket.curly.variable.begin.shell punctuation.definition.variable.shell	{
+C9D1D9 1F2328 9CDCFE	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion variable.other.normal.shell	cmd
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion punctuation.section.array.shell	[
+D4D4D4 000000 D4D4D4	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion keyword.operator.expansion.shell	@
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion punctuation.section.array.shell	]
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.section.bracket.curly.variable.end.shell punctuation.definition.variable.shell	}
+A5D6FF 0A3069 CE9178	source.shell meta.scope.if-block.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.string.end.shell	"
+C586C0 AF00DB C586C0	source.shell meta.scope.if-block.shell keyword.control.fi.shell	fi

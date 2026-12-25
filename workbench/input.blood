@@ -1,0 +1,14 @@
+/// A one-line text box. It has the same cursors, commands and undo as an editor.
+namespace workbench
+
+pub struct Input { pub d: model.Document, pub e: editor.Editor }
+
+pub fn Input.new() -> Input { Input { d: model.Document.empty(), e: editor.Editor.new(editor.Options { auto_close: false, auto_surround: false, empty_copies_line: false }) } }
+pub fn Input.text(i: Input) -> str { i.d.tree.all() }
+/// Replaces the text and selects it, so that typing starts anew.
+pub fn Input.set(mut i: Input, text: str) {
+    i.d = model.Document.from_text(text.replace("\n", " "))
+    i.e.sels = [model.Sel.range(0, i.d.len())]
+}
+/// Replaces the text with the cursor behind it.
+pub fn Input.put(mut i: Input, text: str) { i.set(text); i.e.sels = [model.Sel.at(i.d.len())] }

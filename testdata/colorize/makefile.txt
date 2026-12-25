@@ -1,0 +1,358 @@
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile	.PHONY
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 all
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	all
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 echo hello
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile	.PHONY
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 hello
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	hello
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 main.o factorial.o 
+D7BA7D EE0000 D7BA7D	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile	\
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	       hello.o 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile	first
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.filter.makefile	filter
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile	 second
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile	second
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 
+D7BA7D EE0000 D7BA7D	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile	\
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile punctuation.whitespace.comment.leading.makefile	       
+8B949E 6E7781 6A9955	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile	 This is a long 
+D7BA7D EE0000 D7BA7D	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile constant.character.escape.continuation.makefile	\
+8B949E 6E7781 6A9955	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile	         comment inside prerequisites.
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	g++ main.o factorial.o hello.o -o hello
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	 There are a building steps 
+D7BA7D EE0000 D7BA7D	source.makefile comment.line.number-sign.makefile constant.character.escape.continuation.makefile	\
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	below. And the tab is at the beginning of this line.
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	main.o
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 main.cpp
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	g++ -c main.cpp
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	factorial.o
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 factorial.cpp
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	g++ -c factorial.cpp 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.recipe.makefile string.interpolated.makefile variable.other.makefile	fake_variable
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	hello.o
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 hello.cpp 
+D7BA7D EE0000 D7BA7D	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile	\
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile	Colorizing with tabs at the beginning of the second line of prerequisites
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	g++ -c hello.cpp -o 
+79C0FF 0550AE 569CD6	source.makefile meta.scope.recipe.makefile variable.language.makefile	$@
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile	.PHONY
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 clean
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	clean
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	rm *o hello
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile	.PHONY
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 var
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	# "
+79C0FF 0550AE 569CD6	source.makefile meta.scope.recipe.makefile variable.language.makefile	$$
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	" in a shell means to escape makefile's variable substitution.
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	some_shell_var=
+79C0FF 0550AE 569CD6	source.makefile meta.scope.recipe.makefile variable.language.makefile	$$
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	(sed -nre 's/some regex with (group)/\1/p')
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile	.PHONY
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 echo
+D2A8FF 8250DF DCDCAA	source.makefile meta.scope.target.makefile entity.name.function.target.makefile	echo
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	echo "#" and '#' in quotes are not comments 
+D7BA7D EE0000 D7BA7D	source.makefile meta.scope.recipe.makefile constant.character.escape.continuation.makefile	\
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	and '\' will be continued
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	
+C586C0 AF00DB C586C0	source.makefile meta.scope.recipe.makefile keyword.control.@.makefile	@
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	echo Shell is not printed out, just a message.
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	
+C586C0 AF00DB C586C0	source.makefile meta.scope.recipe.makefile keyword.control.@-+-+.makefile	@-+-+
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	echo Error will be ignored here; invalidcommand
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	# And we can see variables are highlited as supposed to be:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	
+C586C0 AF00DB C586C0	source.makefile meta.scope.recipe.makefile keyword.control.@.makefile	@
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	echo '
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.recipe.makefile string.interpolated.makefile variable.other.makefile	CC
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.recipe.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile	shell
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile meta.scope.function-call.makefile	 echo "123"
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	 -o 
+79C0FF 0550AE 569CD6	source.makefile meta.scope.recipe.makefile variable.language.makefile	$@
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	'
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	
+C586C0 AF00DB C586C0	source.makefile meta.scope.recipe.makefile keyword.control.@-.makefile	@-
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.recipe.makefile	./point-and-slash-should-not-be-highlighted
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.define.makefile	define
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	 
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile variable.other.makefile	defined
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	 Checking existence of 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	1
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.flavor.makefile	flavor
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile variable.other.makefile	1
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.if.makefile	if
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.filter.makefile	filter
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	 undefined
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.flavor.makefile	flavor
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile variable.other.makefile	1
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	0
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	1
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.override.makefile	endef
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile	ifeq
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	 (
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.strip.makefile	strip
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.call.makefile	call
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	 defined
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	TOP_DIR
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile	,
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	0)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	 TOP_DIR must be set before including paths.mk
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile	endif
+C586C0 AF00DB C586C0	source.makefile keyword.control.include.makefile	-include
+BBBEBF 202020 CCCCCC	source.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile variable.other.makefile	TOP_DIR
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile	3rdparty.mk
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile	ifeq
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	 (
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.strip.makefile	strip
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.call.makefile	call
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	 defined
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile	,
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile	CODIT_DIR
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile	,
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	0)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	 CODIT_DIR must be set in 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	TOP_DIR
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile	3rdparty.mk
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile	endif
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	CXXVER_GE480
+BBBEBF 202020 CCCCCC	source.makefile	 
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile	shell
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 expr `
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	CXX
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 -dumpversion | sed -e 's/\.\([0-9][0-9]\)/\1/g' -e 's/\.\([0-9]\)/0\1/g' -e 's/^[0-9]\{3,4\}
+79C0FF 0550AE 569CD6	source.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.language.makefile	$$
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	/&00/'` \>= 40800
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	ok
+BBBEBF 202020 CCCCCC	source.makefile	 
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	 ok
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 Braces {} in parentheses ({}): 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 Parentheses () in braces {()}: 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile	ifeq
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	 ("
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	"
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile	,
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile	 "skip")
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	)}
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.else.makefile	else ifeq
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	 ("
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	"
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile punctuation.separator.delimeter.comma.makefile	,
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	 "skip")
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile	})
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.else.makefile	else
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile	  
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile meta.scope.function-call.makefile	 Else
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile	:
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	${
+C9D1D9 1F2328 9CDCFE	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile	}
+BBBEBF 202020 CCCCCC	source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile	)
+C586C0 AF00DB C586C0	source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile	endif
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	result
+BBBEBF 202020 CCCCCC	source.makefile	 
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	!=
+BBBEBF 202020 CCCCCC	source.makefile	 echo "'
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile variable.other.makefile	ok
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile	' 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile	shell
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 echo "from inlined shell"
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile	"
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	result
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	 Below is a test of variable assignment without any spacing.
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	=
+BBBEBF 202020 CCCCCC	source.makefile	val
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	?=
+BBBEBF 202020 CCCCCC	source.makefile	val
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	123
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	!=
+BBBEBF 202020 CCCCCC	source.makefile	echo val
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	val 
+D7BA7D EE0000 D7BA7D	source.makefile constant.character.escape.continuation.makefile	\
+BBBEBF 202020 CCCCCC	source.makefile	notvar=butval
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile variable.other.makefile	val:.c=.o
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	blah
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	comment
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	?=
+BBBEBF 202020 CCCCCC	source.makefile	blah\#not_a_comment
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	:=
+BBBEBF 202020 CCCCCC	source.makefile	blah\\
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	comment
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	!=
+BBBEBF 202020 CCCCCC	source.makefile	blah\\\#not_a_comment
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	var-
+A5D6FF 0A3069 CE9178	source.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile string.interpolated.makefile variable.other.makefile	nested-var
+A5D6FF 0A3069 CE9178	source.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	=
+BBBEBF 202020 CCCCCC	source.makefile	val
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	 Spaces in a nested shell will hurt a colorizing of variable,
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile	#
+8B949E 6E7781 6A9955	source.makefile comment.line.number-sign.makefile	 but not so much.
+BBBEBF 202020 CCCCCC	source.makefile	var-
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile	shell
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 printf 2
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+BBBEBF 202020 CCCCCC	source.makefile	 := val2
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+DCDCAA 795E26 DCDCAA	source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile	info
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile	 Should be 'val2' here: 
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	$(
+C9D1D9 1F2328 9CDCFE	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile	var-2
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+A5D6FF 0A3069 CE9178	source.makefile string.interpolated.makefile punctuation.definition.variable.makefile	)
+C586C0 AF00DB C586C0	source.makefile keyword.control.export.makefile	export
+BBBEBF 202020 CCCCCC	source.makefile	 
+C9D1D9 1F2328 9CDCFE	source.makefile variable.other.makefile	a
+BBBEBF 202020 CCCCCC	source.makefile	 
+BBBEBF 202020 CCCCCC	source.makefile punctuation.separator.key-value.makefile	?=
+BBBEBF 202020 CCCCCC	source.makefile	 b:c

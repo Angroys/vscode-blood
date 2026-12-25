@@ -1,0 +1,768 @@
+/// The scenarios of VS Code's `pieceTreeTextBuffer.test.ts` (MIT, Microsoft Corporation). Each one
+/// starts with a text and edits it; `plays` compares every answer of the tree after every edit.
+namespace model
+
+enum Step { Add { at: u64, text: str }, Cut { at: u64, len: u64 } }
+
+fn plays(start: str, steps: Vec<Step>) -> bool {
+    let t = PieceTree.from_text(start)
+    let want = start.clone()
+    if !agrees(t, want) { return false }
+    for s in steps {
+        match s {
+            .Add { at, text } => {
+                let at = std.num.min(at, want.len())
+                t.insert(at, text)
+                want = "${want[..at]}$text${want[at..]}"
+            }
+            .Cut { at, len } => {
+                let at = std.num.min(at, want.len())
+                t.delete(at, len)
+                let end = std.num.min(at + len, want.len())
+                want = "${want[..at]}${want[end..]}"
+            }
+        }
+        if !agrees(t, want) { return false }
+    }
+    true
+}
+
+test "inserts and deletes: basic insert/delete" {
+    assert plays("This is a document with some text.", [
+        .Add { at: 34, text: "This is some more text to insert at offset 34." }
+        .Cut { at: 42, len: 5 }
+    ])
+}
+
+test "inserts and deletes: more inserts" {
+    assert plays("", [
+        .Add { at: 0, text: "AAA" }
+        .Add { at: 0, text: "BBB" }
+        .Add { at: 6, text: "CCC" }
+        .Add { at: 5, text: "DDD" }
+    ])
+}
+
+test "inserts and deletes: more deletes" {
+    assert plays("012345678", [
+        .Cut { at: 8, len: 1 }
+        .Cut { at: 0, len: 1 }
+        .Cut { at: 5, len: 1 }
+        .Cut { at: 5, len: 1 }
+        .Cut { at: 0, len: 5 }
+    ])
+}
+
+test "inserts and deletes: random test 1" {
+    assert plays("", [
+        .Add { at: 0, text: "ceLPHmFzvCtFeHkCBej " }
+        .Add { at: 8, text: "gDCEfNYiBUNkSwtvB K " }
+        .Add { at: 38, text: "cyNcHxjNPPoehBJldLS " }
+        .Add { at: 59, text: "ejMx\nOTgWlbpeDExjOk " }
+    ])
+}
+
+test "inserts and deletes: random test 2" {
+    assert plays("", [
+        .Add { at: 0, text: "VgPG " }
+        .Add { at: 2, text: "DdWF " }
+        .Add { at: 0, text: "hUJc " }
+        .Add { at: 8, text: "lQEq " }
+        .Add { at: 10, text: "Gbtp " }
+    ])
+}
+
+test "inserts and deletes: random test 3" {
+    assert plays("", [
+        .Add { at: 0, text: "gYSz" }
+        .Add { at: 1, text: "mDQe" }
+        .Add { at: 1, text: "DTMQ" }
+        .Add { at: 2, text: "GGZB" }
+        .Add { at: 12, text: "wXpq" }
+    ])
+}
+
+test "inserts and deletes: random delete 1" {
+    assert plays("", [
+        .Add { at: 0, text: "vfb" }
+        .Add { at: 0, text: "zRq" }
+        .Cut { at: 5, len: 1 }
+        .Add { at: 1, text: "UNw" }
+        .Cut { at: 4, len: 3 }
+        .Cut { at: 1, len: 4 }
+        .Cut { at: 0, len: 1 }
+    ])
+}
+
+test "inserts and deletes: random delete 2" {
+    assert plays("", [
+        .Add { at: 0, text: "IDT" }
+        .Add { at: 3, text: "wwA" }
+        .Add { at: 3, text: "Gnr" }
+        .Cut { at: 6, len: 3 }
+        .Add { at: 4, text: "eHp" }
+        .Add { at: 1, text: "UAi" }
+        .Add { at: 2, text: "FrR" }
+        .Cut { at: 6, len: 7 }
+        .Cut { at: 3, len: 5 }
+    ])
+}
+
+test "inserts and deletes: random delete 3" {
+    assert plays("", [
+        .Add { at: 0, text: "PqM" }
+        .Cut { at: 1, len: 2 }
+        .Add { at: 1, text: "zLc" }
+        .Add { at: 0, text: "MEX" }
+        .Add { at: 0, text: "jZh" }
+        .Add { at: 8, text: "GwQ" }
+        .Cut { at: 5, len: 6 }
+        .Add { at: 4, text: "ktw" }
+        .Add { at: 5, text: "GVu" }
+        .Add { at: 9, text: "jdm" }
+        .Add { at: 15, text: "na\n" }
+        .Cut { at: 5, len: 8 }
+        .Cut { at: 3, len: 4 }
+    ])
+}
+
+test "inserts and deletes: random insert/delete \\r bug 1" {
+    assert plays("a", [
+        .Cut { at: 0, len: 1 }
+        .Add { at: 0, text: "\r\r\n\n" }
+        .Cut { at: 3, len: 1 }
+        .Add { at: 2, text: "\n\n\ra" }
+        .Cut { at: 4, len: 3 }
+        .Add { at: 2, text: "\na\r\r" }
+        .Add { at: 6, text: "\ra\n\n" }
+        .Add { at: 0, text: "aa\n\n" }
+        .Add { at: 5, text: "\n\na\r" }
+    ])
+}
+
+test "inserts and deletes: random insert/delete \\r bug 2" {
+    assert plays("a", [
+        .Add { at: 1, text: "\naa\r" }
+        .Cut { at: 0, len: 4 }
+        .Add { at: 1, text: "\r\r\na" }
+        .Add { at: 2, text: "\n\r\ra" }
+        .Cut { at: 4, len: 1 }
+        .Add { at: 8, text: "\r\n\r\r" }
+        .Add { at: 7, text: "\n\n\na" }
+        .Add { at: 13, text: "a\n\na" }
+        .Cut { at: 17, len: 3 }
+        .Add { at: 2, text: "a\ra\n" }
+    ])
+}
+
+test "inserts and deletes: random insert/delete \\r bug 3" {
+    assert plays("a", [
+        .Add { at: 0, text: "\r\na\r" }
+        .Cut { at: 2, len: 3 }
+        .Add { at: 2, text: "a\r\n\r" }
+        .Cut { at: 4, len: 2 }
+        .Add { at: 4, text: "a\n\r\n" }
+        .Add { at: 1, text: "aa\n\r" }
+        .Add { at: 7, text: "\na\r\n" }
+        .Add { at: 5, text: "\n\na\r" }
+        .Add { at: 10, text: "\r\r\n\r" }
+        .Cut { at: 21, len: 3 }
+    ])
+}
+
+test "inserts and deletes: random insert/delete \\r bug 4s" {
+    assert plays("a", [
+        .Cut { at: 0, len: 1 }
+        .Add { at: 0, text: "\naaa" }
+        .Add { at: 2, text: "\n\naa" }
+        .Cut { at: 1, len: 4 }
+        .Cut { at: 3, len: 1 }
+        .Cut { at: 1, len: 2 }
+        .Cut { at: 0, len: 1 }
+        .Add { at: 0, text: "a\n\n\r" }
+        .Add { at: 2, text: "aa\r\n" }
+        .Add { at: 3, text: "a\naa" }
+    ])
+}
+
+test "inserts and deletes: random insert/delete \\r bug 5" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\n\r" }
+        .Add { at: 1, text: "\n\n\n\r" }
+        .Add { at: 2, text: "\n\r\r\r" }
+        .Add { at: 8, text: "\n\r\n\r" }
+        .Cut { at: 5, len: 2 }
+        .Add { at: 4, text: "\n\r\r\r" }
+        .Add { at: 8, text: "\n\n\n\r" }
+        .Cut { at: 0, len: 7 }
+        .Add { at: 1, text: "\r\n\r\r" }
+        .Add { at: 15, text: "\n\r\r\r" }
+    ])
+}
+
+test "prefix sum for line feed: basic" {
+    assert plays("1\n2\n3\n4", [])
+}
+
+test "prefix sum for line feed: append" {
+    assert plays("a\nb\nc\nde", [
+        .Add { at: 8, text: "fh\ni\njk" }
+    ])
+}
+
+test "prefix sum for line feed: insert" {
+    assert plays("a\nb\nc\nde", [
+        .Add { at: 7, text: "fh\ni\njk" }
+    ])
+}
+
+test "prefix sum for line feed: delete" {
+    assert plays("a\nb\nc\ndefh\ni\njk", [
+        .Cut { at: 7, len: 2 }
+    ])
+}
+
+test "prefix sum for line feed: add+delete 1" {
+    assert plays("a\nb\nc\nde", [
+        .Add { at: 8, text: "fh\ni\njk" }
+        .Cut { at: 7, len: 2 }
+    ])
+}
+
+test "prefix sum for line feed: insert random bug 1: prefixSumComputer.removeValues(start, cnt) cnt is 1 based." {
+    assert plays("", [
+        .Add { at: 0, text: " ZX \n Z\nZ\n YZ\nY\nZXX " }
+        .Add { at: 14, text: "X ZZ\nYZZYZXXY Y XY\n " }
+    ])
+}
+
+test "prefix sum for line feed: insert random bug 2: prefixSumComputer initialize does not do deep copy of UInt32Array." {
+    assert plays("", [
+        .Add { at: 0, text: "ZYZ\nYY XY\nX \nZ Y \nZ " }
+        .Add { at: 3, text: "XXY \n\nY Y YYY  ZYXY " }
+    ])
+}
+
+test "prefix sum for line feed: delete random bug 1: I forgot to update the lineFeedCnt when deletion is on one single piece." {
+    assert plays("", [
+        .Add { at: 0, text: "ba\na\nca\nba\ncbab\ncaa " }
+        .Add { at: 13, text: "cca\naabb\ncac\nccc\nab " }
+        .Cut { at: 5, len: 8 }
+        .Cut { at: 30, len: 2 }
+        .Add { at: 24, text: "cbbacccbac\nbaaab\n\nc " }
+        .Cut { at: 29, len: 3 }
+        .Cut { at: 23, len: 9 }
+        .Cut { at: 21, len: 5 }
+        .Cut { at: 30, len: 3 }
+        .Add { at: 3, text: "cb\nac\nc\n\nacc\nbb\nb\nc " }
+        .Cut { at: 19, len: 5 }
+        .Add { at: 18, text: "\nbb\n\nacbc\ncbb\nc\nbb\n " }
+        .Add { at: 65, text: "cbccbac\nbc\n\nccabba\n " }
+        .Add { at: 77, text: "a\ncacb\n\nac\n\n\n\n\nabab " }
+        .Cut { at: 30, len: 9 }
+        .Add { at: 45, text: "b\n\nc\nba\n\nbbbba\n\naa\n " }
+        .Add { at: 82, text: "ab\nbb\ncabacab\ncbc\na " }
+        .Cut { at: 123, len: 9 }
+        .Cut { at: 71, len: 2 }
+        .Add { at: 33, text: "acaa\nacb\n\naa\n\nc\n\n\n\n " }
+    ])
+}
+
+test "prefix sum for line feed: delete random bug rb tree 1" {
+    assert plays("", [
+        .Add { at: 0, text: "YXXZ\n\nYY\n" }
+        .Cut { at: 0, len: 5 }
+        .Add { at: 0, text: "ZXYY\nX\nZ\n" }
+        .Add { at: 10, text: "\nXY\nYXYXY" }
+    ])
+}
+
+test "prefix sum for line feed: delete random bug rb tree 2" {
+    assert plays("", [
+        .Add { at: 0, text: "YXXZ\n\nYY\n" }
+        .Add { at: 0, text: "ZXYY\nX\nZ\n" }
+        .Add { at: 10, text: "\nXY\nYXYXY" }
+        .Add { at: 8, text: "YZXY\nZ\nYX" }
+        .Add { at: 12, text: "XX\nXXYXYZ" }
+        .Cut { at: 0, len: 4 }
+    ])
+}
+
+test "prefix sum for line feed: delete random bug rb tree 3" {
+    assert plays("", [
+        .Add { at: 0, text: "YXXZ\n\nYY\n" }
+        .Cut { at: 7, len: 2 }
+        .Cut { at: 6, len: 1 }
+        .Cut { at: 0, len: 5 }
+        .Add { at: 0, text: "ZXYY\nX\nZ\n" }
+        .Add { at: 10, text: "\nXY\nYXYXY" }
+        .Add { at: 8, text: "YZXY\nZ\nYX" }
+        .Add { at: 12, text: "XX\nXXYXYZ" }
+        .Cut { at: 0, len: 4 }
+        .Cut { at: 30, len: 3 }
+    ])
+}
+
+test "offset 2 position: random tests bug 1" {
+    assert plays("", [
+        .Add { at: 0, text: "huuyYzUfKOENwGgZLqn " }
+        .Cut { at: 18, len: 2 }
+        .Cut { at: 3, len: 1 }
+        .Cut { at: 12, len: 4 }
+        .Add { at: 3, text: "hMbnVEdTSdhLlPevXKF " }
+        .Cut { at: 22, len: 8 }
+        .Add { at: 4, text: "S umSnYrqOmOAV\nEbZJ " }
+    ])
+}
+
+test "get text in range: getContentInRange" {
+    assert plays("a\nb\nc\nde", [
+        .Add { at: 8, text: "fh\ni\njk" }
+        .Cut { at: 7, len: 2 }
+    ])
+}
+
+test "get text in range: random test value in range" {
+    assert plays("", [
+        .Add { at: 0, text: "ZXXY" }
+        .Add { at: 1, text: "XZZY" }
+        .Add { at: 5, text: "\nX\n\n" }
+        .Add { at: 3, text: "\nXX\n" }
+        .Add { at: 12, text: "YYYX" }
+    ])
+}
+
+test "get text in range: random test value in range exception" {
+    assert plays("", [
+        .Add { at: 0, text: "XZ\nZ" }
+        .Cut { at: 0, len: 3 }
+        .Cut { at: 0, len: 1 }
+        .Add { at: 0, text: "ZYX\n" }
+        .Cut { at: 0, len: 4 }
+    ])
+}
+
+test "get text in range: random tests bug 1" {
+    assert plays("", [
+        .Add { at: 0, text: "huuyYzUfKOENwGgZLqn " }
+        .Cut { at: 18, len: 2 }
+        .Cut { at: 3, len: 1 }
+        .Cut { at: 12, len: 4 }
+        .Add { at: 3, text: "hMbnVEdTSdhLlPevXKF " }
+        .Cut { at: 22, len: 8 }
+        .Add { at: 4, text: "S umSnYrqOmOAV\nEbZJ " }
+    ])
+}
+
+test "get text in range: random tests bug 2" {
+    assert plays("", [
+        .Add { at: 0, text: "xfouRDZwdAHjVXJAMV\n " }
+        .Add { at: 16, text: "dBGndxpFZBEAIKykYYx " }
+        .Cut { at: 7, len: 6 }
+        .Cut { at: 9, len: 7 }
+        .Cut { at: 17, len: 6 }
+        .Cut { at: 0, len: 4 }
+        .Add { at: 9, text: "qvEFXCNvVkWgvykahYt " }
+        .Cut { at: 4, len: 6 }
+        .Add { at: 11, text: "OcSChUYT\nzPEBOpsGmR " }
+        .Add { at: 15, text: "KJCozaXTvkE\nxnqAeTz " }
+    ])
+}
+
+test "get text in range: get line content" {
+    assert plays("1", [
+        .Add { at: 1, text: "2" }
+    ])
+}
+
+test "get text in range: get line content basic" {
+    assert plays("1\n2\n3\n4", [])
+}
+
+test "get text in range: get line content after inserts/deletes" {
+    assert plays("a\nb\nc\nde", [
+        .Add { at: 8, text: "fh\ni\njk" }
+        .Cut { at: 7, len: 2 }
+    ])
+}
+
+test "get text in range: random 1" {
+    assert plays("", [
+        .Add { at: 0, text: "J eNnDzQpnlWyjmUu\ny " }
+        .Add { at: 0, text: "QPEeRAQmRwlJqtZSWhQ " }
+        .Cut { at: 5, len: 1 }
+    ])
+}
+
+test "get text in range: random 2" {
+    assert plays("", [
+        .Add { at: 0, text: "DZoQ tglPCRHMltejRI " }
+        .Add { at: 10, text: "JRXiyYqJ qqdcmbfkKX " }
+        .Cut { at: 16, len: 3 }
+        .Cut { at: 25, len: 1 }
+        .Add { at: 18, text: "vH\nNlvfqQJPm\nSFkhMc " }
+    ])
+}
+
+test "CRLF: delete CR in CRLF 1" {
+    assert plays("", [
+        .Add { at: 0, text: "a\r\nb" }
+        .Cut { at: 0, len: 2 }
+    ])
+}
+
+test "CRLF: delete CR in CRLF 2" {
+    assert plays("", [
+        .Add { at: 0, text: "a\r\nb" }
+        .Cut { at: 2, len: 2 }
+    ])
+}
+
+test "CRLF: random bug 1" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\r\r" }
+        .Add { at: 1, text: "\r\n\r\n" }
+        .Cut { at: 5, len: 3 }
+        .Cut { at: 2, len: 3 }
+    ])
+}
+
+test "CRLF: random bug 2" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\r\n\r" }
+        .Add { at: 2, text: "\n\r\r\r" }
+        .Cut { at: 4, len: 1 }
+    ])
+}
+
+test "CRLF: random bug 3" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\n\r" }
+        .Cut { at: 2, len: 2 }
+        .Cut { at: 0, len: 2 }
+        .Add { at: 0, text: "\r\r\r\r" }
+        .Add { at: 2, text: "\r\n\r\r" }
+        .Add { at: 3, text: "\r\r\r\n" }
+    ])
+}
+
+test "CRLF: random bug 4" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\n\n" }
+        .Cut { at: 3, len: 1 }
+        .Add { at: 1, text: "\r\r\r\r" }
+        .Add { at: 6, text: "\r\n\n\r" }
+        .Cut { at: 5, len: 3 }
+    ])
+}
+
+test "CRLF: random bug 5" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\n\n" }
+        .Cut { at: 3, len: 1 }
+        .Add { at: 0, text: "\n\r\r\n" }
+        .Add { at: 4, text: "\n\r\r\n" }
+        .Cut { at: 4, len: 3 }
+        .Add { at: 5, text: "\r\r\n\r" }
+        .Add { at: 12, text: "\n\n\n\r" }
+        .Add { at: 5, text: "\r\r\r\n" }
+        .Add { at: 20, text: "\n\n\r\n" }
+    ])
+}
+
+test "CRLF: random bug 6" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\r\r\n" }
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 3, text: "\r\n\n\n" }
+        .Cut { at: 4, len: 8 }
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 0, text: "\r\n\n\r" }
+        .Cut { at: 4, len: 0 }
+        .Cut { at: 8, len: 4 }
+    ])
+}
+
+test "CRLF: random bug 8" {
+    assert plays("", [
+        .Add { at: 0, text: "\r\n\n\r" }
+        .Cut { at: 1, len: 0 }
+        .Add { at: 3, text: "\n\n\n\r" }
+        .Add { at: 7, text: "\n\n\r\n" }
+    ])
+}
+
+test "CRLF: random bug 7" {
+    assert plays("", [
+        .Add { at: 0, text: "\r\r\n\n" }
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 7, text: "\n\r\r\r" }
+        .Add { at: 11, text: "\n\n\r\n" }
+    ])
+}
+
+test "CRLF: random bug 10" {
+    assert plays("", [
+        .Add { at: 0, text: "qneW" }
+        .Add { at: 0, text: "YhIl" }
+        .Add { at: 0, text: "qdsm" }
+        .Cut { at: 7, len: 0 }
+        .Add { at: 12, text: "iiPv" }
+        .Add { at: 9, text: "V\rSA" }
+    ])
+}
+
+test "CRLF: random bug 9" {
+    assert plays("", [
+        .Add { at: 0, text: "\n\n\n\n" }
+        .Add { at: 3, text: "\n\r\n\r" }
+        .Add { at: 2, text: "\n\r\n\n" }
+        .Add { at: 0, text: "\n\n\r\r" }
+        .Add { at: 3, text: "\r\r\r\r" }
+        .Add { at: 3, text: "\n\n\r\r" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: delete CR in CRLF 1" {
+    assert plays("a\r\nb", [
+        .Cut { at: 2, len: 2 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: delete CR in CRLF 2" {
+    assert plays("a\r\nb", [
+        .Cut { at: 0, len: 2 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 1" {
+    assert plays("\n\n\r\r", [
+        .Add { at: 1, text: "\r\n\r\n" }
+        .Cut { at: 5, len: 3 }
+        .Cut { at: 2, len: 3 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 2" {
+    assert plays("\n\r\n\r", [
+        .Add { at: 2, text: "\n\r\r\r" }
+        .Cut { at: 4, len: 1 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 3" {
+    assert plays("\n\n\n\r", [
+        .Cut { at: 2, len: 2 }
+        .Cut { at: 0, len: 2 }
+        .Add { at: 0, text: "\r\r\r\r" }
+        .Add { at: 2, text: "\r\n\r\r" }
+        .Add { at: 3, text: "\r\r\r\n" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 4" {
+    assert plays("\n\n\n\n", [
+        .Cut { at: 3, len: 1 }
+        .Add { at: 1, text: "\r\r\r\r" }
+        .Add { at: 6, text: "\r\n\n\r" }
+        .Cut { at: 5, len: 3 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 5" {
+    assert plays("\n\n\n\n", [
+        .Cut { at: 3, len: 1 }
+        .Add { at: 0, text: "\n\r\r\n" }
+        .Add { at: 4, text: "\n\r\r\n" }
+        .Cut { at: 4, len: 3 }
+        .Add { at: 5, text: "\r\r\n\r" }
+        .Add { at: 12, text: "\n\n\n\r" }
+        .Add { at: 5, text: "\r\r\r\n" }
+        .Add { at: 20, text: "\n\n\r\n" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 6" {
+    assert plays("\n\r\r\n", [
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 3, text: "\r\n\n\n" }
+        .Cut { at: 4, len: 8 }
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 0, text: "\r\n\n\r" }
+        .Cut { at: 4, len: 0 }
+        .Cut { at: 8, len: 4 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 7" {
+    assert plays("\r\n\n\r", [
+        .Cut { at: 1, len: 0 }
+        .Add { at: 3, text: "\n\n\n\r" }
+        .Add { at: 7, text: "\n\n\r\n" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 8" {
+    assert plays("\r\r\n\n", [
+        .Add { at: 4, text: "\r\n\n\r" }
+        .Add { at: 7, text: "\n\r\r\r" }
+        .Add { at: 11, text: "\n\n\r\n" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 9" {
+    assert plays("qneW", [
+        .Add { at: 0, text: "YhIl" }
+        .Add { at: 0, text: "qdsm" }
+        .Cut { at: 7, len: 0 }
+        .Add { at: 12, text: "iiPv" }
+        .Add { at: 9, text: "V\rSA" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random bug 10" {
+    assert plays("\n\n\n\n", [
+        .Add { at: 3, text: "\n\r\n\r" }
+        .Add { at: 2, text: "\n\r\n\n" }
+        .Add { at: 0, text: "\n\n\r\r" }
+        .Add { at: 3, text: "\r\r\r\r" }
+        .Add { at: 3, text: "\n\n\r\r" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random chunk bug 1" {
+    assert plays("\n\r\r\n\n\n\r\n\r", [
+        .Cut { at: 0, len: 2 }
+        .Add { at: 1, text: "\r\r\n\n" }
+        .Add { at: 7, text: "\r\r\r\r" }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random chunk bug 2" {
+    assert plays("\n\r\n\n\n\r\n\r\n\r\r\n\n\n\r\r\n\r\n", [
+        .Add { at: 16, text: "\r\n\r\r" }
+        .Add { at: 13, text: "\n\n\r\r" }
+        .Add { at: 19, text: "\n\n\r\n" }
+        .Cut { at: 5, len: 0 }
+        .Cut { at: 11, len: 2 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random chunk bug 3" {
+    assert plays("\r\n\n\n\n\n\n\r\n", [
+        .Add { at: 4, text: "\n\n\r\n\r\r\n\n\r" }
+        .Cut { at: 4, len: 4 }
+        .Add { at: 11, text: "\r\n\r\n\n\r\r\n\n" }
+        .Cut { at: 1, len: 2 }
+    ])
+}
+
+test "centralized lineStarts with CRLF: random chunk bug 4" {
+    assert plays("\n\r\n\r", [
+        .Add { at: 4, text: "\n\n\r\n" }
+        .Add { at: 3, text: "\r\n\n\n" }
+    ])
+}
+
+test "random is unsupervised: splitting large change buffer" {
+    assert plays("", [
+        .Add { at: 0, text: "WUZ\nXVZY\n" }
+        .Add { at: 8, text: "\r\r\nZXUWVW" }
+        .Cut { at: 10, len: 7 }
+        .Cut { at: 10, len: 1 }
+        .Add { at: 4, text: "VX\r\r\nWZVZ" }
+        .Cut { at: 11, len: 3 }
+        .Cut { at: 12, len: 4 }
+        .Cut { at: 8, len: 0 }
+        .Cut { at: 10, len: 2 }
+        .Add { at: 0, text: "VZXXZYZX\r" }
+    ])
+}
+
+test "buffer api: getLineCharCode - issue #45735" {
+    assert plays("LINE1\nline2", [])
+}
+
+test "buffer api: getLineCharCode - issue #47733" {
+    assert plays("LINE1\nline2", [])
+}
+
+test "buffer api: getNearestChunk" {
+    assert plays("012345678", [
+        .Add { at: 3, text: "ABC" }
+        .Cut { at: 9, len: 1 }
+    ])
+}
+
+test "search offset cache: render white space exception" {
+    assert plays("class Name{\n\t\n\t\t\tget() {\n\n\t\t\t}\n\t\t}", [
+        .Add { at: 12, text: "s" }
+        .Add { at: 13, text: "e" }
+        .Add { at: 14, text: "t" }
+        .Add { at: 15, text: "()" }
+        .Cut { at: 16, len: 1 }
+        .Add { at: 17, text: "()" }
+        .Cut { at: 18, len: 1 }
+        .Add { at: 18, text: "}" }
+        .Add { at: 12, text: "\n" }
+        .Cut { at: 12, len: 1 }
+        .Cut { at: 18, len: 1 }
+        .Add { at: 18, text: "}" }
+        .Cut { at: 17, len: 2 }
+        .Cut { at: 16, len: 1 }
+        .Add { at: 16, text: ")" }
+        .Cut { at: 15, len: 2 }
+    ])
+}
+
+test "search offset cache: Line breaks replacement is not necessary when EOL is normalized" {
+    assert plays("abc", [
+        .Add { at: 3, text: "def\nabc" }
+    ])
+}
+
+test "search offset cache: Line breaks replacement is not necessary when EOL is normalized 2" {
+    assert plays("abc\n", [
+        .Add { at: 4, text: "def\nabc" }
+    ])
+}
+
+test "search offset cache: Line breaks replacement is not necessary when EOL is normalized 3" {
+    assert plays("abc\n", [
+        .Add { at: 2, text: "def\nabc" }
+    ])
+}
+
+test "search offset cache: Line breaks replacement is not necessary when EOL is normalized 4" {
+    assert plays("abc\n", [
+        .Add { at: 3, text: "def\nabc" }
+    ])
+}
+
+test "chunk based search: #45892. For some cases, the buffer is empty but we still try to search" {
+    assert plays("", [
+        .Cut { at: 0, len: 1 }
+    ])
+}
+
+test "chunk based search: #45770. FindInNode should not cross node boundary." {
+    assert plays("balabalababalabalababalabalababalabalababalabalababalabalaba", [
+        .Cut { at: 0, len: 62 }
+        .Cut { at: 16, len: 1 }
+        .Add { at: 16, text: " " }
+    ])
+}
+
+test "chunk based search: search searching from the middle" {
+    assert plays("defdbcabc", [
+        .Cut { at: 4, len: 1 }
+        .Cut { at: 4, len: 1 }
+    ])
+}
+
+test "chunk based search: #348942. Search should not read buffer text past the end of the search range" {
+    assert plays("", [
+        .Add { at: 0, text: "abc foo" }
+        .Cut { at: 6, len: 1 }
+    ])
+}

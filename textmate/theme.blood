@@ -1,0 +1,224 @@
+/// Colour themes and the matching of scopes, after `theme.ts` of vscode-textmate (MIT, Microsoft).
+namespace textmate
+
+/// A colour as 0xRRGGBBAA; 0 means not set.
+@derive(Copy, Eq)
+pub struct Style { pub fg: u32 = 0, pub bg: u32 = 0, pub font: u8 = 0 }
+
+pub const ITALIC: u8 = 1
+pub const BOLD: u8 = 2
+pub const UNDERLINE: u8 = 4
+pub const STRIKE: u8 = 8
+const FONT_UNSET: u8 = 255
+
+@derive(Copy)
+struct Found { fg: u32, bg: u32, font: u8 }
+
+struct Ruled { parents: Vec<str>, look: Found, depth: u64 }
+
+/// `depth` says how many parts the scope had that a look was written for.
+struct Node { depth: u64, look: Found, special: Vec<Ruled>, children: Map<str, u64> }
+
+pub struct Theme {
+    pub name: str
+    pub dark: bool
+    pub colors: Map<str, u32>
+    priv nodes: Vec<Node>
+}
+
+struct Raw { scope: str, parents: Vec<str>, order: u64, look: Found }
+
+/// Reads `#RGB`, `#RGBA`, `#RRGGBB` or `#RRGGBBAA`.
+pub fn parse_color(s: str) -> Option<u32> {
+    if !s.starts_with("#") { return .None }
+    let digits: Vec<u32> = []
+    for i in 1..s.len() {
+        let c = s.byte(i) | 32
+        if c >= '0' && c <= '9' { digits.push((c - '0').to_u32()) }
+        else if c >= 'a' && c <= 'f' { digits.push((c - 'a').to_u32() + 10) }
+        else { return .None }
+    }
+    let n = digits.len()
+    if n != 3 && n != 4 && n != 6 && n != 8 { return .None }
+    let out: u32 = 0
+    for d in digits { out = if n <= 4 { (out << 8) | (d * 17) } else { (out << 4) | d } }
+    .Some(if n == 3 || n == 6 { (out << 8) | 255 } else { out })
+}
+
+/// `#RRGGBB` in capitals, with the alpha value only when it is not opaque.
+pub fn show_color(c: u32) -> str {
+    let hex = "0123456789ABCDEF"
+    let out = "#"
+    let n: u32 = if (c & 255) == 255 { 6 } else { 8 }
+    for i in 0..n { let d = ((c >> (28 - i * 4)) & 15).to_u64(); out.push(hex[d..d + 1]) }
+    out
+}
+
+fn font_of(s: str) -> u8 {
+    let out: u8 = 0
+    for w in s.split(" ") {
+        if w == "italic" { out |= ITALIC } else if w == "bold" { out |= BOLD } else if w == "underline" { out |= UNDERLINE } else if w == "strikethrough" { out |= STRIKE }
+    }
+    out
+}
+
+/// Joins a theme with the ones it includes. The files come in order, the included ones first.
+pub fn Theme.new(name: str, files: Vec<std.json.Value>) -> Theme {
+    let t = Theme { name: name.clone(), dark: true, colors: Map.new(), nodes: [] }
+    let raws: Vec<Raw> = []
+    for f in files {
+        if base.text_at(f, "type") is .Some(kind) { t.dark = kind != "light" && kind != "hcLight" }
+        if f.get_view("colors") is .Some(cs) {
+            if cs is .Object { keys, values } {
+                for i in 0..keys.len() {
+                    if base.text_of(values[i]) is .Some(c) { if parse_color(c) is .Some(n) { let _ = t.colors.insert(keys[i].clone(), n) } }
+                }
+            }
+        }
+        if f.get_view("tokenColors") is .Some(list) { read_rules(list, mut raws) }
+    }
+    t.build(move raws)
+    t
+}
+
+fn read_rules(list: std.json.Value, mut raws: Vec<Raw>) {
+    let .List(items) = list else { return }
+    for i in 0..items.len() {
+        let .Some(set) = items[i].get_view("settings") else { continue }
+        let look = Found {
+            fg: parse_color(base.text_at(set, "foreground") ?? "") ?? 0
+            bg: parse_color(base.text_at(set, "background") ?? "") ?? 0
+            font: if base.text_at(set, "fontStyle") is .Some(f) { font_of(f) } else { FONT_UNSET }
+        }
+        let scopes: Vec<str> = []
+        if items[i].get_view("scope") is .Some(s) {
+            if base.text_of(s) is .Some(one) { for x in one.split(",") { scopes.push(x.trim()) } }
+            if s is .List(many) { for k in 0..many.len() { if base.text_of(many[k]) is .Some(x) { scopes.push(x.trim()) } } }
+        }
+        for s in scopes {
+            let parts = s.split(" ")
+            parts.retain { p => p.len() > 0 }
+            if parts.try_pop() is .Some(last) {
+                parts.reverse()
+                raws.push(Raw { scope: last, parents: parts, order: raws.len(), look })
+            }
+        }
+    }
+}
+
+fn blank_node() -> Node { Node { depth: 0, look: Found { fg: 0, bg: 0, font: FONT_UNSET }, special: [], children: Map.new() } }
+
+fn over(mut a: Found, b: Found) {
+    if b.fg != 0 { a.fg = b.fg }
+    if b.bg != 0 { a.bg = b.bg }
+    if b.font != FONT_UNSET { a.font = b.font }
+}
+
+fn compare_parents(a: Vec<str>, b: Vec<str>) -> std.Ordering {
+    for i in 0..std.num.min(a.len(), b.len()) {
+        let o = std.text.cmp(a[i], b[i])
+        if o != .Equal { return o }
+    }
+    a.len().cmp(b.len())
+}
+
+fn Theme.build(mut t: Theme, move raws: Vec<Raw>) {
+    raws.sort_by { a, b => std.text.cmp(a.scope, b.scope).then(compare_parents(a.parents, b.parents)).then(a.order.cmp(b.order)) }
+    t.nodes.push(blank_node())
+    for r in raws {
+        let at: u64 = 0
+        let deep = r.scope.split(".").len()
+        for part in r.scope.split(".") {
+            if (try t.nodes[at].children.get(part)) is .Ok(next) { at = next; continue }
+            // A more special scope starts with what the general one has.
+            let look = t.nodes[at].look
+            let special: Vec<Ruled> = []
+            for s in t.nodes[at].special { special.push(Ruled { parents: s.parents.clone(), look: s.look, depth: s.depth }) }
+            t.nodes.push(Node { depth: t.nodes[at].depth, look, special, children: Map.new() })
+            let next = t.nodes.len() - 1
+            let _ = t.nodes[at].children.insert(part.clone(), next)
+            at = next
+        }
+        if r.parents.len() == 0 { over(mut t.nodes[at].look, r.look); t.nodes[at].depth = deep; continue }
+        let found = false
+        for i in 0..t.nodes[at].special.len() {
+            if t.nodes[at].special[i].parents == r.parents { over(mut t.nodes[at].special[i].look, r.look); t.nodes[at].special[i].depth = deep; found = true; break }
+        }
+        if !found {
+            let look = r.look
+            let main = t.nodes[at].look
+            if look.fg == 0 { look.fg = main.fg }
+            if look.bg == 0 { look.bg = main.bg }
+            if look.font == FONT_UNSET { look.font = main.font }
+            t.nodes[at].special.push(Ruled { parents: r.parents.clone(), look, depth: deep })
+        }
+    }
+    for n in mut t.nodes { n.special.sort_by { a, b => b.depth.cmp(a.depth).then(more_special(b.parents, a.parents)) } }
+}
+
+/// Longer parents win, counted scope by scope and then by their number.
+fn more_special(a: Vec<str>, b: Vec<str>) -> std.Ordering {
+    let i: u64 = 0
+    let k: u64 = 0
+    while i < a.len() && a[i] == ">" { i += 1 }
+    while k < b.len() && b[k] == ">" { k += 1 }
+    while i < a.len() && k < b.len() {
+        let o = a[i].len().cmp(b[k].len())
+        if o != .Equal { return o }
+        i += 1
+        k += 1
+        while i < a.len() && a[i] == ">" { i += 1 }
+        while k < b.len() && b[k] == ">" { k += 1 }
+    }
+    a.len().cmp(b.len())
+}
+
+fn scope_matches(scope: str, wanted: str) -> bool {
+    scope == wanted || (scope.len() > wanted.len() && scope.starts_with(wanted) && scope.byte(wanted.len()) == '.')
+}
+
+/// Whether the scopes around a token contain the wanted parents. `around` starts with the nearest.
+fn parents_match(around: Vec<str>, wanted: Vec<str>) -> bool {
+    let at: u64 = 0
+    let i: u64 = 0
+    while i < wanted.len() {
+        let direct = false
+        if wanted[i] == ">" {
+            i += 1
+            if i == wanted.len() { return false }
+            direct = true
+        }
+        while true {
+            if at >= around.len() { return false }
+            at += 1
+            if scope_matches(around[at - 1], wanted[i]) { break }
+            if direct { return false }
+        }
+        i += 1
+    }
+    true
+}
+
+/// The look of `scope` inside `around`, on top of the look that it inherits.
+fn Theme.style(t: Theme, scope: str, around: Vec<str>, inherited: Style) -> Style {
+    if t.nodes.len() == 0 { return inherited }
+    let at: u64 = 0
+    for part in scope.split(".") { if (try t.nodes[at].children.get(part)) is .Ok(n) { at = n } else { break } }
+    let look = t.nodes[at].look
+    for s in t.nodes[at].special { if s.depth < t.nodes[at].depth { break }; if parents_match(around, s.parents) { look = s.look; break } }
+    let out = inherited
+    if look.fg != 0 { out.fg = look.fg }
+    if look.bg != 0 { out.bg = look.bg }
+    if look.font != FONT_UNSET { out.font = look.font }
+    out
+}
+
+/// A colour of the workbench, or the given one if the theme does not name it.
+pub fn Theme.color(t: Theme, key: str, otherwise: u32) -> u32 { t.colors.get(key) ?? otherwise }
+
+test "colours" {
+    assert parse_color("#fff") == .Some(0xffffffff)
+    assert parse_color("#12345678") == .Some(0x12345678)
+    assert parse_color("red") is .None
+    assert show_color(0x6a9955ff) == "#6A9955"
+}

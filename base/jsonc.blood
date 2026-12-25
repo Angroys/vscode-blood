@@ -1,0 +1,79 @@
+/// JSON with comments, as VS Code's settings, key bindings, themes and language files use it.
+namespace base
+
+/// Turns comments and trailing commas into spaces, so what is left is plain JSON and every byte
+/// keeps its place.
+pub fn plain_json(text: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(text.len())
+    out.push_bytes(text)
+    let i: u64 = 0
+    // A UTF-8 byte order mark is not part of the document.
+    if text.len() >= 3 && text[0] == 0xef && text[1] == 0xbb && text[2] == 0xbf {
+        for k in 0..3 { out[k] = ' ' }
+        i = 3
+    }
+    let comma: Option<u64> = .None
+    while i < out.len() {
+        let c = out[i]
+        if c == '"' {
+            comma = .None
+            i += 1
+            while i < out.len() && out[i] != '"' { i += if out[i] == '\\' { 2 } else { 1 } }
+            i += 1
+        } else if c == '/' && i + 1 < out.len() && out[i + 1] == '/' {
+            while i < out.len() && out[i] != '\n' { out[i] = ' '; i += 1 }
+        } else if c == '/' && i + 1 < out.len() && out[i + 1] == '*' {
+            while i < out.len() && !(out[i] == '*' && i + 1 < out.len() && out[i + 1] == '/') {
+                if out[i] != '\n' { out[i] = ' ' }
+                i += 1
+            }
+            if i < out.len() { out[i] = ' '; out[i + 1] = ' '; i += 2 }
+        } else {
+            if c == ',' { comma = .Some(i) }
+            else if c == ']' || c == '}' {
+                if comma is .Some(at) { out[at] = ' ' }
+                comma = .None
+            } else if !std.text.is_ascii_space(c) { comma = .None }
+            i += 1
+        }
+    }
+    out
+}
+
+/// Reads JSON with comments; `None` if it is broken.
+pub fn parse_jsonc(text: [u8]) -> Option<std.json.Value> {
+    let clean = plain_json(text)
+    if clean.all({ c => std.text.is_ascii_space(c) }) { return .Some(std.json.object().finish()) }
+    (try std.json.decode_value_bytes(clean, 200)).ok()
+}
+
+pub fn text_of(v: std.json.Value) -> Option<str> { if v is .Str(s) { .Some(s.clone()) } else { .None } }
+
+pub fn text_at(v: std.json.Value, key: str) -> Option<str> {
+    if v.get_view(key) is .Some(x) { text_of(x) } else { .None }
+}
+
+pub fn bool_at(v: std.json.Value, key: str) -> Option<bool> {
+    if v.get_view(key) is .Some(x) { if x is .Bool(b) { return .Some(b) } }
+    .None
+}
+
+pub fn number_of(v: std.json.Value) -> Option<f64> { if v is .Number(_) { (try std.num.parse_f64(std.json.encode(v))).ok() } else { .None } }
+
+pub fn number_at(v: std.json.Value, key: str) -> Option<f64> {
+    if v.get_view(key) is .Some(x) { number_of(x) } else { .None }
+}
+
+/// How many items a list has; 0 for anything else.
+pub fn count_of(v: std.json.Value) -> u64 { if v is .List(items) { items.len() } else { 0 } }
+
+test "comments and trailing commas go, strings stay" {
+    let v = parse_jsonc("{ // one\n \"a\": \"x // y, ]\", /* two\n */ \"b\": [1, 2, ], }")
+    let .Some(v) = v else { assert false; return }
+    assert text_at(v, "a") == .Some("x // y, ]")
+    let .Some(b) = v.get_view("b") else { assert false; return }
+    assert count_of(b) == 2
+    assert parse_jsonc("{ \"a\": ") is .None
+    assert parse_jsonc(" // empty\n") is .Some(_)
+    assert plain_json("[1,]//x") == std.bytes.of_str("[1 ]   ")
+}

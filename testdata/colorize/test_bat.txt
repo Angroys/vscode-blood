@@ -1,0 +1,49 @@
+D4D4D4 000000 D4D4D4	source.batchfile keyword.operator.at.batchfile	@
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	echo
+BBBEBF 202020 CCCCCC	source.batchfile	 
+FF7B72 CF222E 569CD6	source.batchfile keyword.other.special-method.batchfile	off
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	setlocal
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	title
+BBBEBF 202020 CCCCCC	source.batchfile	 VSCode Dev
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	pushd
+BBBEBF 202020 CCCCCC	source.batchfile	 
+FFA657 953800 9CDCFE	source.batchfile variable.parameter.batchfile punctuation.definition.variable.batchfile	%
+FFA657 953800 9CDCFE	source.batchfile variable.parameter.batchfile	~dp0
+BBBEBF 202020 CCCCCC	source.batchfile	\..
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile punctuation.definition.comment.batchfile	::
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile	 Node modules
+C586C0 AF00DB C586C0	source.batchfile keyword.control.conditional.batchfile	if
+BBBEBF 202020 CCCCCC	source.batchfile	 
+D4D4D4 000000 D4D4D4	source.batchfile keyword.operator.logical.batchfile	not
+BBBEBF 202020 CCCCCC	source.batchfile	 
+FF7B72 CF222E 569CD6	source.batchfile keyword.other.special-method.batchfile	exist
+BBBEBF 202020 CCCCCC	source.batchfile	 node_modules 
+C586C0 AF00DB C586C0	source.batchfile keyword.control.statement.batchfile	call
+BBBEBF 202020 CCCCCC	source.batchfile	 npm i
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile punctuation.definition.comment.batchfile	::
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile	 Get electron
+BBBEBF 202020 CCCCCC	source.batchfile	node .\node_modules\gulp\bin\gulp.js electron
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile punctuation.definition.comment.batchfile	::
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile	 Build
+C586C0 AF00DB C586C0	source.batchfile keyword.control.conditional.batchfile	if
+BBBEBF 202020 CCCCCC	source.batchfile	 
+D4D4D4 000000 D4D4D4	source.batchfile keyword.operator.logical.batchfile	not
+BBBEBF 202020 CCCCCC	source.batchfile	 
+FF7B72 CF222E 569CD6	source.batchfile keyword.other.special-method.batchfile	exist
+BBBEBF 202020 CCCCCC	source.batchfile	 out node .\node_modules\gulp\bin\gulp.js compile
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile punctuation.definition.comment.batchfile	::
+8B949E 6E7781 6A9955	source.batchfile comment.line.colon.batchfile	 Configuration
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	set
+BBBEBF 202020 CCCCCC	source.batchfile	 
+C9D1D9 1F2328 9CDCFE	source.batchfile variable.other.readwrite.batchfile	NODE_ENV
+D4D4D4 000000 D4D4D4	source.batchfile keyword.operator.assignment.batchfile	=
+BBBEBF 202020 CCCCCC	source.batchfile	development
+C586C0 AF00DB C586C0	source.batchfile keyword.control.statement.batchfile	call
+BBBEBF 202020 CCCCCC	source.batchfile	 
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	echo
+BBBEBF 202020 CCCCCC	source.batchfile	 
+D7BA7D EE0000 D7BA7D	source.batchfile constant.character.escape.batchfile	%%
+BBBEBF 202020 CCCCCC	source.batchfile	LINE:rem +=
+D7BA7D EE0000 D7BA7D	source.batchfile constant.character.escape.batchfile	%%
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	popd
+FF7B72 CF222E 569CD6	source.batchfile keyword.command.batchfile	endlocal

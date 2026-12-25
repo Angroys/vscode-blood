@@ -1,0 +1,316 @@
+/// Quick open, the command palette and the other lists that open at the top of the window.
+namespace workbench
+
+@derive(Copy, Eq)
+pub enum QuickKind { Files, Commands, Line, Themes, Languages, Eol, Profiles, Rename }
+
+pub struct Row {
+    pub label: str
+    pub detail: str = ""
+    pub keys: str = ""
+    /// What choosing the row acts on.
+    pub value: str
+    /// Bytes of `label` that match what was typed.
+    pub hits: Vec<u64> = []
+}
+
+pub struct Quick {
+    pub kind: QuickKind
+    pub input: Input
+    pub rows: Vec<Row> = []
+    pub at: u64 = 0
+    pub top: u64 = 0
+    /// Everything that can be chosen, before filtering.
+    priv all: Vec<Row> = []
+    priv walk: Walk
+    /// To go back to when the list is cancelled.
+    priv old_theme: str = ""
+    priv old: Option<(f64, model.Sel)> = .None
+    pub hint: str = ""
+    /// The terminal had the focus, and gets it back.
+    priv from_terminal: bool = false
+}
+
+pub const QUICK_ROWS: u64 = 20
+/// Rows beyond this many are not worth reading.
+const MOST: u64 = 512
+
+fn App.quick_prefix(kind: QuickKind) -> str { match kind { .Commands => ">", .Line => ":", _ => "" } }
+
+pub fn App.open_quick(mut a: App, kind: QuickKind) needs { std.sys.Fs } {
+    let q = Quick { kind, input: Input.new(), walk: Walk.new("", [], false) }
+    q.input.put(App.quick_prefix(kind))
+    q.old_theme = a.theme_label.clone()
+    q.from_terminal = a.focus is .Terminal
+    if a.active() is .Some((g, t, _)) { q.old = .Some((a.groups[g].tabs[t].top, a.groups[g].tabs[t].e.sels[0])) }
+    a.quick = .Some(q)
+    a.focus = .Quick
+    a.fill_quick()
+    a.filter_quick()
+}
+
+fn App.fill_quick(mut a: App) needs { std.sys.Fs } {
+    let .Some(q) = a.quick.take() else { return }
+    q.all.clear()
+    match q.kind {
+        .Files => {
+            q.hint = "Search files by name (append : to go to line or @ to go to symbol)"
+            let hidden = platform.globs_of(a.settings.get("files.exclude", ""))
+            hidden.append_move(move platform.globs_of(a.settings.get("search.exclude", "")))
+            q.walk = Walk.new(a.folder, move hidden, a.settings.on("search.useIgnoreFiles", ""))
+        }
+        .Commands => {
+            for c in a.commands {
+                if c.title.len() == 0 { continue }
+                q.all.push(Row { label: if c.category.len() > 0 { "${c.category}: ${c.title}" } else { c.title.clone() }, keys: a.keymap.keys_of(c.id), value: c.id.clone() })
+            }
+            q.all.sort_by { x, y => std.text.cmp(std.text.lower(x.label), std.text.lower(y.label)) }
+            // What was used lately comes first.
+            for id in a.recent {
+                let at: Option<u64> = q.all.find_index({ r => r.value == id })
+                if at is .Some(i) { if base.take_at(mut q.all, i) is .Some(r) { base.put_at(mut q.all, 0, move r) } }
+            }
+        }
+        .Line => ()
+        .Themes => {
+            q.hint = "Select Color Theme (Up/Down Keys to Preview)"
+            for x in a.extensions { for t in x.themes { q.all.push(Row { label: t.label.clone(), value: t.label.clone() }) } }
+        }
+        .Languages => {
+            q.hint = "Select Language Mode"
+            q.all.push(Row { label: "Plain Text", detail: "(plaintext)", value: "plaintext" })
+            for x in a.extensions { for l in x.languages {
+                if l.names.len() == 0 || q.all.any({ r => r.value == l.id }) { continue }
+                q.all.push(Row { label: l.names[0].clone(), detail: "(${l.id})", value: l.id.clone() })
+            } }
+            q.all.sort_by { x, y => std.text.cmp(std.text.lower(x.label), std.text.lower(y.label)) }
+        }
+        .Eol => {
+            q.hint = "Select End of Line Sequence"
+            q.all.push(Row { label: "LF", value: "lf" })
+            q.all.push(Row { label: "CRLF", value: "crlf" })
+        }
+        .Profiles => {
+            q.hint = "Select the terminal profile to create"
+            for p in a.profiles() { q.all.push(Row { label: p.0.clone(), detail: p.1.clone(), value: p.0.clone() }) }
+        }
+        .Rename => q.hint = "Enter terminal name"
+    }
+    a.quick = .Some(q)
+}
+
+/// Reads more folders for quick open. True while there is more to read.
+pub fn App.step_quick(mut a: App, folders: u64) -> bool needs { std.sys.Fs } {
+    let .Some(q) = a.quick.take() else { return false }
+    let changed = false
+    if q.kind is .Files {
+        for _ in 0..folders {
+            if q.walk.done() { break }
+            for f in q.walk.step() {
+                let r = relative(a.folder, f)
+                q.all.push(Row { label: base_name(r), detail: folder_of(r), value: f.clone() })
+                changed = true
+            }
+        }
+    }
+    let more = !q.walk.done()
+    a.quick = .Some(q)
+    if changed { a.filter_quick() }
+    more
+}
+
+/// What was typed, without the character that chose the kind of list and without `:line`.
+fn asked(q: Quick) -> (str, str) {
+    let s = q.input.text()
+    if q.kind is .Commands { return ((if s.starts_with(">") { s[1..].trim().clone() } else { s }), "") }
+    if q.kind is .Files {
+        let at: Option<u64> = try s.find(":")
+        if at is .Some(i) { if i > 0 { return (s[..i].trim().clone(), s[i + 1..].clone()) } }
+    }
+    (s.trim().clone(), "")
+}
+
+/// Filters the list after the text changed; the first character can turn it into another list.
+pub fn App.filter_quick(mut a: App) needs { std.sys.Fs } {
+    a.stale = true
+    let .Some(q) = a.quick.take() else { return }
+    let s = q.input.text()
+    if q.kind is .Files | .Commands | .Line {
+        let kind: QuickKind = if s.starts_with(">") { .Commands } else if s.starts_with(":") { .Line } else { .Files }
+        if kind != q.kind {
+            q.kind = kind
+            q.at = 0
+            a.quick = .Some(q)
+            a.fill_quick()
+            a.filter_quick()
+            return
+        }
+    }
+    q.rows.clear()
+    q.top = 0
+    let (what, _) = asked(q)
+    if q.kind is .Line {
+        a.quick = .Some(q)
+        a.preview_line()
+        return
+    }
+    if what.len() == 0 {
+        for r in q.all { if q.rows.len() < MOST { q.rows.push(Row { label: r.label.clone(), detail: r.detail.clone(), keys: r.keys.clone(), value: r.value.clone() }) } }
+    } else {
+        let m = fuzzy.Matcher.new(.Insensitive)
+        let needle = what.replace(" ", "")
+        let found: Vec<(i64, u64, Vec<u64>)> = []
+        for i in 0..q.all.len() {
+            let r = q.all[i]
+            // A match in the name beats one that needs the folders.
+            if m.match_indices(std.bytes.of_str(needle), std.bytes.of_str(r.label)) is .Some(x) { found.push((x.score + 100000 - r.label.len().to_i64(), i, x.positions)); continue }
+            if r.detail.len() > 0 && q.kind is .Files { if m.score_only(std.bytes.of_str(needle), std.bytes.of_str("${r.detail}/${r.label}")) is .Some(x) { found.push((x, i, [])) } }
+        }
+        found.sort_by { x, y => y.0.cmp(x.0).then(x.1.cmp(y.1)) }
+        for f in found {
+            if q.rows.len() >= MOST { break }
+            let r = q.all[f.1]
+            q.rows.push(Row { label: r.label.clone(), detail: r.detail.clone(), keys: r.keys.clone(), value: r.value.clone(), hits: f.2.clone() })
+        }
+    }
+    q.at = if q.rows.len() == 0 { 0 } else { std.num.min(q.at, q.rows.len() - 1) }
+    if what.len() > 0 { q.at = 0 }
+    if q.kind is .Themes { for i in 0..q.rows.len() { if q.rows[i].value == a.theme_label && what.len() == 0 { q.at = i } } }
+    a.quick = .Some(q)
+    a.show_quick_row()
+}
+
+fn App.show_quick_row(mut a: App) {
+    let .Some(q) = a.quick.take() else { return }
+    if q.at < q.top { q.top = q.at }
+    if q.at >= q.top + QUICK_ROWS { q.top = q.at + 1 - QUICK_ROWS }
+    a.quick = .Some(q)
+}
+
+pub fn App.pick_quick(mut a: App, i: u64) {
+    let .Some(q) = a.quick.take() else { return }
+    q.at = i
+    a.quick = .Some(q)
+}
+
+pub fn App.move_quick(mut a: App, by: i64) needs { std.sys.Fs } {
+    let theme = ""
+    let at: u64 = 0
+    if a.quick is .Some(q) {
+        let n = q.rows.len().to_i64()
+        if n == 0 { return }
+        at = (((q.at.to_i64() + by) % n + n) % n).to_u64()
+        if q.kind is .Themes { theme = q.rows[at].value.clone() }
+    }
+    a.pick_quick(at)
+    a.show_quick_row()
+    if theme.len() > 0 { a.set_theme(theme) }
+    a.stale = true
+}
+
+/// The line and column in `12:3` or `12,3`; a negative line counts from the end.
+fn line_target(s: str, lines: u64) -> Option<(u64, u64)> {
+    let parts = s.trim().replace(",", ":").split(":")
+    let n: Option<i64> = (try std.num.parse_i64(parts[0].trim())).ok()
+    let line = n ?? return .None
+    if line < 0 { line = lines.to_i64() + 1 + line }
+    let col: Option<i64> = if parts.len() > 1 { (try std.num.parse_i64(parts[1].trim())).ok() } else { .None }
+    .Some((std.num.min(std.num.max(line, 1).to_u64(), lines) - 1, std.num.max(col ?? 1, 1).to_u64() - 1))
+}
+
+fn App.go_to(mut a: App, line: u64, col: u64) {
+    let .Some((g, t, b)) = a.active() else { return }
+    let text = a.buffers[b].d.tree.line(line)
+    let at = a.buffers[b].d.tree.line_start(line) + text.floor_char_boundary(std.num.min(col, text.len()))
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.at(at)])
+    a.reveal(true)
+}
+
+fn App.preview_line(mut a: App) {
+    let s = ""
+    if a.quick is .Some(q) { s = q.input.text() }
+    let lines: u64 = 0
+    let now: u64 = 0
+    if a.active() is .Some((g, t, b)) { lines = a.buffers[b].d.tree.line_count(); now = a.buffers[b].d.tree.position_at(a.groups[g].tabs[t].e.sels[0].head).line + 1 }
+    let hint = if lines == 0 { "Open a text editor first to go to a line." } else { "Current Line: $now. Type a line number to go to (from 1 to $lines)." }
+    if lines > 0 && s.len() > 1 { if line_target(s[1..], lines) is .Some((l, c)) { a.go_to(l, c); hint = "Go to line ${l + 1}${if c > 0 { " and character ${c + 1}" } else { "" }}." } }
+    let .Some(q) = a.quick.take() else { return }
+    q.rows = [Row { label: hint, value: "" }]
+    q.at = 0
+    a.quick = .Some(q)
+}
+
+pub fn App.close_quick(mut a: App, cancelled: bool) needs { std.sys.Fs } {
+    let .Some(q) = a.quick.take() else { return }
+    a.focus = if q.from_terminal && a.panel.open { .Terminal } else { .Editor }
+    a.stale = true
+    if !cancelled { return }
+    if q.kind is .Themes { a.set_theme(q.old_theme) }
+    if q.kind is .Line { if q.old is .Some((top, s)) { if a.active() is .Some((g, t, b)) { a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [s]); a.groups[g].tabs[t].top = top } } }
+}
+
+/// Enter, or a click on a row.
+pub fn App.accept_quick(mut a: App) needs { std.sys.Fs } {
+    let kind: QuickKind = .Line
+    let value = ""
+    let line = ""
+    if a.quick is .Some(q) {
+        kind = q.kind
+        if q.at < q.rows.len() { value = q.rows[q.at].value.clone() }
+        line = asked(q).1
+    }
+    let typed = if a.quick is .Some(q) { q.input.text().trim().clone() } else { "" }
+    if value.len() == 0 && !(kind is .Line | .Rename) { return }
+    a.close_quick(false)
+    match kind {
+        .Files => {
+            if a.open_file(value, false) && line.len() > 0 { if a.active() is .Some((_, _, b)) { if line_target(line, a.buffers[b].d.tree.line_count()) is .Some((l, c)) { a.go_to(l, c) } } }
+        }
+        .Commands => {
+            a.recent.retain { r => r != value }
+            a.recent.push(value.clone())
+            let _ = a.run(value)
+        }
+        .Line => ()
+        .Profiles => a.new_terminal(false, value)
+        .Rename => { if a.active_term() is .Some(i) { a.panel.terms[i].named = typed.len() > 0; if typed.len() > 0 { a.panel.terms[i].title = typed } } }
+        .Themes => { a.set_theme(value); a.change_setting("workbench.colorTheme", std.json.encode(value)) }
+        .Languages => { if a.active() is .Some((_, _, b)) { a.set_language(b, value) } }
+        .Eol => {
+            if a.active() is .Some((g, t, b)) {
+                a.groups[g].tabs[t].e.sels = a.buffers[b].d.set_eol(if value == "crlf" { .CrLf } else { .Lf }, a.groups[g].tabs[t].e.sels)
+                a.follow(g, t, b)
+            }
+        }
+    }
+}
+
+/// Writes one of the user's settings and applies it. Other running copies may do the same at the
+/// same moment: they wait for each other, and nobody ever sees half a file.
+pub fn App.change_setting(mut a: App, key: str, value: str) needs { std.sys.Fs } {
+    if a.user.len() == 0 { return }
+    let _ = try std.sys.Fs.make_dir_all(a.user)
+    let turn = wait_lock("${folder_of(a.user)}/settings.lock")
+    if !a.write_setting(key, value) { a.message = "Unable to write into user settings. Please open the user settings to correct errors in it." }
+    if turn is .Some(l) { unlock(l) }
+    a.load_settings()
+}
+
+fn App.write_setting(a: App, key: str, value: str) -> bool needs { std.sys.Fs } {
+    let path = "${a.user}/settings.json"
+    let old = ""
+    if std.sys.Fs.exists(path) ?? true {
+        // The file may be a link to a place where the user keeps such files; the link stays.
+        path = std.sys.Fs.resolve(path) ?? return false
+        // A file that cannot be read must not be taken for an empty one.
+        old = std.text.from_utf8_lossy(std.sys.Fs.read(path) ?? return false)
+    }
+    let new = platform.edit_setting(old, key, .Some(value.clone())) ?? return false
+    (try std.sys.Fs.write_atomic(path, std.bytes.of_str(new))) is .Ok(_)
+}
+
+/// Puts the cursor on a line and a character, both counted from 1.
+pub fn App.start_at(mut a: App, line: u64, character: u64) {
+    let .Some((_, _, b)) = a.active() else { return }
+    if line_target("$line:$character", a.buffers[b].d.tree.line_count()) is .Some((l, c)) { a.go_to(l, c) }
+}

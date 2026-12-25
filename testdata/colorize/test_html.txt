@@ -1,0 +1,291 @@
+808080 800000 808080	text.html.derivative meta.tag.structure.html.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.html.start.html entity.name.tag.html	html
+808080 800000 808080	text.html.derivative meta.tag.structure.html.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.head.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.head.start.html entity.name.tag.html	head
+808080 800000 808080	text.html.derivative meta.tag.structure.head.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.metadata.meta.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.metadata.meta.void.html entity.name.tag.html	meta
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.meta.void.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.metadata.meta.void.html meta.attribute.charset.html entity.other.attribute-name.html	charset
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.meta.void.html meta.attribute.charset.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html	utf-8
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.metadata.meta.void.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.metadata.title.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.metadata.title.start.html entity.name.tag.html	title
+808080 800000 808080	text.html.derivative meta.tag.metadata.title.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	VSCode Tests
+808080 800000 808080	text.html.derivative meta.tag.metadata.title.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.metadata.title.end.html entity.name.tag.html	title
+808080 800000 808080	text.html.derivative meta.tag.metadata.title.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.metadata.link.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.metadata.link.void.html entity.name.tag.html	link
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.link.void.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.href.html entity.other.attribute-name.html	href
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.href.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.href.html string.quoted.double.html	https://cdn.rawgit.com/mochajs/mocha/2.2.5/mocha.css
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.link.void.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.rel.html entity.other.attribute-name.html	rel
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.rel.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.rel.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.rel.html string.quoted.double.html	stylesheet
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.metadata.link.void.html meta.attribute.rel.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.metadata.link.void.html	 
+808080 800000 808080	text.html.derivative meta.tag.metadata.link.void.html punctuation.definition.tag.end.html	/>
+BBBEBF 202020 CCCCCC	text.html.derivative punctuation.whitespace.embedded.leading.html	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html entity.name.tag.html	style
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html meta.attribute.type.html entity.other.attribute-name.html	type
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html meta.attribute.type.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html meta.attribute.type.html string.quoted.double.html	text/css
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.end.html	>
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css	
+D7BA7D 116329 D7BA7D	text.html.derivative meta.embedded.block.html source.css meta.selector.css entity.name.tag.css	body
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css	 
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	text.html.derivative meta.embedded.block.html source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.separator.key-value.css	:
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	text.html.derivative meta.embedded.block.html source.css meta.property-list.css meta.property-value.css support.constant.color.w3c-standard-color-name.css	purple
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.terminator.rule.css	;
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	text.html.derivative meta.embedded.block.html source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background-color
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.separator.key-value.css	:
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	text.html.derivative meta.embedded.block.html source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	text.html.derivative meta.embedded.block.html source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	d8da3d
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.terminator.rule.css	;
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css	
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.css	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html source.css-ignored-vscode	<
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.end.html entity.name.tag.html	style
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.head.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.head.end.html entity.name.tag.html	head
+808080 800000 808080	text.html.derivative meta.tag.structure.head.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.body.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.body.start.html entity.name.tag.html	body
+808080 800000 808080	text.html.derivative meta.tag.structure.body.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.structure.div.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.div.start.html entity.name.tag.html	div
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.structure.div.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.structure.div.start.html meta.attribute.id.html entity.other.attribute-name.html	id
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.structure.div.start.html meta.attribute.id.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.id.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.id.html string.quoted.double.html	mocha
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.id.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.structure.div.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.div.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.div.end.html entity.name.tag.html	div
+808080 800000 808080	text.html.derivative meta.tag.structure.div.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+8B949E 6E7781 6A9955	text.html.derivative comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.derivative comment.block.html	<script src="https://cdn.rawgit.com/jquery/jquery/2.1.4/dist/jquery.min.js"></script>
+8B949E 6E7781 6A9955	text.html.derivative comment.block.html	<script src="https://cdn.rawgit.com/Automattic/expect.js/0.3.1/index.js"></script>
+8B949E 6E7781 6A9955	text.html.derivative comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.derivative punctuation.whitespace.embedded.leading.html	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html	script
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html entity.other.attribute-name.html	src
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html	/out/vs/loader.js
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html source.js-ignored-vscode	<
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html	script
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative punctuation.whitespace.embedded.leading.html	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html	script
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html entity.other.attribute-name.html	src
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html	https://cdn.rawgit.com/mochajs/mocha/2.2.5/mocha.js
+A5D6FF 0000FF CE9178	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.src.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html source.js-ignored-vscode	<
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html	script
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative punctuation.whitespace.embedded.leading.html	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html	script
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html	>
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js	
+C9D1D9 1F2328 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.function-call.js variable.other.object.js	mocha
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	text.html.derivative meta.embedded.block.html source.js meta.function-call.js entity.name.function.js	setup
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js string.quoted.single.js	tdd
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js string.quoted.single.js punctuation.definition.string.end.js	'
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	)
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js punctuation.terminator.statement.js	;
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js	
+C9D1D9 1F2328 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.function-call.js variable.other.object.js	require
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	text.html.derivative meta.embedded.block.html source.js meta.function-call.js entity.name.function.js	config
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	(
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js punctuation.definition.block.js	{
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js	
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	baseUrl
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js	 
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js string.quoted.single.js	/out
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js	'
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js punctuation.separator.comma.js	,
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js	
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	paths
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js	 
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js punctuation.definition.block.js	{
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js	
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	assert
+9CDCFE 001080 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js	 
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js string.quoted.single.js	/test/assert.js
+A5D6FF 0A3069 CE9178	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js meta.object.member.js	
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js meta.objectliteral.js punctuation.definition.block.js	}
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.object.member.js	
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js punctuation.definition.block.js	}
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	)
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js punctuation.terminator.statement.js	;
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js	
+D2A8FF 8250DF DCDCAA	text.html.derivative meta.embedded.block.html source.js meta.function-call.js entity.name.function.js	require
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	(
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js punctuation.definition.block.js	{
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.block.js variable.other.readwrite.js	modules
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.block.js	 
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js meta.block.js punctuation.definition.block.js	}
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.objectliteral.js punctuation.definition.block.js	}
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js punctuation.separator.comma.js	,
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js	 
+FF7B72 CF222E 569CD6	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js storage.type.function.js	function
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js	 
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.begin.js	(
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.end.js	)
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js	 
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 9CDCFE	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js	mocha
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	run
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js meta.brace.round.js	()
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	}
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js meta.brace.round.js	)
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js punctuation.terminator.statement.js	;
+D4D4D4 000000 D4D4D4	text.html.derivative meta.embedded.block.html source.js	
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html source.js-ignored-vscode	<
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html	script
+808080 800000 808080	text.html.derivative meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.structure.div.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.div.start.html entity.name.tag.html	div
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.structure.div.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.structure.div.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.structure.div.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html	js-stale-session-flash stale-session-flash flash flash-warn flash-banner hidden
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.structure.div.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.start.html entity.name.tag.html	span
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.unquoted.html	codicon
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.end.html entity.name.tag.html	span
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.start.html entity.name.tag.html	span
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html	signed-in-tab-flash
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	You signed in with another tab or window. 
+808080 800000 808080	text.html.derivative meta.tag.inline.a.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.a.start.html entity.name.tag.html	a
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.a.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html entity.other.attribute-name.html	href
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.inline.a.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	Reload
+808080 800000 808080	text.html.derivative meta.tag.inline.a.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.a.end.html entity.name.tag.html	a
+808080 800000 808080	text.html.derivative meta.tag.inline.a.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	 to refresh your session.
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.end.html entity.name.tag.html	span
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.start.html entity.name.tag.html	span
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html	signed-out-tab-flash
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.span.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.inline.span.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	You signed out in another tab or window. 
+808080 800000 808080	text.html.derivative meta.tag.inline.a.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.a.start.html entity.name.tag.html	a
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.a.start.html	 
+9CDCFE E50000 9CDCFE	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html entity.other.attribute-name.html	href
+BBBEBF 202020 CCCCCC	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.derivative meta.tag.inline.a.start.html meta.attribute.href.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.derivative meta.tag.inline.a.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	Reload
+808080 800000 808080	text.html.derivative meta.tag.inline.a.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.a.end.html entity.name.tag.html	a
+808080 800000 808080	text.html.derivative meta.tag.inline.a.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	 to refresh your session.
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.inline.span.end.html entity.name.tag.html	span
+808080 800000 808080	text.html.derivative meta.tag.inline.span.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.derivative	
+808080 800000 808080	text.html.derivative meta.tag.structure.div.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.div.end.html entity.name.tag.html	div
+808080 800000 808080	text.html.derivative meta.tag.structure.div.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.body.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.body.end.html entity.name.tag.html	body
+808080 800000 808080	text.html.derivative meta.tag.structure.body.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.derivative meta.tag.structure.html.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.derivative meta.tag.structure.html.end.html entity.name.tag.html	html
+808080 800000 808080	text.html.derivative meta.tag.structure.html.end.html punctuation.definition.tag.end.html	>

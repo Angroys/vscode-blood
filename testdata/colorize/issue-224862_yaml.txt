@@ -1,0 +1,22 @@
+79C0FF 0550AE CCCCCC	source.yaml meta.stream.yaml meta.document.yaml entity.other.document.begin.yaml	---
+7EE787 116329 569CD6	source.yaml meta.stream.yaml meta.document.yaml meta.mapping.yaml meta.map.key.yaml string.unquoted.plain.yaml entity.name.tag.yaml	foo
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml meta.mapping.yaml meta.map.value.yaml punctuation.separator.map.value.yaml	:
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml meta.mapping.yaml meta.map.value.yaml punctuation.whitespace.separator.yaml	 
+B5CEA8 098658 B5CEA8	source.yaml meta.stream.yaml meta.document.yaml meta.mapping.yaml meta.map.value.yaml string.unquoted.plain.out.yaml constant.numeric.integer.decimal.yaml	1
+79C0FF 0550AE CCCCCC	source.yaml meta.stream.yaml meta.document.yaml entity.other.document.begin.yaml	---
+A5D6FF 0000FF CE9178	source.yaml meta.stream.yaml meta.document.yaml string.unquoted.plain.out.yaml	This is highlighted as a YAML string
+8B949E 6E7781 6A9955	source.yaml meta.stream.yaml meta.document.yaml comment.line.number-sign.yaml punctuation.definition.comment.yaml	#
+8B949E 6E7781 6A9955	source.yaml meta.stream.yaml meta.document.yaml comment.line.number-sign.yaml	 This is highlighted as a YAML comment
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	This
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	is
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	highlighted
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	as
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	a
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	YAML
+BBBEBF 202020 CCCCCC	source.yaml meta.stream.yaml meta.document.yaml punctuation.whitespace.separator.yaml	 
+FFA198 82071E F44747	source.yaml meta.stream.yaml meta.document.yaml invalid.illegal.unrecognized.yaml	error

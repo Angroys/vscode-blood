@@ -1,0 +1,133 @@
+/// An open file: its text, its language and the colours of its lines.
+namespace workbench
+
+pub struct Buffer {
+    pub id: u64
+    /// Empty for a file that was never saved.
+    pub path: str
+    pub name: str
+    pub d: model.Document
+    pub language: str
+    pub scope: str
+    /// Place in `App.configs`.
+    pub config: u64
+    pub tab_size: u64
+    pub insert_spaces: bool
+    /// The state of the tokenizer at the start of every line up to the first unknown one.
+    priv states: Vec<u32>
+    /// Colours of lines that were shown lately.
+    priv lines: Map<u64, Vec<textmate.Token>>
+    /// Too large or too long to colour, as in VS Code.
+    pub plain: bool
+    pub mtime: i64
+    /// Whether long lines are broken, if `editor.action.toggleWordWrap` said so.
+    pub wrap: Option<bool> = .None
+    pub kept: Kept = Kept {}
+}
+
+/// VS Code's limits: 20 MB or 300,000 lines, and 20,000 characters in one line.
+const COLOR_BYTES: u64 = 20 * 1024 * 1024
+const COLOR_LINES: u64 = 300000
+/// Lines coloured at once, so that no key press waits long; the rest follows between events.
+const COLOR_STEP: u64 = 400
+const COLOR_WIDTH: u64 = 20000
+
+pub fn Buffer.is_large(b: Buffer) -> bool { b.d.len() > COLOR_BYTES || b.d.tree.line_count() > COLOR_LINES }
+
+pub fn Buffer.forget_colors(mut b: Buffer) { b.states = [0u32]; b.lines.clear(); b.d.changed_line = model.NO_GOAL }
+
+fn Buffer.catch_up(mut b: Buffer) {
+    if b.states.len() == 0 { b.states.push(0) }
+    let from = b.d.changed_line
+    if from == model.NO_GOAL { return }
+    b.d.changed_line = model.NO_GOAL
+    b.states.truncate(std.num.max(from + 1, 1))
+    let old = [k for k in b.lines.keys_view()]
+    for k in old { if k >= from { let _ = b.lines.remove(k) } }
+}
+
+/// Whether the colours of a line can be told at once.
+pub fn Buffer.knows(b: Buffer, line: u64) -> bool { b.plain || b.scope.len() == 0 || (b.d.changed_line == model.NO_GOAL && b.states.len() > line) }
+
+/// Learns the state of more lines, up to `line`, but at most `most` of them. True when done.
+pub fn Buffer.color_to(mut b: Buffer, mut e: textmate.Engine, line: u64, most: u64) -> bool needs { std.sys.Fs } {
+    if b.plain || b.scope.len() == 0 { return true }
+    b.catch_up()
+    let n: u64 = 0
+    while b.states.len() <= line && b.states.len() < b.d.tree.line_count() {
+        if n >= most { return false }
+        n += 1
+        let at = b.states.len() - 1
+        let text = b.d.tree.line(at)
+        let state = b.states[at]
+        // A line that is too long keeps the state it began with.
+        b.states.push(if text.len() > COLOR_WIDTH { state } else { e.tokenize(b.scope, text, state).1 })
+    }
+    true
+}
+
+/// Tokens of a line, or nothing while its state is not known yet.
+pub fn Buffer.tokens(mut b: Buffer, mut e: textmate.Engine, line: u64) -> Vec<textmate.Token> needs { std.sys.Fs } {
+    if b.plain || b.scope.len() == 0 { return [] }
+    b.catch_up()
+    if line >= b.states.len() { return [] }
+    if (try b.lines.get(line)) is .Ok(t) { return t.clone() }
+    let text = b.d.tree.line(line)
+    if text.len() > COLOR_WIDTH { return [] }
+    if b.lines.len() > 2000 { b.lines.clear() }
+    let (tokens, next) = e.tokenize(b.scope, text, b.states[line])
+    if b.states.len() == line + 1 { b.states.push(next) }
+    let _ = b.lines.insert(line, tokens.clone())
+    tokens
+}
+
+/// Whether an offset is in code, a comment or a string.
+pub fn Buffer.place(mut b: Buffer, mut e: textmate.Engine, at: u64) -> editor.Place needs { std.sys.Fs } {
+    if b.plain || b.scope.len() == 0 { return .Code }
+    let p = b.d.tree.position_at(at)
+    let _ = b.color_to(mut e, p.line, COLOR_STEP)
+    for t in b.tokens(mut e, p.line) { if p.col < t.end.to_u64() { return e.kind_of(t.scope) } }
+    .Code
+}
+
+/// Tab size and spaces from the file itself: a short form of VS Code's `guessIndentation`.
+pub fn guess_indent(d: model.Document, tab: u64, spaces: bool) -> (u64, bool) {
+    let tabs: u64 = 0
+    let blanks: u64 = 0
+    let score: Vec<u64> = Vec.filled(9, 0)
+    let before: u64 = 0
+    let before_blank = true
+    for l in 0..std.num.min(d.tree.line_count(), 10000) {
+        let line = d.tree.line(l)
+        let n = editor.indent_len(line)
+        if n == line.len() { continue }
+        let has_tab = false
+        let k: u64 = 0
+        for i in 0..n { if line.byte(i) == '\t' { has_tab = true } else { k += 1 } }
+        if has_tab { tabs += 1 } else if k > 1 { blanks += 1 }
+        if !has_tab && before_blank {
+            let diff = if k > before { k - before } else { before - k }
+            if diff >= 2 && diff <= 8 { score[diff] += 1 }
+        }
+        before = if has_tab { 0 } else { k }
+        before_blank = !has_tab
+    }
+    if tabs == blanks { return (tab, spaces) }
+    if tabs > blanks { return (tab, false) }
+    let best: u64 = 0
+    let size = tab
+    // The order in which VS Code tries them; a later one must be better.
+    for s in [2u64, 4, 6, 8, 3, 5, 7] { if score[s] > best { best = score[s]; size = s } }
+    if size == 4 && score[4] > 0 && score[2] * 2 >= score[4] { size = 2 }
+    (size, true)
+}
+
+test "indentation is guessed" {
+    let d = fn_doc("a\n  b\n    c\n  d\n")
+    assert guess_indent(d, 4, true) == (2, true)
+    assert guess_indent(fn_doc("a\n\tb\n\t\tc\n"), 4, true) == (4, false)
+    assert guess_indent(fn_doc("a\n    b\n        c\n"), 2, true) == (4, true)
+    assert guess_indent(fn_doc("a\nb\n"), 3, false) == (3, false)
+}
+
+fn fn_doc(s: str) -> model.Document { model.Document.from_text(s) }

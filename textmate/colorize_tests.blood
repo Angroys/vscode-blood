@@ -1,0 +1,114 @@
+/// Compares scopes and colours with the results that VS Code records for its own colour tests
+/// (`extensions/vscode-colorize-tests`, MIT, Microsoft). The first three values of each line of a
+/// result are the colours in the themes 2026-dark, 2026-light and dark_modern.
+namespace textmate
+
+fn load_theme(name: str) -> Theme needs { std.sys.Fs } fails { std.sys.IoError } {
+    let files: Vec<std.json.Value> = []
+    let next = "$name.json"
+    while next.len() > 0 {
+        let bytes = std.sys.Fs.read("resources/extensions/theme-defaults/themes/$next")?
+        next = ""
+        if base.parse_jsonc(bytes) is .Some(v) {
+            if base.text_at(v, "include") is .Some(i) { next = i[2..].clone() }
+            files.insert(0, v) ?? ()
+        }
+    }
+    Theme.new(name, files)
+}
+
+/// How many tokens differ, and the first few differences.
+fn compare(mut es: Vec<Engine>, file: str, result: str, scope: str) -> (u64, u64, str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let text = std.text.from_utf8_lossy(std.sys.Fs.read("testdata/colorize/$file")?)
+    let want = std.text.from_utf8_lossy(std.sys.Fs.read("testdata/colorize/$result")?).split("\n")
+    let at: u64 = 0
+    let bad: u64 = 0
+    let shown = ""
+    let states: Vec<u32> = [0, 0, 0]
+    let row: u64 = 0
+    for line in text.replace("\r\n", "\n").split("\n") {
+        row += 1
+        let sets: Vec<Vec<Token>> = []
+        for k in 0..3 {
+            let (tokens, next) = es[k].tokenize(scope, line, states[k])
+            states[k] = next
+            sets.push(tokens)
+        }
+        let from: u64 = 0
+        for i in 0..sets[0].len() {
+            let end = sets[0][i].end.to_u64()
+            let colors: Vec<str> = []
+            for k in 0..3 {
+                let fg = es[k].style_of(sets[k][i].scope).fg
+                colors.push(show_color(if fg == 0 { es[k].theme.color("editor.foreground", es[k].theme.color("foreground", 0xd4d4d4ff)) } else { fg })[1..].clone())
+            }
+            let piece = line[from..end].clone().replace("\t", "\x01")
+            let got = "${std.text.join(colors, " ")}\t${es[0].scope_text(sets[0][i].scope)}\t$piece"
+            while at < want.len() && want[at].ends_with("\t") { at += 1 }
+            if at >= want.len() || want[at] != got {
+                bad += 1
+                if bad <= 3 { shown = "$shown\n$file:$row\n  want ${if at < want.len() { want[at] } else { "" }}\n  got  $got" }
+            }
+            at += 1
+            from = end
+        }
+    }
+    (at, bad, shown)
+}
+
+/// Compares the files of one share of the list; a share stays well below the time limit of a test.
+fn share(part: u64, of: u64) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let es: Vec<Engine> = []
+    for t in ["2026-dark", "2026-light", "dark_modern"] {
+        let e = Engine.new(load_theme(t)?)
+        for x in ext.load_folder("resources/extensions") {
+            for g in x.grammars { e.add_source(g.scope, g.path, g.into) }
+        }
+        es.push(e)
+    }
+    let index = std.text.from_utf8_lossy(std.sys.Fs.read("testdata/colorize/index.txt")?)
+    let report = ""
+    let k: u64 = 0
+    for line in index.split("\n") {
+        let p = line.split(" ")
+        if p.len() < 3 { continue }
+        k += 1
+        if k % of != part { continue }
+        let (n, b, shown) = compare(mut es, p[0], p[1], p[2])?
+        if b > 0 { report = "$report\n${p[0]}: $b of $n differ$shown" }
+    }
+    for r in es[0].refused { report = "$report\nrefused ${r.replace("\n", " ")}" }
+    report
+}
+
+test "scopes and colours are those of VS Code, part 1" {
+    provide { std.sys.Host } { assert share(0, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 2" {
+    provide { std.sys.Host } { assert share(1, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 3" {
+    provide { std.sys.Host } { assert share(2, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 4" {
+    provide { std.sys.Host } { assert share(3, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 5" {
+    provide { std.sys.Host } { assert share(4, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 6" {
+    provide { std.sys.Host } { assert share(5, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 7" {
+    provide { std.sys.Host } { assert share(6, 8)? == "" }
+}
+
+test "scopes and colours are those of VS Code, part 8" {
+    provide { std.sys.Host } { assert share(7, 8)? == "" }
+}

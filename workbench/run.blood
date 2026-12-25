@@ -1,0 +1,828 @@
+/// Keys, typed text and commands.
+namespace workbench
+
+/// Lines that fit into the active editor.
+fn App.page(a: App) -> u64 {
+    for r in a.areas { if r.group == a.group { return std.num.max((r.text.h / a.line_height()).to_u64(), 2) - 1 } }
+    20
+}
+
+pub fn App.font_size(a: App) -> f64 {
+    let n = a.settings.number("editor.fontSize", "", 12.0) + a.font_step
+    if n < 6.0 { 6.0 } else if n > 100.0 { 100.0 } else { n }
+}
+
+/// VS Code's rule: 0 stands for 1.5 times the font size on macOS, a small number is a factor.
+pub fn App.line_height(a: App) -> f64 {
+    let n = a.settings.number("editor.lineHeight", "", 0.0)
+    let size = a.font_size()
+    let h = if n <= 0.0 { size * 1.5 } else if n < 8.0 { size * n } else { n }
+    if h < 8.0 { 8.0 } else { h.round() }
+}
+
+fn ending(name: str) -> str { let at: Option<u64> = try name.rfind("."); if at is .Some(i) { name[i..].clone() } else { "" } }
+
+/// What key bindings can ask about.
+pub fn App.context(a: App) -> platform.Context {
+    let c = platform.Context.new()
+    let editor_text = a.focus is .Editor && a.active() is .Some(_)
+    let boxed = a.focus is .Naming | .SearchBox | .SearchReplace | .Quick | .FindBox | .FindReplace
+    let in_find = a.focus is .FindBox | .FindReplace
+    c.flag("isMac", true)
+    c.flag("editorIsOpen", a.active() is .Some(_))
+    c.flag("editorTextFocus", editor_text)
+    c.flag("editorFocus", editor_text || in_find)
+    c.flag("textInputFocus", editor_text || boxed)
+    c.flag("inputFocus", editor_text || boxed)
+    c.flag("editorReadonly", false)
+    c.flag("editorTabMovesFocus", false)
+    c.flag("findWidgetVisible", a.find.open)
+    c.flag("findInputFocussed", a.focus is .FindBox)
+    c.flag("findInputIsFocused", a.focus is .FindBox)
+    c.flag("replaceInputFocussed", a.focus is .FindReplace)
+    c.flag("inQuickOpen", a.quick is .Some(_))
+    c.flag("sideBarVisible", a.side_open)
+    c.flag("sideBarFocus", a.focus is .Explorer | .Naming | .SearchBox | .SearchReplace | .SearchList)
+    c.flag("explorerViewletVisible", a.side_open && a.side is .Explorer)
+    c.flag("explorerViewletFocus", a.focus is .Explorer | .Naming)
+    c.flag("filesExplorerFocus", a.focus is .Explorer | .Naming)
+    c.flag("searchViewletVisible", a.side_open && a.side is .Search)
+    c.flag("searchViewletFocus", a.focus is .SearchBox | .SearchReplace | .SearchList)
+    c.flag("searchInputBoxFocus", a.focus is .SearchBox | .SearchReplace)
+    c.flag("listFocus", a.focus is .Explorer | .SearchList)
+    c.flag("hasSearchResult", a.search.total > 0)
+    c.set("workbenchState", if a.folder.len() > 0 { "folder" } else { "empty" })
+    c.set("activeViewlet", if !a.side_open { "" } else if a.side is .Explorer { "workbench.view.explorer" } else { "workbench.view.search" })
+    let term = a.active_term()
+    c.flag("terminalProcessSupported", true)
+    c.flag("terminalIsOpen", a.panel.terms.len() > 0)
+    c.set("terminalCount", "${a.panel.terms.len()}")
+    c.flag("terminalFocus", a.focus is .Terminal)
+    c.flag("terminalFocusInAny", a.focus is .Terminal)
+    c.flag("terminalTextSelected", if term is .Some(i) { a.panel.terms[i].t.selection() is .Some(_) } else { false })
+    c.flag("terminalAltBufferActive", if term is .Some(i) { a.panel.terms[i].t.is_alt_screen() } else { false })
+    c.flag("terminalSplitActive", if term is .Some(i) { let (p, q) = a.term_group(i); p != q } else { false })
+    c.flag("panelVisible", a.panel.open)
+    c.flag("panelMaximized", a.panel.full)
+    c.flag("panelFocus", a.focus is .Terminal)
+    c.set("activePanel", if a.panel.open { "terminal" } else { "" })
+    if a.active() is .Some((g, t, b)) {
+        let e = a.groups[g].tabs[t].e
+        c.flag("editorHasSelection", e.sels.any({ s => !s.is_empty() }))
+        c.flag("editorHasMultipleSelections", e.sels.len() > 1)
+        c.set("editorLangId", a.buffers[b].language)
+        c.set("resourceLangId", a.buffers[b].language)
+        c.set("resourceExtname", if a.buffers[b].name.contains(".") { ending(a.buffers[b].name) } else { "" })
+        c.set("resourceFilename", a.buffers[b].name)
+        c.flag("activeEditorIsDirty", a.buffers[b].d.is_dirty())
+        c.flag("canUndo", true)
+    }
+    c
+}
+
+/// A key press. `text` is what it types, if anything. False if the key means nothing here.
+pub fn App.key(mut a: App, k: platform.Key, text: str) -> bool needs { std.sys.Fs } {
+    if a.dialog is .Some(_) { a.dialog_key(k); return true }
+    if a.chord.len() == 0 && a.list_key(k) { a.stale = true; return true }
+    let in_chord = a.chord.len() > 0
+    a.chord.push(k.clone())
+    match a.keymap.find(a.chord, a.context()) {
+        // Most keys belong to the program in the terminal.
+        .Found { command, .. } if a.focus is .Terminal && !k.cmd && !in_chord && !a.skips_shell(command) => a.chord.clear()
+        .Found { command, args } => { a.chord.clear(); a.message = ""; a.stale = true; let _ = a.run_with(command, args); return true }
+        .More => { a.message = "(${platform.show_chord(a.chord)}) was pressed. Waiting for second key of chord..."; a.stale = true; return true }
+        .None => {
+            if in_chord { a.message = "The key combination (${platform.show_chord(a.chord)}) is not a command."; a.stale = true }
+            a.chord.clear()
+            if in_chord { return true }
+        }
+    }
+    if a.focus is .Terminal { if a.terminal_key(k) { return true } }
+    if k.cmd || k.ctrl || text.len() == 0 { return false }
+    let c = text.byte(0)
+    if c < 32 && c != '\n' && c != '\r' || c == 127 { return false }
+    a.type_text(text)
+    true
+}
+
+fn App.dialog_key(mut a: App, k: platform.Key) needs { std.sys.Fs } {
+    let n: u64 = 0
+    let at: u64 = 0
+    let dont = false
+    if a.dialog is .Some(d) { n = d.buttons.len(); at = d.at; dont = n == 3 && d.buttons[1] == "Don't Save" }
+    a.stale = true
+    match k.code {
+        "escape" => a.answer(n - 1)
+        "enter" | "space" => a.answer(at)
+        "tab" | "right" | "left" => { let back = k.code == "left" || k.shift; if a.dialog.take() is .Some(v) { let d = v; d.at = (at + if back { n - 1 } else { 1 }) % n; a.dialog = .Some(d) } }
+        "d" => if k.cmd && dont { a.answer(1) }
+        _ => ()
+    }
+}
+
+/// Keys that move through a list. They come before the key bindings, like VS Code's `list.*`.
+fn App.list_key(mut a: App, k: platform.Key) -> bool needs { std.sys.Fs } {
+    if k.cmd || k.alt || (k.ctrl && k.code != "n" && k.code != "p") { return false }
+    let code = if k.ctrl { if k.code == "n" { "down" } else { "up" } } else { k.code.clone() }
+    match a.focus {
+        .Quick => {
+            match code {
+                "down" => a.move_quick(1), "up" => a.move_quick(-1)
+                "pagedown" => a.move_quick(QUICK_ROWS.to_i64()), "pageup" => a.move_quick(-QUICK_ROWS.to_i64())
+                "enter" => a.accept_quick()
+                "escape" => a.close_quick(true)
+                _ => return false
+            }
+            true
+        }
+        .Naming => {
+            match code { "enter" => a.finish_naming(), "escape" => { a.naming = .None; a.focus = .Explorer }, _ => return false }
+            true
+        }
+        .Explorer => a.tree_key(code)
+        .SearchBox | .SearchReplace => {
+            match code {
+                "enter" => if a.focus is .SearchBox { a.start_search() }
+                "tab" => a.focus = if a.focus is .SearchBox && a.search.with_replace { .SearchReplace } else if a.focus is .SearchReplace && k.shift { .SearchBox } else { .SearchList }
+                "down" => { a.focus = .SearchList; if a.search.at is .None && a.search.total > 0 { a.search.at = .Some(0) } }
+                "escape" => a.search.running = false
+                _ => return false
+            }
+            true
+        }
+        .SearchList => {
+            let n = a.search.rows()
+            if n == 0 && code != "tab" { return false }
+            let at = a.search.at ?? 0
+            match code {
+                "down" => a.search.at = .Some(std.num.min(at + 1, n - 1))
+                "up" => if at == 0 { a.focus = .SearchBox } else { a.search.at = .Some(at - 1) }
+                "home" => a.search.at = .Some(0), "end" => a.search.at = .Some(n - 1)
+                "enter" => a.open_hit(at, true), "space" => a.open_hit(at, false)
+                "left" | "right" => { if a.search.row(at) is .Some((i, _)) { a.search.found[i].open = code == "right"; if code == "left" { let r: u64 = 0; for x in 0..i { r += 1 + if a.search.found[x].open { a.search.found[x].hits.len() } else { 0 } }; a.search.at = .Some(r) } } }
+                "tab" => a.focus = .SearchBox
+                _ => return false
+            }
+            a.show_search_row()
+            true
+        }
+        .FindBox | .FindReplace => {
+            if code == "tab" && a.find.with_replace { a.focus = if a.focus is .FindBox { .FindReplace } else { .FindBox }; return true }
+            false
+        }
+        .Editor | .Terminal => false
+    }
+}
+
+fn App.tree_key(mut a: App, code: str) -> bool needs { std.sys.Fs } {
+    let n = a.files.rows.len()
+    if n == 0 { return false }
+    let at = a.files.at ?? 0
+    match code {
+        "down" => a.files.at = .Some(if a.files.at is .None { 0 } else { std.num.min(at + 1, n - 1) })
+        "up" => a.files.at = .Some(if at > 0 { at - 1 } else { 0 })
+        "home" => a.files.at = .Some(0), "end" => a.files.at = .Some(n - 1)
+        "right" => { if a.files.rows[at].folder { if !a.files.rows[at].open { a.files.expand(at) } else if at + 1 < n { a.files.at = .Some(at + 1) } } }
+        "left" => {
+            if a.files.rows[at].open { a.files.collapse(at) } else {
+                let i = at
+                while i > 0 && a.files.rows[i].depth >= a.files.rows[at].depth { i -= 1 }
+                if a.files.rows[i].depth < a.files.rows[at].depth { a.files.at = .Some(i) }
+            }
+        }
+        "space" => a.open_row(at, false)
+        _ => return false
+    }
+    a.show_tree_row()
+    true
+}
+
+/// Opens a file of the explorer, or opens and closes a folder.
+pub fn App.open_row(mut a: App, i: u64, keep: bool) needs { std.sys.Fs } {
+    a.files.at = .Some(i)
+    a.stale = true
+    if a.files.rows[i].folder { if a.files.rows[i].open { a.files.collapse(i) } else { a.files.expand(i) }; return }
+    let path = a.files.rows[i].path.clone()
+    let _ = a.open_file(path, !keep)
+    if !keep { a.focus = .Explorer }
+}
+
+/// Types into whatever has the focus.
+pub fn App.type_text(mut a: App, text: str) needs { std.sys.Fs } {
+    a.stale = true
+    let plain = lang.Config.plain()
+    if a.focus is .Editor {
+        let .Some((g, t, b)) = a.active() else { return }
+        let places: Vec<editor.Place> = []
+        if a.groups[g].tabs[t].e.sels.len() < 100 {
+            for s in a.groups[g].tabs[t].e.sels.clone() { places.push(a.buffers[b].place(mut a.engine, if s.from() > 0 { s.from() - 1 } else { 0 })) }
+        }
+        let was = a.before_edit(g, t, b)
+        a.groups[g].tabs[t].e.type_text(mut a.buffers[b].d, a.configs[a.buffers[b].config].1, text, places)
+        a.after_edit(g, t, b, was)
+        return
+    }
+    if a.focus is .Terminal { a.type_terminal(text); return }
+    if text == "\n" || text == "\r" { return }
+    let .Some(i) = a.take_box() else { return }
+    i.e.type_text(mut i.d, plain, text, [])
+    a.put_box(move i)
+    a.box_changed()
+}
+
+/// Takes the text box that has the focus out of its place; `put_box` puts it back.
+fn App.take_box(mut a: App) -> Option<Input> {
+    let out = Input.new()
+    match a.focus {
+        .Quick => { let .Some(q) = a.quick.take() else { return .None }; std.mem.swap(mut out, mut q.input); a.quick = .Some(q) }
+        .Naming => { let .Some(n) = a.naming.take() else { return .None }; std.mem.swap(mut out, mut n.input); a.naming = .Some(n) }
+        .SearchBox => std.mem.swap(mut out, mut a.search.q)
+        .SearchReplace => std.mem.swap(mut out, mut a.search.r)
+        .FindBox => std.mem.swap(mut out, mut a.find.q)
+        .FindReplace => std.mem.swap(mut out, mut a.find.r)
+        _ => return .None
+    }
+    .Some(out)
+}
+
+fn App.put_box(mut a: App, move i: Input) {
+    match a.focus {
+        .Quick => { let .Some(q) = a.quick.take() else { return }; q.input = i; a.quick = .Some(q) }
+        .Naming => { let .Some(n) = a.naming.take() else { return }; n.input = i; a.naming = .Some(n) }
+        .SearchBox => a.search.q = i
+        .SearchReplace => a.search.r = i
+        .FindBox => a.find.q = i
+        .FindReplace => a.find.r = i
+        _ => ()
+    }
+}
+
+fn App.box_changed(mut a: App) needs { std.sys.Fs } {
+    match a.focus {
+        .Quick => a.filter_quick()
+        .FindBox => { a.update_find(); a.show_hit(true) }
+        .SearchBox => a.start_search()
+        _ => ()
+    }
+}
+
+struct Was { lines: u64, line: u64, version: u64 }
+
+fn App.before_edit(a: App, g: u64, t: u64, b: u64) -> Was {
+    let line: u64 = std.u64.MAX
+    for s in a.groups[g].tabs[t].e.sels { line = std.num.min(line, a.buffers[b].d.tree.position_at(s.from()).line) }
+    Was { lines: a.buffers[b].d.tree.line_count(), line, version: a.buffers[b].d.version }
+}
+
+fn App.after_edit(mut a: App, g: u64, t: u64, b: u64, was: Was) needs { std.sys.Fs } {
+    if a.buffers[b].d.version != was.version {
+        a.groups[g].tabs[t].preview = false
+        let by = a.buffers[b].d.tree.line_count().to_i64() - was.lines.to_i64()
+        a.groups[g].tabs[t].shift_folds(was.line + 1, by)
+        a.follow(g, t, b)
+    }
+    a.groups[g].tabs[t].show_cursors(a.buffers[b].d)
+    a.reveal(false)
+}
+
+/// Scrolls so that the main cursor can be seen; in the middle if it was far away.
+pub fn App.reveal(mut a: App, middle: bool) {
+    let .Some((g, t, b)) = a.active() else { return }
+    a.stale = true
+    let area: Option<Area> = .None
+    for r in a.areas { if r.group == g { area = .Some(r) } }
+    let .Some(r) = area else { return }
+    a.groups[g].tabs[t].show_cursors(a.buffers[b].d)
+    a.wrap_up(g)
+    let h = a.line_height()
+    // The newest cursor is the one to see.
+    let sels = a.groups[g].tabs[t].e.sels
+    let p = a.buffers[b].d.tree.position_at(sels[sels.len() - 1].head)
+    let line = a.buffers[b].d.tree.line(p.line)
+    let wrap = a.groups[g].tabs[t].wrap_of(line)
+    let part = wrap.row(p.col, sels[sels.len() - 1].before)
+    let y = (a.groups[g].tabs[t].row_of(p.line) + part).to_f64() * h
+    let top = a.groups[g].tabs[t].top
+    if y < top || y + h > top + r.text.h {
+        let far = middle || y + h < top || y > top + r.text.h
+        a.groups[g].tabs[t].top = if far && middle { y - (r.text.h - h) / 2.0 } else if y < top { y } else { y + h - r.text.h }
+        if a.groups[g].tabs[t].top < 0.0 { a.groups[g].tabs[t].top = 0.0 }
+    }
+    let cw = a.metrics.mono * a.font_size()
+    let (base, indent) = wrap.column(part)
+    let x = (editor.visible_column(line, std.num.min(p.col, line.len()), a.buffers[b].tab_size) - base + indent).to_f64() * cw
+    let room = r.text.w - r.gutter - 14.0
+    let left = a.groups[g].tabs[t].left
+    if x < left { a.groups[g].tabs[t].left = if x > cw * 5.0 { x - cw * 5.0 } else { 0.0 } } else if x + cw * 5.0 > left + room { a.groups[g].tabs[t].left = x + cw * 5.0 - room }
+    if a.groups[g].tabs[t].left < 0.0 || a.wraps_to_view(r) { a.groups[g].tabs[t].left = 0.0 }
+    a.limit_scroll(g)
+}
+
+pub fn App.limit_scroll(mut a: App, g: u64) {
+    if a.groups[g].tabs.len() == 0 { return }
+    let t = a.groups[g].at
+    let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return
+    a.wrap_up(g)
+    let h = a.line_height()
+    let rows = a.groups[g].tabs[t].rows(a.buffers[b].d.tree.line_count()).to_f64()
+    let seen = 0.0
+    for r in a.areas { if r.group == g { seen = r.text.h } }
+    let most = if a.settings.on("editor.scrollBeyondLastLine", "") { (rows - 1.0) * h } else { rows * h - seen }
+    if a.groups[g].tabs[t].top > most { a.groups[g].tabs[t].top = most }
+    if a.groups[g].tabs[t].top < 0.0 { a.groups[g].tabs[t].top = 0.0 }
+}
+
+/// Places that are not code, around the cursors, for the commands about brackets.
+fn App.places_near(mut a: App, b: u64, line: u64, reach: u64) -> Vec<(u64, u64, editor.Place)> needs { std.sys.Fs } {
+    let out: Vec<(u64, u64, editor.Place)> = []
+    if a.buffers[b].plain { return out }
+    let from = line - std.num.min(line, reach)
+    let to = std.num.min(line + reach, a.buffers[b].d.tree.line_count() - 1)
+    if !a.buffers[b].color_to(mut a.engine, to, COLOR_STEP) { return out }
+    for l in from..to + 1 {
+        let start = a.buffers[b].d.tree.line_start(l)
+        let at: u64 = 0
+        for t in a.buffers[b].tokens(mut a.engine, l) {
+            let k = a.engine.kind_of(t.scope)
+            if !(k is .Code) { out.push((start + at, start + t.end.to_u64(), k)) }
+            at = t.end.to_u64()
+        }
+    }
+    out
+}
+
+pub fn place_in(all: Vec<(u64, u64, editor.Place)>, at: u64) -> editor.Place {
+    let lo: u64 = 0
+    let hi = all.len()
+    while lo < hi { let m = (lo + hi) / 2; if all[m].1 <= at { lo = m + 1 } else { hi = m } }
+    if lo < all.len() && all[lo].0 <= at { all[lo].2 } else { .Code }
+}
+
+pub fn App.run(mut a: App, id: str) -> bool needs { std.sys.Fs } { a.run_with(id, .Null) }
+
+fn is_text_command(id: str) -> bool {
+    id.starts_with("cursor") || id.starts_with("delete") || id.starts_with("editor.action.") || id == "undo" || id == "redo" || id == "tab" || id == "outdent" || id == "lineBreakInsert"
+        || id == "removeSecondaryCursors" || id == "cancelSelection" || id == "expandLineSelection"
+}
+
+/// Runs a command by its VS Code name. False if there is no such command.
+pub fn App.run_with(mut a: App, id: str, args: std.json.Value) -> bool needs { std.sys.Fs } {
+    a.stale = true
+    if a.panel_command(id, args) { return true }
+    if a.window_command(id) { return true }
+    if a.focus is .Terminal {
+        // The Edit menu acts on what has the focus.
+        return match id {
+            "editor.action.clipboardCopyAction" => a.run("workbench.action.terminal.copySelection")
+            "editor.action.clipboardPasteAction" => a.run("workbench.action.terminal.paste")
+            "editor.action.selectAll" => a.run("workbench.action.terminal.selectAll")
+            _ => false
+        }
+    }
+    if !is_text_command(id) { return false }
+    let page = a.page()
+    if a.focus is .Quick | .Naming | .SearchBox | .SearchReplace | .FindBox | .FindReplace {
+        let clip = Clip { text: a.clip.text.clone(), whole_lines: false }
+        let plain = lang.Config.plain()
+        let .Some(i) = a.take_box() else { return false }
+        let before = i.text()
+        let done = edit(mut i.e, mut i.d, plain, id, 1, mut clip, { _ => .Code })
+        let after = i.text()
+        a.put_box(move i)
+        if id == "editor.action.clipboardCopyAction" || id == "editor.action.clipboardCutAction" { a.clip = clip }
+        if before != after { a.box_changed() }
+        return done
+    }
+    let .Some((g, t, b)) = a.active() else { return false }
+    if id == "cursorUndo" || id == "cursorRedo" { a.go_back(id == "cursorUndo"); return true }
+    let old = a.moved(g, t, b)
+    let was = a.before_edit(g, t, b)
+    let places: Vec<(u64, u64, editor.Place)> = []
+    if id.contains("racket") { places = a.places_near(b, was.line, 1000) }
+    let done = edit(mut a.groups[g].tabs[t].e, mut a.buffers[b].d, a.configs[a.buffers[b].config].1, id, page, mut a.clip, { at => place_in(places, at) })
+    // Moving by lines goes past folded ones.
+    if done && a.groups[g].tabs[t].folded.len() > 0 && a.groups[g].tabs[t].e.sels.len() == 1 && (id.starts_with("cursorUp") || id.starts_with("cursorDown") || id.starts_with("cursorPage")) {
+        let step = if id.contains("Up") { "cursorUp" } else { "cursorDown" }
+        let again = if id.ends_with("Select") { "${step}Select" } else { step }
+        let n = a.buffers[b].d.tree.line_count()
+        loop {
+            let line = a.buffers[b].d.tree.position_at(a.groups[g].tabs[t].e.sels[0].head).line
+            if !a.groups[g].tabs[t].is_hidden(line) || line == 0 || line + 1 == n { break }
+            let _ = edit(mut a.groups[g].tabs[t].e, mut a.buffers[b].d, a.configs[a.buffers[b].config].1, again, 1, mut a.clip, { _ => .Code })
+        }
+    }
+    if done && !id.starts_with("editor.action.clipboardCopy") && id != "editor.action.selectAll" { a.after_edit(g, t, b, was) }
+    a.keep_move(g, t, b, move old)
+    done
+}
+
+fn App.moved(a: App, g: u64, t: u64, b: u64) -> Moved {
+    Moved { version: a.buffers[b].d.version, sels: a.groups[g].tabs[t].e.sels.clone(), top: a.groups[g].tabs[t].top, left: a.groups[g].tabs[t].left }
+}
+
+/// Remembers where the cursors were, if they moved and the text stayed the same. At most 50
+/// places are kept, as in VS Code.
+fn App.keep_move(mut a: App, g: u64, t: u64, b: u64, move old: Moved) {
+    if g >= a.groups.len() || t >= a.groups[g].tabs.len() || a.buffers[b].d.version != old.version { return }
+    if a.groups[g].tabs[t].e.sels == old.sels { return }
+    let n = a.groups[g].tabs[t].moves.len()
+    if n > 0 { if a.groups[g].tabs[t].moves[n - 1].version == old.version && a.groups[g].tabs[t].moves[n - 1].sels == old.sels { return } }
+    a.groups[g].tabs[t].moves.push(move old)
+    a.groups[g].tabs[t].moves_back.clear()
+    if n >= 50 { let _ = base.take_at(mut a.groups[g].tabs[t].moves, 0) }
+}
+
+fn App.go_back(mut a: App, back: bool) {
+    let .Some((g, t, b)) = a.active() else { return }
+    let now = a.moved(g, t, b)
+    let next = if back { a.groups[g].tabs[t].moves.try_pop() } else { a.groups[g].tabs[t].moves_back.try_pop() }
+    let .Some(m) = next else { return }
+    // An edit since then makes the old places useless.
+    if m.version != now.version { a.groups[g].tabs[t].moves.clear(); a.groups[g].tabs[t].moves_back.clear(); return }
+    if back { a.groups[g].tabs[t].moves_back.push(move now) } else { a.groups[g].tabs[t].moves.push(move now) }
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, m.sels.clone())
+    a.groups[g].tabs[t].top = m.top
+    a.groups[g].tabs[t].left = m.left
+}
+
+/// Shows a side view and gives it the focus.
+fn App.show_side(mut a: App, s: Side) {
+    a.side_open = true
+    a.side = s
+    a.focus = if s is .Explorer { .Explorer } else { .SearchBox }
+}
+
+/// The selected text on one line, to start a search with.
+fn App.seed(a: App) -> str {
+    let .Some((g, t, b)) = a.active() else { return "" }
+    let e = a.groups[g].tabs[t].e
+    let s = e.sels[0]
+    if s.is_empty() { if e.word_text(a.buffers[b].d, s.head) is .Some((x, y)) { return a.buffers[b].d.tree.text(x, y) }; return "" }
+    if s.to() - s.from() > 1000 { return "" }
+    let text = a.buffers[b].d.tree.text(s.from(), s.to())
+    if text.contains("\n") { "" } else { text }
+}
+
+fn App.swap_tabs(mut a: App, g: u64, i: u64) { if base.take_at(mut a.groups[g].tabs, i) is .Some(x) { base.put_at(mut a.groups[g].tabs, i + 1, move x) } }
+
+fn App.move_tab(mut a: App, by: i64) {
+    let g = a.group
+    let n = a.groups[g].tabs.len().to_i64()
+    if n > 0 { a.groups[g].at = (((a.groups[g].at.to_i64() + by) % n + n) % n).to_u64(); a.focus = .Editor }
+}
+
+fn App.window_command(mut a: App, id: str) -> bool needs { std.sys.Fs } {
+    let now = a.active()
+    if id.starts_with("workbench.action.openEditorAtIndex") {
+        let n = (id.byte(id.len() - 1) - '1').to_u64()
+        if n < a.groups[a.group].tabs.len() { let g = a.group; a.groups[g].at = n; a.focus = .Editor }
+        return true
+    }
+    match id {
+        "workbench.action.files.newUntitledFile" => a.new_file()
+        "workbench.action.files.openFileFolder" => a.requests.push(.Open { folders: true, files: true })
+        "workbench.action.files.openFolder" => a.requests.push(.Open { folders: true, files: false })
+        "workbench.action.closeFolder" => a.open_folder("")
+        "workbench.action.files.save" => { if now is .Some((_, _, b)) { let _ = a.save(b, false) } }
+        "workbench.action.files.saveAs" => { if now is .Some((_, _, b)) { a.requests.push(.SaveAs { buffer: a.buffers[b].id, name: a.buffers[b].name.clone() }) } }
+        "workbench.action.files.saveAll" => { for i in 0..a.buffers.len() { if a.buffers[i].d.is_dirty() { let _ = a.save(i, false) } } }
+        "workbench.action.files.revert" => { if now is .Some((_, _, b)) { if a.buffers[b].path.len() > 0 { a.reload(b) } } }
+        "workbench.action.closeActiveEditor" => { if now is .Some((g, t, _)) { a.close_tab(g, t, false) } }
+        "workbench.action.closeAllEditors" => {
+            let g = a.groups.len()
+            while g > 0 { g -= 1; let t = a.groups[g].tabs.len(); while t > 0 { t -= 1; a.close_tab(g, t, false); if a.dialog is .Some(_) { return true } } }
+        }
+        "workbench.action.closeOtherEditors" | "workbench.action.closeUnmodifiedEditors" => {
+            if now is .Some((g, here, _)) {
+                let keep = here
+                let t = a.groups[g].tabs.len()
+                while t > 0 {
+                    t -= 1
+                    let i = a.buffer_at(a.groups[g].tabs[t].buffer) ?? continue
+                    if id.ends_with("OtherEditors") { if t != keep { a.close_tab(g, t, false); if a.dialog is .Some(_) { return true }; if t < keep { keep -= 1 } } }
+                    else if !a.buffers[i].d.is_dirty() { a.close_tab(g, t, false) }
+                }
+            }
+        }
+        "workbench.action.reopenClosedEditor" => { if a.closed.try_pop() is .Some(p) { let _ = a.open_file(p, false) } }
+        "workbench.action.nextEditor" => a.move_tab(1)
+        "workbench.action.previousEditor" => a.move_tab(-1)
+        "workbench.action.lastEditorInGroup" => { let g = a.group; if a.groups[g].tabs.len() > 0 { a.groups[g].at = a.groups[g].tabs.len() - 1 } }
+        "workbench.action.moveEditorLeftInGroup" => { if now is .Some((g, t, _)) { if t > 0 { a.swap_tabs(g, t - 1); a.groups[g].at = t - 1 } } }
+        "workbench.action.moveEditorRightInGroup" => { if now is .Some((g, t, _)) { if t + 1 < a.groups[g].tabs.len() { a.swap_tabs(g, t); a.groups[g].at = t + 1 } } }
+        "workbench.action.splitEditor" => {
+            if now is .Some((g, t, _)) {
+                let x = a.groups[g].tabs[t]
+                let e = editor.Editor.new(a.options(a.buffer_at(x.buffer) ?? 0))
+                e.sels = x.e.sels.clone()
+                base.put_at(mut a.groups, g + 1, Group { tabs: [Tab { buffer: x.buffer, e, top: x.top, left: x.left, folded: x.folded.clone() }] })
+                a.group = g + 1
+                a.focus = .Editor
+                a.drop_buffers()
+            }
+        }
+        "workbench.action.focusFirstEditorGroup" => { a.group = 0; a.focus = .Editor }
+        "workbench.action.focusSecondEditorGroup" => { if a.groups.len() > 1 { a.group = 1 } else { let _ = a.run("workbench.action.splitEditor") }; a.focus = .Editor }
+        "workbench.action.focusThirdEditorGroup" => { if a.groups.len() > 2 { a.group = 2 }; a.focus = .Editor }
+        "workbench.action.focusActiveEditorGroup" => a.focus = .Editor
+        "workbench.action.quickOpen" => a.open_quick(.Files)
+        "workbench.action.showCommands" => a.open_quick(.Commands)
+        "workbench.action.gotoLine" => a.open_quick(.Line)
+        "workbench.action.selectTheme" => a.open_quick(.Themes)
+        "workbench.action.editor.changeLanguageMode" => if now is .Some(_) { a.open_quick(.Languages) }
+        "workbench.action.editor.changeEOL" => if now is .Some(_) { a.open_quick(.Eol) }
+        "workbench.action.closeQuickOpen" => a.close_quick(true)
+        "workbench.action.toggleSidebarVisibility" => { a.side_open = !a.side_open; if !a.side_open { a.focus = .Editor } }
+        "workbench.view.explorer" => a.show_side(.Explorer)
+        "workbench.view.search" | "workbench.action.findInFiles" => {
+            let s = a.seed()
+            a.show_side(.Search)
+            if s.len() > 0 { a.search.q.set(s) } else { a.search.q.e.select_all(mut a.search.q.d) }
+        }
+        "workbench.action.zoomIn" => a.zoom += 1.0
+        "workbench.action.zoomOut" => a.zoom -= 1.0
+        "workbench.action.zoomReset" => a.zoom = 0.0
+        "editor.action.fontZoomIn" => a.font_step += 1.0
+        "editor.action.fontZoomOut" => a.font_step -= 1.0
+        "editor.action.fontZoomReset" => a.font_step = 0.0
+        "workbench.action.openSettingsJson" => a.open_own("settings.json", "{\n}\n")
+        "workbench.action.openGlobalKeybindingsFile" => a.open_own("keybindings.json", "// Place your key bindings in this file to override the defaults\n[\n]\n")
+        "workbench.action.files.copyPathOfActiveFile" => { if now is .Some((_, _, b)) { a.clip = Clip { text: a.buffers[b].path.clone() } } }
+        "workbench.files.action.collapseExplorerFolders" => { let i = a.files.rows.len(); while i > 0 { i -= 1; if i < a.files.rows.len() { a.files.collapse(i) } } }
+        "workbench.files.action.refreshFilesExplorer" => a.files.refresh()
+        "workbench.files.action.showActiveFileInExplorer" => { if now is .Some((_, _, b)) { let p = a.buffers[b].path.clone(); a.show_side(.Explorer); a.files.reveal(p); a.show_tree_row() } }
+        "explorer.newFile" => a.start_naming(false, false)
+        "explorer.newFolder" => a.start_naming(true, false)
+        "renameFile" => a.start_naming(false, true)
+        "moveFileToTrash" => {
+            if a.files.at is .Some(i) {
+                let r = a.files.rows[i]
+                a.dialog = .Some(Dialog {
+                    message: "Are you sure you want to delete '${r.name}'${if r.folder { " and its contents" } else { "" }}?", detail: "You can restore this file from the Trash."
+                    buttons: ["Move to Trash", "Cancel"], ask: .Trash(r.path.clone())
+                })
+            }
+        }
+        "workbench.action.quit" => a.quit()
+        "actions.find" => a.open_find(false)
+        "editor.action.startFindReplaceAction" => a.open_find(true)
+        "editor.action.nextMatchFindAction" => a.go_hit(true)
+        "editor.action.previousMatchFindAction" => a.go_hit(false)
+        "editor.action.selectAllMatches" => a.select_hits()
+        "editor.action.replaceOne" => a.replace_one()
+        "editor.action.replaceAll" => a.replace_all()
+        "toggleFindCaseSensitive" => { a.find.match_case = !a.find.match_case; a.update_find() }
+        "toggleFindWholeWord" => { a.find.whole_word = !a.find.whole_word; a.update_find() }
+        "toggleFindRegex" => { a.find.regex = !a.find.regex; a.update_find() }
+        "togglePreserveCase" => a.find.keep_case = !a.find.keep_case
+        "closeFindWidget" => { a.find.open = false; a.focus = .Editor }
+        "editor.fold" => a.fold_cursor(true)
+        "editor.unfold" => a.fold_cursor(false)
+        "editor.foldAll" => {
+            if now is .Some((g, t, b)) {
+                let all = editor.folds(a.buffers[b].d, a.configs[a.buffers[b].config].1, a.buffers[b].tab_size)
+                a.groups[g].tabs[t].folded = all
+                // Cursors go to the line that stays.
+                let sels = [model.Sel.at(a.visible_home(g, t, b, s.head)) for s in a.groups[g].tabs[t].e.sels]
+                a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels)
+                a.reveal(false)
+            }
+        }
+        "editor.action.toggleWordWrap" => {
+            // The second time, the setting counts again, as in VS Code.
+            if now is .Some((g, t, b)) { a.buffers[b].wrap = if a.buffers[b].wrap is .Some(_) { .None } else { .Some(a.groups[g].tabs[t].wraps.rule is .None) }; a.wrap_up(g) }
+        }
+        "editor.unfoldAll" => { if now is .Some((g, t, _)) { a.groups[g].tabs[t].folded.clear() } }
+        "scrollLineUp" => a.scroll_editor(-1.0), "scrollLineDown" => a.scroll_editor(1.0)
+        "scrollPageUp" => a.scroll_editor(-a.page().to_f64()), "scrollPageDown" => a.scroll_editor(a.page().to_f64())
+        "cursorColumnSelectDown" => a.column_select(1, 0), "cursorColumnSelectUp" => a.column_select(-1, 0)
+        "cursorColumnSelectLeft" => a.column_select(0, -1), "cursorColumnSelectRight" => a.column_select(0, 1)
+        _ => return false
+    }
+    true
+}
+
+fn App.column_select(mut a: App, down: i64, right: i64) {
+    let .Some((g, t, b)) = a.active() else { return }
+    let tab = a.buffers[b].tab_size
+    let sels = a.groups[g].tabs[t].e.sels
+    let first = a.buffers[b].d.tree.position_at(sels[0].anchor)
+    let last = a.buffers[b].d.tree.position_at(sels[sels.len() - 1].head)
+    let from = (first.line, editor.visible_column(a.buffers[b].d.tree.line(first.line), first.col, tab))
+    let line = std.num.max(last.line.to_i64() + down, 0).to_u64()
+    line = std.num.min(line, a.buffers[b].d.tree.line_count() - 1)
+    let col = std.num.max(editor.visible_column(a.buffers[b].d.tree.line(last.line), last.col, tab).to_i64() + right, 0).to_u64()
+    a.groups[g].tabs[t].e.select_columns(mut a.buffers[b].d, from, (line, col))
+    a.reveal(false)
+}
+
+fn App.scroll_editor(mut a: App, rows: f64) {
+    let .Some((g, t, _)) = a.active() else { return }
+    a.groups[g].tabs[t].top += rows * a.line_height()
+    a.limit_scroll(g)
+}
+
+fn App.visible_home(a: App, g: u64, t: u64, b: u64, at: u64) -> u64 {
+    let line = a.buffers[b].d.tree.position_at(at).line
+    if !a.groups[g].tabs[t].is_hidden(line) { return at }
+    let tab = a.groups[g].tabs[t]
+    a.buffers[b].d.tree.line_end(tab.line_of(tab.row_of(line)))
+}
+
+fn App.fold_cursor(mut a: App, close: bool) {
+    let .Some((g, t, b)) = a.active() else { return }
+    let line = a.buffers[b].d.tree.position_at(a.groups[g].tabs[t].e.sels[0].head).line
+    a.toggle_fold(g, t, b, line, close)
+}
+
+/// Folds the innermost range around a line that is still open, or unfolds the one at the line.
+pub fn App.toggle_fold(mut a: App, g: u64, t: u64, b: u64, line: u64, close: bool) {
+    a.stale = true
+    if !close { if a.groups[g].tabs[t].fold_at(line) is .Some(i) { let _ = base.take_at(mut a.groups[g].tabs[t].folded, i) }; return }
+    let best: Option<editor.Fold> = .None
+    for f in editor.folds(a.buffers[b].d, a.configs[a.buffers[b].config].1, a.buffers[b].tab_size) {
+        if f.from <= line && line <= f.to && a.groups[g].tabs[t].fold_at(f.from) is .None { best = .Some(f) }
+    }
+    if best is .Some(f) {
+        a.groups[g].tabs[t].fold(f)
+        let sels = [model.Sel.at(a.visible_home(g, t, b, s.head)) for s in a.groups[g].tabs[t].e.sels]
+        a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels)
+        a.reveal(false)
+    }
+}
+
+fn App.open_own(mut a: App, name: str, start: str) needs { std.sys.Fs } {
+    if a.user.len() == 0 { return }
+    let path = "${a.user}/$name"
+    let _ = try std.sys.Fs.make_dir_all(a.user)
+    if mtime(path) == 0 { let _ = try std.sys.Fs.write(path, std.bytes.of_str(start)) }
+    let _ = a.open_file(path, false)
+}
+
+fn App.start_naming(mut a: App, folder: bool, rename: bool) needs { std.sys.Fs } {
+    if a.folder.len() == 0 { return }
+    a.show_side(.Explorer)
+    let n = Naming { parent: a.folder.clone(), old: "", folder, input: Input.new(), row: 0, depth: 0 }
+    if a.files.at is .Some(i) {
+        if rename {
+            n.old = a.files.rows[i].path.clone()
+            n.parent = folder_of(n.old)
+            n.row = i
+            n.depth = a.files.rows[i].depth
+            n.folder = a.files.rows[i].folder
+            let name = a.files.rows[i].name.clone()
+            n.input.set(name)
+            // The ending is not selected.
+            let dot: Option<u64> = try name.rfind(".")
+            if dot is .Some(k) { if k > 0 && !n.folder { n.input.e.sels = [model.Sel.range(0, k)] } }
+        } else if a.files.rows[i].folder {
+            a.files.expand(i)
+            n.parent = a.files.rows[i].path.clone()
+            n.row = i + 1
+            n.depth = a.files.rows[i].depth + 1
+        } else {
+            n.parent = folder_of(a.files.rows[i].path)
+            n.depth = a.files.rows[i].depth
+            let k = i
+            while k > 0 && a.files.rows[k - 1].depth >= n.depth { k -= 1 }
+            n.row = k
+        }
+    } else if rename { return }
+    a.naming = .Some(n)
+    a.focus = .Naming
+}
+
+/// Makes or renames the file whose name was typed.
+fn App.finish_naming(mut a: App) needs { std.sys.Fs } {
+    let .Some(n) = a.naming.take() else { return }
+    a.focus = .Explorer
+    let name = n.input.text().trim().clone()
+    if name.len() == 0 || name == "." || name == ".." || name.split("/").any({ p => p == ".." }) { return }
+    let path = "${n.parent}/$name"
+    if path == n.old { return }
+    if mtime(path) != 0 { a.message = "A file or folder $name already exists at this location. Please choose a different name."; return }
+    if n.old.len() > 0 {
+        if (try std.sys.Fs.rename(n.old, path)) is .Err(_) { a.message = "Unable to rename '${base_name(n.old)}'"; return }
+        for i in 0..a.buffers.len() {
+            let p = a.buffers[i].path.clone()
+            if p == n.old || p.starts_with("${n.old}/") { a.buffers[i].path = "$path${p[n.old.len()..]}"; a.buffers[i].name = base_name(a.buffers[i].path) }
+        }
+        a.files.refresh()
+        a.files.reveal(path)
+        return
+    }
+    let made = if n.folder { try std.sys.Fs.make_dir_all(path) } else { let _ = try std.sys.Fs.make_dir_all(folder_of(path)); try std.sys.Fs.write(path, []) }
+    if made is .Err(_) { a.message = "Unable to create '$name'"; return }
+    a.files.refresh()
+    a.files.reveal(path)
+    if !n.folder { let _ = a.open_file(path, false) }
+}
+
+// ---- Find in the active editor ----
+
+fn App.find_query(a: App) -> editor.Query { editor.Query { text: a.find.q.text(), regex: a.find.regex, match_case: a.find.match_case, whole_word: a.find.whole_word } }
+
+fn App.open_find(mut a: App, with_replace: bool) needs { std.sys.Fs } {
+    if a.active() is .None { return }
+    if a.focus is .Editor { let s = a.seed(); if s.len() > 0 { a.find.q.set(s) } else { a.find.q.e.select_all(mut a.find.q.d) } } else { a.find.q.e.select_all(mut a.find.q.d) }
+    a.find.open = true
+    a.find.with_replace = with_replace || a.find.with_replace
+    a.focus = if with_replace && a.find.q.d.len() > 0 { .FindReplace } else { .FindBox }
+    a.update_find()
+}
+
+/// Finds again if the text or the question changed.
+pub fn App.update_find(mut a: App) {
+    let .Some((_, _, b)) = a.active() else { a.find.hits.clear(); a.find.of = .None; return }
+    let q = a.find_query()
+    let of: Option<(u64, u64, editor.Query)> = .Some((a.buffers[b].id, a.buffers[b].d.version, a.find_query()))
+    if a.find.of == of { return }
+    a.stale = true
+    a.find.hits.clear()
+    a.find.error = ""
+    if q.text.len() > 0 {
+        match editor.Finder.new(q) {
+            .Ok(f) => a.find.hits = f.all(a.buffers[b].d, 0, a.buffers[b].d.len(), editor.HIT_LIMIT)
+            .Err(why) => a.find.error = why
+        }
+    }
+    a.find.of = of
+}
+
+/// Selects the first hit at or behind the cursor.
+fn App.show_hit(mut a: App, touching: bool) {
+    let .Some((g, t, b)) = a.active() else { return }
+    let s = a.groups[g].tabs[t].e.sels[0]
+    let i = editor.next_hit(a.find.hits, if touching { s.from() } else { s.to() }) ?? return
+    let h = a.find.hits[i]
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.range(h.from, h.to)])
+    a.reveal(true)
+}
+
+fn App.go_hit(mut a: App, forward: bool) needs { std.sys.Fs } {
+    if a.find.q.d.len() == 0 { let s = a.seed(); a.find.q.set(s) }
+    a.update_find()
+    if forward {
+        // An empty hit where the cursor stands is left behind.
+        if a.active() is .Some((g, t, _)) {
+            let s = a.groups[g].tabs[t].e.sels[0]
+            if s.is_empty() && a.find.hits.any({ h => h.from == s.head && h.to == s.head }) {
+                if editor.next_hit(a.find.hits, s.head + 1) is .Some(i) { let h = a.find.hits[i]; if a.active() is .Some((_, _, b)) { a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.range(h.from, h.to)]); a.reveal(true) } }
+                return
+            }
+        }
+        a.show_hit(false)
+        return
+    }
+    let .Some((g, t, b)) = a.active() else { return }
+    let i = editor.previous_hit(a.find.hits, a.groups[g].tabs[t].e.sels[0].from()) ?? return
+    let h = a.find.hits[i]
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.range(h.from, h.to)])
+    a.reveal(true)
+}
+
+fn App.select_hits(mut a: App) {
+    a.update_find()
+    if a.find.hits.len() == 0 { return }
+    let .Some((g, t, b)) = a.active() else { return }
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.range(h.from, h.to) for h in a.find.hits])
+    a.focus = .Editor
+}
+
+/// Which hit is selected, counted from 0.
+pub fn App.hit_at(a: App) -> Option<u64> {
+    let (g, t, _) = a.active() ?? return .None
+    let s = a.groups[g].tabs[t].e.sels[0]
+    for i in 0..a.find.hits.len() { if a.find.hits[i].from == s.from() && a.find.hits[i].to == s.to() { return .Some(i) } }
+    .None
+}
+
+fn App.replace_one(mut a: App) needs { std.sys.Fs } {
+    a.update_find()
+    if a.hit_at() is .Some(i) {
+        let .Some((g, t, b)) = a.active() else { return }
+        let .Ok(f) = editor.Finder.new(a.find_query()) else { return }
+        let h = a.find.hits[i]
+        let was = a.before_edit(g, t, b)
+        let with = a.find.r.text()
+        let _ = a.groups[g].tabs[t].e.replace_hits(mut a.buffers[b].d, f, [h], with, a.find.regex, a.find.keep_case)
+        a.after_edit(g, t, b, was)
+        a.update_find()
+        let to = a.groups[g].tabs[t].e.sels[0].to()
+        a.groups[g].tabs[t].e.sels = [model.Sel.at(to)]
+    }
+    a.show_hit(true)
+}
+
+fn App.replace_all(mut a: App) needs { std.sys.Fs } {
+    a.update_find()
+    let .Some((g, t, b)) = a.active() else { return }
+    let .Ok(f) = editor.Finder.new(a.find_query()) else { return }
+    let was = a.before_edit(g, t, b)
+    let with = a.find.r.text()
+    // More hits than are listed are replaced too.
+    let hits = if a.find.hits.len() < editor.HIT_LIMIT { a.find.hits.clone() } else { f.all(a.buffers[b].d, 0, a.buffers[b].d.len(), std.u64.MAX) }
+    let _ = a.groups[g].tabs[t].e.replace_hits(mut a.buffers[b].d, f, hits, with, a.find.regex, a.find.keep_case)
+    a.after_edit(g, t, b, was)
+    a.update_find()
+}

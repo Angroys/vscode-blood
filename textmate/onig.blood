@@ -1,0 +1,335 @@
+/// Grammars write their expressions for the Oniguruma library. Its few differences from the PCRE
+/// dialect of the `regex` package are rewritten here.
+namespace textmate
+
+/// `starts` allows `\G`, `first` allows `\A`; where they cannot hold they become an expression
+/// that never matches. The engine wants lookbehind of a limited width: `reach` is how often
+/// something may repeat there.
+pub fn to_pcre(source: str, starts: bool, first: bool, reach: u64, levels: u64) -> str {
+    let plain = expand_calls(source, levels)
+    let t = Translator { s: std.bytes.of_str(plain), at: 0, starts, first, reach, extended: source.contains("(?x"), names: Set.new() }
+    let out: Vec<u8> = Vec.with_capacity(plain.len() + 16)
+    // For every open group, whether it looks back.
+    let behind: Vec<bool> = [false]
+    while t.at < t.s.len() {
+        let c = t.s[t.at]
+        let back = behind[behind.len() - 1]
+        if c == '\\' && t.at + 1 < t.s.len() { let e = t.escape(false); out.push_bytes(std.bytes.of_str(e)); continue }
+        if c == '(' {
+            if t.sees("(?#") { while t.at < t.s.len() && t.s[t.at] != ')' { t.at += 1 }; t.at += 1; continue }
+            behind.push(back || t.sees("(?<=") || t.sees("(?<!"))
+            if t.sees("(?<") && !t.sees("(?<=") && !t.sees("(?<!") {
+                // A name may be given to several groups; only the first keeps it.
+                let end = t.at
+                while end < t.s.len() && t.s[end] != '>' { end += 1 }
+                let name = std.text.from_utf8_lossy(t.s[t.at..std.num.min(end + 1, t.s.len())])
+                if !t.names.insert(name) { out.push('('); t.at = end + 1; continue }
+            }
+        }
+        if c == ')' && behind.len() > 1 { let _ = behind.try_pop() }
+        if t.extended && c == '#' { while t.at < t.s.len() && t.s[t.at] != '\n' { t.at += 1 }; continue }
+        if c == '[' { let k = t.class(); out.push_bytes(std.bytes.of_str(k)); continue }
+        if back && (c == '*' || c == '+') {
+            out.push_bytes(std.bytes.of_str(if c == '*' { "{0,$reach}" } else { "{1,$reach}" }))
+            t.at += 1
+            if t.at < t.s.len() && (t.s[t.at] == '+' || t.s[t.at] == '?') { out.push(t.s[t.at]); t.at += 1 }
+            continue
+        }
+        if c == '{' { if t.bounds(back) is .Some(q) { out.push_bytes(std.bytes.of_str(q)); continue } }
+        out.push(c)
+        t.at += 1
+    }
+    std.text.from_utf8_lossy(out)
+}
+
+struct Translator { s: Vec<u8>, at: u64, starts: bool, first: bool, reach: u64, extended: bool, names: Set<str> }
+
+fn Translator.sees(t: Translator, what: str) -> bool {
+    t.at + what.len() <= t.s.len() && t.s[t.at..t.at + what.len()] == std.bytes.of_str(what)
+}
+
+/// `{m,n}`, with an end where lookbehind needs one, and with the bounds in order.
+fn Translator.bounds(mut t: Translator, back: bool) -> Option<str> {
+    let i = t.at + 1
+    let nums: Vec<Option<u64>> = [.None, .None]
+    let k: u64 = 0
+    while i < t.s.len() && t.s[i] != '}' {
+        let c = t.s[i]
+        if c == ',' && k == 0 { k = 1 }
+        else if std.text.is_ascii_digit(c) { nums[k] = .Some((nums[k] ?? 0) * 10 + (c - '0').to_u64()) }
+        else { return .None }
+        i += 1
+    }
+    if i >= t.s.len() || (nums[0] is .None && nums[1] is .None) { return .None }
+    t.at = i + 1
+    let lo = nums[0] ?? 0
+    if k == 0 { return .Some("{$lo}") }
+    let .Some(hi) = nums[1] else { return .Some(if back { "{$lo,${lo + t.reach}}" } else { "{$lo,}" }) }
+    // Oniguruma reads bounds in the wrong order as a possessive repetition.
+    .Some(if hi < lo { "{$hi,$lo}+" } else { "{$lo,$hi}" })
+}
+
+/// One escape, for use inside or outside of a class.
+fn Translator.escape(mut t: Translator, class: bool) -> str {
+    let n = t.s[t.at + 1]
+    let from = t.at
+    t.at += 2
+    if n == 'h' { return if class { "0-9a-fA-F" } else { "[0-9a-fA-F]" } }
+    if n == 'x' && t.at < t.s.len() && t.s[t.at] == '{' {
+        // Several code points may share the braces.
+        let end = t.at
+        while end < t.s.len() && t.s[end] != '}' { end += 1 }
+        let body = std.text.from_utf8_lossy(t.s[t.at + 1..end])
+        t.at = end + 1
+        let out = ""
+        for part in body.split(" ") { if part.len() > 0 { out.push("\\x{$part}") } }
+        return out
+    }
+    if n == 'p' || n == 'P' {
+        if t.at >= t.s.len() || t.s[t.at] != '{' { return "p" }
+        let end = t.at
+        while end < t.s.len() && t.s[end] != '}' { end += 1 }
+        let name = std.text.from_utf8_lossy(t.s[t.at + 1..end])
+        t.at = end + 1
+        let known = std.text.lower(name)
+        let to = if known == "cntrl" { "\\p{Cc}" } else if known == "surrogate" { "" } else if known == "number" { "\\p{N}" }
+            else if known == "alphabetic" || known == "alpha" { "\\p{L}\\p{Nl}" } else if known == "alnum" { "\\p{L}\\p{Nl}\\p{N}" }
+            else if known == "upper" { "\\p{Lu}" } else if known == "lower" { "\\p{Ll}" } else if known == "digit" { "\\p{Nd}" }
+            else if known == "word" { "\\w" } else if known == "space" { "\\s" } else if known == "punct" { "\\p{P}" } else { "\\${std.text.from_utf8_lossy(t.s[from + 1..t.at])}" }
+        return if class || n == 'P' || to.starts_with("\\p") && to.len() < 8 { to.clone() } else { "[$to]" }
+    }
+    if n == 'u' { t.at = std.num.min(from + 6, t.s.len()); return "\\x{${std.text.from_utf8_lossy(t.s[from + 2..t.at])}}" }
+    if n == 'R' { return if class { "\\n\\r" } else { "(?:\\r\\n|[\\n\\r])" } }
+    if !class {
+        if n == 'H' { return "[^0-9a-fA-F]" }
+        if n == 'N' { return "[^\\n]" }
+        if n == 'O' { return "[\\s\\S]" }
+        if n == 'G' { return if t.starts { "\\G" } else { "(?!)" } }
+        if n == 'A' { return if t.first { "\\A" } else { "(?!)" } }
+        if n == 'z' { return "(?!)" }
+        if n == 'Z' { return "$$" }
+        if n == 'k' {
+            while t.at < t.s.len() && t.s[t.at - 1] != '>' { t.at += 1 }
+            return std.text.from_utf8_lossy(t.s[from..t.at])
+        }
+    }
+    if n >= 128 { t.at = from + 1; return "" }
+    // Escapes for characters that need none.
+    if n == '_' || n == '<' || n == '>' || n == '\'' || n == '"' || n == '`' || n == '@' || n == '!' || n == '%' || n == ',' || n == ':' || n == ';' || n == '=' || n == '~' { return std.text.from_utf8_lossy([n]) }
+    std.text.from_utf8_lossy(t.s[from..t.at])
+}
+
+/// A class with other classes in it, and with `&&`, as an expression that PCRE knows.
+fn Translator.class(mut t: Translator) -> str {
+    t.at += 1
+    let not = t.at < t.s.len() && t.s[t.at] == '^'
+    if not { t.at += 1 }
+    let body = ""
+    let others: Vec<str> = []
+    let sides: Vec<str> = []
+    let start = true
+    while t.at < t.s.len() {
+        let c = t.s[t.at]
+        if c == ']' && !start { t.at += 1; break }
+        if c == '\\' && t.at + 1 < t.s.len() { let e = t.escape(true); body.push(e); start = false; continue }
+        if c == '[' {
+            if t.sees("[:") {
+                let end = t.at
+                while end < t.s.len() && t.s[end] != ']' { end += 1 }
+                body.push(std.text.from_utf8_lossy(t.s[t.at..end + 1]))
+                t.at = end + 1
+                start = false
+                continue
+            }
+            let inner = t.class()
+            start = false
+            // A plain class joins its parent.
+            if inner.starts_with("[") && !inner.starts_with("[^") { body.push(inner[1..inner.len() - 1]) } else { others.push(inner) }
+            continue
+        }
+        if t.sees("&&") {
+            sides.push(joined(false, body, others))
+            body = ""
+            others = []
+            t.at += 2
+            continue
+        }
+        // A dash that is not between two characters stands for itself.
+        let next: u8 = if t.at + 1 < t.s.len() { t.s[t.at + 1] } else { ']' }
+        if c == ']' { body.push("\\]") }
+        else if c == '-' && (start || next == ']' || next == '[' || after_set(body)) { body.push("\\-") }
+        else if c == '-' && next == '\\' && t.at + 2 < t.s.len() && is_set(t.s[t.at + 2]) { body.push("\\-") }
+        else {
+            let end = t.at + 1
+            while end < t.s.len() && (t.s[end] & 0xc0) == 0x80 { end += 1 }
+            body.push(std.text.from_utf8_lossy(t.s[t.at..end]))
+            t.at = end - 1
+        }
+        t.at += 1
+        start = false
+    }
+    if sides.len() == 0 { return joined(not, body, others) }
+    let all = ""
+    for x in sides { all.push("(?=$x)") }
+    all.push(joined(false, body, others))
+    if not { "(?!$all)[\\s\\S]" } else { "(?:$all)" }
+}
+
+fn is_set(c: u8) -> bool { c == 'w' || c == 's' || c == 'd' || c == 'p' || c == 'W' || c == 'S' || c == 'D' || c == 'P' || c == 'h' }
+
+fn after_set(body: str) -> bool {
+    let n = body.len()
+    if body.ends_with(":]") || body.ends_with("a-fA-F") { return true }
+    if n < 2 || !is_set(body.byte(n - 1)) || body.byte(n - 2) != '\\' { return false }
+    n < 3 || body.byte(n - 3) != '\\'
+}
+
+fn joined(not: bool, body: str, others: Vec<str>) -> str {
+    if others.len() == 0 { return if body.len() == 0 { if not { "[\\s\\S]" } else { "(?!)" } } else if not { "[^$body]" } else { "[$body]" } }
+    let list = std.text.join(others, "|")
+    if not { return if body.len() == 0 { "(?!$list)[\\s\\S]" } else { "(?:(?!$list)[^$body])" } }
+    if body.len() == 0 { "(?:$list)" } else { "(?:[$body]|$list)" }
+}
+
+/// Where the group that opens at `at` ends, behind its closing parenthesis.
+fn group_end(s: str, at: u64) -> u64 {
+    let depth: u64 = 0
+    let class = false
+    let i = at
+    while i < s.len() {
+        let c = s.byte(i)
+        if c == '\\' { i += 2; continue }
+        if class { if c == ']' { class = false } }
+        else if c == '[' { class = true; if i + 1 < s.len() && s.byte(i + 1) == ']' { i += 1 } }
+        else if c == '(' { depth += 1 }
+        else if c == ')' { depth -= 1; if depth == 0 { return i + 1 } }
+        i += 1
+    }
+    s.len()
+}
+
+/// The PCRE engine has no calls such as `\g<name>`. The group is written out in their place, a few
+/// levels deep where it calls itself, which is enough for brackets in links.
+fn expand_calls(source: str, levels: u64) -> str {
+    // Markdown's strikethrough looks back at a group of tildes; the engine wants to know how long
+    // that can be.
+    let out = source.replace("(?<=_\\1)", "(?<=_~{2,200})")
+    // YAML's block header has the one conditional group there is: a sign may stand before or after
+    // the digit, but not twice.
+    out = out.replace("(?(<chomp>)|\\g<chomp>)?+", "(?:(?<![+-][1-9])[+-])?+")
+    let rounds: Map<str, u64> = Map.new()
+    while true {
+        let .Some(at) = first_call(out) else { return out }
+        let from = at + 3
+        let end = from
+        while end < out.len() && out.byte(end) != '>' { end += 1 }
+        let name = out[from..end].clone()
+        let start: Option<u64> = try source.find("(?<$name>")
+        let body = "(?!)"
+        let round = rounds.get(name) ?? 0
+        let _ = rounds.insert(name.clone(), round + 1)
+        if start is .Some(b) {
+            if round < levels || !calls_itself(source, name) { body = "(?:${uncaptured(source[b + name.len() + 4..group_end(source, b) - 1])})" }
+        }
+        // Rules that call each other could grow without end.
+        if out.len() > 40_000 { body = "(?!)" }
+        out = out.replace("\\g<$name>", body)
+    }
+    out
+}
+
+/// Whether a group reaches itself through the calls inside it.
+fn calls_itself(source: str, name: str) -> bool {
+    let seen: Vec<str> = [name.clone()]
+    let i: u64 = 0
+    while i < seen.len() {
+        let start: Option<u64> = try source.find("(?<${seen[i]}>")
+        i += 1
+        let .Some(b) = start else { continue }
+        let body = source[b..group_end(source, b)].clone()
+        while first_call(body) is .Some(at) {
+            let end = at + 3
+            while end < body.len() && body.byte(end) != '>' { end += 1 }
+            let called = body[at + 3..end].clone()
+            if called == name { return true }
+            if !seen.contains(called) { seen.push(called) }
+            body = body[end..].clone()
+        }
+    }
+    false
+}
+
+/// Cuts an expression that is too large into two at the middle of its first list of choices.
+fn halves(source: str) -> Option<(str, str)> {
+    let i: u64 = 0
+    while i < source.len() {
+        let c = source.byte(i)
+        if c == '\\' { i += 2; continue }
+        if c == '(' {
+            let end = group_end(source, i)
+            let bars: Vec<u64> = []
+            let k = i + 1
+            while k < end {
+                let b = source.byte(k)
+                if b == '\\' { k += 2; continue }
+                if b == '(' { k = group_end(source, k); continue }
+                if b == '|' { bars.push(k) }
+                k += 1
+            }
+            if bars.len() > 0 {
+                let middle = (i + end) / 2
+                let at = bars[0]
+                for b in bars { if b <= middle { at = b } }
+                return .Some(("${source[..at]}${source[end - 1..]}", "${source[..i + 1]}${source[at + 1..]}"))
+            }
+        }
+        i += 1
+    }
+    .None
+}
+
+fn first_call(s: str) -> Option<u64> { try s.find("\\g<") }
+
+/// The same expression without groups that count.
+fn uncaptured(s: str) -> str {
+    let out = ""
+    let i: u64 = 0
+    let class = false
+    while i < s.len() {
+        let c = s.byte(i)
+        let next = std.num.min(s.len(), if c == '\\' { i + 2 } else { i + 1 })
+        while !s.is_char_boundary(next) { next += 1 }
+        out.push(s[i..next])
+        if c == '[' { class = true } else if c == ']' { class = false }
+        else if c == '(' && !class && next < s.len() {
+            if s.byte(next) != '?' { out.push("?:") }
+            else if s[next..].starts_with("?<") && !s[next..].starts_with("?<=") && !s[next..].starts_with("?<!") {
+                while next < s.len() && s.byte(next) != '>' { next += 1 }
+                next += 1
+                out.push("?:")
+            }
+        }
+        i = next
+    }
+    out
+}
+
+/// Makes text match itself inside an expression.
+pub fn quoted(s: str) -> str {
+    let out = ""
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c < 128 && !std.text.is_ascii_alnum(c) && c != '_' && c > 32 { out.push("\\") }
+        out.push(s[i..i + 1])
+    }
+    out
+}
+
+test "expressions for the PCRE engine" {
+    assert to_pcre("[a[^b]]", false, false, 9, 3) == "(?:[a]|[^b])"
+    assert to_pcre("[a[bc]&&[^b]]", false, false, 9, 3) == "(?:(?=[abc])(?:[^b]))"
+    assert to_pcre("(?<=a\\s*)b*", false, false, 9, 3) == "(?<=a\\s{0,9})b*"
+    assert to_pcre("x{4,0}", false, false, 9, 3) == "x{0,4}+"
+    assert to_pcre("\\Ga\\h", true, false, 9, 3) == "\\Ga[0-9a-fA-F]"
+    assert to_pcre("[-\\w]", false, false, 9, 3) == "[\\-\\w]"
+}

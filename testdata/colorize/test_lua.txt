@@ -1,0 +1,71 @@
+BBBEBF 202020 CCCCCC	source.lua punctuation.whitespace.comment.leading.lua	   
+8B949E 6E7781 6A9955	source.lua comment.line.double-dash.lua punctuation.definition.comment.lua	--
+8B949E 6E7781 6A9955	source.lua comment.line.double-dash.lua	 defines a factorial function
+BBBEBF 202020 CCCCCC	source.lua	    
+C586C0 AF00DB C586C0	source.lua meta.function.lua keyword.control.lua	function
+BBBEBF 202020 CCCCCC	source.lua meta.function.lua	 
+D2A8FF 8250DF DCDCAA	source.lua meta.function.lua entity.name.function.lua	fact
+BBBEBF 202020 CCCCCC	source.lua meta.function.lua	 
+BBBEBF 202020 CCCCCC	source.lua meta.function.lua meta.parameter.lua punctuation.definition.parameters.begin.lua	(
+C9D1D9 1F2328 9CDCFE	source.lua meta.function.lua meta.parameter.lua variable.parameter.function.lua	n
+BBBEBF 202020 CCCCCC	source.lua meta.function.lua meta.parameter.lua punctuation.definition.parameters.finish.lua	)
+BBBEBF 202020 CCCCCC	source.lua	      
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	if
+BBBEBF 202020 CCCCCC	source.lua	 
+C9D1D9 1F2328 9CDCFE	source.lua variable.other.lua	n
+BBBEBF 202020 CCCCCC	source.lua	 
+D4D4D4 000000 D4D4D4	source.lua keyword.operator.lua	==
+BBBEBF 202020 CCCCCC	source.lua	 
+B5CEA8 098658 B5CEA8	source.lua constant.numeric.float.lua	0
+BBBEBF 202020 CCCCCC	source.lua	 
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	then
+BBBEBF 202020 CCCCCC	source.lua	        
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	return
+BBBEBF 202020 CCCCCC	source.lua	 
+B5CEA8 098658 B5CEA8	source.lua constant.numeric.float.lua	1
+BBBEBF 202020 CCCCCC	source.lua	      
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	else
+BBBEBF 202020 CCCCCC	source.lua	        
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	return
+BBBEBF 202020 CCCCCC	source.lua	 
+C9D1D9 1F2328 9CDCFE	source.lua variable.other.lua	n
+BBBEBF 202020 CCCCCC	source.lua	 
+D4D4D4 000000 D4D4D4	source.lua keyword.operator.lua	*
+BBBEBF 202020 CCCCCC	source.lua	 
+DCDCAA 795E26 DCDCAA	source.lua support.function.any-method.lua	fact
+BBBEBF 202020 CCCCCC	source.lua	(
+C9D1D9 1F2328 9CDCFE	source.lua variable.other.lua	n
+D4D4D4 000000 D4D4D4	source.lua keyword.operator.lua	-
+B5CEA8 098658 B5CEA8	source.lua constant.numeric.float.lua	1
+BBBEBF 202020 CCCCCC	source.lua	)
+BBBEBF 202020 CCCCCC	source.lua	      
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	end
+BBBEBF 202020 CCCCCC	source.lua	    
+C586C0 AF00DB C586C0	source.lua keyword.control.lua	end
+BBBEBF 202020 CCCCCC	source.lua	    
+DCDCAA 795E26 DCDCAA	source.lua support.function.lua	print
+BBBEBF 202020 CCCCCC	source.lua	(
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua punctuation.definition.string.begin.lua	"
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua	enter a number:
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua punctuation.definition.string.end.lua	"
+BBBEBF 202020 CCCCCC	source.lua	)
+BBBEBF 202020 CCCCCC	source.lua	    
+C9D1D9 1F2328 9CDCFE	source.lua variable.other.lua	a
+BBBEBF 202020 CCCCCC	source.lua	 
+D4D4D4 000000 D4D4D4	source.lua keyword.operator.lua	=
+BBBEBF 202020 CCCCCC	source.lua	 
+DCDCAA 795E26 DCDCAA	source.lua support.function.library.lua	io.read
+BBBEBF 202020 CCCCCC	source.lua	(
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua punctuation.definition.string.begin.lua	"
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua	*number
+A5D6FF 0A3069 CE9178	source.lua string.quoted.double.lua punctuation.definition.string.end.lua	"
+BBBEBF 202020 CCCCCC	source.lua	)        
+8B949E 6E7781 6A9955	source.lua comment.line.double-dash.lua punctuation.definition.comment.lua	--
+8B949E 6E7781 6A9955	source.lua comment.line.double-dash.lua	 read a number
+BBBEBF 202020 CCCCCC	source.lua	    
+DCDCAA 795E26 DCDCAA	source.lua support.function.lua	print
+BBBEBF 202020 CCCCCC	source.lua	(
+DCDCAA 795E26 DCDCAA	source.lua support.function.any-method.lua	fact
+BBBEBF 202020 CCCCCC	source.lua	(
+C9D1D9 1F2328 9CDCFE	source.lua variable.other.lua	a
+BBBEBF 202020 CCCCCC	source.lua	))

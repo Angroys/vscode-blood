@@ -1,0 +1,13 @@
+FF7B72 CF222E 569CD6	source.go keyword.var.go	var
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	e
+BBBEBF 202020 CCCCCC	source.go	 
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.square.go	[
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.square.go	]
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.square.go	[
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.square.go	]
+D4D4D4 000000 D4D4D4	source.go keyword.operator.address.go	*
+4EC9B0 267F99 4EC9B0	source.go entity.name.type.go	aType
+BBBEBF 202020 CCCCCC	source.go	 
+8B949E 6E7781 6A9955	source.go comment.line.double-slash.go punctuation.definition.comment.go	//
+8B949E 6E7781 6A9955	source.go comment.line.double-slash.go	 ( comments after var are now green )

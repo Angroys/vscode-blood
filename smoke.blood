@@ -1,0 +1,338 @@
+/// Drives the whole program without showing a window: real AppKit events go through the
+/// program's own queue, and what was drawn, the files and the settings are checked.
+namespace code
+
+struct Check { passed: u64 = 0, failed: u64 = 0 }
+
+fn Check.that(mut c: Check, ok: bool, what: str) needs { std.sys.Stdio } {
+    if ok { c.passed += 1 } else { c.failed += 1; std.sys.Stdio.eprintln("smoke: FAILED $what") }
+}
+
+/// Every check looks at the state after all input was handled, however busy the Mac is.
+fn settle(mut w: mac.Window) needs { mac.Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } { if !w.settle() { w.lost += 1 } }
+
+/// Sends keys in the notation of keybindings.json.
+fn press(mut w: mac.Window, keys: str) needs { mac.Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    for k in keys.split(" ") { mac.send_key(k); settle(mut w) }
+}
+
+fn write(mut w: mac.Window, text: str) needs { mac.Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    for c in text.chars() { let s = ""; s.push_char(c); mac.send_text(s); settle(mut w) }
+}
+
+fn click(mut w: mac.Window, x: f64, y: f64, times: i64) needs { mac.Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    mac.send_click(x, w.a.h - y, times)
+    settle(mut w)
+}
+
+fn shown(mut w: mac.Window) -> str needs { std.sys.Fs } { w.a.draw().words() }
+
+fn content(w: mac.Window) -> str { if w.a.active() is .Some((_, _, b)) { w.a.buffers[b].d.tree.all() } else { "nothing open" } }
+
+fn file(path: str) -> str needs { std.sys.Fs } { if (try std.sys.Fs.read(path)) is .Ok(b) { std.text.from_utf8_lossy(b) } else { "no file" } }
+
+fn picture(w: mac.Window, name: str) needs { mac.Kit, std.sys.Env } {
+    if std.sys.Env.var("PNG_DIR") is .Some(d) { let _ = w.canvas.save_png("$d/$name.png") }
+}
+
+fn run_smoke(home: str) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let c = Check {}
+    try { smoke_steps(home, mut c)? } catch { e => { c.failed += 1; std.sys.Stdio.eprintln("smoke: FAILED with an error of the file system") } }
+    std.sys.Stdio.eprintln("smoke: ${c.passed} passed, ${c.failed} failed")
+    if c.failed == 0 { 0 } else { 1 }
+}
+
+fn smoke_steps(home: str, mut c: Check) needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } fails { std.sys.IoError } {
+    let dir = base.scratch_dir("smoke")?
+    defer { let _ = try std.sys.Fs.remove_tree(dir) }
+    let work = "$dir/project"
+    std.sys.Fs.make_dir_all("$work/src")?
+    std.sys.Fs.make_dir_all("$dir/User")?
+    std.sys.Fs.write("$work/src/app.ts", std.bytes.of_str("// Greets\nexport function greet(name: string): string {\n    const text = `Hello $${name}`;\n    return text;\n}\n"))?
+    std.sys.Fs.write("$work/tool.py", std.bytes.of_str("def add(a, b):\n    return a + b\n"))?
+    std.sys.Fs.write("$work/README.md", std.bytes.of_str("# Title\n\nSome *text*.\n"))?
+    let icons = std.sys.Fs.read("$home/fonts/codicon.ttf")?
+    let w = mac.Window.new(move workbench.App.new(home, "$dir/User", work, paint.Metrics.fixed()), true, 1200.0, 800.0, icons)
+    w.a.begin_backups(work)
+    w.turn(0.0)
+    c.that(!w.visible(), "no window is shown")
+    c.that(shown(mut w).contains("tool.py\n"), "the explorer lists the files")
+    c.that(shown(mut w).contains("Show All Commands\n"), "an empty window shows some commands")
+    // The rows: src, README.md, tool.py.
+    click(mut w, 150.0, 35.0 + 35.0 + 22.0 + 11.0 + 44.0, 2)
+    c.that(content(w).starts_with("def add"), "a double click opens a file")
+    c.that(shown(mut w).contains("Python\n"), "the status bar names the language")
+    press(mut w, "cmd+down")
+    write(mut w, "print(add(1, 2")
+    c.that(content(w).ends_with("print(add(1, 2))"), "typing closes brackets")
+    c.that(file("$work/tool.py") == "def add(a, b):\n    return a + b\n", "nothing is written before saving")
+    press(mut w, "cmd+s")
+    c.that(file("$work/tool.py").ends_with("print(add(1, 2))"), "cmd+s saves")
+    press(mut w, "cmd+z cmd+z cmd+z cmd+z cmd+z cmd+z")
+    c.that(content(w) == "def add(a, b):\n    return a + b\n", "cmd+z takes the typing back")
+    press(mut w, "cmd+s")
+
+    text_input(mut w, mut c)
+    press(mut w, "cmd+p")
+    write(mut w, "app")
+    c.that(shown(mut w).contains("app.ts\n"), "quick open finds a file")
+    picture(w, "quick")
+    press(mut w, "enter")
+    c.that(content(w).starts_with("// Greets"), "quick open opens it")
+    let l = w.a.draw()
+    let colours: Vec<u32> = []
+    for o in l.ops { if o is .Text { color, face, .. } { if face is .Mono && !colours.contains(color) { colours.push(color) } } }
+    c.that(colours.len() >= 5, "the text has colours")
+    picture(w, "editor")
+    press(mut w, "cmd+n")
+    write(mut w, "    A line of words that goes on and on and is much wider than the editor, so that it has to be broken into rows. ")
+    write(mut w, "It is long enough for a window of 1200 points even when the side bar is hidden and the letters are small, as it goes on.")
+    let tall = w.a.draw().caret.y
+    press(mut w, "alt+z")
+    c.that(w.a.draw().caret.y > tall && w.a.groups[0].tabs[w.a.groups[0].at].left == 0.0, "alt+z breaks long lines")
+    picture(w, "wrap")
+    press(mut w, "cmd+a backspace cmd+w")
+    if w.a.dialog is .Some(_) { press(mut w, "cmd+d") }
+    press(mut w, "cmd+f")
+    write(mut w, "text")
+    c.that(shown(mut w).contains("1 of 2\n"), "find counts the hits")
+    press(mut w, "alt+cmd+f")
+    write(mut w, "words")
+    press(mut w, "alt+cmd+enter escape")
+    c.that(content(w).contains("const words") && content(w).contains("return words"), "replace all")
+    press(mut w, "cmd+up cmd+d cmd+z cmd+/")
+    c.that(content(w).len() > 0 && w.a.dirty_count() > 0, "cmd+/ changes the comment")
+    press(mut w, "cmd+s cmd+a cmd+c cmd+n cmd+v")
+    c.that(content(w) == file("$work/src/app.ts"), "copy and paste between files")
+    press(mut w, "cmd+z cmd+w")
+
+    press(mut w, "shift+cmd+f")
+    write(mut w, "return")
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while w.a.search.running && std.sys.Clock.wall().ns < end { w.turn(0.0) }
+    c.that(shown(mut w).contains("2 results in 2 files\n"), "search in files")
+    picture(w, "search")
+    press(mut w, "shift+cmd+e")
+
+    press(mut w, "shift+cmd+p")
+    write(mut w, "color theme")
+    c.that(shown(mut w).contains("Color Theme"), "the palette finds a command")
+    press(mut w, "escape")
+    let dark = w.a.theme_label.clone()
+    let _ = w.a.run("workbench.action.selectTheme")
+    write(mut w, "light modern")
+    press(mut w, "enter")
+    c.that(w.a.theme_label == "Light Modern" && dark != "Light Modern", "the theme changes")
+    c.that(!w.a.engine.theme.dark && w.a.color("editor.selectionBackground") == 0xadd6ffff, "a light theme has light defaults")
+    c.that(file("$dir/User/settings.json").contains("Light Modern"), "the theme is kept in settings.json")
+    picture(w, "light")
+    std.sys.Fs.write("$dir/User/settings.json", std.bytes.of_str("{\n\t// larger\n\t\"editor.fontSize\": 16,\n}"))?
+    w.a.load_settings()
+    w.turn(0.0)
+    c.that(w.a.font_size() == 16.0 && w.a.theme_label == dark, "settings.json is read, with comments")
+
+    press(mut w, "cmd+\\")
+    c.that(w.a.groups.len() == 2, "cmd+\\ splits the editor")
+    picture(w, "split")
+    press(mut w, "cmd+b")
+    c.that(!w.a.side_open, "cmd+b hides the side bar")
+    press(mut w, "cmd+b")
+    terminal_steps(mut w, dir, mut c)?
+    press(mut w, "cmd+n")
+    write(mut w, "unsaved")
+    press(mut w, "cmd+w")
+    c.that(shown(mut w).contains("Do you want to save the changes you made to Untitled-1?\n"), "closing asks about changes")
+    picture(w, "dialog")
+    press(mut w, "escape")
+    press(mut w, "cmd+q")
+    c.that(w.done && w.a.dialog is .None, "quitting does not ask, because unsaved text is kept")
+    w.done = false
+    w.a.end_backups()
+    start_again(mut w, home, "$dir/User")
+    c.that(w.a.folder == work && content(w) == "unsaved" && w.a.groups.len() == 2, "the next start brings everything back")
+    picture(w, "restored")
+    w.a.end_backups()
+
+    // Another copy of the program types something and is killed with SIGKILL.
+    let k = std.sys.command(mac.program_path())
+    std.sys.arg(mut k, "--smoke-crash")
+    std.sys.arg(mut k, "$dir/crash")
+    std.sys.arg(mut k, CRASH_TEXT)
+    k.timeout_ns = 60_000_000_000
+    let end: std.sys.Exit = try { let _ = std.sys.Process.run(k)?; .Code { code: 0 } } catch { std.sys.Nonzero { output } => output.status, _ => .Unknown }
+    c.that(end is .Signal { number: 9 }, "the other copy was killed")
+    start_again(mut w, home, "$dir/crash/User")
+    c.that(content(w) == CRASH_TEXT, "unsaved text survives a killed program")
+    w.a.end_backups()
+    many_copies(mut w, home, "$dir/many", mut c)
+    c.that(w.lost == 0, "all input arrived")
+    c.that(!w.visible(), "still no window is shown")
+}
+
+/// Turns the loop like the running program until the terminal shows this. Output has to end the
+/// waiting by itself: a turn may take ten seconds, and the whole wait not much more.
+fn terminal_shows(mut w: mac.Window, what: str) -> bool needs { std.sys.Clock, std.sys.Fs, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        if w.a.panel.terms.len() == 0 { return false }
+        if w.a.panel.terms[w.a.panel.at].screen().contains(what) { return true }
+        w.turn(10.0)
+    }
+    false
+}
+
+/// The `mem` column of `top` for this program.
+fn memory() -> str needs { std.sys.Process } {
+    let k = std.sys.command("/bin/sh")
+    std.sys.arg(mut k, "-c")
+    std.sys.arg(mut k, "top -l 1 -pid $$PPID -stats mem | tail -1")
+    k.timeout_ns = 30_000_000_000
+    let o: Option<std.sys.Output> = try std.sys.Process.run(k)
+    if o is .Some(x) { std.text.from_utf8_lossy(x.stdout).trim().clone() } else { "?" }
+}
+
+/// The user's own kind of shell, but with an empty home folder.
+fn terminal_steps(mut w: mac.Window, dir: str, mut c: Check) needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$dir/home")?
+    std.sys.Fs.write("$dir/home${"/.zshrc"}", std.bytes.of_str("PS1='%% '\n"))?
+    std.sys.Fs.write("$dir/User/settings.json", std.bytes.of_str("{\"terminal.integrated.defaultProfile.osx\": \"zsh\", \"terminal.integrated.env.osx\": {\"HOME\": \"$dir/home\", \"ZDOTDIR\": \"$dir/home\", \"HISTFILE\": null}}"))?
+    w.a.load_settings()
+    let before = memory()
+    press(mut w, "ctrl+`")
+    c.that(w.a.panel.open && w.a.focus is .Terminal, "ctrl+` opens the terminal")
+    write(mut w, "echo $$((6*7)) $$ZDOTDIR")
+    press(mut w, "enter")
+    c.that(terminal_shows(mut w, "\n42 "), "the shell runs a command")
+    write(mut w, "clear; printf '\\033[31mred \\033[1;32mgreen\\033[0m \\033[44m blue \\033[0m \\033[7mturned\\033[0m \\033[4mline\\033[0m 你好 é \\360\\237\\230\\200|\\n'; ls -G /; stty size")
+    press(mut w, "enter")
+    let t = w.a.panel.at
+    let _ = w.a.draw()
+    c.that(terminal_shows(mut w, "\n${w.a.panel.terms[t].rows} ${w.a.panel.terms[t].cols}"), "the program knows the size of the terminal")
+    let red = w.a.color("terminal.ansiRed")
+    let seen = false
+    for o in w.a.draw().ops { if o is .Text { color, text, .. } { if color == red && text == "red " { seen = true } } }
+    c.that(seen, "colours of programs are shown")
+    picture(w, "terminal")
+    let start = std.sys.Clock.wall().ns
+    write(mut w, "clear; seq 1 200000; echo en''d")
+    press(mut w, "enter")
+    c.that(terminal_shows(mut w, "200000\nend"), "large output")
+    std.sys.Stdio.eprintln("smoke: note: 200,000 lines took ${(std.sys.Clock.wall().ns - start) / 1_000_000} ms")
+    std.sys.Stdio.eprintln("smoke: note: memory $before before the terminal, ${memory()} after 200,000 lines")
+    // With nothing to do, the program sleeps: the last look at the shell is over soon.
+    let rest: i64 = 0
+    for _ in 0..100 { let t = std.sys.Clock.wall().ns; w.turn(1.0); rest = std.sys.Clock.wall().ns - t; if rest > 900_000_000 { break } }
+    c.that(rest > 900_000_000, "an idle terminal costs nothing")
+    write(mut w, "clear; sleep 100")
+    press(mut w, "enter")
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while w.a.panel.terms[t].title != "sleep" && std.sys.Clock.wall().ns < end { w.turn(0.1) }
+    press(mut w, "ctrl+c")
+    write(mut w, "echo st''opped")
+    press(mut w, "enter")
+    c.that(terminal_shows(mut w, "\nstopped"), "ctrl+c stops the program")
+    press(mut w, "cmd+\\")
+    c.that(w.a.panel.terms.len() == 2 && w.a.panel.spots.len() == 2, "cmd+\\ splits the terminal")
+    write(mut w, "trap '' HUP TERM INT; sleep 305 & echo rea''dy; while :; do sleep 1; done")
+    press(mut w, "enter")
+    c.that(terminal_shows(mut w, "\nready"), "a second shell runs beside the first")
+    picture(w, "terminal-split")
+    let all: Vec<i32> = []
+    for x in w.a.panel.terms { if x.shell is .Some(s) { all.push(s.pid) } }
+    press(mut w, "ctrl+`")
+    c.that(!w.a.panel.open && w.a.focus is .Editor && w.a.panel.terms.len() == 2, "ctrl+` hides the terminals, which go on")
+    w.a.end_terminals()
+    settle(mut w)
+    c.that(all.len() == 2 && !all.any({ p => terminal.session(p).len() > 0 }), "no process of the terminals is left")
+}
+
+/// Talks to the view the way macOS does for dead keys, input methods and the emoji panel.
+fn text_input(mut w: mac.Window, mut c: Check) needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    press(mut w, "cmd+n")
+    c.that(mac.is_text_client(w.view), "the view takes part in text input")
+    mac.input_mark(w.view, "´", 1, 0)
+    settle(mut w)
+    c.that(content(w) == "" && shown(mut w).contains("´\n"), "a dead key shows its accent")
+    c.that(mac.input_marked(w.view) == (0, 1), "macOS learns what is unfinished")
+    picture(w, "compose")
+    mac.input_text(w.view, "é", mac.NOWHERE, 0)
+    settle(mut w)
+    c.that(content(w) == "é", "the finished letter is typed")
+    c.that(mac.input_marked(w.view).1 == 0, "nothing is unfinished afterwards")
+    mac.input_text(w.view, "😀", mac.NOWHERE, 0)
+    settle(mut w)
+    c.that(content(w) == "é😀" && mac.input_selection(w.view) == (3, 0), "the emoji panel types")
+    // The list of accents replaces the letter before the cursor.
+    mac.input_text(w.view, "ê", 0, 1)
+    settle(mut w)
+    c.that(content(w) == "ê😀", "a letter is replaced by another accent")
+    c.that(mac.input_context(w.view, 0, 1) == "ê", "macOS can read the text around the cursor")
+    let r = mac.input_place(w.view)
+    c.that(r.size.h > 10.0 && r.at.x > 300.0, "the list of candidates opens at the cursor")
+    std.sys.Stdio.eprintln("smoke: note: keys went through the input system: ${w.took}")
+    // What a real dead key does depends on the keyboard of this Mac, so it is only told.
+    press(mut w, "cmd+a backspace alt+e")
+    let between = w.a.marked.text.clone()
+    press(mut w, "e")
+    std.sys.Stdio.eprintln("smoke: note: Option+E showed '$between', then E typed '${content(w)}'")
+    press(mut w, "cmd+a backspace cmd+w")
+    if w.a.dialog is .Some(_) { press(mut w, "cmd+d") }
+}
+
+/// Several copies with one home folder, as when a user starts the program more than once. Each
+/// types a text of its own and is killed, while this one keeps running with its own text.
+fn many_copies(mut w: mac.Window, home: str, dir: str, mut c: Check) needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    w.a = workbench.App.new(home, "$dir/User", "", w.canvas.metrics())
+    w.a.begin_backups("")
+    press(mut w, "cmd+n")
+    write(mut w, "text of the first")
+    let mine = w.a.keep_all()
+    let all: Vec<str> = ["text of the first"]
+    // Those of the second round also find the texts of the first.
+    for round in 1..=2u64 {
+        let k = std.sys.command("/bin/sh")
+        std.sys.arg(mut k, "-c")
+        std.sys.arg(mut k, "for t in 1 2 3 4; do \"$$0\" --smoke-crash \"$$1\" \"copy $$2.$$t\" & done; wait")
+        std.sys.arg(mut k, mac.program_path())
+        std.sys.arg(mut k, dir)
+        std.sys.arg(mut k, "$round")
+        k.timeout_ns = 90_000_000_000
+        let _: Option<std.sys.Output> = try std.sys.Process.run(k)
+        for t in 1..=4u64 { all.push("copy $round.$t") }
+    }
+    let here = w.a.buffers.len() == 1 && content(w) == "text of the first" && file("${w.a.backups.slot}/${w.a.buffers[0].kept.file}").ends_with("text of the first")
+    c.that(mine && here, "other copies leave the text of a running one alone")
+    w.a.end_backups()
+    start_again(mut w, home, "$dir/User")
+    let found: Vec<str> = []
+    for b in w.a.buffers { found.push(b.d.tree.all()) }
+    found.sort()
+    all.sort()
+    if found != all { std.sys.Stdio.eprintln("smoke: found ${std.text.join(found, " | ")}") }
+    c.that(found == all, "every text of nine copies is there once")
+    w.a.end_backups()
+}
+
+const CRASH_TEXT: str = "Never saved: äöü 😀"
+
+fn start_again(mut w: mac.Window, home: str, user: str) needs { std.sys.Clock, std.sys.Env, std.sys.Fs, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    w.a = workbench.App.new(home, user, "", w.canvas.metrics())
+    w.a.begin_backups("")
+    settle(mut w)
+}
+
+/// The copy that is killed. It gets no chance to tidy up.
+fn run_crash(home: str, dir: str, typed: str) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let icons = std.sys.Fs.read("$home/fonts/codicon.ttf") ?? []
+    let w = mac.Window.new(move workbench.App.new(home, "$dir/User", "", paint.Metrics.fixed()), true, 1200.0, 800.0, icons)
+    w.a.begin_backups("")
+    press(mut w, "cmd+n")
+    // As from the emoji panel: no key makes every character.
+    mac.input_text(w.view, typed, mac.NOWHERE, 0)
+    settle(mut w)
+    // A little longer than the time after which a text is kept; nothing else is done for it.
+    let end = std.sys.Clock.wall().ns + 1_500_000_000
+    while std.sys.Clock.wall().ns < end { w.turn(0.1) }
+    mac.kill_self()
+    0
+}

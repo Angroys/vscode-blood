@@ -1,0 +1,560 @@
+/// The whole window as data: what is open, what has the focus, and what every command does.
+/// Nothing here knows AppKit. `mac/` feeds keys and the mouse in and shows what `draw` returns;
+/// the tests and `--smoke` do the same without a window.
+namespace workbench
+
+@derive(Copy, Eq)
+pub enum Side { Explorer, Search }
+
+@derive(Copy, Eq)
+pub enum Focus { Editor, Explorer, Naming, SearchBox, SearchReplace, SearchList, Quick, FindBox, FindReplace, Terminal }
+
+/// What only the host can do.
+@derive(Eq)
+pub enum Request {
+    /// Ask for a file or folder with the system's panel, then call `open_path`.
+    Open { folders: bool, files: bool }
+    /// Ask where to save this buffer, then call `save_to`.
+    SaveAs { buffer: u64, name: str }
+    /// Move to the Trash, then call `refresh_files`.
+    Trash(str)
+    /// Open a web page in the browser.
+    OpenUrl(str)
+    Quit
+}
+
+/// What a dialog's first button does.
+@derive(Eq)
+pub enum Ask { CloseTab { group: u64, tab: u64 }, Quit, Overwrite(u64), Trash(str), Paste(str), Told }
+
+pub struct Dialog { pub message: str, pub detail: str, pub buttons: Vec<str>, pub ask: Ask, pub at: u64 = 0 }
+
+/// A name being typed in the explorer: a new file or folder in `parent`, or a new name for `old`.
+pub struct Naming { pub parent: str, pub old: str, pub folder: bool, pub input: Input, pub row: u64, pub depth: u64 }
+
+pub struct Find {
+    pub open: bool = false
+    pub with_replace: bool = false
+    pub q: Input
+    pub r: Input
+    pub match_case: bool = false
+    pub whole_word: bool = false
+    pub regex: bool = false
+    pub keep_case: bool = false
+    pub hits: Vec<editor.Hit> = []
+    pub error: str = ""
+    /// What `hits` belongs to.
+    priv of: Option<(u64, u64, editor.Query)> = .None
+}
+
+pub struct App {
+    pub w: f64
+    pub h: f64
+    pub metrics: paint.Metrics
+    /// Folder with the program's own files.
+    pub home: str
+    /// Folder of the user's settings.
+    pub user: str
+    pub settings: platform.Settings
+    pub keymap: platform.Keymap
+    pub commands: Vec<ext.Command>
+    pub extensions: Vec<ext.Extension>
+    pub engine: textmate.Engine
+    pub theme_label: str
+    pub configs: Vec<(str, lang.Config)>
+    pub folder: str
+    pub files: Explorer
+    pub naming: Option<Naming> = .None
+    pub buffers: Vec<Buffer> = []
+    pub groups: Vec<Group>
+    pub group: u64 = 0
+    pub side: Side = .Explorer
+    pub side_open: bool = true
+    pub side_width: f64 = 300.0
+    pub focus: Focus = .Editor
+    pub quick: Option<Quick> = .None
+    pub find: Find
+    pub search: Search
+    pub dialog: Option<Dialog> = .None
+    pub clip: Clip
+    pub requests: Vec<Request> = []
+    /// Keys of an unfinished chord.
+    pub chord: Vec<platform.Key> = []
+    pub message: str = ""
+    /// Unfinished text of an input method.
+    pub marked: Marked = Marked {}
+    /// Paths of closed tabs, the newest last.
+    pub closed: Vec<str> = []
+    /// Commands run from the palette, the newest last.
+    pub recent: Vec<str> = []
+    pub zoom: f64 = 0.0
+    pub font_step: f64 = 0.0
+    pub areas: Vec<Area> = []
+    pub zones: Vec<(paint.Rect, Zone)> = []
+    pub hover: (f64, f64)
+    pub drag: Drag = .None
+    /// Something changed, so the window must be drawn again.
+    pub stale: bool = true
+    pub backups: Backups = Backups {}
+    pub panel: Panel = Panel {}
+    pub around: Around = Around {}
+    priv ids: u64 = 0
+}
+
+fn read_json(path: str) -> std.json.Value needs { std.sys.Fs } {
+    if (try std.sys.Fs.read(path)) is .Ok(b) { base.parse_jsonc(b) ?? .Null } else { .Null }
+}
+
+fn load_theme(x: ext.ThemeFile) -> textmate.Theme needs { std.sys.Fs } {
+    let files: Vec<std.json.Value> = []
+    let path = x.path.clone()
+    // A theme may include another one, which may include one more.
+    for _ in 0..8 {
+        let v = read_json(path)
+        let next = base.text_at(v, "include")
+        if base.text_at(v, "tokenColors") is .Some(p) {
+            // The rules may be in a file of their own.
+            if (try std.sys.Fs.read("${folder_of(path)}/$p")) is .Ok(b) { if base.parse_data(b) is .Some(r) { files.push(r) } }
+        }
+        files.push(v)
+        let .Some(n) = next else { break }
+        path = "${folder_of(path)}/${if n.starts_with("./") { n[2..].clone() } else { n }}"
+    }
+    files.reverse()
+    let t = textmate.Theme.new(x.label, files)
+    // The extension says whether the theme is dark, whatever its file says.
+    t.dark = x.base != "vs" && x.base != "hc-light"
+    t
+}
+
+pub fn App.new(home: str, user: str, folder: str, move metrics: paint.Metrics) -> App needs { std.sys.Fs, std.sys.Env } {
+    let settings = platform.Settings.new(read_json("$home/workbench/settings.json"))
+    let extensions = ext.load_folder("$home/extensions")
+    if user.len() > 0 { extensions.append_move(move ext.load_folder("$user/extensions")) }
+    let from_extensions: Vec<(str, std.json.Value)> = []
+    for x in extensions { from_extensions.push((x.id.clone(), x.defaults.clone())) }
+    for x in from_extensions { settings.set_layer("extension ${x.0}", x.1) }
+    let a = App {
+        w: 1200.0, h: 800.0, metrics, home: home.clone(), user: user.clone(), settings
+        keymap: platform.Keymap.new(), commands: [], extensions
+        engine: textmate.Engine.new(textmate.Theme.new("none", [])), theme_label: ""
+        configs: [("", lang.Config.plain())], folder: "", files: Explorer.new("", []), groups: [Group { tabs: [] }]
+        find: Find { q: Input.new(), r: Input.new() }, search: Search.new(), clip: Clip {}, hover: (-1.0, -1.0)
+    }
+    for x in a.extensions { for g in x.grammars { a.engine.add_source(g.scope, g.path, g.into) } }
+    if read_json("$home/workbench/commands.json") is .List(items) {
+        for i in 0..items.len() {
+            a.commands.push(ext.Command { id: base.text_at(items[i], "command") ?? "", title: base.text_at(items[i], "title") ?? "", category: base.text_at(items[i], "category") ?? "" })
+        }
+    }
+    a.look_around()
+    a.load_settings()
+    if folder.len() > 0 { a.open_folder(folder) }
+    a
+}
+
+/// Reads the user's and the folder's settings and key bindings again.
+pub fn App.load_settings(mut a: App) needs { std.sys.Fs } {
+    a.settings.set_layer("user", if a.user.len() > 0 { read_json("${a.user}/settings.json") } else { .Null })
+    a.settings.set_layer("workspace", if a.folder.len() > 0 { read_json("${a.folder}/.vscode/settings.json") } else { .Null })
+    let k = platform.Keymap.new()
+    k.add(read_json("${a.home}/workbench/keybindings.json"), "Default")
+    for x in a.extensions { k.add(x.keybindings, x.id) }
+    if a.user.len() > 0 { k.add(read_json("${a.user}/keybindings.json"), "User") }
+    a.keymap = k
+    a.zoom = a.settings.number("window.zoomLevel", "", 0.0)
+    a.set_theme(a.settings.text("workbench.colorTheme", ""))
+    for i in 0..a.buffers.len() { a.set_options(i) }
+    a.stale = true
+}
+
+pub fn App.set_theme(mut a: App, label: str) needs { std.sys.Fs } {
+    if label == a.theme_label { return }
+    let found: Option<textmate.Theme> = .None
+    for x in a.extensions { for t in x.themes { if t.label == label || t.id == label { found = .Some(load_theme(t)) } } }
+    let .Some(t) = found else { a.message = "Unknown color theme \"$label\""; return }
+    a.engine.set_theme(t)
+    a.theme_label = label.clone()
+    for i in 0..a.buffers.len() { a.buffers[i].forget_colors() }
+    a.stale = true
+}
+
+pub fn App.open_folder(mut a: App, path: str) needs { std.sys.Fs } {
+    a.folder = path.clone()
+    a.files = Explorer.new(path, platform.globs_of(a.settings.get("files.exclude", "")))
+    a.search.clear()
+    a.load_settings()
+}
+
+/// The language of a file name, by its name, its longest known ending, or its first line.
+pub fn App.language_of(a: App, path: str, first: str) -> str {
+    let name = std.text.lower(base_name(path))
+    if a.settings.get("files.associations", "") is .Some(v) {
+        if v is .Object { keys, values } {
+            for i in 0..keys.len() {
+                let p = if keys[i].contains("/") { keys[i].clone() } else { "**/${keys[i]}" }
+                if platform.Glob.new(std.text.lower(p)).matches(std.text.lower(path)) { return base.text_of(values[i]) ?? "plaintext" }
+            }
+        }
+    }
+    let best = ""
+    let size: u64 = 0
+    for x in a.extensions {
+        for l in x.languages {
+            for f in l.filenames { if std.text.lower(f) == name { return l.id.clone() } }
+            for e in l.extensions { if e.len() >= size && e.len() > 0 && name.ends_with(std.text.lower(e)) { best = l.id.clone(); size = e.len() } }
+        }
+    }
+    if best.len() > 0 { return best }
+    for x in a.extensions { for l in x.languages {
+        for p in l.patterns { if platform.Glob.new(p).matches(path) || platform.Glob.new(p).matches(name) { return l.id.clone() } }
+        if l.first_line.len() > 0 && first.len() > 0 { if lang.Pattern.new(l.first_line, false).matches(first) { return l.id.clone() } }
+    } }
+    "plaintext"
+}
+
+/// How a language is called in the status bar.
+pub fn App.language_name(a: App, id: str) -> str {
+    for x in a.extensions { for l in x.languages { if l.id == id && l.names.len() > 0 { return l.names[0].clone() } } }
+    if id == "plaintext" { "Plain Text" } else { id.clone() }
+}
+
+pub fn App.set_language(mut a: App, i: u64, id: str) needs { std.sys.Fs } {
+    a.buffers[i].language = id.clone()
+    a.buffers[i].scope = ""
+    let config = ""
+    for x in a.extensions {
+        for g in x.grammars { if g.language == id { a.buffers[i].scope = g.scope.clone() } }
+        for l in x.languages { if l.id == id && l.config.len() > 0 { config = l.config.clone() } }
+    }
+    let at: u64 = 0
+    for k in 1..a.configs.len() { if a.configs[k].0 == id { at = k } }
+    if at == 0 && config.len() > 0 {
+        if (try std.sys.Fs.read(config)) is .Ok(b) { a.configs.push((id.clone(), lang.Config.read(b))); at = a.configs.len() - 1 }
+    }
+    a.buffers[i].config = at
+    a.buffers[i].forget_colors()
+    a.set_options(i)
+}
+
+/// Puts the settings that hold for a buffer into its editors.
+fn App.set_options(mut a: App, i: u64) {
+    let lang_id = a.buffers[i].language.clone()
+    let tab = std.num.max(a.settings.number("editor.tabSize", lang_id, 4.0).to_u64(), 1)
+    let spaces = a.settings.on("editor.insertSpaces", lang_id)
+    if a.settings.on("editor.detectIndentation", lang_id) { let (t, s) = guess_indent(a.buffers[i].d, tab, spaces); tab = t; spaces = s }
+    a.buffers[i].tab_size = tab
+    a.buffers[i].insert_spaces = spaces
+    let id = a.buffers[i].id
+    for g in 0..a.groups.len() { for t in 0..a.groups[g].tabs.len() { if a.groups[g].tabs[t].buffer == id { a.groups[g].tabs[t].e.options = a.options(i) } } }
+}
+
+fn App.options(a: App, i: u64) -> editor.Options {
+    let l = a.buffers[i].language.clone()
+    editor.Options {
+        tab_size: a.buffers[i].tab_size, insert_spaces: a.buffers[i].insert_spaces
+        separators: a.settings.text("editor.wordSeparators", l)
+        auto_close: a.settings.on("editor.autoClosingBrackets", l), auto_surround: a.settings.on("editor.autoSurround", l)
+        auto_indent: a.settings.on("editor.autoIndent", l), empty_copies_line: a.settings.on("editor.emptySelectionClipboard", l)
+    }
+}
+
+pub fn App.buffer_at(a: App, id: u64) -> Option<u64> { for i in 0..a.buffers.len() { if a.buffers[i].id == id { return .Some(i) } }; .None }
+
+/// Group, tab and buffer of the active editor.
+pub fn App.active(a: App) -> Option<(u64, u64, u64)> {
+    let g = a.group
+    if a.groups[g].tabs.len() == 0 { return .None }
+    let t = a.groups[g].at
+    let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return .None
+    .Some((g, t, b))
+}
+
+fn mtime(path: str) -> i64 needs { std.sys.Fs } { if (try std.sys.Fs.stat(path)) is .Ok(s) { s.modified.ns } else { 0 } }
+
+fn App.add_buffer(mut a: App, path: str, name: str, move d: model.Document) -> u64 needs { std.sys.Fs } {
+    a.ids += 1
+    let first = if d.len() > 0 { d.tree.text(0, std.num.min(d.tree.line_end(0), 500)) } else { "" }
+    let language = a.language_of(if path.len() > 0 { path } else { name }, first)
+    let b = Buffer {
+        id: a.ids, path: path.clone(), name: name.clone(), d, language: "", scope: "", config: 0, tab_size: 4, insert_spaces: true
+        states: [], lines: Map.new(), plain: false, mtime: if path.len() > 0 { mtime(path) } else { 0 }
+    }
+    b.plain = b.is_large()
+    a.buffers.push(b)
+    a.set_language(a.buffers.len() - 1, language)
+    a.ids
+}
+
+/// Shows a buffer in the active group. A preview tab takes the place of the last preview.
+fn App.show_buffer(mut a: App, id: u64, preview: bool) {
+    let g = a.group
+    for t in 0..a.groups[g].tabs.len() {
+        if a.groups[g].tabs[t].buffer == id { a.groups[g].at = t; if !preview { a.groups[g].tabs[t].preview = false }; return }
+    }
+    let i = a.buffer_at(id) ?? return
+    let tab = Tab { buffer: id, e: editor.Editor.new(a.options(i)), preview }
+    let old: Option<u64> = .None
+    for t in 0..a.groups[g].tabs.len() { if a.groups[g].tabs[t].preview { old = .Some(t) } }
+    if preview && old is .Some(t) {
+        a.groups[g].tabs[t] = tab
+        a.groups[g].at = t
+    } else {
+        let at = if a.groups[g].tabs.len() == 0 { 0 } else { a.groups[g].at + 1 }
+        base.put_at(mut a.groups[g].tabs, at, move tab)
+        a.groups[g].at = at
+    }
+    a.drop_buffers()
+}
+
+/// Forgets buffers that no tab shows, and notes which are shown more than once.
+fn App.drop_buffers(mut a: App) {
+    let count: Map<u64, u64> = Map.new()
+    for g in a.groups { for t in g.tabs { let n = count.get(t.buffer) ?? 0; let _ = count.insert(t.buffer, n + 1) } }
+    let i = a.buffers.len()
+    while i > 0 {
+        i -= 1
+        let n = count.get(a.buffers[i].id) ?? 0
+        a.buffers[i].d.shared = n > 1
+        if n < 2 { a.buffers[i].d.trail.clear() }
+        if n == 0 { if base.take_at(mut a.buffers, i) is .Some(b) { if b.kept.file.len() > 0 { a.backups.gone.push(b.kept.file.clone()) } } }
+    }
+    a.stale = true
+}
+
+fn is_binary(b: [u8]) -> bool {
+    if b.len() >= 2 && ((b[0] == 0xff && b[1] == 0xfe) || (b[0] == 0xfe && b[1] == 0xff)) { return false }
+    for i in 0..std.num.min(b.len(), 512) { if b[i] == 0 { return true } }
+    false
+}
+
+/// Opens a file. False with a message if it cannot be shown.
+pub fn App.open_file(mut a: App, path: str, preview: bool) -> bool needs { std.sys.Fs } {
+    for b in a.buffers { if b.path == path { a.show_buffer(b.id, preview); a.focus = .Editor; a.after_open(); return true } }
+    let bytes = std.sys.Fs.read(path) catch { _ => { a.message = "Unable to open '${base_name(path)}'"; a.stale = true; return false } }
+    if is_binary(bytes) {
+        a.message = "The file is not displayed in the text editor because it is either binary or uses an unsupported text encoding."
+        a.stale = true
+        return false
+    }
+    let id = a.add_buffer(path, base_name(path), model.Document.from_bytes(move bytes))
+    a.show_buffer(id, preview)
+    a.focus = .Editor
+    a.message = ""
+    a.after_open()
+    true
+}
+
+fn App.after_open(mut a: App) needs { std.sys.Fs } {
+    a.stale = true
+    let .Some((_, _, b)) = a.active() else { return }
+    if a.settings.on("explorer.autoReveal", "") && a.buffers[b].path.len() > 0 { let p = a.buffers[b].path.clone(); a.files.reveal(p) }
+}
+
+/// Opens a file or a folder that the user chose.
+pub fn App.open_path(mut a: App, path: str) needs { std.sys.Fs } {
+    if (try std.sys.Fs.list(path)) is .Ok(_) { a.open_folder(path) } else { let _ = a.open_file(path, false) }
+}
+
+pub fn App.new_file(mut a: App) needs { std.sys.Fs } {
+    let n: u64 = 1
+    while a.buffers.any({ b => b.path.len() == 0 && b.name == "Untitled-$n" }) { n += 1 }
+    let id = a.add_buffer("", "Untitled-$n", model.Document.empty())
+    a.show_buffer(id, false)
+    a.focus = .Editor
+}
+
+/// Writes a buffer to its file. Without a file, the host is asked for one.
+pub fn App.save(mut a: App, i: u64, force: bool) -> bool needs { std.sys.Fs } {
+    let path = a.buffers[i].path.clone()
+    if path.len() == 0 { a.requests.push(.SaveAs { buffer: a.buffers[i].id, name: a.buffers[i].name.clone() }); return false }
+    if !force && a.buffers[i].d.is_dirty() && a.buffers[i].mtime != 0 && mtime(path) != 0 && mtime(path) != a.buffers[i].mtime {
+        a.dialog = .Some(Dialog {
+            message: "Failed to save '${a.buffers[i].name}': The content of the file is newer.", detail: "Overwrite the file with your changes, or cancel and compare them first."
+            buttons: ["Overwrite", "Cancel"], ask: .Overwrite(a.buffers[i].id)
+        })
+        a.stale = true
+        return false
+    }
+    a.clean(i)
+    // Should writing the file go wrong half way, the text is still somewhere.
+    if a.backups.slot.len() > 0 && a.buffers[i].d.is_dirty() { let _ = a.keep(i) }
+    match try std.sys.Fs.write(path, a.buffers[i].d.to_bytes()) {
+        .Ok(_) => {
+            a.buffers[i].d.mark_saved()
+            a.buffers[i].mtime = mtime(path)
+            for g in mut a.groups { for t in mut g.tabs { if t.buffer == a.buffers[i].id { t.preview = false } } }
+            // The program's own settings take effect at once.
+            if path == "${a.user}/settings.json" || path == "${a.user}/keybindings.json" || path == "${a.folder}/.vscode/settings.json" { a.load_settings() }
+            a.stale = true
+            true
+        }
+        .Err(_) => { a.message = "Failed to save '${a.buffers[i].name}'"; a.stale = true; false }
+    }
+}
+
+/// The changes that settings ask for before saving.
+fn App.clean(mut a: App, i: u64) {
+    let l = a.buffers[i].language.clone()
+    let id = a.buffers[i].id
+    let edits: Vec<model.Edit> = []
+    let n = a.buffers[i].d.tree.line_count()
+    if a.settings.on("files.trimTrailingWhitespace", l) {
+        for k in 0..n {
+            let line = a.buffers[i].d.tree.line(k)
+            let w = line.trim_end_view().len()
+            if w < line.len() { let at = a.buffers[i].d.tree.line_start(k); edits.push(model.Edit { from: at + w, to: at + line.len(), text: "" }) }
+        }
+    }
+    let last = a.buffers[i].d.tree.line(n - 1)
+    if a.settings.on("files.insertFinalNewline", l) && last.trim_end_view().len() > 0 {
+        let end = a.buffers[i].d.len()
+        let eol = a.buffers[i].d.eol.text()
+        if edits.len() > 0 && edits[edits.len() - 1].to == end { let k = edits.len() - 1; edits[k].text = eol } else { edits.push(model.Edit { from: end, to: end, text: eol }) }
+    }
+    if edits.len() == 0 { return }
+    for g in 0..a.groups.len() { for t in 0..a.groups[g].tabs.len() {
+        if a.groups[g].tabs[t].buffer == id { a.groups[g].tabs[t].e.apply(mut a.buffers[i].d, move edits); a.follow(g, t, i); return }
+    } }
+}
+
+/// Gives a buffer a file and saves it there.
+pub fn App.save_to(mut a: App, buffer: u64, path: str) needs { std.sys.Fs } {
+    let i = a.buffer_at(buffer) ?? return
+    a.buffers[i].path = path.clone()
+    a.buffers[i].name = base_name(path)
+    a.buffers[i].mtime = 0
+    let first = a.buffers[i].d.tree.line(0)
+    let l = a.language_of(path, first)
+    if l != a.buffers[i].language { a.set_language(i, l) }
+    let _ = a.save(i, true)
+    a.files.refresh()
+}
+
+/// Closes a tab, asking first if its changes would be lost.
+pub fn App.close_tab(mut a: App, g: u64, t: u64, force: bool) needs { std.sys.Fs } {
+    if g >= a.groups.len() || t >= a.groups[g].tabs.len() { return }
+    let id = a.groups[g].tabs[t].buffer
+    let i = a.buffer_at(id) ?? return
+    let views: u64 = 0
+    for x in a.groups { for y in x.tabs { if y.buffer == id { views += 1 } } }
+    if !force && views == 1 && a.buffers[i].d.is_dirty() {
+        a.dialog = .Some(Dialog {
+            message: "Do you want to save the changes you made to ${a.buffers[i].name}?", detail: "Your changes will be lost if you don't save them."
+            buttons: ["Save", "Don't Save", "Cancel"], ask: .CloseTab { group: g, tab: t }
+        })
+        a.stale = true
+        return
+    }
+    if a.buffers[i].path.len() > 0 { a.closed.push(a.buffers[i].path.clone()) }
+    let _ = base.take_at(mut a.groups[g].tabs, t)
+    let n = a.groups[g].tabs.len()
+    if a.groups[g].at > t || a.groups[g].at >= n { a.groups[g].at = if a.groups[g].at > 0 { a.groups[g].at - 1 } else { 0 } }
+    if n == 0 && a.groups.len() > 1 {
+        let _ = base.take_at(mut a.groups, g)
+        if a.group >= g && a.group > 0 { a.group -= 1 }
+    }
+    a.drop_buffers()
+}
+
+pub fn App.dirty_count(a: App) -> u64 { let n: u64 = 0; for b in a.buffers { if b.d.is_dirty() { n += 1 } }; n }
+
+pub fn App.quit(mut a: App) needs { std.sys.Fs } { a.leave(a.settings.text("files.hotExit", "") != "off") }
+
+/// Closing the window asks about unsaved changes, unless the setting says that they are kept.
+pub fn App.close_window(mut a: App) needs { std.sys.Fs } { a.leave(a.settings.text("files.hotExit", "") == "onExitAndWindowClose") }
+
+/// `keep` leaves without a question, if all unsaved changes are safe for the next start.
+fn App.leave(mut a: App, keep: bool) needs { std.sys.Fs } {
+    let n = a.dirty_count()
+    if a.keep_all() && keep || n == 0 { a.requests.push(.Quit); return }
+    a.dialog = .Some(Dialog {
+        message: if n == 1 { "Do you want to save the changes you made?" } else { "Do you want to save the changes to the following $n files?" }
+        detail: "Your changes will be lost if you don't save them.", buttons: [if n == 1 { "Save" } else { "Save All" }, "Don't Save", "Cancel"], ask: .Quit
+    })
+    a.stale = true
+}
+
+/// Answers the open dialog with one of its buttons.
+pub fn App.answer(mut a: App, button: u64) needs { std.sys.Fs } {
+    let .Some(d) = a.dialog.take() else { return }
+    a.stale = true
+    let last = button + 1 == d.buttons.len()
+    if last { return }
+    match d.ask {
+        .Told => ()
+        .CloseTab { group, tab } => {
+            if button == 1 { a.close_tab(group, tab, true); return }
+            let i = a.buffer_at(a.groups[group].tabs[tab].buffer) ?? return
+            if a.save(i, false) { a.close_tab(group, tab, true) }
+        }
+        .Quit => {
+            if button == 1 { a.let_go() }
+            if button == 0 { for i in 0..a.buffers.len() { if a.buffers[i].d.is_dirty() { if !a.save(i, false) { return } } }; let _ = a.keep_all() }
+            a.requests.push(.Quit)
+        }
+        .Overwrite(id) => { if a.buffer_at(id) is .Some(i) { let _ = a.save(i, true) } }
+        .Trash(path) => a.requests.push(.Trash(path.clone()))
+        .Paste(text) => { let one = if button == 1 { text.replace("\r\n", "").replace("\n", "") } else { text.clone() }; a.paste_terminal(one, true) }
+    }
+}
+
+/// Reads files again that other programs changed. Unsaved changes stay.
+pub fn App.check_disk(mut a: App) needs { std.sys.Fs } {
+    for i in 0..a.buffers.len() {
+        if a.buffers[i].path.len() == 0 { continue }
+        let now = mtime(a.buffers[i].path)
+        if now == 0 || now == a.buffers[i].mtime || a.buffers[i].d.is_dirty() { continue }
+        a.reload(i)
+    }
+}
+
+fn App.reload(mut a: App, i: u64) needs { std.sys.Fs } {
+    let bytes = std.sys.Fs.read(a.buffers[i].path) ?? return
+    a.buffers[i].mtime = mtime(a.buffers[i].path)
+    let shared = a.buffers[i].d.shared
+    let version = a.buffers[i].d.version
+    a.buffers[i].d = model.Document.from_bytes(move bytes)
+    // Places remembered for the old text must not fit the new one by accident.
+    a.buffers[i].d.version = version + 1
+    a.buffers[i].d.shared = shared
+    a.buffers[i].plain = a.buffers[i].is_large()
+    a.buffers[i].forget_colors()
+    let n = a.buffers[i].d.len()
+    let id = a.buffers[i].id
+    for g in mut a.groups { for t in mut g.tabs { if t.buffer == id {
+        t.folded.clear()
+        t.e.sels = [model.Sel.at(std.num.min(t.e.sels[0].head, n))]
+    } } }
+    a.stale = true
+}
+
+/// Lets the other views of a document follow the edits that view `t` of group `g` made.
+fn App.follow(mut a: App, g: u64, t: u64, i: u64) {
+    if !a.buffers[i].d.shared { return }
+    let id = a.buffers[i].id
+    while a.buffers[i].d.trail.len() > 0 {
+        let .Some(edits) = base.take_at(mut a.buffers[i].d.trail, 0) else { break }
+        for x in 0..a.groups.len() { for y in 0..a.groups[x].tabs.len() {
+            if a.groups[x].tabs[y].buffer == id && !(x == g && y == t) { a.groups[x].tabs[y].e.follow(a.buffers[i].d, edits) }
+        } }
+    }
+}
+
+pub fn App.refresh_files(mut a: App) needs { std.sys.Fs } { a.files.refresh(); a.stale = true }
+
+pub fn App.title(a: App) -> str {
+    let out = a.settings.text("window.title", "")
+    let name = ""
+    let dirty = false
+    let path = ""
+    if a.active() is .Some((_, _, b)) { name = a.buffers[b].name.clone(); dirty = a.buffers[b].d.is_dirty(); path = a.buffers[b].path.clone() }
+    let root = if a.folder.len() > 0 { base_name(a.folder) } else { "" }
+    let parts: Vec<str> = []
+    for p in out.split("${"$"}{separator}") {
+        let s = p.replace("${"$"}{activeEditorShort}", name).replace("${"$"}{activeEditorLong}", path).replace("${"$"}{rootName}", root).replace("${"$"}{dirty}", if dirty { "● " } else { "" })
+        s = s.replace("${"$"}{profileName}", "").replace("${"$"}{appName}", "vscode-blood")
+        if s.trim().len() > 0 { parts.push(s) }
+    }
+    if parts.len() == 0 { "vscode-blood" } else { std.text.join(parts, " — ") }
+}

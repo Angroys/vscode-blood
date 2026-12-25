@@ -1,0 +1,11 @@
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.block.ts variable.other.property.ts	foo
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.block.ts constant.numeric.decimal.ts	9
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.block.ts punctuation.definition.block.ts	}

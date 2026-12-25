@@ -1,0 +1,45 @@
+namespace model
+
+/// Compares everything the tree answers with a plain copy of the text.
+fn agrees(t: PieceTree, want: str) -> bool {
+    let bytes = std.bytes.of_str(want)
+    let starts: Vec<u32> = [0]
+    scan_breaks(bytes, 0, mut starts)
+    if t.all() != want || t.len() != want.len() || t.line_count() != starts.len() || !t.is_sound() { return false }
+    for i in 0..starts.len() {
+        let from = starts[i].to_u64()
+        let to = if i + 1 < starts.len() { starts[i + 1].to_u64() } else { want.len() }
+        while to > from && i + 1 < starts.len() && (bytes[to - 1] == '\n' || bytes[to - 1] == '\r') && to + 2 > starts[i + 1].to_u64() { to -= 1 }
+        if t.line_start(i) != from || t.line_end(i) != to || t.line(i) != want[from..to] { return false }
+    }
+    let line: u64 = 0
+    for o in 0..=want.len() {
+        while line + 1 < starts.len() && starts[line + 1].to_u64() <= o { line += 1 }
+        if t.position_at(o) != pos(line, o - starts[line].to_u64()) { return false }
+        if o < want.len() && t.byte_at(o) != bytes[o] { return false }
+    }
+    true
+}
+
+test "random edits agree with a plain copy" (seed: u64) {
+    let s = seed * 7919 + 1
+    let t = PieceTree.from_text("ab\r\ncd\ne\rf")
+    let want = "ab\r\ncd\ne\rf"
+    let parts: Vec<str> = ["a", "\r", "\n", "\r\n", "xy\nz", "\n\r", "long text", "\r\r\n\n"]
+    for step in 0..400 {
+        s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+        let r = s >> 33
+        let at = r % (want.len() + 1)
+        if (r >> 8) % 3 == 0 {
+            let n = std.num.min((r >> 12) % 5, want.len() - at)
+            t.delete(at, n)
+            want = "${want[..at]}${want[at + n..]}"
+        } else {
+            let p = parts[(r >> 12) % parts.len()]
+            t.insert(at, p)
+            want = "${want[..at]}$p${want[at..]}"
+        }
+        if !agrees(t, want) { assert t.all() == want; assert step == 1000; return }
+    }
+    assert t.len() == want.len()
+}

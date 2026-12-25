@@ -1,0 +1,81 @@
+FF7B72 CF222E 569CD6	source.rust meta.use.rust keyword.other.rust	use
+BBBEBF 202020 CCCCCC	source.rust meta.use.rust	 
+4EC9B0 267F99 4EC9B0	source.rust meta.use.rust entity.name.namespace.rust	std
+D4D4D4 000000 D4D4D4	source.rust meta.use.rust keyword.operator.namespace.rust	::
+BBBEBF 202020 CCCCCC	source.rust meta.use.rust	io
+BBBEBF 202020 CCCCCC	source.rust meta.use.rust punctuation.semi.rust	;
+FF7B72 CF222E 569CD6	source.rust meta.function.definition.rust keyword.other.fn.rust	fn
+BBBEBF 202020 CCCCCC	source.rust meta.function.definition.rust	 
+D2A8FF 8250DF DCDCAA	source.rust meta.function.definition.rust entity.name.function.rust	main
+BBBEBF 202020 CCCCCC	source.rust meta.function.definition.rust punctuation.brackets.round.rust	()
+BBBEBF 202020 CCCCCC	source.rust meta.function.definition.rust	 
+BBBEBF 202020 CCCCCC	source.rust meta.function.definition.rust punctuation.brackets.curly.rust	{
+BBBEBF 202020 CCCCCC	source.rust	    
+D2A8FF 8250DF DCDCAA	source.rust meta.macro.rust entity.name.function.macro.rust	println!
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	(
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	Guess the number!
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	)
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;
+BBBEBF 202020 CCCCCC	source.rust	    
+D2A8FF 8250DF DCDCAA	source.rust meta.macro.rust entity.name.function.macro.rust	println!
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	(
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	Please input your guess.
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	)
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;
+BBBEBF 202020 CCCCCC	source.rust	    
+FF7B72 CF222E 569CD6	source.rust keyword.other.rust storage.type.rust	let
+BBBEBF 202020 CCCCCC	source.rust	 
+569CD6 0000FF 569CD6	source.rust storage.modifier.mut.rust	mut
+BBBEBF 202020 CCCCCC	source.rust	 
+C9D1D9 1F2328 9CDCFE	source.rust variable.other.rust	guess
+BBBEBF 202020 CCCCCC	source.rust	 
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.assignment.equal.rust	=
+BBBEBF 202020 CCCCCC	source.rust	 
+4EC9B0 267F99 4EC9B0	source.rust entity.name.type.rust	String
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.namespace.rust	::
+D2A8FF 8250DF DCDCAA	source.rust meta.function.call.rust entity.name.function.rust	new
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	()
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;
+BBBEBF 202020 CCCCCC	source.rust	    
+4EC9B0 267F99 4EC9B0	source.rust entity.name.namespace.rust	io
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.namespace.rust	::
+D2A8FF 8250DF DCDCAA	source.rust meta.function.call.rust entity.name.function.rust	stdin
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	()
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.access.dot.rust	.
+D2A8FF 8250DF DCDCAA	source.rust meta.function.call.rust entity.name.function.rust	read_line
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	(
+D4D4D4 000000 D4D4D4	source.rust meta.function.call.rust keyword.operator.borrow.and.rust	&
+569CD6 0000FF 569CD6	source.rust meta.function.call.rust storage.modifier.mut.rust	mut
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust	 
+C9D1D9 1F2328 9CDCFE	source.rust meta.function.call.rust variable.other.rust	guess
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	)
+BBBEBF 202020 CCCCCC	source.rust	        
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.access.dot.rust	.
+D2A8FF 8250DF DCDCAA	source.rust meta.function.call.rust entity.name.function.rust	ok
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	()
+BBBEBF 202020 CCCCCC	source.rust	        
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.access.dot.rust	.
+D2A8FF 8250DF DCDCAA	source.rust meta.function.call.rust entity.name.function.rust	expect
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	(
+A5D6FF 0A3069 CE9178	source.rust meta.function.call.rust string.quoted.double.rust punctuation.definition.string.rust	"
+A5D6FF 0A3069 CE9178	source.rust meta.function.call.rust string.quoted.double.rust	Failed to read line
+A5D6FF 0A3069 CE9178	source.rust meta.function.call.rust string.quoted.double.rust punctuation.definition.string.rust	"
+BBBEBF 202020 CCCCCC	source.rust meta.function.call.rust punctuation.brackets.round.rust	)
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;
+BBBEBF 202020 CCCCCC	source.rust	    
+D2A8FF 8250DF DCDCAA	source.rust meta.macro.rust entity.name.function.macro.rust	println!
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	(
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	You guessed: 
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust meta.interpolation.rust punctuation.definition.interpolation.rust	{}
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+BBBEBF 202020 CCCCCC	source.rust punctuation.comma.rust	,
+BBBEBF 202020 CCCCCC	source.rust	 
+C9D1D9 1F2328 9CDCFE	source.rust variable.other.rust	guess
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.round.rust	)
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;
+BBBEBF 202020 CCCCCC	source.rust punctuation.brackets.curly.rust	}

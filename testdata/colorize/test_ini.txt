@@ -1,0 +1,42 @@
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini punctuation.definition.comment.ini	;
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini	 last modified 1 April 2001 by John Doe
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini	[
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini	owner
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini	]
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	name
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	John Doe
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	organization
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	Acme Widgets Inc.
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini	[
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini	database
+FFA657 953800 CCCCCC	source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini	]
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini punctuation.definition.comment.ini	;
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini	 use IP address in case network name resolution is not working
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	server
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	192.0.2.62
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	port
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	143
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	file
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+A5D6FF 0A3069 CE9178	source.ini string.quoted.double.ini punctuation.definition.string.begin.ini	"
+A5D6FF 0A3069 CE9178	source.ini string.quoted.double.ini	payroll.dat
+A5D6FF 0A3069 CE9178	source.ini string.quoted.double.ini punctuation.definition.string.end.ini	"
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	user
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	u
+8B949E 6E7781 6A9955	source.ini comment.line.number-sign.ini punctuation.definition.comment.ini	#
+8B949E 6E7781 6A9955	source.ini comment.line.number-sign.ini	ser
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	test
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	te
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini punctuation.definition.comment.ini	;
+8B949E 6E7781 6A9955	source.ini comment.line.semicolon.ini	st
+FF7B72 CF222E 569CD6	source.ini keyword.other.definition.ini	quote
+BBBEBF 202020 CCCCCC	source.ini punctuation.separator.key-value.ini	=
+BBBEBF 202020 CCCCCC	source.ini	qu
+A5D6FF 0A3069 CE9178	source.ini string.quoted.single.ini punctuation.definition.string.begin.ini	'
+A5D6FF 0A3069 CE9178	source.ini string.quoted.single.ini	ote

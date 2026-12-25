@@ -1,0 +1,86 @@
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex	\
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex	documentclass
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex meta.parameter.optional.latex punctuation.definition.arguments.optional.begin.latex	[
+C9D1D9 1F2328 9CDCFE	text.tex.latex meta.preamble.latex meta.parameter.optional.latex variable.parameter.function.latex	12pt
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex meta.parameter.optional.latex punctuation.definition.arguments.optional.end.latex	]
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex	{
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.preamble.latex support.class.latex	article
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex	}
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex	\
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex	usepackage
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex	{
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.preamble.latex support.class.latex	lingmacros
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex	}
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex	\
+C586C0 AF00DB C586C0	text.tex.latex meta.preamble.latex keyword.control.preamble.latex	usepackage
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex	{
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.preamble.latex support.class.latex	tree-dvips
+BBBEBF 202020 CCCCCC	text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex	}
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.be.latex punctuation.definition.function.latex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.be.latex	begin
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.arguments.begin.latex	{
+C9D1D9 1F2328 9CDCFE	text.tex.latex variable.parameter.function.latex	document
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.arguments.end.latex	}
+DCDCAA 795E26 DCDCAA	text.tex.latex meta.function.section.section.latex support.function.section.latex punctuation.definition.function.latex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex meta.function.section.section.latex support.function.section.latex	section*
+BBBEBF 202020 CCCCCC	text.tex.latex meta.function.section.section.latex punctuation.definition.arguments.begin.latex	{
+FFA657 953800 CCCCCC	text.tex.latex meta.function.section.section.latex entity.name.section.latex	Notes for My Paper
+BBBEBF 202020 CCCCCC	text.tex.latex meta.function.section.section.latex punctuation.definition.arguments.end.latex	}
+BBBEBF 202020 CCCCCC	text.tex.latex	Don't forget to include examples of topicalization.
+BBBEBF 202020 CCCCCC	text.tex.latex	They look like this:
+BBBEBF 202020 CCCCCC	text.tex.latex	{
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	small
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	enumsentence
+BBBEBF 202020 CCCCCC	text.tex.latex	{Topicalization from sentential subject:
+C586C0 AF00DB C586C0	text.tex.latex keyword.control.newline.tex	\\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	shortex
+BBBEBF 202020 CCCCCC	text.tex.latex	{7}{a John
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.begin.tex	$
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.math.operator.tex	_
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex	i
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.end.tex	$
+BBBEBF 202020 CCCCCC	text.tex.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.brackets.tex	[
+BBBEBF 202020 CCCCCC	text.tex.latex	a & kltukl & 
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.brackets.tex	[
+BBBEBF 202020 CCCCCC	text.tex.latex	el &
+BBBEBF 202020 CCCCCC	text.tex.latex	  {
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	bf
+BBBEBF 202020 CCCCCC	text.tex.latex meta.space-after-command.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex	l-}oltoir & er & ngii
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.begin.tex	$
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.math.operator.tex	_
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex	i
+4EC9B0 267F99 4EC9B0	text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.end.tex	$
+BBBEBF 202020 CCCCCC	text.tex.latex	 & a Mary
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.brackets.tex	]]
+BBBEBF 202020 CCCCCC	text.tex.latex	}
+BBBEBF 202020 CCCCCC	text.tex.latex	{ & {
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	bf
+BBBEBF 202020 CCCCCC	text.tex.latex meta.space-after-command.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex	R-}clear & {
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	sc
+BBBEBF 202020 CCCCCC	text.tex.latex meta.space-after-command.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex	comp} &
+BBBEBF 202020 CCCCCC	text.tex.latex	  {
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	bf
+BBBEBF 202020 CCCCCC	text.tex.latex meta.space-after-command.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex	IR}.{
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.general.tex	sc
+BBBEBF 202020 CCCCCC	text.tex.latex meta.space-after-command.latex	 
+BBBEBF 202020 CCCCCC	text.tex.latex	3s}-love   & P & him & }
+BBBEBF 202020 CCCCCC	text.tex.latex	{John, (it's) clear that Mary loves (him).}}
+BBBEBF 202020 CCCCCC	text.tex.latex	}
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.be.latex punctuation.definition.function.latex	\
+DCDCAA 795E26 DCDCAA	text.tex.latex support.function.be.latex	end
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.arguments.begin.latex	{
+C9D1D9 1F2328 9CDCFE	text.tex.latex variable.parameter.function.latex	document
+BBBEBF 202020 CCCCCC	text.tex.latex punctuation.definition.arguments.end.latex	}

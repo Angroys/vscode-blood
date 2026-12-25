@@ -1,0 +1,16 @@
+Package {
+    name: "vscode_blood"
+    version: "0.1.0"
+    entry: "code.main"
+    caps: [.Clock, .Env, .Fs, .Process, .Stdio]
+    ffi: Ffi {
+        symbols: ["*", "@indirect"]
+        macos: Link { frameworks: ["AppKit", "CoreText", "CoreGraphics", "QuartzCore"] }
+    }
+    deps: [
+        Dep { name: "regex", source: .Blood }
+        Dep { name: "fuzzy", source: .Blood }
+        Dep { name: "vt", source: .Blood }
+        Dep { name: "pty", source: .Blood, allow_ffi: true }
+    ]
+}

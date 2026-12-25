@@ -1,0 +1,210 @@
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	use
+BBBEBF 202020 CCCCCC	source.perl	 strict;
+569CD6 0000FF 569CD6	source.perl storage.modifier.perl	my
+BBBEBF 202020 CCCCCC	source.perl	 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	badfound
+BBBEBF 202020 CCCCCC	source.perl	 = 0;
+FF7B72 CF222E 569CD6	source.perl meta.function.perl storage.type.sub.perl	sub
+BBBEBF 202020 CCCCCC	source.perl meta.function.perl	 
+D2A8FF 8250DF DCDCAA	source.perl meta.function.perl entity.name.function.perl	check_line
+BBBEBF 202020 CCCCCC	source.perl meta.function.perl	 
+BBBEBF 202020 CCCCCC	source.perl	{
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+569CD6 0000FF 569CD6	source.perl storage.modifier.perl	my
+BBBEBF 202020 CCCCCC	source.perl	(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	, 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	) = 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.special.perl punctuation.definition.variable.perl	@
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.special.perl	_
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl punctuation.whitespace.comment.leading.perl	    
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl	 Check for that =.
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	if
+BBBEBF 202020 CCCCCC	source.perl	(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	 =~ 
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl punctuation.definition.string.perl	/
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	^
+7EE787 116329 D7BA7D	source.perl string.regexp.find.perl constant.character.escape.perl	\s
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	*if
+7EE787 116329 D7BA7D	source.perl string.regexp.find.perl constant.character.escape.perl	\s
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	*
+7EE787 116329 D7BA7D	source.perl string.regexp.find.perl constant.character.escape.perl	\(
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	.*[^!<>=]=([^=].*
+7EE787 116329 D7BA7D	source.perl string.regexp.find.perl constant.character.escape.perl	\)
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	|
+7EE787 116329 D7BA7D	source.perl string.regexp.find.perl constant.character.escape.perl	\)
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl	)
+A5D6FF 0A3069 D16969	source.perl string.regexp.find.perl punctuation.definition.string.perl	/
+BBBEBF 202020 CCCCCC	source.perl	) {
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	if
+BBBEBF 202020 CCCCCC	source.perl	(!
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	badfound
+BBBEBF 202020 CCCCCC	source.perl	) {
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	print
+BBBEBF 202020 CCCCCC	source.perl	(
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.begin.perl	"
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	The following suspicious lines were found:
+D7BA7D EE0000 D7BA7D	source.perl string.quoted.double.perl constant.character.escape.perl	\n
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl	);
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	badfound
+BBBEBF 202020 CCCCCC	source.perl	 = 1;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+BBBEBF 202020 CCCCCC	source.perl	}
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	print
+BBBEBF 202020 CCCCCC	source.perl	 
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.begin.perl	"
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl	fn
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	:
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.predefined.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.predefined.perl	.
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	: 
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl	line
+D7BA7D EE0000 D7BA7D	source.perl string.quoted.double.perl constant.character.escape.perl	\n
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl	}
+BBBEBF 202020 CCCCCC	source.perl	}
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl	 This function opens and reads one file, and calls
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl	 check_line to analyze each line.  Call it with the
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl	 file name.
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+FF7B72 CF222E 569CD6	source.perl meta.function.perl storage.type.sub.perl	sub
+BBBEBF 202020 CCCCCC	source.perl meta.function.perl	 
+D2A8FF 8250DF DCDCAA	source.perl meta.function.perl entity.name.function.perl	check_file
+BBBEBF 202020 CCCCCC	source.perl meta.function.perl	 
+BBBEBF 202020 CCCCCC	source.perl	{
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+569CD6 0000FF 569CD6	source.perl storage.modifier.perl	my
+BBBEBF 202020 CCCCCC	source.perl	(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	) = 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.special.perl punctuation.definition.variable.perl	@
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.special.perl	_
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	if
+BBBEBF 202020 CCCCCC	source.perl	(!
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	open
+BBBEBF 202020 CCCCCC	source.perl	(IN, 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	)) {
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	print
+BBBEBF 202020 CCCCCC	source.perl	 
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.begin.perl	"
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	Cannot read 
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl string.quoted.double.perl variable.other.readwrite.global.perl	fn
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	.
+D7BA7D EE0000 D7BA7D	source.perl string.quoted.double.perl constant.character.escape.perl	\n
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	return
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl	}
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+569CD6 0000FF 569CD6	source.perl storage.modifier.perl	my
+BBBEBF 202020 CCCCCC	source.perl	(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	);
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	while
+BBBEBF 202020 CCCCCC	source.perl	(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	 = <IN>)
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl	{
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	chomp
+BBBEBF 202020 CCCCCC	source.perl	 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	;
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.even-tab	    
+BBBEBF 202020 CCCCCC	source.perl	check_line(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	,
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	line
+BBBEBF 202020 CCCCCC	source.perl	);
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl	}
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	close
+BBBEBF 202020 CCCCCC	source.perl	 IN;
+BBBEBF 202020 CCCCCC	source.perl	}
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl	 Go through the argument list and check each file
+8B949E 6E7781 6A9955	source.perl comment.line.number-sign.perl punctuation.definition.comment.perl	#
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	while
+BBBEBF 202020 CCCCCC	source.perl	(
+569CD6 0000FF 569CD6	source.perl storage.modifier.perl	my
+BBBEBF 202020 CCCCCC	source.perl	 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	 = 
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	shift
+BBBEBF 202020 CCCCCC	source.perl	 
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	@
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	ARGV
+BBBEBF 202020 CCCCCC	source.perl	) {
+BBBEBF 202020 CCCCCC	source.perl meta.leading-tabs meta.odd-tab	    
+BBBEBF 202020 CCCCCC	source.perl	check_file(
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	fn
+BBBEBF 202020 CCCCCC	source.perl	);
+BBBEBF 202020 CCCCCC	source.perl	}
+C586C0 AF00DB C586C0	source.perl keyword.control.perl	if
+BBBEBF 202020 CCCCCC	source.perl	(!
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl	$
+C9D1D9 1F2328 9CDCFE	source.perl variable.other.readwrite.global.perl	badfound
+BBBEBF 202020 CCCCCC	source.perl	) { 
+DCDCAA 795E26 DCDCAA	source.perl support.function.perl	print
+BBBEBF 202020 CCCCCC	source.perl	 
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.begin.perl	"
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl	No suspicious lines were found.
+D7BA7D EE0000 D7BA7D	source.perl string.quoted.double.perl constant.character.escape.perl	\n
+A5D6FF 0A3069 CE9178	source.perl string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl	; }

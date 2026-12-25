@@ -1,0 +1,126 @@
+/// Cases of VS Code's `monospaceLineBreaksComputer.test.ts` (MIT licence, Copyright (c) Microsoft
+/// Corporation), made with a script. `|` marks a break.
+namespace editor
+
+fn wrapped(before: str, after: str, tab: u64, width: u64, indent: WrapIndent, want: str) -> str {
+    let line = want.replace("|", "")
+    let w = wrap_line(line, WrapRule { width, tab, indent, before: before.clone(), after: after.clone() })
+    let out = ""
+    let from: u64 = 0
+    for b in w.breaks { out.push(line[from..b]); out.push("|"); from = b }
+    out.push(line[from..])
+    out
+}
+
+test "line breaks: MonospaceLineBreaksComputer" {
+    assert wrapped("(", "\t).", 4, 5, .None, "") == ""
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa") == "aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa") == "aaaaa"
+    assert wrapped("(", "\t).", 4, 0, .None, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|a") == "aaaaa|a"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|.") == "aaaaa|."
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|a.|aaa.|aa") == "aaaaa|a.|aaa.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|a..|aaa.|aa") == "aaaaa|a..|aaa.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|a...|aaa.|aa") == "aaaaa|a...|aaa.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaaaa|a....|aaa.|aa") == "aaaaa|a....|aaa.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "\t") == "\t"
+    assert wrapped("(", "\t).", 4, 5, .None, "\t|aaa") == "\t|aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "\t|a\t|aa") == "\t|a\t|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aa\ta") == "aa\ta"
+    assert wrapped("(", "\t).", 4, 5, .None, "aa\t|aa") == "aa\t|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa.|aa") == "aaa.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa(.|aa") == "aaa(.|aa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa))|).aaa") == "aaa))|).aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa))|).|aaaa") == "aaa))|).|aaaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa)|().|aaa") == "aaa)|().|aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aaa|(().|aaa") == "aaa|(().|aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aa.|(().|aaa") == "aa.|(().|aaa"
+    assert wrapped("(", "\t).", 4, 5, .None, "aa.|(.).|aaa") == "aa.|(.).|aaa"
+}
+
+test "line breaks: MonospaceLineBreaksComputer incremental 1" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 10, .None, "just some |text and |more") == "just some |text and |more"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 15, .None, "just some text |and more") == "just some text |and more"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 47, .None, "Cu scripserit suscipiantur eos, in affert |pericula contentiones sed, cetero sanctus et |pro. Ius vidit magna regione te, sit ei |elaboraret liberavisse. Mundi verear eu mea, |eam vero scriptorem in, vix in menandri |assueverit. Natum definiebas cu vim. Vim |doming vocibus efficiantur id. In indoctum |deseruisse voluptatum vim, ad debitis verterem |sed.") == "Cu scripserit suscipiantur eos, in affert |pericula contentiones sed, cetero sanctus et |pro. Ius vidit magna regione te, sit ei |elaboraret liberavisse. Mundi verear eu mea, |eam vero scriptorem in, vix in menandri |assueverit. Natum definiebas cu vim. Vim |doming vocibus efficiantur id. In indoctum |deseruisse voluptatum vim, ad debitis verterem |sed."
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 142, .None, "Cu scripserit suscipiantur eos, in affert pericula contentiones sed, cetero sanctus et pro. Ius vidit magna regione te, sit ei elaboraret |liberavisse. Mundi verear eu mea, eam vero scriptorem in, vix in menandri assueverit. Natum definiebas cu vim. Vim doming vocibus efficiantur |id. In indoctum deseruisse voluptatum vim, ad debitis verterem sed.") == "Cu scripserit suscipiantur eos, in affert pericula contentiones sed, cetero sanctus et pro. Ius vidit magna regione te, sit ei elaboraret |liberavisse. Mundi verear eu mea, eam vero scriptorem in, vix in menandri assueverit. Natum definiebas cu vim. Vim doming vocibus efficiantur |id. In indoctum deseruisse voluptatum vim, ad debitis verterem sed."
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 57, .None, "An his legere persecuti, oblique delicata efficiantur ex |vix, vel at graecis officiis maluisset. Et per impedit |voluptua, usu discere maiorum at. Ut assum ornatus |temporibus vis, an sea melius pericula. Ea dicunt |oblique phaedrum nam, eu duo movet nobis. His melius |facilis eu, vim malorum temporibus ne. Nec no sale |regione, meliore civibus placerat id eam. Mea alii |fabulas definitionem te, agam volutpat ad vis, et per |bonorum nonumes repudiandae.") == "An his legere persecuti, oblique delicata efficiantur ex |vix, vel at graecis officiis maluisset. Et per impedit |voluptua, usu discere maiorum at. Ut assum ornatus |temporibus vis, an sea melius pericula. Ea dicunt |oblique phaedrum nam, eu duo movet nobis. His melius |facilis eu, vim malorum temporibus ne. Nec no sale |regione, meliore civibus placerat id eam. Mea alii |fabulas definitionem te, agam volutpat ad vis, et per |bonorum nonumes repudiandae."
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 58, .None, "An his legere persecuti, oblique delicata efficiantur ex |vix, vel at graecis officiis maluisset. Et per impedit |voluptua, usu discere maiorum at. Ut assum ornatus |temporibus vis, an sea melius pericula. Ea dicunt oblique |phaedrum nam, eu duo movet nobis. His melius facilis eu, |vim malorum temporibus ne. Nec no sale regione, meliore |civibus placerat id eam. Mea alii fabulas definitionem |te, agam volutpat ad vis, et per bonorum nonumes |repudiandae.") == "An his legere persecuti, oblique delicata efficiantur ex |vix, vel at graecis officiis maluisset. Et per impedit |voluptua, usu discere maiorum at. Ut assum ornatus |temporibus vis, an sea melius pericula. Ea dicunt oblique |phaedrum nam, eu duo movet nobis. His melius facilis eu, |vim malorum temporibus ne. Nec no sale regione, meliore |civibus placerat id eam. Mea alii fabulas definitionem |te, agam volutpat ad vis, et per bonorum nonumes |repudiandae."
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 14, .Same, "\t\t\"owner|\": |\"vscod|e\",") == "\t\t\"owner|\": |\"vscod|e\","
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 16, .Same, "\t\t\"owner\":| |\"vscode\"|,") == "\t\t\"owner\":| |\"vscode\"|,"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 51, .Same, "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇&|👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬") == "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇&|👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 50, .Same, "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇|&|👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬") == "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇|&|👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 5, .Same, "🐇👬&|🌞🌖") == "🐇👬&|🌞🌖"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 4, .Same, "🐇👬|&|🌞🌖") == "🐇👬|&|🌞🌖"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 26, .Same, "\t\tfunc|('🌞🏇🍼🌞🏇🍼🐇&|👬🌖🌞👬🌖🌞🏇🍼🐇|👬', |WrappingIndent.|Same);") == "\t\tfunc|('🌞🏇🍼🌞🏇🍼🐇&|👬🌖🌞👬🌖🌞🏇🍼🐇|👬', |WrappingIndent.|Same);"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 27, .Same, "\t\tfunc|('🌞🏇🍼🌞🏇🍼🐇&|👬🌖🌞👬🌖🌞🏇🍼🐇|👬', |WrappingIndent.|Same);") == "\t\tfunc|('🌞🏇🍼🌞🏇🍼🐇&|👬🌖🌞👬🌖🌞🏇🍼🐇|👬', |WrappingIndent.|Same);"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 16, .Same, "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼|🐇&|👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\"") == "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼|🐇&|👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\""
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 17, .Same, "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼🐇|&👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\"") == "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼🐇|&👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\""
+}
+
+test "line breaks: issue #95686: CRITICAL: loop forever on the monospaceLineBreaksComputer" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 179, .Same, "\t\t\t\t\t\t<tr dmx-class:table-danger=\"(alt <= 50)\" dmx-class:table-warning=\"(alt <= 200)\" dmx-class:table-primary=\"(alt <= 400)\" dmx-class:table-info=\"(alt <= 800)\" |dmx-class:table-success=\"(alt >= 400)\">") == "\t\t\t\t\t\t<tr dmx-class:table-danger=\"(alt <= 50)\" dmx-class:table-warning=\"(alt <= 200)\" dmx-class:table-primary=\"(alt <= 400)\" dmx-class:table-info=\"(alt <= 800)\" |dmx-class:table-success=\"(alt >= 400)\">"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 1, .Same, "\t|\t|\t|\t|\t|\t|<|t|r| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|d|a|n|g|e|r|=|\"|(|a|l|t| |<|=| |5|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|w|a|r|n|i|n|g|=|\"|(|a|l|t| |<|=| |2|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|p|r|i|m|a|r|y|=|\"|(|a|l|t| |<|=| |4|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|i|n|f|o|=|\"|(|a|l|t| |<|=| |8|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|s|u|c|c|e|s|s|=|\"|(|a|l|t| |>|=| |4|0|0|)|\"|>") == "\t|\t|\t|\t|\t|\t|<|t|r| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|d|a|n|g|e|r|=|\"|(|a|l|t| |<|=| |5|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|w|a|r|n|i|n|g|=|\"|(|a|l|t| |<|=| |2|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|p|r|i|m|a|r|y|=|\"|(|a|l|t| |<|=| |4|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|i|n|f|o|=|\"|(|a|l|t| |<|=| |8|0|0|)|\"| |d|m|x|-|c|l|a|s|s|:|t|a|b|l|e|-|s|u|c|c|e|s|s|=|\"|(|a|l|t| |>|=| |4|0|0|)|\"|>"
+}
+
+test "line breaks: issue #110392: Occasional crash when resize with panel on the right" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 15, .Same, "你好 **hello** |**hello** |**hello-world**| hey there!") == "你好 **hello** |**hello** |**hello-world**| hey there!"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 1, .Same, "你|好| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|-|w|o|r|l|d|*|*| |h|e|y| |t|h|e|r|e|!") == "你|好| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|-|w|o|r|l|d|*|*| |h|e|y| |t|h|e|r|e|!"
+}
+
+test "line breaks: MonospaceLineBreaksComputer - CJK and Kinsoku Shori" {
+    assert wrapped("(", "\t)", 4, 5, .None, "aa 安|安") == "aa 安|安"
+    assert wrapped("(", "\t)", 4, 5, .None, "あ 安|安") == "あ 安|安"
+    assert wrapped("(", "\t)", 4, 5, .None, "ああ|安安") == "ああ|安安"
+    assert wrapped("(", "\t)", 4, 5, .None, "aa |安)安|安") == "aa |安)安|安"
+    assert wrapped("(", "\t)", 4, 5, .None, "aa あ|安あ)|安") == "aa あ|安あ)|安"
+    assert wrapped("(", "\t)", 4, 5, .None, "aa |(安aa|安") == "aa |(安aa|安"
+}
+
+test "line breaks: MonospaceLineBreaksComputer - two-cell width supports incremental line breaks" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 5, .None, "ああ|ああ|ああ") == "ああ|ああ|ああ"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 7, .None, "あああ|あああ") == "あああ|あああ"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 8, .Same, "    ああ|ああ") == "    ああ|ああ"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 10, .Same, "    あああ|あ") == "    あああ|あ"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 15, .Same, "你好 **hello** |**hello** |**hello-world**| hey there!") == "你好 **hello** |**hello** |**hello-world**| hey there!"
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 1, .Same, "你|好| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|-|w|o|r|l|d|*|*| |h|e|y| |t|h|e|r|e|!") == "你|好| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|*|*| |*|*|h|e|l|l|o|-|w|o|r|l|d|*|*| |h|e|y| |t|h|e|r|e|!"
+}
+
+test "line breaks: MonospaceLineBreaksComputer - WrappingIndent.Same" {
+    assert wrapped("", "\t ", 4, 38, .Same, " *123456789012345678901234567890123456|7890") == " *123456789012345678901234567890123456|7890"
+}
+
+test "line breaks: issue #16332: Scroll bar overlaying on top of text" {
+    assert wrapped("", "\t ", 4, 24, .Indent, "a/ very/long/line/of/tex|t/that/expands/beyon|d/your/typical/line/|of/code/") == "a/ very/long/line/of/tex|t/that/expands/beyon|d/your/typical/line/|of/code/"
+}
+
+test "line breaks: issue #35162: wrappingIndent not consistently working" {
+    assert wrapped("", "\t ", 4, 24, .Indent, "                t h i s |i s |a l |o n |g l |i n |e") == "                t h i s |i s |a l |o n |g l |i n |e"
+}
+
+test "line breaks: issue #75494: surrogate pairs" {
+    assert wrapped("\t", " ", 4, 49, .Same, "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼|🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼|🐇👬") == "🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼|🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼🐇👬🌖🌞🏇🍼|🐇👬"
+}
+
+test "line breaks: issue #75494: surrogate pairs overrun 1" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 4, .Same, "🐇👬|&|🌞🌖") == "🐇👬|&|🌞🌖"
+}
+
+test "line breaks: issue #75494: surrogate pairs overrun 2" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 17, .Same, "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼🐇|&👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\"") == "factory, |\"xtxtfunc|(x\"🌞🏇🍼🌞🏇🍼🐇|&👬🌖🌞👬🌖🌞🏇🍼|🐇👬x\""
+}
+
+test "line breaks: MonospaceLineBreaksComputer - WrappingIndent.DeepIndent" {
+    assert wrapped("", "\t ", 4, 26, .DeepIndent, "        W e A r e T e s t |i n g D e |e p I n d |e n t a t |i o n") == "        W e A r e T e s t |i n g D e |e p I n d |e n t a t |i o n"
+}
+
+test "line breaks: issue #33366: Word wrap algorithm behaves differently around punctuation" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 23, .Same, "this is a line of |text, text that sits |on a line") == "this is a line of |text, text that sits |on a line"
+}
+
+test "line breaks: issue #152773: Word wrap algorithm behaves differently with bracket followed by comma" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 24, .Same, "this is a line of |(text), text that sits |on a line") == "this is a line of |(text), text that sits |on a line"
+}
+
+test "line breaks: issue #112382: Word wrap doesn\'t work well with control characters" {
+    assert wrapped(WRAP_BEFORE, WRAP_AFTER, 4, 6, .Same, "\u{6}\u{6}\u{6}|\u{6}\u{6}\u{6}") == "\u{6}\u{6}\u{6}|\u{6}\u{6}\u{6}"
+}

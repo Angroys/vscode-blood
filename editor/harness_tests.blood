@@ -1,0 +1,68 @@
+/// Helpers for the ported tests.
+namespace editor
+
+enum Act { Go(Move), Cut(Cut), Copy(bool), Move(bool), Comment, Block, Wrap(str, str) }
+
+fn marked() -> lang.Config {
+    let c = lang.Config.plain()
+    c.line_comment = "!@#"
+    c.block_open = "<0"
+    c.block_close = "0>"
+    c
+}
+
+fn act(mut e: Editor, mut d: model.Document, how: Act) {
+    let c = marked()
+    match how {
+        .Go(m) => e.go(mut d, m, false)
+        .Cut(x) => e.delete(mut d, c, x)
+        .Copy(down) => e.copy_lines(mut d, down)
+        .Move(down) => e.move_lines(mut d, c, down)
+        .Comment => e.toggle_comment(mut d, c)
+        .Wrap(open, close) => {
+            c.line_comment = ""
+            c.block_open = open.clone()
+            c.block_close = close.clone()
+            e.toggle_comment(mut d, c)
+        }
+        .Block => e.toggle_block_comment(mut d, c, false)
+    }
+}
+
+fn state(text: str, anchor: u64, head: u64) -> str { "$text [$anchor, $head]" }
+
+/// The text and the selection after one command.
+fn after(how: Act, text: str, anchor: u64, head: u64) -> str {
+    let d = model.Document.from_text(text)
+    let e = Editor.new(Options {})
+    e.sels = [model.Sel.range(anchor, head)]
+    act(mut e, mut d, how)
+    state(d.tree.all(), e.sels[0].anchor, e.sels[0].head)
+}
+
+/// Repeats a command and marks every place where it stopped with `|`.
+fn stops(how: Act, start: u64, expected: str) -> str { stops_with(SEPARATORS, how, start, expected) }
+
+fn stops_with(separators: str, how: Act, start: u64, expected: str) -> str {
+    let text = expected.replace("|", "")
+    let d = model.Document.from_text(text)
+    let e = Editor.new(Options { separators: separators.clone() })
+    e.sels = [model.Sel.at(std.num.min(start, text.len()))]
+    let found: Set<u64> = Set.new()
+    for _ in 0..1000 {
+        let old = (e.sels[0].head, d.len())
+        act(mut e, mut d, how)
+        if (e.sels[0].head, d.len()) == old { break }
+        let _ = found.insert(if start == 0 { e.sels[0].head + text.len() - d.len() } else { e.sels[0].head })
+    }
+    let out = ""
+    let from: u64 = 0
+    for i in 0..=text.len() {
+        if !found.contains(i) { continue }
+        out.push(text[from..i])
+        out.push("|")
+        from = i
+    }
+    out.push(text[from..])
+    out
+}

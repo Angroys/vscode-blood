@@ -1,0 +1,230 @@
+C586C0 AF00DB C586C0	source.cs keyword.other.directive.using.cs	using
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.namespace.cs	System
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+FF7B72 CF222E 569CD6	source.cs storage.type.namespace.cs	namespace
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.namespace.cs	SampleNamespace
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	    
+FF7B72 CF222E 569CD6	source.cs storage.type.class.cs	class
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.class.cs	TestClass
+BBBEBF 202020 CCCCCC	source.cs	    
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	        
+569CD6 0000FF 569CD6	source.cs storage.modifier.static.cs	static
+BBBEBF 202020 CCCCCC	source.cs	 
+FF7B72 CF222E 569CD6	source.cs keyword.type.void.cs	void
+BBBEBF 202020 CCCCCC	source.cs	 
+D2A8FF 8250DF DCDCAA	source.cs entity.name.function.cs	Main
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+FF7B72 CF222E 569CD6	source.cs keyword.type.string.cs	string
+BBBEBF 202020 CCCCCC	source.cs punctuation.squarebracket.open.cs	[
+BBBEBF 202020 CCCCCC	source.cs punctuation.squarebracket.close.cs	]
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.parameter.cs	args
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs	        
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	
+C586C0 AF00DB C586C0	source.cs keyword.control.conditional.if.cs	if
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	currentTab
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.relational.cs	<
+BBBEBF 202020 CCCCCC	source.cs	 
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	lastTab
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.logical.cs	&&
+BBBEBF 202020 CCCCCC	source.cs	 
+D2A8FF 8250DF DCDCAA	source.cs entity.name.function.cs	setTabWithoutUpdate
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	currentTab
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.arithmetic.cs	+
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	1
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	))
+BBBEBF 202020 CCCCCC	source.cs	            
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	                
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.object.cs	System
+BBBEBF 202020 CCCCCC	source.cs punctuation.accessor.cs	.
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.object.property.cs	Console
+BBBEBF 202020 CCCCCC	source.cs punctuation.accessor.cs	.
+D2A8FF 8250DF DCDCAA	source.cs entity.name.function.cs	WriteLine
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs	Tests #195098
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs punctuation.definition.string.end.cs	"
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs	            
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.squarebracket.open.cs	[
+BBBEBF 202020 CCCCCC	source.cs punctuation.squarebracket.close.cs	]
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	radii
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	15
+BBBEBF 202020 CCCCCC	source.cs punctuation.separator.comma.cs	,
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	32
+BBBEBF 202020 CCCCCC	source.cs punctuation.separator.comma.cs	,
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	108
+BBBEBF 202020 CCCCCC	source.cs punctuation.separator.comma.cs	,
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	74
+BBBEBF 202020 CCCCCC	source.cs punctuation.separator.comma.cs	,
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	9
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+569CD6 0000FF 569CD6	source.cs storage.modifier.const.cs	const
+BBBEBF 202020 CCCCCC	source.cs	 
+FF7B72 CF222E 569CD6	source.cs keyword.type.double.cs	double
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	pi
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	3
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.other.separator.decimals.cs	.
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	14159
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+C586C0 AF00DB C586C0	source.cs keyword.control.loop.foreach.cs	foreach
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	radius
+BBBEBF 202020 CCCCCC	source.cs	 
+C586C0 AF00DB C586C0	source.cs keyword.control.loop.in.cs	in
+BBBEBF 202020 CCCCCC	source.cs	 
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	radii
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	                
+FF7B72 CF222E 569CD6	source.cs keyword.type.double.cs	double
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	circumference
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	pi
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.arithmetic.cs	*
+BBBEBF 202020 CCCCCC	source.cs	 
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+B5CEA8 098658 B5CEA8	source.cs constant.numeric.decimal.cs	2
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.arithmetic.cs	*
+BBBEBF 202020 CCCCCC	source.cs	 
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	radius
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+8B949E 6E7781 6A9955	source.cs comment.line.double-slash.cs punctuation.whitespace.comment.leading.cs	                
+8B949E 6E7781 6A9955	source.cs comment.line.double-slash.cs punctuation.definition.comment.cs	//
+8B949E 6E7781 6A9955	source.cs comment.line.double-slash.cs	 Display the number of command line arguments:
+BBBEBF 202020 CCCCCC	source.cs	                
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.object.cs	System
+BBBEBF 202020 CCCCCC	source.cs punctuation.accessor.cs	.
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.object.property.cs	Console
+BBBEBF 202020 CCCCCC	source.cs punctuation.accessor.cs	.
+D2A8FF 8250DF DCDCAA	source.cs entity.name.function.cs	WriteLine
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs	Circumference = {0:N2}
+A5D6FF 0A3069 CE9178	source.cs string.quoted.double.cs punctuation.definition.string.end.cs	"
+BBBEBF 202020 CCCCCC	source.cs punctuation.separator.comma.cs	,
+BBBEBF 202020 CCCCCC	source.cs	 
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	circumference
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs	        
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs	        
+569CD6 0000FF 569CD6	source.cs storage.modifier.public.cs	public
+BBBEBF 202020 CCCCCC	source.cs	 
+FF7B72 CF222E 569CD6	source.cs keyword.type.void.cs	void
+BBBEBF 202020 CCCCCC	source.cs	 
+D2A8FF 8250DF DCDCAA	source.cs entity.name.function.cs	TestMethod
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs	        
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.open.cs	{
+BBBEBF 202020 CCCCCC	source.cs	            
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	ListField
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+569CD6 0000FF 569CD6	source.cs keyword.operator.expression.new.cs	new
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.cs	List
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.begin.cs	<
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.end.cs	>
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.cs	List
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.begin.cs	<
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.end.cs	>
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	localVar
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+C9D1D9 1F2328 9CDCFE	source.cs variable.other.readwrite.cs	localVar
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+569CD6 0000FF 569CD6	source.cs keyword.operator.expression.new.cs	new
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.cs	List
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.begin.cs	<
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.end.cs	>
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	            
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.cs	List
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.begin.cs	<
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.end.cs	>
+BBBEBF 202020 CCCCCC	source.cs	 
+9CDCFE 001080 9CDCFE	source.cs entity.name.variable.local.cs	localVar2
+BBBEBF 202020 CCCCCC	source.cs	 
+D4D4D4 000000 D4D4D4	source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	source.cs	 
+569CD6 0000FF 569CD6	source.cs keyword.operator.expression.new.cs	new
+BBBEBF 202020 CCCCCC	source.cs	 
+4EC9B0 267F99 4EC9B0	source.cs entity.name.type.cs	List
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.begin.cs	<
+FF7B72 CF222E 569CD6	source.cs keyword.type.int.cs	int
+BBBEBF 202020 CCCCCC	source.cs punctuation.definition.typeparameters.end.cs	>
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	source.cs punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	source.cs	        
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs	    
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	source.cs punctuation.curlybrace.close.cs	}

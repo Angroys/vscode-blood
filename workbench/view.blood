@@ -1,0 +1,214 @@
+/// One editor tab: cursors, scrolling and folded ranges.
+namespace workbench
+
+/// Where the cursors were in a version of the text, for `cursorUndo`.
+pub struct Moved { pub version: u64, pub sels: Vec<model.Sel>, pub top: f64, pub left: f64 }
+
+pub struct Tab {
+    pub buffer: u64
+    pub e: editor.Editor
+    /// Scrolled points from the top and the left.
+    pub top: f64 = 0.0
+    pub left: f64 = 0.0
+    /// Folded ranges in order: the lines after `from` up to `to` are hidden.
+    pub folded: Vec<editor.Fold> = []
+    /// Shown in italics and replaced by the next file, until it is edited or kept.
+    pub preview: bool = false
+    pub moves: Vec<Moved> = []
+    pub moves_back: Vec<Moved> = []
+    pub wraps: Wraps = Wraps {}
+}
+
+/// How many rows every line takes while long lines are broken.
+pub struct Wraps {
+    pub rule: Option<editor.WrapRule> = .None
+    version: u64 = 0
+    /// Rows of every line, without looking at folds.
+    counts: Vec<u32> = []
+    folds: Vec<editor.Fold> = []
+    /// Rows above every line, and all rows at the end. Hidden lines take none.
+    starts: Vec<u32> = []
+}
+
+/// Brings the rows up to date with the text, the folds and the width. Only lines that changed are
+/// looked at again.
+pub fn Tab.lay_out(mut t: Tab, d: model.Document, rule: Option<editor.WrapRule>) {
+    let r = rule ?? { if t.wraps.rule is .Some(_) { t.wraps = Wraps {}; t.e.wrap = .None }; return }
+    let new = t.wraps.rule != rule
+    if !new && t.wraps.version == d.version && t.wraps.folds == t.folded { return }
+    if new { t.e.wrap = rule.clone(); t.wraps.rule = rule.clone() }
+    let known = !new && t.wraps.counts.len() > 0
+    if known && t.wraps.version != d.version {
+        let next = t.wraps.version + 1
+        for c in d.changes {
+            if c.version < next { continue }
+            if c.version > next || c.from + c.old > t.wraps.counts.len() { break }
+            // 0 stands for a line that has to be looked at.
+            let out: Vec<u32> = Vec.with_capacity(t.wraps.counts.len() + c.new)
+            for i in 0..c.from { out.push(t.wraps.counts[i]) }
+            for _ in 0..c.new { out.push(0) }
+            for i in c.from + c.old..t.wraps.counts.len() { out.push(t.wraps.counts[i]) }
+            t.wraps.counts = out
+            next += 1
+        }
+        known = next == d.version + 1
+    }
+    let n = d.tree.line_count()
+    if !known || t.wraps.counts.len() != n { t.wraps.counts = Vec.filled(n, 0) }
+    for i in 0..n { if t.wraps.counts[i] == 0 { t.wraps.counts[i] = editor.wrap_line(d.tree.line(i), r).rows().to_u32() } }
+    t.wraps.version = d.version
+    t.wraps.folds = t.folded.clone()
+    let starts: Vec<u32> = Vec.with_capacity(n + 1)
+    let row: u32 = 0
+    // Lines before this one are hidden.
+    let shown: u64 = 0
+    let k: u64 = 0
+    for i in 0..n {
+        starts.push(row)
+        if i >= shown { row += t.wraps.counts[i] }
+        while k < t.folded.len() && t.folded[k].from <= i { if t.folded[k].from >= shown || t.folded[k].from == i { shown = std.num.max(shown, t.folded[k].to + 1) }; k += 1 }
+    }
+    starts.push(row)
+    t.wraps.starts = starts
+}
+
+/// The breaks of one line.
+pub fn Tab.wrap_of(t: Tab, text: str) -> editor.Wrap { t.e.breaks(text) }
+
+/// The line that a row shows, and which row of that line it is.
+pub fn Tab.place(t: Tab, row: u64) -> (u64, u64) {
+    let line = t.line_of(row)
+    if t.wraps.rule is .None { (line, 0) } else { (line, row - std.num.min(row, t.wraps.starts[line].to_u64())) }
+}
+
+pub struct Group { pub tabs: Vec<Tab>, pub at: u64 = 0 }
+
+/// Where a line is on screen, counted in rows from the top of the file.
+pub fn Tab.row_of(t: Tab, line: u64) -> u64 {
+    if t.wraps.rule is .Some(_) {
+        let at = std.num.min(line, t.wraps.starts.len() - 2)
+        let row = t.wraps.starts[at].to_u64()
+        // A hidden line shows as the line of its fold.
+        return if row > 0 && t.is_hidden(at) { t.wraps.starts[t.line_of(row - 1)].to_u64() } else { row }
+    }
+    let gone: u64 = 0
+    let past: u64 = 0
+    for f in t.folded {
+        if f.from >= line { break }
+        let from = std.num.max(f.from, past)
+        if f.to <= from { continue }
+        // A hidden line shows as the line of its fold.
+        if line <= f.to { return from - gone }
+        gone += f.to - from
+        past = f.to
+    }
+    line - gone
+}
+
+pub fn Tab.line_of(t: Tab, row: u64) -> u64 {
+    if t.wraps.rule is .Some(_) {
+        // The first line whose rows end behind this one.
+        let lo: u64 = 0
+        let hi = t.wraps.starts.len() - 2
+        while lo < hi { let m = (lo + hi) / 2; if t.wraps.starts[m + 1].to_u64() > row { hi = m } else { lo = m + 1 } }
+        return lo
+    }
+    let line = row
+    let past: u64 = 0
+    for f in t.folded {
+        let from = std.num.max(f.from, past)
+        if f.to <= from { continue }
+        if from >= line { break }
+        line += f.to - from
+        past = f.to
+    }
+    line
+}
+
+pub fn Tab.rows(t: Tab, lines: u64) -> u64 { if t.wraps.rule is .Some(_) { t.wraps.starts[t.wraps.starts.len() - 1].to_u64() } else { t.row_of(lines - 1) + 1 } }
+
+pub fn Tab.is_hidden(t: Tab, line: u64) -> bool { for f in t.folded { if f.from < line && line <= f.to { return true } }; false }
+
+pub fn Tab.fold_at(t: Tab, line: u64) -> Option<u64> { for i in 0..t.folded.len() { if t.folded[i].from == line { return .Some(i) } }; .None }
+
+pub fn Tab.fold(mut t: Tab, f: editor.Fold) {
+    if t.fold_at(f.from) is .Some(_) { return }
+    t.folded.push(f)
+    t.folded.sort_by { a, b => a.from.cmp(b.from).then(b.to.cmp(a.to)) }
+}
+
+/// Opens every fold that hides a cursor.
+pub fn Tab.show_cursors(mut t: Tab, d: model.Document) {
+    if t.folded.len() == 0 { return }
+    for s in t.e.sels {
+        let line = d.tree.position_at(s.head).line
+        t.folded.retain { f => !(f.from < line && line <= f.to) }
+    }
+}
+
+/// Keeps folds at their text after lines were added or removed behind `line`.
+pub fn Tab.shift_folds(mut t: Tab, line: u64, by: i64) {
+    if by == 0 || t.folded.len() == 0 { return }
+    let out: Vec<editor.Fold> = []
+    for f in t.folded {
+        if f.from >= line { if f.from.to_i64() + by >= 0 { out.push(editor.Fold { from: (f.from.to_i64() + by).to_u64(), to: (f.to.to_i64() + by).to_u64() }) } }
+        else if f.to < line { out.push(f) }
+    }
+    t.folded = out
+}
+
+test "rows and lines around folds" {
+    let t = Tab { buffer: 0, e: editor.Editor.new(editor.Options {}) }
+    t.fold(editor.Fold { from: 2, to: 5 })
+    t.fold(editor.Fold { from: 3, to: 4 })
+    t.fold(editor.Fold { from: 8, to: 9 })
+    let rows = [t.row_of(i) for i in 0..12]
+    assert rows == [0u64, 1, 2, 2, 2, 2, 3, 4, 5, 5, 6, 7]
+    assert [t.line_of(r) for r in 0..8] == [0u64, 1, 2, 6, 7, 8, 10, 11]
+    t.shift_folds(7, 2)
+    assert t.folded[2].from == 10
+}
+
+/// Where every line begins and how many rows there are, worked out from nothing.
+fn plain_rows(d: model.Document, folds: Vec<editor.Fold>, rule: editor.WrapRule) -> Vec<u64> {
+    let t = Tab { buffer: 0, e: editor.Editor.new(editor.Options {}), folded: folds.clone() }
+    t.lay_out(d, .Some(rule.clone()))
+    let out = [t.row_of(i) for i in 0..d.tree.line_count()]
+    out.push(t.rows(0))
+    out
+}
+
+test "rows of broken lines, with folds and after edits" {
+    let rule = editor.WrapRule { width: 9, before: editor.WRAP_BEFORE, after: editor.WRAP_AFTER }
+    let d = model.Document.from_text("one two three four\nx\n    five six\n  y\nend")
+    let t = Tab { buffer: 0, e: editor.Editor.new(editor.Options {}) }
+    t.lay_out(d, .Some(rule.clone()))
+    assert [t.row_of(i) for i in 0..5] == [0u64, 3, 4, 6, 7]
+    assert [t.place(r) for r in 0..8] == [(0u64, 0u64), (0, 1), (0, 2), (1, 0), (2, 0), (2, 1), (3, 0), (4, 0)]
+    assert t.rows(5) == 8
+    t.fold(editor.Fold { from: 0, to: 2 })
+    t.lay_out(d, .Some(rule.clone()))
+    assert [t.row_of(i) for i in 0..5] == [0u64, 0, 0, 3, 4]
+    assert [t.line_of(r) for r in 0..5] == [0u64, 0, 0, 3, 4]
+}
+
+test "rows follow edits as if worked out again" (seed: u64) {
+    let rule = editor.WrapRule { width: 9, before: editor.WRAP_BEFORE, after: editor.WRAP_AFTER }
+    let d = model.Document.from_text("one two three four\nx\n    five six\n  y\nend")
+    let t = Tab { buffer: 0, e: editor.Editor.new(editor.Options {}) }
+    let parts: Vec<str> = ["", "z", "\n", "long words here ", "\n\nq\n"]
+    let s = seed * 7919 + 1
+    for _ in 0..100 {
+        s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+        let r = s >> 33
+        let from = r % (d.len() + 1)
+        let to = std.num.min(d.len(), from + (r >> 8) % 12)
+        t.e.apply(mut d, [model.Edit { from, to, text: parts[(r >> 12) % 5].clone() }])
+        if (r >> 15) % 9 == 0 { let _ = t.e.undo(mut d) }
+        if (r >> 18) % 3 > 0 { continue }
+        t.lay_out(d, .Some(rule.clone()))
+        let seen = [t.row_of(i) for i in 0..d.tree.line_count()]
+        seen.push(t.rows(0))
+        assert seen == plain_rows(d, [], rule)
+    }
+}

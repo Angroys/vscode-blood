@@ -1,0 +1,58 @@
+/// Puts key presses and clicks into the program's own event queue, for the smoke run. Nothing
+/// reaches other programs.
+namespace mac
+
+/// The letters by their place on an ANSI keyboard, from key code 0 on. AppKit works out the
+/// character of a shortcut from its key code.
+const LETTERS: str = "asdfhgzxcv-bqweryt-------------ou-ip-lj-k----nm"
+
+fn send(kind: u64, name: str, typed: str, flags: u64) needs { Kit } {
+    let code: u16 = 255
+    let n: u16 = 0
+    while n < 128 { if name.len() > 0 && key_name(n) == name { code = n; break }; n += 1 }
+    if code == 255 && name.len() == 1 { for i in 0..LETTERS.len() { if LETTERS[i..i + 1] == name && name != "-" { code = i.to_u16() } } }
+    let chars = string(typed)
+    let bare = string(if typed.len() > 0 { typed } else { name })
+    if Kit.event_key(Kit.event_class(), kind, move Point { x: 0.0, y: 0.0 }, flags, 0.0, 0, .None, chars, bare, false, code) is .Some(e) { Kit.app_post(Kit.app(Kit.app_class()), e, false) }
+    Kit.release(chars)
+    Kit.release(bare)
+}
+
+pub fn send_key(keys: str) needs { Kit } {
+    let k = platform.Key.read(keys) ?? return
+    let flags = if k.shift { SHIFT } else { 0 } | if k.ctrl { CONTROL } else { 0 } | if k.alt { OPTION } else { 0 } | if k.cmd { COMMAND } else { 0 }
+    send(10, k.code, "", flags)
+}
+
+pub fn send_text(typed: str) needs { Kit } { send(10, "", typed, 0) }
+
+/// A click; `y` counts from the bottom, as AppKit does.
+pub fn send_click(x: f64, y: f64, times: i64) needs { Kit } {
+    for n in 1..times + 1 {
+        for kind in [1u64, 2] {
+            if Kit.event_mouse(Kit.event_class(), kind, move Point { x, y }, 0, 0.0, 0, .None, 0, n, 1.0) is .Some(e) { Kit.app_post(Kit.app(Kit.app_class()), e, false) }
+        }
+    }
+}
+
+pub fn Window.visible(w: Window) -> bool needs { Kit } { Kit.window_visible(w.window) }
+
+// The calls that macOS makes for text input, for the smoke run.
+
+pub fn is_text_client(view: Obj) -> bool needs { Kit } {
+    provide { std.mem.Arena } {
+        let n = std.ffi.CStr.from_str("NSTextInputClient") ?? return false
+        if Kit.protocol(n) is .Some(p) { Kit.follows(view, p) } else { false }
+    }
+}
+pub fn input_mark(view: Obj, s: str, at: u64, len: u64) needs { Kit } { with_string(s) { o => Kit.mark_into(view, o, move Span { at, len }, move Span { at: NOWHERE, len: 0 }) } }
+pub fn input_text(view: Obj, s: str, at: u64, len: u64) needs { Kit } { with_string(s) { o => Kit.type_into(view, o, move Span { at, len }) } }
+pub fn input_marked(view: Obj) -> (u64, u64) needs { Kit } { let s = Kit.marked_range(view); (s.at, s.len) }
+pub fn input_selection(view: Obj) -> (u64, u64) needs { Kit } { let s = Kit.selected_range(view); (s.at, s.len) }
+pub fn input_place(view: Obj) -> Frame needs { Kit } { Kit.first_rect(view, move Span { at: 0, len: 0 }, 0) }
+pub fn input_context(view: Obj, at: u64, len: u64) -> str needs { Kit } {
+    if Kit.substring(view, move Span { at, len }, 0) is .Some(o) { text(.Some(Kit.attributed_text(o))) } else { "" }
+}
+
+/// Ends this program at once with SIGKILL, for the smoke run.
+pub fn kill_self() needs { Kit } { let _ = Kit.raise(9) }

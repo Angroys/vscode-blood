@@ -1,0 +1,324 @@
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock keyword.control.cshtml.transition	@
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock keyword.control.razor.directive.codeblock.open	{
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	    
+FF7B72 CF222E 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs storage.type.var.cs	var
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+9CDCFE 001080 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs entity.name.variable.local.cs	total
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+B5CEA8 098658 B5CEA8	text.html.cshtml meta.structure.razor.codeblock source.cs constant.numeric.decimal.cs	0
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	    
+FF7B72 CF222E 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs storage.type.var.cs	var
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+9CDCFE 001080 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs entity.name.variable.local.cs	totalMessage
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	 
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs string.quoted.double.cs punctuation.definition.string.end.cs	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs	    
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor keyword.control.cshtml.transition	@
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor keyword.control.razor.comment.star	*
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor comment.block.razor	 a multiline
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor comment.block.razor	      razor comment embedded in csharp 
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor keyword.control.razor.comment.star	*
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock source.cs meta.comment.razor keyword.control.cshtml.transition	@
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor	    
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor keyword.control.conditional.if.cs	if
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor	 
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor punctuation.parenthesis.open.cs	(
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor variable.other.readwrite.cs	IsPost
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor	 
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.curlybrace.open.cs	{
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs punctuation.whitespace.comment.leading.cs	        
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs punctuation.definition.comment.cs	//
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs	 Retrieve the numbers that the user entered.
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	        
+FF7B72 CF222E 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock storage.type.var.cs	var
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+9CDCFE 001080 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.variable.local.cs	num1
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock variable.other.object.property.cs	Request
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.squarebracket.open.cs	[
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs	text1
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs punctuation.definition.string.end.cs	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.squarebracket.close.cs	]
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	        
+FF7B72 CF222E 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock storage.type.var.cs	var
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+9CDCFE 001080 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.variable.local.cs	num2
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock variable.other.object.property.cs	Request
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.squarebracket.open.cs	[
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs	text2
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock string.quoted.double.cs punctuation.definition.string.end.cs	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.squarebracket.close.cs	]
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.terminator.statement.cs	;
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs punctuation.whitespace.comment.leading.cs	        
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs punctuation.definition.comment.cs	//
+8B949E 6E7781 6A9955	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock comment.line.double-slash.cs	 Convert the entered strings into integers numbers and add.
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	        
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock variable.other.readwrite.cs	total
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock keyword.operator.assignment.cs	=
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock variable.other.object.cs	num1
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.accessor.cs	.
+D2A8FF 8250DF DCDCAA	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.function.cs	AsInt
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock keyword.operator.arithmetic.cs	+
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	 
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock variable.other.object.cs	num2
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.accessor.cs	.
+D2A8FF 8250DF DCDCAA	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.function.cs	AsInt
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.parenthesis.open.cs	(
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.parenthesis.close.cs	)
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.terminator.statement.cs	;
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.tag.html	italic
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.tag.html	bold
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	totalMessage = "Total = " + total;
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.tag.html	bold
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock entity.name.tag.html	italic
+808080 800000 808080	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock	    
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.structure.razor.codeblock source.cs meta.statement.if.razor meta.structure.razor.csharp.codeblock punctuation.curlybrace.close.cs	}
+C586C0 AF00DB C586C0	text.html.cshtml meta.structure.razor.codeblock keyword.control.razor.directive.codeblock.close	}
+808080 800000 808080	text.html.cshtml meta.tag.metadata.doctype.html punctuation.definition.tag.begin.html	<!
+7EE787 116329 569CD6	text.html.cshtml meta.tag.metadata.doctype.html entity.name.tag.html	DOCTYPE
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.metadata.doctype.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.metadata.doctype.html entity.other.attribute-name.html	html
+808080 800000 808080	text.html.cshtml meta.tag.metadata.doctype.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.html.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.html.start.html entity.name.tag.html	html
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.html.start.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.html.start.html meta.attribute.lang.html entity.other.attribute-name.html	lang
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.html.start.html meta.attribute.lang.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.html.start.html meta.attribute.lang.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.html.start.html meta.attribute.lang.html string.quoted.double.html	en
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.html.start.html meta.attribute.lang.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.cshtml meta.tag.structure.html.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.head.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.head.start.html entity.name.tag.html	head
+808080 800000 808080	text.html.cshtml meta.tag.structure.head.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.metadata.title.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.metadata.title.start.html entity.name.tag.html	title
+808080 800000 808080	text.html.cshtml meta.tag.metadata.title.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	Add Numbers
+808080 800000 808080	text.html.cshtml meta.tag.metadata.title.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.metadata.title.end.html entity.name.tag.html	title
+808080 800000 808080	text.html.cshtml meta.tag.metadata.title.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.metadata.meta.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.metadata.meta.void.html entity.name.tag.html	meta
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.metadata.meta.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.metadata.meta.void.html meta.attribute.charset.html entity.other.attribute-name.html	charset
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.metadata.meta.void.html meta.attribute.charset.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html	utf-8
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.metadata.meta.void.html meta.attribute.charset.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.metadata.meta.void.html	 
+808080 800000 808080	text.html.cshtml meta.tag.metadata.meta.void.html punctuation.definition.tag.end.html	/>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.head.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.head.end.html entity.name.tag.html	head
+808080 800000 808080	text.html.cshtml meta.tag.structure.head.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.body.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.body.start.html entity.name.tag.html	body
+808080 800000 808080	text.html.cshtml meta.tag.structure.body.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	Enter two whole numbers and then click 
+808080 800000 808080	text.html.cshtml meta.tag.inline.strong.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.inline.strong.start.html entity.name.tag.html	strong
+808080 800000 808080	text.html.cshtml meta.tag.inline.strong.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	Add
+808080 800000 808080	text.html.cshtml meta.tag.inline.strong.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.inline.strong.end.html entity.name.tag.html	strong
+808080 800000 808080	text.html.cshtml meta.tag.inline.strong.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	.
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.form.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.form.start.html entity.name.tag.html	form
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.form.start.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.action.html entity.other.attribute-name.html	action
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.action.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.action.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.action.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.form.start.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.method.html entity.other.attribute-name.html	method
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.method.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.method.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.method.html string.quoted.double.html	post
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.form.start.html meta.attribute.method.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.cshtml meta.tag.structure.form.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.label.start.html entity.name.tag.html	label
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.label.start.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html entity.other.attribute-name.html	for
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html	text1
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	First Number:
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.label.end.html entity.name.tag.html	label
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	      
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.input.void.html entity.name.tag.html	input
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html entity.other.attribute-name.html	type
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html	text
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html entity.other.attribute-name.html	name
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html	text1
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.end.html	/>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.label.start.html entity.name.tag.html	label
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.label.start.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html entity.other.attribute-name.html	for
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html	text2
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.label.start.html meta.attribute.for.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	Second Number:
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.label.end.html entity.name.tag.html	label
+808080 800000 808080	text.html.cshtml meta.tag.structure.label.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	      
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.input.void.html entity.name.tag.html	input
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html entity.other.attribute-name.html	type
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html	text
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html entity.other.attribute-name.html	name
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html	text2
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.name.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.end.html	/>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	    
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.input.void.html entity.name.tag.html	input
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html entity.other.attribute-name.html	type
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html	submit
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.type.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+9CDCFE E50000 9CDCFE	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.value.html entity.other.attribute-name.html	value
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.value.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.value.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.value.html string.quoted.double.html	Add
+A5D6FF 0000FF CE9178	text.html.cshtml meta.tag.structure.input.void.html meta.attribute.value.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.cshtml meta.tag.structure.input.void.html	 
+808080 800000 808080	text.html.cshtml meta.tag.structure.input.void.html punctuation.definition.tag.end.html	/>
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.form.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.form.end.html entity.name.tag.html	form
+808080 800000 808080	text.html.cshtml meta.tag.structure.form.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	
+C586C0 AF00DB C586C0	text.html.cshtml meta.comment.razor keyword.control.cshtml.transition	@
+C586C0 AF00DB C586C0	text.html.cshtml meta.comment.razor keyword.control.razor.comment.star	*
+8B949E 6E7781 6A9955	text.html.cshtml meta.comment.razor comment.block.razor	 now we call the totalMessage method
+8B949E 6E7781 6A9955	text.html.cshtml meta.comment.razor comment.block.razor	   (a multi line razor comment outside code) 
+C586C0 AF00DB C586C0	text.html.cshtml meta.comment.razor keyword.control.razor.comment.star	*
+C586C0 AF00DB C586C0	text.html.cshtml meta.comment.razor keyword.control.cshtml.transition	@
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+C586C0 AF00DB C586C0	text.html.cshtml meta.expression.implicit.cshtml keyword.control.cshtml.transition	@
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.expression.implicit.cshtml source.cs variable.other.object.cs	totalMessage
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.start.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.start.html punctuation.definition.tag.end.html	>
+C586C0 AF00DB C586C0	text.html.cshtml meta.expression.explicit.cshtml keyword.control.cshtml.transition	@
+C586C0 AF00DB C586C0	text.html.cshtml meta.expression.explicit.cshtml keyword.control.cshtml	(
+C9D1D9 1F2328 9CDCFE	text.html.cshtml meta.expression.explicit.cshtml variable.other.readwrite.cs	totalMessage
+D4D4D4 000000 D4D4D4	text.html.cshtml meta.expression.explicit.cshtml keyword.operator.arithmetic.cs	+
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.expression.explicit.cshtml string.quoted.double.cs punctuation.definition.string.begin.cs	"
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.expression.explicit.cshtml string.quoted.double.cs	!
+A5D6FF 0A3069 CE9178	text.html.cshtml meta.expression.explicit.cshtml string.quoted.double.cs punctuation.definition.string.end.cs	"
+C586C0 AF00DB C586C0	text.html.cshtml meta.expression.explicit.cshtml keyword.control.cshtml	)
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.p.end.html entity.name.tag.html	p
+808080 800000 808080	text.html.cshtml meta.tag.structure.p.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.cshtml	  An email address (with escaped at character): name
+D7BA7D EE0000 D7BA7D	text.html.cshtml constant.character.escape.razor.transition	@@
+BBBEBF 202020 CCCCCC	text.html.cshtml	domain.com
+808080 800000 808080	text.html.cshtml meta.tag.structure.body.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.body.end.html entity.name.tag.html	body
+808080 800000 808080	text.html.cshtml meta.tag.structure.body.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.cshtml meta.tag.structure.html.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.cshtml meta.tag.structure.html.end.html entity.name.tag.html	html
+808080 800000 808080	text.html.cshtml meta.tag.structure.html.end.html punctuation.definition.tag.end.html	>

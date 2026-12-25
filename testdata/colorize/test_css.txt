@@ -1,0 +1,1001 @@
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 css Zen Garden default style v1.02 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 css released under Creative Commons License - http://creativecommons.org/licenses/by-nc-sa/1.0/  
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 This file based on 'Tranquille' by Dave Shea 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 You may use this file as a foundation for any new work, but you may find it easier to start from scratch. 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 Not all elements are defined in this file, so you'll most likely want to refer to the xhtml as well. 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 Your images should be linked as if the CSS file sits in the same folder as the images. ie. no paths. 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 basic elements 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css punctuation.definition.keyword.css	@
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css	import
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css	 
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css string.quoted.double.css punctuation.definition.string.begin.css	"
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css string.quoted.double.css	mystyle.css
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css string.quoted.double.css punctuation.definition.string.end.css	"
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css punctuation.terminator.rule.css	;
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css punctuation.definition.keyword.css	@
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css	import
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.at-rule.import.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css punctuation.definition.string.begin.css	"
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css	mystyle.css
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css punctuation.definition.string.end.css	"
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css punctuation.terminator.rule.css	;
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css punctuation.definition.keyword.css	@
+C586C0 AF00DB C586C0	source.css meta.at-rule.import.css keyword.control.at-rule.import.css	import
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.at-rule.import.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css punctuation.definition.string.begin.css	"
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css	bluish.css
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.import.css meta.function.url.css string.quoted.double.css punctuation.definition.string.end.css	"
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css	 
+FFA198 82071E F44747	source.css meta.at-rule.import.css invalid.deprecated.constant.media.css	projection
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css	 
+FFA198 82071E F44747	source.css meta.at-rule.import.css invalid.deprecated.constant.media.css	tv
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.import.css punctuation.terminator.rule.css	;
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	html
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font-style
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	body
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	75
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.percentage.css	%
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	georgia
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	sans-serif
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	line-height
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	1.88889
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+FF7B72 CF222E 569CD6	source.css meta.property-list.css meta.property-value.css keyword.other.important.css	!important
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	555753
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	fff
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-value.css meta.function.url.css variable.parameter.url.css	blossoms.jpg
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	no-repeat
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background-image
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.function.gradient.css	-webkit-linear-gradient
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.begin.bracket.round.css	(
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 start-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 end-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background-image
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+FFA198 82071E F44747	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css invalid.deprecated.gradient.function.css	-webkit-gradient
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.section.function.begin.bracket.round.css	(
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css support.constant.property-value.css	linear
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css support.constant.property-value.css	bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+FFA198 82071E F44747	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css invalid.deprecated.function.css	from
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.section.function.begin.bracket.round.css	(
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	start-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	 
+FFA198 82071E F44747	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css invalid.deprecated.function.css	to
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.section.function.begin.bracket.round.css	(
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css	end-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.invalid.deprecated.gradient.css punctuation.section.function.end.bracket.round.css	))
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background-image
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.function.gradient.css	-moz-linear-gradient
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.begin.bracket.round.css	(
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 start-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 end-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background-image
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.function.gradient.css	linear-gradient
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.begin.bracket.round.css	(
+D4D4D4 000000 D4D4D4	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css keyword.operator.gradient.css	to
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css support.constant.property-value.css	bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 start-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css	 end-color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.gradient.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	p
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-align
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	justify
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	h3
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	italic
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	normal
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	1.4
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.em.css	em
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	georgia
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	sans-serif
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	letter-spacing
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	1
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	7D775C
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	link
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font-weight
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	bold
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-decoration
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	none
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	B7A5DF
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	visited
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font-weight
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	bold
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-decoration
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	none
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	D4CDDC
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	cursor
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	pointer
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	hover
+BBBEBF 202020 CCCCCC	source.css meta.selector.css punctuation.separator.list.comma.css	,
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	focus
+BBBEBF 202020 CCCCCC	source.css meta.selector.css punctuation.separator.list.comma.css	,
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	active
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-decoration
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	underline
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	9685BA
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	abbr
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	border-bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	none
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+C586C0 AF00DB C586C0	source.css meta.at-rule.header.css keyword.control.at-rule.css punctuation.definition.keyword.css	@
+C586C0 AF00DB C586C0	source.css meta.at-rule.header.css keyword.control.at-rule.css	property
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.header.css	 --gradient-angle
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.section.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	
+79C0FF 0550AE CCCCCC	source.css meta.at-rule.body.css meta.property-name.css	syntax
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	 
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.body.css meta.property-value.css string.quoted.single.css punctuation.definition.string.begin.css	'
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.body.css meta.property-value.css string.quoted.single.css	<angle>
+A5D6FF 0A3069 CE9178	source.css meta.at-rule.body.css meta.property-value.css string.quoted.single.css punctuation.definition.string.end.css	'
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	
+9CDCFE E50000 9CDCFE	source.css meta.at-rule.body.css meta.property-name.css support.type.property-name.css	initial-value
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	 
+B5CEA8 098658 B5CEA8	source.css meta.at-rule.body.css meta.property-value.css constant.numeric.css	0
+B5CEA8 098658 B5CEA8	source.css meta.at-rule.body.css meta.property-value.css constant.numeric.css keyword.other.unit.deg.css	deg
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	
+79C0FF 0550AE CCCCCC	source.css meta.at-rule.body.css meta.property-name.css	inherits
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css	 
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css meta.property-value.css	false
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.at-rule.body.css punctuation.section.end.bracket.curly.css	}
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.begin.css	/*
+8B949E 6E7781 6A9955	source.css comment.block.css	 specific divs 
+8B949E 6E7781 6A9955	source.css comment.block.css punctuation.definition.comment.end.css	*/
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	page-wrapper
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-value.css meta.function.url.css variable.parameter.url.css	zen-bg.jpg
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	no-repeat
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	175
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	110
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	position
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	relative
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	intro
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	span
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-element.css punctuation.definition.entity.css	::
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-element.css	after
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	min-width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	470
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	100
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.percentage.css	%
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	header
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	h1
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	transparent
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-value.css meta.function.url.css variable.parameter.url.css	h1.gif
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	no-repeat
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	display
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	block
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	219
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	height
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	87
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	float
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-indent
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	100
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.percentage.css	%
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	white-space
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	nowrap
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	overflow
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	hidden
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	header
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding-top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	20
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	height
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	87
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	summary
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	clear
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	both
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	20
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	20
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	20
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	160
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	float
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	summary
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	p
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	italic
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	1.1
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.em.css	em
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	/
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	2.2
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	georgia
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-align
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	center
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	preamble
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	clear
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	supporting
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding-left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	40
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.id.css punctuation.definition.entity.css	#
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.id.css	footer
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	text-align
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	center
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	footer
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	link
+BBBEBF 202020 CCCCCC	source.css meta.selector.css punctuation.separator.list.comma.css	,
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	footer
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	visited
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	20
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	sidebar
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	600
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	position
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	absolute
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	sidebar
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	wrapper
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	verdana
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css punctuation.separator.list.comma.css	,
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.font-name.css	sans-serif
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	transparent
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-value.css meta.function.url.css variable.parameter.url.css	paper-bg.jpg
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	repeat-y
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	padding
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	10
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	150
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	130
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	sidebar
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	li
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	link
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css punctuation.definition.constant.css	#
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css constant.other.color.rgb-value.hex.css	988F5E
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	sidebar
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	li
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	a
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.pseudo-class.css	visited
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+A5D6FF 0A3069 CE9178	source.css meta.property-list.css meta.property-value.css string.quoted.single.css punctuation.definition.string.begin.css	'
+A5D6FF 0A3069 CE9178	source.css meta.property-list.css meta.property-value.css string.quoted.single.css	#B3AE94
+A5D6FF 0A3069 CE9178	source.css meta.property-list.css meta.property-value.css string.quoted.single.css punctuation.definition.string.end.css	'
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	parent
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.color.w3c-extended-color-name.css	tomato
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+D7BA7D 800000 D7BA7D	source.css meta.property-list.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.property-list.css meta.selector.css entity.other.attribute-name.class.css	child
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	        
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-list.css meta.property-value.css support.constant.color.w3c-standard-color-name.css	blue
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	    
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	parent
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.color.w3c-extended-color-name.css	tomato
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+7EE787 116329 569CD6	source.css meta.property-list.css meta.selector.css entity.name.tag.nesting.css	&
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.selector.css	 
+D7BA7D 800000 D7BA7D	source.css meta.property-list.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.property-list.css meta.selector.css entity.other.attribute-name.class.css	child
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	        
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-list.css meta.property-name.css support.type.property-name.css	color
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-list.css meta.property-value.css support.constant.color.w3c-standard-color-name.css	blue
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css	    
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	extra1
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	background
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	transparent
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+DCDCAA 795E26 DCDCAA	source.css meta.property-list.css meta.property-value.css meta.function.url.css support.function.url.css	url
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.begin.bracket.round.css	(
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-value.css meta.function.url.css variable.parameter.url.css	cr2.gif
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css meta.function.url.css punctuation.section.function.end.bracket.round.css	)
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	left
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css meta.property-value.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	no-repeat
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	position
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	absolute
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	40
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	0
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	width
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	148
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	height
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	110
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	chat-feature-container
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css punctuation.definition.entity.css	.
+D7BA7D 800000 D7BA7D	source.css meta.selector.css entity.other.attribute-name.class.css	codicon
+BBBEBF 202020 CCCCCC	source.css meta.selector.css meta.attribute-selector.css punctuation.definition.entity.begin.bracket.square.css	[
+9CDCFE E50000 9CDCFE	source.css meta.selector.css meta.attribute-selector.css entity.other.attribute-name.css	class
+D4D4D4 000000 D4D4D4	source.css meta.selector.css meta.attribute-selector.css keyword.operator.pattern.css	*=
+A5D6FF 0A3069 CE9178	source.css meta.selector.css meta.attribute-selector.css string.quoted.single.css punctuation.definition.string.begin.css	'
+A5D6FF 0A3069 CE9178	source.css meta.selector.css meta.attribute-selector.css string.quoted.single.css	codicon-
+A5D6FF 0A3069 CE9178	source.css meta.selector.css meta.attribute-selector.css string.quoted.single.css punctuation.definition.string.end.css	'
+BBBEBF 202020 CCCCCC	source.css meta.selector.css meta.attribute-selector.css punctuation.definition.entity.end.bracket.square.css	]
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font-size
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	16
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+7EE787 116329 569CD6	source.css meta.selector.css entity.name.tag.custom.css	figma-help-bubble
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	position
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	absolute
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	right
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	16
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	bottom
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	16
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+7EE787 116329 569CD6	source.css meta.selector.css entity.name.tag.custom.css	figma-select
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	::part(listbox
+BBBEBF 202020 CCCCCC	source.css	) 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	max-height
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	250
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D7BA7D 116329 D7BA7D	source.css meta.selector.css entity.name.tag.css	div
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D4D4D4 000000 D4D4D4	source.css meta.selector.css keyword.operator.combinator.css	>
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+7EE787 116329 569CD6	source.css meta.selector.css entity.name.tag.wildcard.css	*
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+D4D4D4 000000 D4D4D4	source.css meta.selector.css keyword.operator.combinator.css	+
+BBBEBF 202020 CCCCCC	source.css meta.selector.css	 
+7EE787 116329 569CD6	source.css meta.selector.css entity.name.tag.wildcard.css	*
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	margin-top
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css	4
+B5CEA8 098658 B5CEA8	source.css meta.property-list.css meta.property-value.css constant.numeric.css keyword.other.unit.rem.css	rem
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+7EE787 116329 569CD6	source.css meta.selector.css entity.name.tag.wildcard.css	*
+BBBEBF 202020 CCCCCC	source.css	 
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	    
+9CDCFE E50000 9CDCFE	source.css meta.property-list.css meta.property-name.css support.type.property-name.css	box-sizing
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.separator.key-value.css	:
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css	 
+CE9178 0451A5 CE9178	source.css meta.property-list.css meta.property-value.css support.constant.property-value.css	border-box
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.terminator.rule.css	;
+BBBEBF 202020 CCCCCC	source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}

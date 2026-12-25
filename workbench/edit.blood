@@ -1,0 +1,103 @@
+/// The commands that work on one text: the same for the editor and for every text box.
+namespace workbench
+
+pub struct Clip { pub text: str = "", pub whole_lines: bool = false }
+
+fn motion(id: str, page: u64) -> Option<editor.Move> {
+    .Some(match id {
+        "cursorLeft" => .Left, "cursorRight" => .Right, "cursorUp" => .Up, "cursorDown" => .Down
+        "cursorPageUp" => .PageUp(page), "cursorPageDown" => .PageDown(page)
+        "cursorHome" => .Home, "cursorEnd" => .End, "cursorLineEnd" => .LineEnd, "cursorLineStart" => .LineStart
+        "cursorTop" => .Top, "cursorBottom" => .Bottom
+        "cursorWordLeft" => .WordLeft(.Start), "cursorWordEndRight" => .WordRight(.End)
+        "cursorWordPartLeft" => .PartLeft, "cursorWordPartRight" => .PartRight
+        _ => return .None
+    })
+}
+
+fn cut_of(id: str) -> Option<editor.Cut> {
+    .Some(match id {
+        "deleteLeft" => .Left, "deleteRight" => .Right
+        "deleteWordLeft" => .WordLeft { stop: .Start, spaces: true }, "deleteWordRight" => .WordRight { stop: .End, spaces: true }
+        "deleteWordPartLeft" => .PartLeft, "deleteWordPartRight" => .PartRight
+        "deleteAllLeft" => .LineLeft, "deleteAllRight" => .LineRight
+        "deleteInsideWord" => .InsideWord
+        _ => return .None
+    })
+}
+
+fn case_of(id: str) -> Option<editor.Case> {
+    .Some(match id {
+        "editor.action.transformToUppercase" => .Upper, "editor.action.transformToLowercase" => .Lower, "editor.action.transformToTitlecase" => .Title
+        "editor.action.transformToSnakecase" => .Snake, "editor.action.transformToCamelcase" => .Camel, "editor.action.transformToKebabcase" => .Kebab
+        "editor.action.transformToPascalcase" => .Pascal
+        _ => return .None
+    })
+}
+
+/// Rewrites the white space at the start of every line.
+fn convert_indent(mut e: editor.Editor, mut d: model.Document, spaces: bool) {
+    e.options.insert_spaces = spaces
+    let edits: Vec<model.Edit> = []
+    for l in 0..d.tree.line_count() {
+        let line = d.tree.line(l)
+        let n = editor.indent_len(line)
+        let new = e.options.normal(line[..n])
+        if new != line[..n] { let at = d.tree.line_start(l); edits.push(model.Edit { from: at, to: at + n, text: new }) }
+    }
+    e.apply(mut d, move edits)
+}
+
+/// Runs a command by its VS Code name. False if it is not one of these.
+pub fn edit(mut e: editor.Editor, mut d: model.Document, c: lang.Config, id: str, page: u64, mut clip: Clip, place: u64 -> editor.Place) -> bool {
+    let extend = id.ends_with("Select")
+    if motion(if extend { id[..id.len() - 6] } else { id }, page) is .Some(m) { e.go(mut d, m, extend); return true }
+    if cut_of(id) is .Some(x) { e.delete(mut d, c, x); return true }
+    if case_of(id) is .Some(x) { e.transform_case(mut d, x); return true }
+    match id {
+        "undo" => { let _ = e.undo(mut d) }
+        "redo" => { let _ = e.redo(mut d) }
+        "tab" => e.tab(mut d)
+        "outdent" | "editor.action.outdentLines" => e.indent_lines(mut d, false)
+        "editor.action.indentLines" => e.indent_lines(mut d, true)
+        "lineBreakInsert" => {
+            let keep = e.sels.clone()
+            e.type_text(mut d, c, "\n", [])
+            e.select(mut d, [model.Sel.at(s.from()) for s in keep])
+        }
+        "removeSecondaryCursors" | "cancelSelection" => e.escape(mut d)
+        "editor.action.selectAll" => e.select_all(mut d)
+        "editor.action.clipboardCopyAction" => { let (text, whole) = e.clip(d); if text.len() > 0 { clip = Clip { text, whole_lines: whole } } }
+        "editor.action.clipboardCutAction" => { let (text, whole) = e.clip(d); if text.len() > 0 { clip = Clip { text, whole_lines: whole }; e.cut(mut d) } }
+        "editor.action.clipboardPasteAction" => e.paste(mut d, clip.text, clip.whole_lines)
+        "editor.action.deleteLines" => e.delete_lines(mut d)
+        "editor.action.copyLinesDownAction" => e.copy_lines(mut d, true)
+        "editor.action.copyLinesUpAction" => e.copy_lines(mut d, false)
+        "editor.action.moveLinesDownAction" => e.move_lines(mut d, c, true)
+        "editor.action.moveLinesUpAction" => e.move_lines(mut d, c, false)
+        "editor.action.insertLineAfter" => e.open_line(mut d, c, true)
+        "editor.action.insertLineBefore" => e.open_line(mut d, c, false)
+        "editor.action.insertCursorAbove" => e.add_cursors(mut d, false)
+        "editor.action.insertCursorBelow" => e.add_cursors(mut d, true)
+        "editor.action.insertCursorAtEndOfEachLineSelected" => e.split_lines(mut d)
+        "editor.action.commentLine" => e.toggle_comment(mut d, c)
+        "editor.action.blockComment" => e.toggle_block_comment(mut d, c, false)
+        "editor.action.jumpToBracket" => e.jump_to_bracket(mut d, c, place)
+        "editor.action.selectToBracket" => e.select_to_bracket(mut d, c, true, place)
+        "editor.action.removeBrackets" => e.remove_brackets(mut d, c, place)
+        "editor.action.addSelectionToNextFindMatch" => e.add_occurrence(mut d, true)
+        "editor.action.addSelectionToPreviousFindMatch" => e.add_occurrence(mut d, false)
+        "editor.action.selectHighlights" | "editor.action.changeAll" => e.select_occurrences(mut d)
+        "editor.action.joinLines" => e.join_lines(mut d)
+        "editor.action.sortLinesAscending" => e.sort_lines(mut d, false)
+        "editor.action.sortLinesDescending" => e.sort_lines(mut d, true)
+        "editor.action.transposeLetters" => e.transpose(mut d)
+        "editor.action.trimTrailingWhitespace" => e.trim_trailing(mut d)
+        "editor.action.duplicateSelection" => e.duplicate(mut d)
+        "editor.action.indentationToSpaces" => convert_indent(mut e, mut d, true)
+        "editor.action.indentationToTabs" => convert_indent(mut e, mut d, false)
+        "expandLineSelection" => e.expand_lines(mut d)
+        _ => return false
+    }
+    true
+}

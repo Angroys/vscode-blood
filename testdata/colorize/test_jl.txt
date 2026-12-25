@@ -1,0 +1,233 @@
+8B949E 6E7781 6A9955	source.julia comment.line.number-sign.julia punctuation.definition.comment.julia	#
+8B949E 6E7781 6A9955	source.julia comment.line.number-sign.julia	 n-queens (nqueens) solver, for nsquaresx-by-nsquaresy board
+FF7B72 CF222E 569CD6	source.julia keyword.other.julia	struct
+BBBEBF 202020 CCCCCC	source.julia	 Queen
+BBBEBF 202020 CCCCCC	source.julia	    x
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.types.julia	::
+4EC9B0 267F99 4EC9B0	source.julia support.type.julia	Int
+BBBEBF 202020 CCCCCC	source.julia	    y
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.types.julia	::
+4EC9B0 267F99 4EC9B0	source.julia support.type.julia	Int
+C586C0 AF00DB C586C0	source.julia keyword.control.end.julia	end
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	hitshorz
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	queena
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 queena
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	x 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.julia	==
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	x
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	hitsvert
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	queena
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 queena
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	y 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.julia	==
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	y
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	hitsdiag
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	queena
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	abs
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	queena
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	x 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.arithmetic.julia	-
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	x
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.julia	==
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	abs
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	queena
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	y 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.arithmetic.julia	-
+BBBEBF 202020 CCCCCC	source.julia	 queenb
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	.
+BBBEBF 202020 CCCCCC	source.julia	y
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	hitshvd
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	qa
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 qb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	hitshorz
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	qa
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 qb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.boolean.julia	||
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	hitsvert
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	qa
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 qb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.boolean.julia	||
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	hitsdiag
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	qa
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 qb
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	hitsany
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	testqueen
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 queens
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	any
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	q 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.arrow.julia	->
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	hitshvd
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	testqueen
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 q
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 queens
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+FF7B72 CF222E 569CD6	source.julia keyword.other.julia	function
+BBBEBF 202020 CCCCCC	source.julia	 
+D2A8FF 8250DF DCDCAA	source.julia entity.name.function.julia	trysolve
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	nsquaresx
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 nsquaresy
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 nqueens
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 presqueens 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	())
+BBBEBF 202020 CCCCCC	source.julia	    nqueens 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.julia	==
+BBBEBF 202020 CCCCCC	source.julia	 
+B5CEA8 098658 B5CEA8	source.julia constant.numeric.julia	0
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.boolean.julia	&&
+BBBEBF 202020 CCCCCC	source.julia	 
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	return
+BBBEBF 202020 CCCCCC	source.julia	 presqueens
+BBBEBF 202020 CCCCCC	source.julia	    
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	for
+BBBEBF 202020 CCCCCC	source.julia	 xsquare 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.in.julia	in
+BBBEBF 202020 CCCCCC	source.julia	 
+B5CEA8 098658 B5CEA8	source.julia constant.numeric.julia	1
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.range.julia	:
+BBBEBF 202020 CCCCCC	source.julia	nsquaresx
+BBBEBF 202020 CCCCCC	source.julia	        
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	for
+BBBEBF 202020 CCCCCC	source.julia	 ysquare 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.in.julia	in
+BBBEBF 202020 CCCCCC	source.julia	 
+B5CEA8 098658 B5CEA8	source.julia constant.numeric.julia	1
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.range.julia	:
+BBBEBF 202020 CCCCCC	source.julia	nsquaresy
+BBBEBF 202020 CCCCCC	source.julia	            testqueen 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	Queen
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	xsquare
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 ysquare
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	            
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	if
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.boolean.julia	!
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	hitsany
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	testqueen
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 presqueens
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	                tryqueens 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	presqueens
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.dots.julia	...
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 testqueen
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	                maybesol 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+DCDCAA 795E26 DCDCAA	source.julia support.function.julia	trysolve
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	(
+BBBEBF 202020 CCCCCC	source.julia	nsquaresx
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 nsquaresy
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 nqueens 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.arithmetic.julia	-
+BBBEBF 202020 CCCCCC	source.julia	 
+B5CEA8 098658 B5CEA8	source.julia constant.numeric.julia	1
+BBBEBF 202020 CCCCCC	source.julia punctuation.separator.comma.julia	,
+BBBEBF 202020 CCCCCC	source.julia	 tryqueens
+BBBEBF 202020 CCCCCC	source.julia meta.bracket.julia	)
+BBBEBF 202020 CCCCCC	source.julia	                maybesol 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.relation.julia	!=
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.update.julia	=
+BBBEBF 202020 CCCCCC	source.julia	 
+569CD6 0000FF 569CD6	source.julia constant.language.julia	nothing
+BBBEBF 202020 CCCCCC	source.julia	 
+D4D4D4 000000 D4D4D4	source.julia keyword.operator.boolean.julia	&&
+BBBEBF 202020 CCCCCC	source.julia	 
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	return
+BBBEBF 202020 CCCCCC	source.julia	 maybesol
+BBBEBF 202020 CCCCCC	source.julia	            
+C586C0 AF00DB C586C0	source.julia keyword.control.end.julia	end
+BBBEBF 202020 CCCCCC	source.julia	        
+C586C0 AF00DB C586C0	source.julia keyword.control.end.julia	end
+BBBEBF 202020 CCCCCC	source.julia	    
+C586C0 AF00DB C586C0	source.julia keyword.control.end.julia	end
+BBBEBF 202020 CCCCCC	source.julia	    
+C586C0 AF00DB C586C0	source.julia keyword.control.julia	return
+BBBEBF 202020 CCCCCC	source.julia	 
+569CD6 0000FF 569CD6	source.julia constant.language.julia	nothing
+C586C0 AF00DB C586C0	source.julia keyword.control.end.julia	end

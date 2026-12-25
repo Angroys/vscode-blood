@@ -1,0 +1,335 @@
+/// Grammars, compiled to flat tables. The structure follows `rule.ts` and `grammar.ts` of
+/// vscode-textmate (MIT, Microsoft).
+namespace textmate
+
+const NONE: u32 = 0
+
+struct Span { what: str, content: str, open: u32, open_caps: Vec<u32>, close: str, close_id: u32, close_refs: bool, close_caps: Vec<u32>, last: bool, items: Vec<u32> }
+
+enum Rule {
+    /// Reserved, or refers to something that does not exist.
+    Empty
+    Match { what: str, pattern: u32, caps: Vec<u32> }
+    Group { items: Vec<u32> }
+    /// From `begin` to `end`.
+    Block(Span)
+    /// From `begin` for as long as lines match `while`.
+    Lines(Span)
+    /// A capture with a name, and with patterns of its own when `inner` is not 0.
+    Capture { what: str, content: str, inner: u32 }
+    /// Something in another grammar, which is only read when it is needed.
+    Other { scope: str, name: str }
+    /// The grammar that the file as a whole uses.
+    Base
+}
+
+struct Grammar { scope: str, root: u32, names: Map<str, u32>, selector: str }
+
+struct Source { path: str, into: Vec<str> }
+
+/// Rules that apply inside some scopes of a grammar, wherever its other rules are.
+struct Injector { main: u32, when: Selector, rules: u32 }
+
+/// One expression in the four forms that `\A` and `\G` make necessary.
+struct Pattern { source: str, forms: Vec<Form>, uses_start: bool, uses_first: bool, uses_line: bool }
+
+/// A very large expression is several matchers; `which` made the last match.
+struct Form { ready: bool, ms: Vec<regex.PcreMatcher>, which: u64, stamp: u64, from: u64, hit: Option<regex.Span> }
+
+pub struct Engine {
+    pub theme: Theme
+    /// Where each grammar is.
+    priv sources: Map<str, Source>
+    priv grammars: Vec<Grammar>
+    priv missing: Set<str>
+    priv injectors: Vec<Injector>
+    /// The injectors that apply, by grammar and scope.
+    priv applying: Map<(u32, u32), Vec<u32>>
+    priv rules: Vec<Rule>
+    priv patterns: Vec<Pattern>
+    priv by_source: Map<str, u32>
+    /// What a rule tries, in order, by rule and base grammar.
+    priv lists: Map<(u32, u32), u32>
+    priv tries: Vec<Vec<(u32, u32)>>
+    priv names: Vec<str>
+    priv name_ids: Map<str, u32>
+    priv scopes: Vec<Scope>
+    priv scope_ids: Map<(u32, u32), u32>
+    priv frames: Vec<Kept>
+    priv frame_ids: Map<Kept, u32>
+    priv scratch: Vec<regex.PcreScratch>
+    priv stamp: u64
+    priv next_stamp: u64
+    /// Expressions that the engine refused.
+    pub refused: Vec<str>
+}
+
+@derive(Copy)
+struct Scope { parent: u32, name: u32, style: Style }
+
+/// A frame of the stack at the end of a line; equal stacks have equal numbers.
+@derive(Copy, Eq, Hash)
+struct Kept { parent: u32, rule: u32, eol: bool, close: u32, outer: u32, inner: u32 }
+
+pub fn Engine.new(move theme: Theme) -> Engine {
+    let e = Engine {
+        theme, sources: Map.new(), grammars: [], missing: Set.new(), injectors: [], applying: Map.new(), rules: [.Empty], patterns: [], by_source: Map.new()
+        lists: Map.new(), tries: [], names: [""], name_ids: Map.new(), scopes: [], scope_ids: Map.new()
+        frames: [], frame_ids: Map.new(), scratch: [], stamp: 0, next_stamp: 0, refused: []
+    }
+    e.scopes.push(Scope { parent: 0, name: 0, style: Style {} })
+    e.frames.push(Kept { parent: 0, rule: 0, eol: false, close: 0, outer: 0, inner: 0 })
+    // Pattern 0 stands for "no expression".
+    e.patterns.push(Pattern { source: "", forms: [], uses_start: false, uses_first: false, uses_line: false })
+    e
+}
+
+/// Uses other colours; the stacks of all lines stay valid.
+pub fn Engine.set_theme(mut e: Engine, move theme: Theme) {
+    e.theme = theme
+    for i in 1..e.scopes.len() {
+        let s = e.scopes[i]
+        e.scopes[i].style = e.styled(s.parent, s.name)
+    }
+}
+
+fn Engine.styled(e: Engine, parent: u32, name: u32) -> Style {
+    let around: Vec<str> = []
+    let at = parent
+    while at != 0 { around.push(e.names[e.scopes[at].name].clone()); at = e.scopes[at].parent }
+    e.theme.style(e.names[name], around, e.scopes[parent].style)
+}
+
+/// Puts the scopes in `text`, separated by spaces, on a stack of scopes.
+fn Engine.push_scope(mut e: Engine, onto: u32, text: str) -> u32 {
+    if text.len() == 0 { return onto }
+    let at = onto
+    for part in text.split(" ") {
+        if part.len() == 0 { continue }
+        let name = e.name_ids.get(part) ?? 0
+        if name == 0 {
+            name = e.names.len().to_u32()
+            e.names.push(part.clone())
+            let _ = e.name_ids.insert(part.clone(), name)
+        }
+        if (try e.scope_ids.get((at, name))) is .Ok(known) { at = known; continue }
+        let style = e.styled(at, name)
+        e.scopes.push(Scope { parent: at, name, style })
+        let id = (e.scopes.len() - 1).to_u32()
+        let _ = e.scope_ids.insert((at, name), id)
+        at = id
+    }
+    at
+}
+
+/// The scopes of a token from the outside in, separated by spaces.
+pub fn Engine.scope_text(e: Engine, scope: u32) -> str {
+    let parts: Vec<str> = []
+    let at = scope
+    while at != 0 { parts.push(e.names[e.scopes[at].name].clone()); at = e.scopes[at].parent }
+    parts.reverse()
+    std.text.join(parts, " ")
+}
+
+pub fn Engine.style_of(e: Engine, scope: u32) -> Style { e.scopes[scope].style }
+
+/// Whether a token belongs to a comment or a string, for automatic closing and brackets.
+pub fn Engine.kind_of(e: Engine, scope: u32) -> editor.Place {
+    let at = scope
+    while at != 0 {
+        let n: str = e.names[e.scopes[at].name]
+        if n.starts_with("comment") { return .Comment }
+        if n.starts_with("string") && !n.starts_with("string.unquoted") { return .String }
+        if n.starts_with("meta.embedded") { return .Code }
+        at = e.scopes[at].parent
+    }
+    .Code
+}
+
+fn Engine.pattern(mut e: Engine, source: str) -> u32 {
+    if (try e.by_source.get(source)) is .Ok(id) { return id }
+    let id = e.patterns.len().to_u32()
+    let forms: Vec<Form> = []
+    for _ in 0..4 { forms.push(Form { ready: false, ms: [], which: 0, stamp: 0, from: 0, hit: .None }) }
+    e.patterns.push(Pattern { source: source.clone(), forms, uses_start: source.contains("\\G"), uses_first: source.contains("\\A"), uses_line: source.contains("^") })
+    let _ = e.by_source.insert(source.clone(), id)
+    id
+}
+
+/// Registers a grammar file. `into` names the grammars that it adds rules to.
+pub fn Engine.add_source(mut e: Engine, scope: str, path: str, into: Vec<str>) {
+    let _ = e.sources.insert(scope.clone(), Source { path: path.clone(), into: into.clone() })
+    let _ = e.missing.remove(scope)
+}
+
+/// The number of a grammar, which is read from its file the first time.
+fn Engine.grammar(mut e: Engine, scope: str) -> Option<u64> needs { std.sys.Fs } {
+    for i in 0..e.grammars.len() { if e.grammars[i].scope == scope { return .Some(i) } }
+    if e.missing.contains(scope) { return .None }
+    let path = ""
+    if (try e.sources.get(scope)) is .Ok(s) { path = s.path.clone() }
+    let read: Option<Vec<u8>> = try std.sys.Fs.read(path)
+    if read is .Some(bytes) {
+        if base.parse_data(bytes) is .Some(v) {
+            let n = e.compile(scope, v)
+            let root = e.grammars[n].root
+            let others: Vec<str> = []
+            e.sources.for_each { k, v => if v.into.contains(scope) { others.push(k.clone()) } }
+            others.sort_by { a, b => std.text.cmp(a, b) }
+            for o in others {
+                let .Some(k) = e.grammar(o) else { continue }
+                let selector = e.grammars[k].selector.clone()
+                let rules = e.grammars[k].root
+                if selector.len() > 0 { e.inject(root, selector, rules) }
+            }
+            return .Some(n)
+        }
+    }
+    let _ = e.missing.insert(scope.clone())
+    .None
+}
+
+pub fn Engine.has(mut e: Engine, scope: str) -> bool needs { std.sys.Fs } { e.grammar(scope) is .Some(_) }
+
+fn collect_names(v: std.json.Value, mut out: Vec<(str, std.json.Value)>) {
+    match v {
+        .Object { keys, values } => {
+            for i in 0..keys.len() {
+                if keys[i] == "repository" {
+                    if values[i] is .Object { keys: names, values: rules } { for k in 0..names.len() { out.push((names[k].clone(), rules[k].clone())) } }
+                }
+                collect_names(values[i], mut out)
+            }
+        }
+        .List(items) => for i in 0..items.len() { collect_names(items[i], mut out) }
+        _ => ()
+    }
+}
+
+/// Adds a grammar and returns its number.
+pub fn Engine.compile(mut e: Engine, scope: str, v: std.json.Value) -> u64 {
+    let named: Vec<(str, std.json.Value)> = []
+    collect_names(v, mut named)
+    e.rules.push(.Empty)
+    let root = (e.rules.len() - 1).to_u32()
+    let names: Map<str, u32> = Map.new()
+    for n in named {
+        if names.contains(n.0) { continue }
+        e.rules.push(.Empty)
+        let _ = names.insert(n.0.clone(), (e.rules.len() - 1).to_u32())
+    }
+    let g = Grammar { scope: scope.clone(), root, names, selector: base.text_at(v, "injectionSelector") ?? "" }
+    let done: Set<str> = Set.new()
+    for n in named {
+        if !done.insert(n.0.clone()) { continue }
+        let id = g.names.get(n.0) ?? 0
+        let r = e.rule(g, n.1)
+        e.rules[id] = r
+    }
+    let items = e.items(g, v)
+    e.rules[root] = .Group { items }
+    if v.get_view("injections") is .Some(x) {
+        if x is .Object { keys, values } {
+            for i in 0..keys.len() {
+                let list = e.items(g, values[i])
+                e.rules.push(.Group { items: list })
+                let rules = (e.rules.len() - 1).to_u32()
+                e.inject(root, keys[i], rules)
+            }
+        }
+    }
+    e.grammars.push(g)
+    e.grammars.len() - 1
+}
+
+fn Engine.inject(mut e: Engine, main: u32, text: str, rules: u32) {
+    let all = Selector.read(text)
+    while all.try_pop() is .Some(when) { e.injectors.push(Injector { main, when, rules }) }
+}
+
+fn Engine.add(mut e: Engine, g: Grammar, v: std.json.Value) -> u32 {
+    let r = e.rule(g, v)
+    e.rules.push(r)
+    (e.rules.len() - 1).to_u32()
+}
+
+/// The rule that an `include` names, or 0.
+fn Engine.include(mut e: Engine, g: Grammar, to: str) -> u32 {
+    if to == "$$self" { return g.root }
+    if to.starts_with("#") { return g.names.get(to[1..]) ?? 0 }
+    if to == "$$base" { e.rules.push(.Base) }
+    else {
+        let parts = to.split("#")
+        e.rules.push(.Other { scope: parts[0].clone(), name: if parts.len() > 1 { parts[1].clone() } else { "" } })
+    }
+    (e.rules.len() - 1).to_u32()
+}
+
+fn Engine.items(mut e: Engine, g: Grammar, v: std.json.Value) -> Vec<u32> {
+    let out: Vec<u32> = []
+    let .Some(list) = v.get_view("patterns") else { return out }
+    let .List(xs) = list else { return out }
+    for i in 0..xs.len() {
+        let id = if base.text_at(xs[i], "include") is .Some(to) { e.include(g, to) } else { e.add(g, xs[i]) }
+        if id != 0 { out.push(id) }
+    }
+    out
+}
+
+fn Engine.captures(mut e: Engine, g: Grammar, v: std.json.Value, key: str) -> Vec<u32> {
+    let out: Vec<u32> = []
+    let .Some(x) = v.get_view(key) else { return out }
+    let .Object { keys, values } = x else { return out }
+    for i in 0..keys.len() {
+        let read: Option<u64> = try std.num.parse_u64(keys[i])
+        let .Some(n) = read else { continue }
+        if n > 9999 { continue }
+        while out.len() <= n { out.push(0) }
+        let inner: u32 = 0
+        if values[i].get_view("patterns") is .Some(_) {
+            let list = e.items(g, values[i])
+            e.rules.push(.Group { items: list })
+            inner = (e.rules.len() - 1).to_u32()
+        }
+        e.rules.push(.Capture { what: base.text_at(values[i], "name") ?? "", content: base.text_at(values[i], "contentName") ?? "", inner })
+        out[n] = (e.rules.len() - 1).to_u32()
+    }
+    out
+}
+
+fn has_refs(s: str) -> bool {
+    let i: u64 = 0
+    while i + 1 < s.len() {
+        if s.byte(i) == '\\' { if std.text.is_ascii_digit(s.byte(i + 1)) { return true }; i += 1 }
+        i += 1
+    }
+    false
+}
+
+fn Engine.rule(mut e: Engine, g: Grammar, v: std.json.Value) -> Rule {
+    let what = base.text_at(v, "name") ?? ""
+    if base.text_at(v, "match") is .Some(m) {
+        let pattern = e.pattern(m)
+        let caps = e.captures(g, v, "captures")
+        return .Match { what, pattern, caps }
+    }
+    if base.text_at(v, "begin") is .Some(begin) {
+        let lines = base.text_at(v, "while")
+        let both = v.get_view("captures") is .Some(_)
+        let close = if lines is .Some(w) { w.clone() } else { base.text_at(v, "end") ?? "" }
+        let open = e.pattern(begin)
+        let open_caps = e.captures(g, v, if v.get_view("beginCaptures") is .Some(_) || !both { "beginCaptures" } else { "captures" })
+        let own = if lines is .Some(_) { "whileCaptures" } else { "endCaptures" }
+        let close_caps = e.captures(g, v, if v.get_view(own) is .Some(_) || !both { own } else { "captures" })
+        let close_refs = has_refs(close)
+        let close_id = if close_refs { NONE } else { e.pattern(close) }
+        let last = base.bool_at(v, "applyEndPatternLast") ?? (base.number_at(v, "applyEndPatternLast") is .Some(_))
+        let items = e.items(g, v)
+        let s = Span { what, content: base.text_at(v, "contentName") ?? "", open, open_caps, close, close_id, close_refs, close_caps, last, items }
+        return if lines is .Some(_) { .Lines(s) } else { .Block(s) }
+    }
+    // A repository entry that is only an include.
+    if base.text_at(v, "include") is .Some(to) { return .Group { items: [e.include(g, to)] } }
+    let items = e.items(g, v)
+    .Group { items }
+}

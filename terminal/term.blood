@@ -1,0 +1,179 @@
+/// One terminal: a program in a shell, and the emulator that keeps what it shows.
+namespace terminal
+
+pub struct Term {
+    pub id: u64
+    /// Terminals of one group are shown side by side.
+    pub group: u64
+    pub launch: Launch
+    pub t: vt.Terminal
+    pub shell: Option<Shell> = .None
+    pub seen: vt.Snapshot
+    /// The size it should have; the program learns of it with the next step.
+    pub rows: u64 = 24
+    pub cols: u64 = 80
+    /// The program in front, or the name the user gave.
+    pub title: str
+    pub named: bool = false
+    /// The programs learned that it had the focus.
+    pub focused: bool = false
+    /// Bytes read so far; for tests.
+    pub count: u64 = 0
+    /// Typed before the program was there.
+    priv early: Vec<u8> = []
+    /// How many steps to come look for another program in front, which starts without a word.
+    priv look: u64 = 0
+    priv buf: Vec<u8> = []
+    priv news: Vec<vt.Event> = []
+}
+
+/// How often a step waits for a program that is still writing.
+const PATIENCE: u64 = 200
+
+/// What a step found out.
+pub struct Step {
+    pub changed: bool = false
+    /// There is more to read at once.
+    pub more: bool = false
+    /// Something should be tried again soon: a full queue, or an end that is not known yet.
+    pub soon: bool = false
+    pub end: Option<End> = .None
+    /// Why the program could not be started.
+    pub failed: str = ""
+}
+
+pub fn Term.new(id: u64, group: u64, move launch: Launch, lines: u64) -> Term {
+    let title = launch.program.split("/")
+    Term {
+        id, group, title: title[title.len() - 1].clone(), launch
+        t: vt.Terminal.with_config(vt.Config { size: vt.GridSize.new(24, 80), scrollback: .Lines(lines) })
+        seen: vt.Snapshot.empty()
+    }
+}
+
+/// Starts, resizes, writes and reads, all without waiting. At most `most` bytes are read.
+pub fn Term.step(mut x: Term, most: u64) -> Step needs { pty.PtySys, std.os.Libc, Sys } {
+    let out = Step {}
+    let .Some(s) = x.shell.take() else {
+        x.t.resize(x.rows, x.cols)
+        match Shell.start(x.launch, x.rows, x.cols) {
+            .Ok(s) => { s.send(x.early); x.early.clear(); x.shell = .Some(s); out.soon = true }
+            .Err(why) => out.failed = why
+        }
+        out.changed = true
+        return out
+    }
+    let now = x.t.size()
+    if now.rows != x.rows || now.cols != x.cols {
+        x.t.resize(x.rows, x.cols)
+        s.resize(x.rows, x.cols)
+        out.changed = true
+    }
+    if s.flush() { out.soon = true }
+    let n: u64 = 0
+    let waits: u64 = PATIENCE
+    loop {
+        x.buf.clear()
+        match s.read(mut x.buf) {
+            .Bytes => {
+                n += x.buf.len()
+                x.t.feed(x.buf)
+                x.t.drain_events(mut x.news)
+                for e in x.news { if e is .Reply(b) { s.send(b.view_of()) } }
+                x.news.clear()
+                if n >= most { out.more = true; break }
+            }
+            // macOS hands over about 1000 bytes at a time, so a busy program is given a moment to
+            // go on. Otherwise every such piece would cost a picture.
+            .Nothing => { if n < 512 || waits == 0 { break }; waits -= 1; if !s.wait(2) { break } }
+            .End => { out.end = s.ended(); if out.end is .None { out.soon = true }; break }
+        }
+    }
+    x.count += n
+    if n > 0 {
+        out.changed = true
+        // Answers to questions of the program go back at once.
+        if s.flush() { out.soon = true }
+    }
+    if x.look > 0 { x.look -= 1; out.soon = true }
+    if !x.named { let f = s.front(); if f.len() > 0 && f != x.title { x.title = f; out.changed = true; x.look = 0 } }
+    x.shell = .Some(s)
+    out
+}
+
+pub fn Term.send(mut x: Term, what: [u8]) {
+    let .Some(s) = x.shell.take() else { x.early.push_bytes(what); return }
+    s.send(what)
+    x.shell = .Some(s)
+    if what.len() > 0 { if what[what.len() - 1] < 32 { x.look = 30 } }
+    // Typing shows where the typing goes.
+    x.t.scroll(.Bottom)
+}
+
+/// Whether the program understands pasted text as such.
+pub fn Term.bracketed(x: Term) -> bool { x.t.modes().bracketed_paste }
+
+pub fn Term.paste(mut x: Term, text: str) { let b = x.t.encode_paste(text); x.send(b.view_of()) }
+
+/// Tells programs that asked for it whether they have the focus.
+pub fn Term.focus(mut x: Term, on: bool) {
+    if x.focused == on { return }
+    x.focused = on
+    let b = x.t.encode_focus(on)
+    if b.view_of().len() == 0 { return }
+    let .Some(s) = x.shell.take() else { return }
+    s.send(b.view_of())
+    x.shell = .Some(s)
+}
+
+/// The line of everything kept that stands in the first visible row.
+pub fn Term.top(x: Term) -> u64 { x.t.total_rows() - std.num.min(x.t.total_rows(), x.t.rows() + x.t.viewport_offset()) }
+
+pub fn Term.select(mut x: Term, from: (u64, u64), to: (u64, u64)) {
+    x.t.set_selection(vt.Selection { anchor: vt.AbsPoint.new(from.0, from.1), focus: vt.AbsPoint.new(to.0, to.1), kind: .Char })
+}
+
+/// What stands in a visible cell; nothing in the second cell of a wide character.
+pub fn Term.glyph(x: Term, row: u64, col: u64) -> str {
+    match x.t.cell(row, col).content() {
+        .Scalar(c) => { let s = ""; if std.text.Char.check(c) is .Some(k) { s.push_char(k) }; s }
+        _ => x.t.grapheme_at(row, col)
+    }
+}
+
+/// 0 for a space, 1 for a separator, 2 for a part of a word.
+fn Term.kind(x: Term, row: u64, col: u64, separators: str) -> u64 {
+    let g = x.glyph(row, col)
+    if g.trim().len() > 0 { return if separators.contains(g) { 1 } else { 2 } }
+    // The second cell of a wide character is blank by itself.
+    if col > 0 { if std.text.str_width(x.glyph(row, col - 1)) == 2 { return 2 } }
+    0
+}
+
+/// First and last column of the word at a visible place.
+pub fn Term.word(x: Term, row: u64, col: u64, separators: str) -> (u64, u64) {
+    let k = x.kind(row, col, separators)
+    let from = col
+    let to = col
+    if k == 1 { return (col, col) }
+    while from > 0 && x.kind(row, from - 1, separators) == k { from -= 1 }
+    while to + 1 < x.t.cols() && x.kind(row, to + 1, separators) == k { to += 1 }
+    (from, to)
+}
+
+/// Lets go of the program, which goes on until somebody ends it.
+pub fn Term.release(mut x: Term) -> Option<Shell> { x.shell.take() }
+
+/// The visible text without spaces at the ends of lines.
+pub fn Term.screen(x: Term) -> str { std.text.join([x.t.row_text(r).trim_end_view().to_owned() for r in 0..x.t.rows()], "\n").trim_end_view().to_owned() }
+
+/// Forgets everything but the line with the cursor, which goes to the top.
+pub fn Term.clear(mut x: Term) {
+    if x.t.is_alt_screen() { return }
+    let c = x.t.cursor()
+    let line = "\x1b[1;1H"
+    if c.row > 0 { line.push("\x1b[${c.row}M") }
+    x.t.feed_str("$line\x1b[2;1H\x1b[J\x1b[1;${c.col + 1}H")
+    x.t.clear_scrollback()
+    x.t.clear_selection()
+}

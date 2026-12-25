@@ -1,0 +1,25 @@
+FF7B72 CF222E 569CD6	source.hlsl storage.type.structured.hlsl	struct
+BBBEBF 202020 CCCCCC	source.hlsl	 VS_OUTPUT
+BBBEBF 202020 CCCCCC	source.hlsl	{
+BBBEBF 202020 CCCCCC	source.hlsl	    
+FF7B72 CF222E 569CD6	source.hlsl storage.type.basic.hlsl	float4
+BBBEBF 202020 CCCCCC	source.hlsl	 Position : 
+79C0FF 0550AE 9CDCFE	source.hlsl support.variable.semantic.sm4.hlsl	SV_Position
+BBBEBF 202020 CCCCCC	source.hlsl	;
+BBBEBF 202020 CCCCCC	source.hlsl	};
+BBBEBF 202020 CCCCCC	source.hlsl	VS_OUTPUT 
+DCDCAA 795E26 DCDCAA	source.hlsl support.function.hlsl	main
+BBBEBF 202020 CCCCCC	source.hlsl	(
+569CD6 0000FF 569CD6	source.hlsl storage.modifier.hlsl	in
+BBBEBF 202020 CCCCCC	source.hlsl	 
+FF7B72 CF222E 569CD6	source.hlsl storage.type.basic.hlsl	float4
+BBBEBF 202020 CCCCCC	source.hlsl	 vPosition : 
+79C0FF 0550AE 9CDCFE	source.hlsl support.variable.semantic.hlsl	POSITION
+BBBEBF 202020 CCCCCC	source.hlsl	)
+BBBEBF 202020 CCCCCC	source.hlsl	{
+BBBEBF 202020 CCCCCC	source.hlsl	    VS_OUTPUT Output;
+BBBEBF 202020 CCCCCC	source.hlsl	    Output.Position = vPosition;
+BBBEBF 202020 CCCCCC	source.hlsl	    
+C586C0 AF00DB C586C0	source.hlsl keyword.control.hlsl	return
+BBBEBF 202020 CCCCCC	source.hlsl	 Output;
+BBBEBF 202020 CCCCCC	source.hlsl	}

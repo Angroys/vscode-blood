@@ -1,0 +1,7 @@
+8B949E 6E7781 6A9955	source.dotenv comment.line.dotenv	# dev
+FFA657 953800 9CDCFE	source.dotenv variable.key.dotenv	HELLO
+D4D4D4 000000 D4D4D4	source.dotenv keyword.operator.assignment.dotenv	=
+B5CEA8 098658 B5CEA8	source.dotenv constant.numeric.dotenv	123
+FFA657 953800 9CDCFE	source.dotenv variable.key.dotenv	GOODBYE
+D4D4D4 000000 D4D4D4	source.dotenv keyword.operator.assignment.dotenv	=
+B5CEA8 098658 B5CEA8	source.dotenv constant.numeric.dotenv	456

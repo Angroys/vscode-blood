@@ -1,0 +1,351 @@
+8B949E 6E7781 6A9955	source.js comment.block.js punctuation.definition.comment.js	/*
+8B949E 6E7781 6A9955	source.js comment.block.js	---------------------------------------------------------------------------------------------
+8B949E 6E7781 6A9955	source.js comment.block.js	 *  Copyright (c) Microsoft Corporation. All rights reserved.
+8B949E 6E7781 6A9955	source.js comment.block.js	 *  Licensed under the MIT License. See License.txt in the project root for license information.
+8B949E 6E7781 6A9955	source.js comment.block.js	 *--------------------------------------------------------------------------------------------
+8B949E 6E7781 6A9955	source.js comment.block.js punctuation.definition.comment.js	*/
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	gulp
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	gulp
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	tsb
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	../../../../build/lib/tsb
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	util
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	./lib/util
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	watcher
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	./lib/watch
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	assign
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	object-assign
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	compilation
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.function-call.js variable.other.object.js	tsb
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	create
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	assign
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js	{
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.objectliteral.js	 
+9CDCFE 001080 9CDCFE	source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	verbose
+9CDCFE 001080 9CDCFE	source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 CCCCCC	source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js	 
+569CD6 0000FF 569CD6	source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js constant.language.boolean.true.js	true
+C9D1D9 1F2328 CCCCCC	source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js	 
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js	}
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js punctuation.separator.comma.js	,
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.var.expr.js meta.function-call.js entity.name.function.js	require
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js	./tsconfig.json
+A5D6FF 0A3069 CE9178	source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js punctuation.accessor.js	.
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js variable.other.property.js	compilerOptions
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js meta.brace.round.js	))
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js meta.function-call.js variable.other.object.js	gulp
+BBBEBF 202020 CCCCCC	source.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function-call.js entity.name.function.js	task
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js	compile
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js punctuation.separator.comma.js	,
+BBBEBF 202020 CCCCCC	source.js	 
+FF7B72 CF222E 569CD6	source.js meta.function.expression.js storage.type.function.js	function
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js	 
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.begin.js	(
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.end.js	)
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C586C0 AF00DB C586C0	source.js meta.function.expression.js meta.block.js keyword.control.flow.js	return
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js	gulp
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	src
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js	**/*.ts
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js	,
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js	 
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	base
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js	 
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js	.
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js	}
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	pipe
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	compilation
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	())
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	pipe
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js	gulp
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	dest
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	))
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	}
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js meta.function-call.js variable.other.object.js	gulp
+BBBEBF 202020 CCCCCC	source.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function-call.js entity.name.function.js	task
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js	watch
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js punctuation.separator.comma.js	,
+BBBEBF 202020 CCCCCC	source.js	 
+FF7B72 CF222E 569CD6	source.js meta.function.expression.js storage.type.function.js	function
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js	 
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.begin.js	(
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.end.js	)
+BBBEBF 202020 CCCCCC	source.js meta.function.expression.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+FF7B72 CF222E 569CD6	source.js meta.function.expression.js meta.block.js meta.var.expr.js storage.type.js	var
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	src
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.expression.js meta.block.js meta.var.expr.js keyword.operator.assignment.js	=
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js variable.other.object.js	gulp
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js entity.name.function.js	src
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js	**/*.ts
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js punctuation.separator.comma.js	,
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js	 
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	base
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js	 
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js	.
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js	}
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C586C0 AF00DB C586C0	source.js meta.function.expression.js meta.block.js keyword.control.flow.js	return
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	watcher
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js	**/*.ts
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js	,
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js	 
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js	base
+9CDCFE 001080 9CDCFE	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js	:
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js	 
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js	.
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js	}
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	pipe
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js	util
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	incremental
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js variable.other.readwrite.js	compilation
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js	,
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js variable.other.readwrite.js	src
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	))
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js	
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	pipe
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js	gulp
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js	dest
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js	'
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js meta.brace.round.js	))
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.expression.js meta.block.js punctuation.definition.block.js	}
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js meta.function-call.js variable.other.object.js	gulp
+BBBEBF 202020 CCCCCC	source.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function-call.js entity.name.function.js	task
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	(
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js	default
+A5D6FF 0A3069 CE9178	source.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js punctuation.separator.comma.js	,
+BBBEBF 202020 CCCCCC	source.js meta.array.literal.js	 
+BBBEBF 202020 CCCCCC	source.js meta.array.literal.js meta.brace.square.js	[
+A5D6FF 0A3069 CE9178	source.js meta.array.literal.js string.quoted.single.js punctuation.definition.string.begin.js	'
+A5D6FF 0A3069 CE9178	source.js meta.array.literal.js string.quoted.single.js	compile
+A5D6FF 0A3069 CE9178	source.js meta.array.literal.js string.quoted.single.js punctuation.definition.string.end.js	'
+BBBEBF 202020 CCCCCC	source.js meta.array.literal.js meta.brace.square.js	]
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	)
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+FF7B72 CF222E 569CD6	source.js meta.function.js storage.type.function.js	function
+BBBEBF 202020 CCCCCC	source.js meta.function.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.function.js meta.definition.function.js entity.name.function.js	cloneArray
+BBBEBF 202020 CCCCCC	source.js meta.function.js meta.parameters.js punctuation.definition.parameters.begin.js	(
+FFA657 953800 9CDCFE	source.js meta.function.js meta.parameters.js variable.parameter.js	arr
+BBBEBF 202020 CCCCCC	source.js meta.function.js meta.parameters.js punctuation.definition.parameters.end.js	)
+BBBEBF 202020 CCCCCC	source.js meta.function.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.function-call.js variable.other.object.js	_
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.function-call.js punctuation.accessor.js	.
+D2A8FF 8250DF DCDCAA	source.js meta.function.js meta.block.js meta.function-call.js entity.name.function.js	foo
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.brace.round.js	()
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	
+FF7B72 CF222E 569CD6	source.js meta.function.js meta.block.js meta.var.expr.js storage.type.js	var
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	r
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js	=
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js meta.array.literal.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js meta.array.literal.js meta.brace.square.js	[]
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	
+C586C0 AF00DB C586C0	source.js meta.function.js meta.block.js keyword.control.loop.js	for
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.brace.round.js	(
+FF7B72 CF222E 569CD6	source.js meta.function.js meta.block.js meta.var.expr.js storage.type.js	var
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	i
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js	=
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js	 
+B5CEA8 098658 B5CEA8	source.js meta.function.js meta.block.js meta.var.expr.js constant.numeric.decimal.js	0
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js punctuation.separator.comma.js	,
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	len
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js	=
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.var.expr.js variable.other.object.js	arr
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.var.expr.js punctuation.accessor.js	.
+79C0FF 0550AE 9CDCFE	source.js meta.function.js meta.block.js meta.var.expr.js support.variable.property.js	length
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js variable.other.readwrite.js	i
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js keyword.operator.relational.js	<
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js variable.other.readwrite.js	len
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js keyword.operator.increment.js	++
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js punctuation.definition.block.js	{
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js	
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.block.js variable.other.readwrite.js	r
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js	[
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js variable.other.readwrite.js	i
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js	]
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js	 
+D4D4D4 000000 D4D4D4	source.js meta.function.js meta.block.js meta.block.js keyword.operator.assignment.js	=
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js	 
+D2A8FF 8250DF DCDCAA	source.js meta.function.js meta.block.js meta.block.js meta.function-call.js entity.name.function.js	doClone
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.block.js variable.other.readwrite.js	arr
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js	[
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js variable.other.readwrite.js	i
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js	]
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js	
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js meta.block.js punctuation.definition.block.js	}
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	
+C586C0 AF00DB C586C0	source.js meta.function.js meta.block.js keyword.control.flow.js	return
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.function.js meta.block.js variable.other.readwrite.js	r
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.function.js meta.block.js punctuation.definition.block.js	}

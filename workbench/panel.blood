@@ -1,0 +1,770 @@
+/// The panel below the editors with its terminals. Commands only note what should happen;
+/// `step_terminals` does it, so that everything else works without a program running.
+namespace workbench
+
+pub struct TermSpot { pub id: u64, pub all: paint.Rect, pub text: paint.Rect }
+
+struct Ending { shell: terminal.Shell, until: i64 }
+
+pub struct Panel {
+    pub open: bool = false
+    /// 0 stands for a third of the window.
+    pub height: f64 = 0.0
+    pub full: bool = false
+    pub terms: Vec<terminal.Term> = []
+    pub at: u64 = 0
+    /// Where the terminals of the shown group are.
+    pub spots: Vec<TermSpot> = []
+    priv ids: u64 = 0
+    /// Programs that were told to end and get a moment to do so.
+    priv ending: Vec<Ending> = []
+    priv wheel: f64 = 0.0
+}
+
+/// What a new terminal takes from the environment of the program.
+pub struct Around { pub shell: str = "", pub home: str = "", pub path: str = "", pub lang: str = "" }
+
+const PANEL_HEAD: f64 = 35.0
+const TERM_LEFT: f64 = 20.0
+const TERM_RIGHT: f64 = 14.0
+const TERM_LIST: f64 = 120.0
+/// How long a program may take to end after it was told so, in milliseconds.
+const GRACE: i64 = 500
+/// Bytes read from one terminal before the window is drawn again.
+const TERM_STEP: u64 = 1 << 20
+
+pub const ANSI: [str; 16] = [
+    "terminal.ansiBlack", "terminal.ansiRed", "terminal.ansiGreen", "terminal.ansiYellow", "terminal.ansiBlue", "terminal.ansiMagenta", "terminal.ansiCyan", "terminal.ansiWhite"
+    "terminal.ansiBrightBlack", "terminal.ansiBrightRed", "terminal.ansiBrightGreen", "terminal.ansiBrightYellow", "terminal.ansiBrightBlue", "terminal.ansiBrightMagenta", "terminal.ansiBrightCyan", "terminal.ansiBrightWhite"
+]
+/// VS Code's defaults, for dark and for light themes.
+const ANSI_DARK: [u32; 16] = [0x000000ff, 0xcd3131ff, 0x0dbc79ff, 0xe5e510ff, 0x2472c8ff, 0xbc3fbcff, 0x11a8cdff, 0xe5e5e5ff, 0x666666ff, 0xf14c4cff, 0x23d18bff, 0xf5f543ff, 0x3b8eeaff, 0xd670d6ff, 0x29b8dbff, 0xe5e5e5ff]
+const ANSI_LIGHT: [u32; 16] = [0x000000ff, 0xcd3131ff, 0x107c10ff, 0x949800ff, 0x0451a5ff, 0xbc05bcff, 0x0598bcff, 0x555555ff, 0x666666ff, 0xf14c4cff, 0x14ce14ff, 0xb5ba00ff, 0x3b8eeaff, 0xd670d6ff, 0x29b8dbff, 0xa5a5a5ff]
+
+/// Commands that work while the terminal has the focus, although their keys mean something to
+/// programs as well. VS Code's `DEFAULT_COMMANDS_TO_SKIP_SHELL`, as far as they exist here.
+const SKIP_SHELL: [str; 24] = [
+    "workbench.action.closeQuickOpen", "workbench.action.quickOpen", "workbench.action.showCommands", "workbench.action.focusFirstEditorGroup"
+    "workbench.action.focusSecondEditorGroup", "workbench.action.focusThirdEditorGroup", "workbench.action.focusActiveEditorGroup", "workbench.action.nextPanelView"
+    "workbench.action.previousPanelView", "workbench.action.nextEditor", "workbench.action.previousEditor", "workbench.action.lastEditorInGroup"
+    "workbench.action.togglePanel", "workbench.action.toggleMaximizedPanel", "workbench.action.zoomIn", "workbench.action.zoomOut", "workbench.action.zoomReset"
+    "workbench.action.closePanel", "workbench.action.focusPanel", "workbench.action.quit", "workbench.action.files.save", "workbench.action.files.newUntitledFile"
+    "workbench.action.files.openFileFolder", "workbench.action.toggleSidebarVisibility"
+]
+
+pub fn App.look_around(mut a: App) needs { std.sys.Env } {
+    a.around = Around { shell: std.sys.Env.var("SHELL") ?? "", home: std.sys.Env.var("HOME") ?? "", path: std.sys.Env.var("PATH") ?? "", lang: std.sys.Env.var("LANG") ?? "" }
+}
+
+fn panel_ansi(key: str, dark: bool) -> Option<u32> {
+    for i in 0..16 { if ANSI[i] == key { return .Some(if dark { ANSI_DARK[i] } else { ANSI_LIGHT[i] }) } }
+    .None
+}
+
+// ---- Starting ----
+
+fn find_program(name: str, path: str) -> str needs { std.sys.Fs } {
+    if name.contains("/") { return name.clone() }
+    for d in "$path:/bin:/usr/bin:/usr/local/bin:/opt/homebrew/bin".split(":") {
+        if d.len() == 0 { continue }
+        if (try std.sys.Fs.stat("$d/$name")) is .Ok(s) { if !(s.kind is .Dir) { return "$d/$name" } }
+    }
+    name.clone()
+}
+
+/// The profiles that VS Code has without any settings, each started as a login shell.
+const PROFILES: [str; 5] = ["bash", "zsh", "fish", "tmux", "pwsh"]
+
+/// Name and program of every profile that can be started.
+pub fn App.profiles(a: App) -> Vec<(str, str)> needs { std.sys.Fs } {
+    let names: Vec<str> = []
+    if a.settings.get("terminal.integrated.profiles.osx", "") is .Some(v) { if v is .Object { keys, .. } { for i in 0..keys.len() { names.push(keys[i].clone()) } } }
+    for p in PROFILES { if !names.contains(p) { names.push(p.clone()) } }
+    let out: Vec<(str, str)> = []
+    for n in names { let l = a.launch(n); if l.program.contains("/") && mtime(l.program) != 0 { out.push((n.clone(), l.program.clone())) } }
+    out
+}
+
+/// What a profile starts. Without a name it is the one from the settings, or the user's shell.
+fn App.launch(a: App, profile: str) -> terminal.Launch needs { std.sys.Fs } {
+    let l = terminal.Launch { program: if a.around.shell.len() > 0 { a.around.shell.clone() } else { "/bin/zsh" }, args: ["-l"] }
+    let name = if profile.len() > 0 { profile.clone() } else { a.settings.text("terminal.integrated.defaultProfile.osx", "") }
+    l.set = [("TERM", "xterm-256color"), ("COLORTERM", "truecolor"), ("TERM_PROGRAM", "vscode-blood")]
+    // Programs need to know that the terminal speaks UTF-8.
+    if !std.text.lower(a.around.lang).contains("utf-8") { l.set.push(("LANG", "en_US.UTF-8")) }
+    if name.len() > 0 {
+        l.program = name.clone()
+        if name == "tmux" || name == "pwsh" { l.args = [] }
+        if a.settings.get("terminal.integrated.profiles.osx", "") is .Some(v) {
+            if v.get_view(name) is .Some(p) {
+                let one = p.to_owned()
+                l.args = []
+                if one.get_view("path") is .Some(x) { let paths = x.to_owned(); if base.text_of(paths) is .Some(s) { l.program = s } else if paths is .List(all) {
+                    for i in 0..all.len() { if base.text_of(all[i]) is .Some(s) { l.program = s.clone(); if mtime(find_program(s, a.around.path)) != 0 { break } } }
+                } }
+                if one.get_view("args") is .Some(x) { let args = x.to_owned(); if args is .List(all) { for i in 0..all.len() { l.args.push(base.text_of(all[i]) ?? "") } } }
+                if one.get_view("env") is .Some(x) { add_env(mut l, x.to_owned()) }
+            }
+        }
+        l.program = find_program(l.program, a.around.path)
+    }
+    if a.settings.get("terminal.integrated.env.osx", "") is .Some(v) { add_env(mut l, v) }
+    let cwd = a.settings.text("terminal.integrated.cwd", "").replace("${"$"}{workspaceFolder}", a.folder)
+    l.cwd = if cwd.starts_with("/") { cwd } else if cwd.len() > 0 && a.folder.len() > 0 { "${a.folder}/$cwd" } else if a.folder.len() > 0 { a.folder.clone() } else { a.around.home.clone() }
+    l
+}
+
+/// `null` takes a variable away.
+fn add_env(mut l: terminal.Launch, v: std.json.Value) {
+    if v is .Object { keys, values } {
+        for i in 0..keys.len() { if base.text_of(values[i]) is .Some(s) { l.set.retain { x => x.0 != keys[i] }; l.set.push((keys[i].clone(), s)) } else if values[i] is .Null { l.unset.push(keys[i].clone()) } }
+    }
+}
+
+/// Opens a terminal, beside the active one if it is a split.
+pub fn App.new_terminal(mut a: App, split: bool, profile: str) needs { std.sys.Fs } {
+    let l = a.launch(profile)
+    a.panel.ids += 1
+    let group = a.panel.ids
+    let place = a.panel.terms.len()
+    if split && place > 0 {
+        group = a.panel.terms[a.panel.at].group
+        // A split starts where the other terminal is.
+        let here = path_of_url(a.panel.terms[a.panel.at].t.cwd())
+        l.cwd = if here.len() > 0 { here } else { a.panel.terms[a.panel.at].launch.cwd.clone() }
+        place = a.panel.at + 1
+    }
+    let lines = std.num.min(std.num.max(a.settings.number("terminal.integrated.scrollback", "", 1000.0), 0.0).to_u64(), 1_000_000)
+    base.put_at(mut a.panel.terms, place, terminal.Term.new(a.panel.ids, group, move l, lines))
+    a.panel.at = place
+    a.show_panel()
+}
+
+fn path_of_url(u: str) -> str {
+    if u.starts_with("/") { return u.clone() }
+    if !u.starts_with("file://") { return "" }
+    let rest = u[7..].clone()
+    let at: Option<u64> = try rest.find("/")
+    if at is .Some(i) { unescape(rest[i..]) } else { "" }
+}
+
+fn hex(b: u8) -> Option<u8> { if b >= '0' && b <= '9' { .Some(b - 48) } else if b >= 'a' && b <= 'f' { .Some(b - 87) } else if b >= 'A' && b <= 'F' { .Some(b - 55) } else { .None } }
+
+fn unescape(s: str) -> str {
+    let out: Vec<u8> = []
+    let i: u64 = 0
+    while i < s.len() {
+        if s.byte(i) == '%' && i + 2 < s.len() { if hex(s.byte(i + 1)) is .Some(p) { if hex(s.byte(i + 2)) is .Some(q) { out.push(p * 16 + q); i += 3; continue } } }
+        out.push(s.byte(i))
+        i += 1
+    }
+    std.text.from_utf8_lossy(out)
+}
+
+/// Shows the panel with the focus in it, and with a terminal.
+fn App.show_panel(mut a: App) {
+    a.panel.open = true
+    a.focus = .Terminal
+    a.stale = true
+}
+
+fn App.hide_panel(mut a: App) {
+    a.panel.open = false
+    a.panel.full = false
+    if a.focus is .Terminal { a.focus = .Editor }
+    a.stale = true
+}
+
+fn App.leave_terminal(mut a: App, i: u64) {
+    let _ = base.take_at(mut a.panel.terms, i)
+    if a.panel.at > i || a.panel.at >= a.panel.terms.len() { a.panel.at = if a.panel.at > 0 { a.panel.at - 1 } else { 0 } }
+    if a.panel.terms.len() == 0 { a.hide_panel() }
+    a.stale = true
+}
+
+/// Closes a terminal and ends what runs in it.
+pub fn App.kill_terminal(mut a: App, i: u64) {
+    if i >= a.panel.terms.len() { return }
+    if a.panel.terms[i].release() is .Some(s) { a.panel.ending.push(Ending { shell: s, until: 0 }) }
+    a.leave_terminal(i)
+}
+
+fn App.active_term(a: App) -> Option<u64> { if a.panel.at < a.panel.terms.len() { .Some(a.panel.at) } else { .None } }
+
+fn App.term_by(a: App, id: u64) -> Option<u64> { a.panel.terms.find_index({ t => t.id == id }) }
+
+// ---- Running ----
+
+/// Does what is due in all terminals without waiting: starting, typing, reading, ending.
+/// Returns after how many milliseconds it wants to be called again without anything happening.
+pub fn App.step_terminals(mut a: App, now: i64) -> i64 needs { pty.PtySys, std.os.Libc, terminal.Sys } {
+    let next = NEVER
+    let i: u64 = 0
+    while i < a.panel.terms.len() {
+        a.panel.terms[i].focus(a.focus is .Terminal && i == a.panel.at)
+        let title = a.panel.terms[i].title.clone()
+        let s = a.panel.terms[i].step(TERM_STEP)
+        if s.more { next = 0 } else if s.soon { next = std.num.min(next, 10) }
+        if a.panel.open && (a.panel.terms[i].group == a.panel.terms[a.panel.at].group && s.changed || title != a.panel.terms[i].title) { a.stale = true }
+        if s.failed.len() > 0 {
+            a.message = "The terminal process failed to launch: ${s.failed}."
+            a.leave_terminal(i)
+            continue
+        }
+        if s.end is .Some(e) {
+            if e is .Code(n) { if n != 0 && a.settings.on("terminal.integrated.showExitAlert", "") {
+                let l = a.panel.terms[i].launch
+                a.message = "The terminal process \"${l.program}${std.text.join([" '$x'" for x in l.args], "")}\" terminated with exit code: $n."
+            } }
+            if a.panel.terms[i].release() is .Some(v) { let shell = v; shell.close() }
+            a.leave_terminal(i)
+            continue
+        }
+        i += 1
+    }
+    let k: u64 = 0
+    while k < a.panel.ending.len() {
+        if a.panel.ending[k].until == 0 { a.panel.ending[k].until = now + GRACE; a.panel.ending[k].shell.hang_up() }
+        if a.panel.ending[k].shell.ended() is .Some(_) || now >= a.panel.ending[k].until {
+            // What ignored the message, or was left behind by the shell, is ended for good.
+            if base.take_at(mut a.panel.ending, k) is .Some(v) { let e = v; e.shell.kill() }
+            continue
+        }
+        next = std.num.min(next, 20)
+        k += 1
+    }
+    next
+}
+
+/// Ends all terminals, for quitting. Takes half a second at most, if programs do not want to end.
+pub fn App.end_terminals(mut a: App) needs { pty.PtySys, std.os.Libc, terminal.Sys, std.sys.Clock } {
+    while a.panel.terms.len() > 0 { a.kill_terminal(0) }
+    while a.panel.ending.len() > 0 {
+        let _ = a.step_terminals(std.sys.Clock.wall().ns / 1_000_000)
+        if a.panel.ending.len() > 0 { std.sys.Clock.sleep(std.time.millis(10)) }
+    }
+}
+
+/// Files whose news the host should wait for.
+pub fn App.terminal_files(a: App) -> Vec<(u64, i32)> {
+    let out: Vec<(u64, i32)> = []
+    for t in a.panel.terms { if t.shell is .Some(s) { out.push((t.id, s.fd)) } }
+    out
+}
+
+// ---- Commands and keys ----
+
+fn is_skipped(id: str) -> bool { for s in SKIP_SHELL { if s == id { return true } }; false }
+
+/// Whether a command goes before the program in the terminal.
+fn App.skips_shell(a: App, id: str) -> bool {
+    let own = id.starts_with("workbench.action.terminal.") || is_skipped(id)
+    if a.settings.get("terminal.integrated.commandsToSkipShell", "") is .Some(v) { if v is .List(all) {
+        for i in 0..all.len() { let s = base.text_of(all[i]) ?? ""; if s == id { own = true } else if s == "-$id" { own = false } }
+    } }
+    own
+}
+
+/// A key that no command took. False leaves it to the input system, which makes letters of it.
+fn App.terminal_key(mut a: App, k: platform.Key) -> bool {
+    let i = a.active_term() ?? return false
+    if k.cmd { return false }
+    let meta = k.alt && a.settings.on("terminal.integrated.macOptionIsMeta", "")
+    let key: vt.Key = match k.code {
+        "enter" => .Enter, "tab" => .Tab, "backspace" => .Backspace, "escape" => .Escape, "delete" => .Delete
+        "left" => .Left, "right" => .Right, "up" => .Up, "down" => .Down, "home" => .Home, "end" => .End, "pageup" => .PageUp, "pagedown" => .PageDown
+        "space" => { if !k.ctrl && !meta { return false }; .Char(32) }
+        _ => {
+            if k.code.len() > 1 && k.code.starts_with("f") { let n: Option<u64> = try std.num.parse_u64(k.code[1..]); if n is .Some(x) { if x >= 1 && x <= 35 { a.send_key(i, .F(x.to_u8()), k, meta); return true } } }
+            if !k.ctrl && !meta { return false }
+            let c: Option<u32> = .None
+            for x in k.code.chars() { if c is .None { c = .Some(x) } }
+            .Char(c ?? return false)
+        }
+    }
+    a.send_key(i, key, k, meta)
+    true
+}
+
+fn App.send_key(mut a: App, i: u64, key: vt.Key, k: platform.Key, meta: bool) {
+    let e = vt.KeyEvent { key, mods: vt.KeyMods { shift: k.shift, alt: k.alt, ctrl: k.ctrl } }
+    let b = a.panel.terms[i].t.encode_key(e, if meta { .Both } else { .None })
+    a.panel.terms[i].t.clear_selection()
+    a.panel.terms[i].send(b.view_of())
+    a.stale = true
+}
+
+/// Types into the active terminal.
+fn App.type_terminal(mut a: App, text: str) {
+    let i = a.active_term() ?? return
+    a.panel.terms[i].t.clear_selection()
+    a.panel.terms[i].send(std.bytes.of_str(text))
+}
+
+fn App.paste_terminal(mut a: App, text: str, sure: bool) {
+    let i = a.active_term() ?? return
+    let what = text.clone()
+    let lines = text.replace("\r\n", "\n").split("\n")
+    let ask = a.settings.text("terminal.integrated.enableMultiLinePasteWarning", "")
+    if !sure && lines.len() > 1 && ask != "never" && !(ask != "always" && a.panel.terms[i].bracketed()) {
+        if ask != "always" && lines.len() == 2 && lines[1].trim().len() == 0 { what = lines[0].clone() } else {
+            // Every line would be run at once.
+            let detail = "Preview:"
+            for k in 0..std.num.min(lines.len(), 3) { let s = lines[k]; let cut = s.floor_char_boundary(std.num.min(s.len(), 30)); detail.push("\n${s[..cut]}${if cut < s.len() { "…" } else { "" }}") }
+            if lines.len() > 3 { detail.push("\n…") }
+            a.dialog = .Some(Dialog { message: "Are you sure you want to paste ${lines.len()} lines of text into the terminal?", detail, buttons: ["Paste", "Paste as one line", "Cancel"], ask: .Paste(text.clone()) })
+            a.stale = true
+            return
+        }
+    }
+    a.panel.terms[i].t.clear_selection()
+    a.panel.terms[i].paste(what)
+    a.stale = true
+}
+
+/// First and last index of the active group.
+fn App.term_group(a: App, i: u64) -> (u64, u64) {
+    let g = a.panel.terms[i].group
+    let p = i
+    let q = i
+    while p > 0 && a.panel.terms[p - 1].group == g { p -= 1 }
+    while q + 1 < a.panel.terms.len() && a.panel.terms[q + 1].group == g { q += 1 }
+    (p, q)
+}
+
+fn quoted(path: str) -> str {
+    for i in 0..path.len() {
+        let c = path.byte(i)
+        if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '/' || c == '.' || c == '_' || c == '-' || c >= 128) { return "'${path.replace("'", "'\\''")}'" }
+    }
+    path.clone()
+}
+
+/// The commands of the panel and the terminals. False if it is not one of them.
+fn App.panel_command(mut a: App, id: str, args: std.json.Value) -> bool needs { std.sys.Fs } {
+    let now = a.active_term()
+    match id {
+        "workbench.action.togglePanel" => { if a.panel.open { a.hide_panel() } else { if now is .None { a.new_terminal(false, "") } else { a.show_panel() } }; return true }
+        "workbench.action.closePanel" => { a.hide_panel(); return true }
+        "workbench.action.focusPanel" | "workbench.action.terminal.focus" | "terminal.focus" => { if now is .None { a.new_terminal(false, "") } else { a.show_panel() }; return true }
+        "workbench.action.toggleMaximizedPanel" => { if a.panel.open { a.panel.full = !a.panel.full } else { if now is .None { a.new_terminal(false, "") } else { a.show_panel() }; a.panel.full = true }; return true }
+        "workbench.action.terminal.toggleTerminal" => {
+            if a.panel.open && a.focus is .Terminal { a.hide_panel() } else if now is .None { a.new_terminal(false, "") } else { a.show_panel() }
+            return true
+        }
+        "workbench.action.terminal.new" => { a.new_terminal(false, ""); return true }
+        "workbench.action.terminal.newWithProfile" => { a.open_quick(.Profiles); return true }
+        "workbench.action.terminal.split" => { a.new_terminal(true, ""); return true }
+        "workbench.action.terminal.runSelectedText" | "workbench.action.terminal.runActiveFile" => {
+            let .Some((g, t, b)) = a.active() else { return true }
+            let text = ""
+            if id.ends_with("ActiveFile") {
+                if a.buffers[b].path.len() == 0 { return true }
+                text = quoted(a.buffers[b].path)
+            } else {
+                let s = a.groups[g].tabs[t].e.sels[0]
+                let d = a.buffers[b].d
+                text = if s.is_empty() { d.tree.line(d.tree.position_at(s.head).line) } else { d.tree.text(s.from(), s.to()) }
+            }
+            // The focus stays where it is.
+            let focus = a.focus
+            if now is .None { a.new_terminal(false, "") }
+            a.focus = focus
+            a.panel.open = true
+            let i = a.panel.at
+            a.panel.terms[i].paste(text)
+            a.panel.terms[i].send([13])
+            return true
+        }
+        "workbench.action.terminal.killAll" => { while a.panel.terms.len() > 0 { a.kill_terminal(0) }; return true }
+        _ => ()
+    }
+    if !id.starts_with("workbench.action.terminal.") { return false }
+    let i = now ?? return true
+    let n = a.panel.terms.len()
+    let (p, q) = a.term_group(i)
+    match id[26..].clone() {
+        "kill" => a.kill_terminal(i)
+        "clear" => a.panel.terms[i].clear()
+        "copySelection" | "copyAndClearSelection" => {
+            let text = a.panel.terms[i].t.selected_text()
+            if text.len() == 0 { a.message = "The terminal has no selection to copy" } else { a.clip = Clip { text } }
+            if id.ends_with("AndClearSelection") { a.panel.terms[i].t.clear_selection() }
+        }
+        "paste" => { let text = a.clip.text.clone(); a.paste_terminal(text, false) }
+        "selectAll" => { let rows = a.panel.terms[i].t.total_rows(); let cols = a.panel.terms[i].t.cols(); a.panel.terms[i].select((0, 0), (rows - 1, cols - 1)) }
+        "clearSelection" => a.panel.terms[i].t.clear_selection()
+        "scrollUp" => a.panel.terms[i].t.scroll(.Delta(1)), "scrollDown" => a.panel.terms[i].t.scroll(.Delta(-1))
+        "scrollUpPage" => a.panel.terms[i].t.scroll(.PageUp), "scrollDownPage" => a.panel.terms[i].t.scroll(.PageDown)
+        "scrollToTop" => a.panel.terms[i].t.scroll(.Top), "scrollToBottom" => a.panel.terms[i].t.scroll(.Bottom)
+        "scrollToPreviousCommand" | "scrollToNextCommand" => {
+            // Known only if the shell marks its prompts (OSC 133).
+            let top = a.panel.terms[i].top()
+            let to = if id.contains("Previous") { a.panel.terms[i].t.prev_prompt_row(top) } else { a.panel.terms[i].t.next_prompt_row(top) }
+            if to is .Some(r) { a.panel.terms[i].t.scroll(.Delta(top.to_i64() - r.to_i64())) } else if id.contains("Next") { a.panel.terms[i].t.scroll(.Bottom) }
+        }
+        "sendSequence" => { if base.text_at(args, "text") is .Some(s) { a.panel.terms[i].send(std.bytes.of_str(s)) } }
+        // To the next group, or within the group.
+        "focusNext" => { a.panel.at = (q + 1) % n; a.show_panel() }
+        "focusPrevious" => { a.panel.at = if p > 0 { p - 1 } else { n - 1 }; a.show_panel() }
+        "focusNextPane" => { a.panel.at = if i < q { i + 1 } else { p }; a.show_panel() }
+        "focusPreviousPane" => { a.panel.at = if i > p { i - 1 } else { q }; a.show_panel() }
+        "rename" => a.open_quick(.Rename)
+        _ => {
+            if id.contains("focusAtIndex") {
+                let k = (id.byte(id.len() - 1) - '1').to_u64()
+                let seen: Vec<u64> = []
+                for x in 0..n { let g = a.panel.terms[x].group; if !seen.contains(g) { seen.push(g); if seen.len() == k + 1 { a.panel.at = x; a.show_panel() } } }
+            } else { return false }
+        }
+    }
+    a.stale = true
+    true
+}
+
+// ---- The mouse ----
+
+/// The visible cell under a point, and whether the point is above or below all of them.
+fn App.term_cell(a: App, id: u64, x: f64, y: f64) -> Option<(u64, u64, i64)> {
+    let i = a.term_by(id) ?? return .None
+    let (_, cw, ch) = a.term_font()
+    for s in a.panel.spots {
+        if s.id != id { continue }
+        let c = (x - s.text.x) / cw
+        let r = (y - s.text.y) / ch
+        let cols = a.panel.terms[i].t.cols()
+        let rows = a.panel.terms[i].t.rows()
+        return .Some((if r < 0.0 { 0 } else { std.num.min(r.to_u64(), rows - 1) }, if c < 0.0 { 0 } else { std.num.min(c.to_u64(), cols - 1) }, if y < s.text.y { -1 } else if r >= rows.to_f64() { 1 } else { 0 }))
+    }
+    .None
+}
+
+fn App.tell_mouse(mut a: App, i: u64, button: vt.MouseButton, action: vt.MouseAction, row: u64, col: u64, m: Mods) -> bool {
+    let b = a.panel.terms[i].t.encode_mouse(vt.MouseEvent { button, action, mods: vt.KeyMods { shift: m.shift, alt: m.alt, ctrl: m.ctrl }, col, row })
+    if b.view_of().len() == 0 { return false }
+    a.panel.terms[i].send(b.view_of())
+    true
+}
+
+fn App.click_term(mut a: App, id: u64, x: f64, y: f64, times: u64, m: Mods) needs { std.sys.Fs } {
+    let i = a.term_by(id) ?? return
+    a.panel.at = i
+    a.focus = .Terminal
+    let (row, col, _) = a.term_cell(id, x, y) ?? return
+    if m.cmd { a.open_link(i, row, col); return }
+    // Programs that want the mouse get it; Option selects anyway.
+    if !(a.panel.terms[i].t.modes().mouse_tracking is .None) && !m.alt {
+        if a.tell_mouse(i, .Left, .Press, row, col, m) { a.drag = .TermMouse { id, row, col }; return }
+    }
+    let top = a.panel.terms[i].top()
+    if m.alt && times == 1 && !m.shift && a.settings.on("terminal.integrated.altClickMovesCursor", "") && a.panel.terms[i].t.viewport_offset() == 0 { a.move_cursor(i, row, col); return }
+    let unit = std.num.min((times - 1) % 3 + 1, 3)
+    let sep = a.settings.text("terminal.integrated.wordSeparators", "")
+    let (p, q): (u64, u64) = match unit { 1 => (col, col), 2 => a.panel.terms[i].word(row, col, sep), _ => (0, a.panel.terms[i].t.cols() - 1) }
+    if m.shift { if a.panel.terms[i].t.selection() is .Some(s) { a.panel.terms[i].select((s.anchor.abs_row, s.anchor.col), (top + row, col)); a.drag = .Term { id, unit: 1, row: s.anchor.abs_row, from: s.anchor.col, to: s.anchor.col }; return } }
+    a.panel.terms[i].t.clear_selection()
+    if unit > 1 { a.panel.terms[i].select((top + row, p), (top + row, q)) }
+    a.drag = .Term { id, unit, row: top + row, from: p, to: q }
+}
+
+/// Moves the cursor of the program to a clicked cell of the same line with arrow keys.
+fn App.move_cursor(mut a: App, i: u64, row: u64, col: u64) {
+    let c = a.panel.terms[i].t.cursor()
+    let by = (row.to_i64() - c.row.to_i64()) * a.panel.terms[i].t.cols().to_i64() + col.to_i64() - c.col.to_i64()
+    if row != c.row && !a.panel.terms[i].t.is_alt_screen() {
+        // Other rows only if the line goes on there.
+        for r in std.num.min(row, c.row)..std.num.max(row, c.row) { if !a.panel.terms[i].t.row_wrapped(r) { return } }
+    }
+    for _ in 0..(if by < 0 { -by } else { by }) { a.send_key(i, if by < 0 { .Left } else { .Right }, platform.Key { code: "" }, false) }
+}
+
+fn App.drag_term(mut a: App, id: u64, unit: u64, row: u64, from: u64, to: u64, x: f64, y: f64) {
+    let i = a.term_by(id) ?? return
+    let (r, c, beyond) = a.term_cell(id, x, y) ?? return
+    if beyond != 0 { a.panel.terms[i].t.scroll(.Delta(-beyond)) }
+    let top = a.panel.terms[i].top()
+    let now = top + r
+    let sep = a.settings.text("terminal.integrated.wordSeparators", "")
+    let (p, q): (u64, u64) = match unit { 1 => (c, c), 2 => a.panel.terms[i].word(r, c, sep), _ => (0, a.panel.terms[i].t.cols() - 1) }
+    if now < row || now == row && p < from { a.panel.terms[i].select((row, to), (now, p)) } else { a.panel.terms[i].select((row, from), (now, q)) }
+}
+
+fn App.term_mouse_up(mut a: App) {
+    match a.drag {
+        .TermMouse { id, row, col } => { if a.term_by(id) is .Some(i) { let _ = a.tell_mouse(i, .Left, .Release, row, col, Mods {}) } }
+        .Term { id, .. } => {
+            if a.settings.on("terminal.integrated.copyOnSelection", "") { if a.term_by(id) is .Some(i) { let t = a.panel.terms[i].t.selected_text(); if t.len() > 0 { a.clip = Clip { text: t } } } }
+        }
+        _ => ()
+    }
+}
+
+fn App.scroll_term(mut a: App, x: f64, y: f64, dy: f64) {
+    let (_, _, ch) = a.term_font()
+    a.panel.wheel += dy
+    let n = (a.panel.wheel / ch).trunc().to_i64()
+    if n == 0 { return }
+    a.panel.wheel -= n.to_f64() * ch
+    for s in a.panel.spots.clone() {
+        if !s.all.has(x, y) { continue }
+        let i = a.term_by(s.id) ?? return
+        let steps = std.num.min(if n < 0 { -n } else { n }, 100)
+        if !(a.panel.terms[i].t.modes().mouse_tracking is .None) {
+            let (row, col, _) = a.term_cell(s.id, x, y) ?? return
+            for _ in 0..steps { let _ = a.tell_mouse(i, if n < 0 { .WheelUp } else { .WheelDown }, .Press, row, col, Mods {}) }
+        } else if a.panel.terms[i].t.is_alt_screen() {
+            // A pager has nothing to scroll here, so it gets arrow keys.
+            for _ in 0..steps { a.send_key(i, if n < 0 { .Up } else { .Down }, platform.Key { code: "" }, false) }
+        } else { a.panel.terms[i].t.scroll(.Delta(-n)) }
+    }
+}
+
+fn ends_link(g: str) -> bool { g.len() == 0 || " \t\"'`()[]{}<>|".contains(g) }
+
+/// The text under a cell that could be a link: a web address, or a file with a line.
+fn App.link_text(a: App, i: u64, row: u64, col: u64) -> str {
+    if a.panel.terms[i].t.hyperlink_at(row, col) is .Some(h) { return h.uri.clone() }
+    if ends_link(a.panel.terms[i].glyph(row, col)) { return "" }
+    let out = ""
+    let from = col
+    while from > 0 { if ends_link(a.panel.terms[i].glyph(row, from - 1)) { break }; from -= 1 }
+    for c in from..a.panel.terms[i].t.cols() { let g = a.panel.terms[i].glyph(row, c); if ends_link(g) { break }; out.push(g) }
+    while out.ends_with(".") || out.ends_with(",") || out.ends_with(":") || out.ends_with(";") { out = out[..out.len() - 1].clone() }
+    out
+}
+
+fn App.open_link(mut a: App, i: u64, row: u64, col: u64) needs { std.sys.Fs } {
+    let text = a.link_text(i, row, col)
+    if text.starts_with("http://") || text.starts_with("https://") { a.requests.push(.OpenUrl(text)); return }
+    let numbers: Vec<u64> = []
+    let parts = (if text.starts_with("file://") { path_of_url(text) } else { text }).split(":")
+    while parts.len() > 1 && numbers.len() < 2 {
+        let one: Option<u64> = try std.num.parse_u64(parts[parts.len() - 1])
+        numbers.push(one ?? break)
+        let _ = parts.try_pop()
+    }
+    numbers.reverse()
+    let name = std.text.join(parts, ":")
+    if name.len() == 0 { return }
+    let here = path_of_url(a.panel.terms[i].t.cwd())
+    for d in [here, a.panel.terms[i].launch.cwd.clone(), a.folder.clone()] {
+        let path = if name.starts_with("/") { name.clone() } else if name.starts_with("~/") { "${a.around.home}${name[1..]}" } else if name.starts_with("./") { "$d/${name[2..]}" } else { "$d/$name" }
+        let .Ok(s) = (try std.sys.Fs.stat(path)) else { continue }
+        if s.kind is .Dir { return }
+        if a.open_file(path, false) && numbers.len() > 0 { a.start_at(numbers[0], if numbers.len() > 1 { numbers[1] } else { 1 }) }
+        return
+    }
+}
+
+// ---- Drawing ----
+
+/// Size of the letters, and width and height of a cell.
+fn App.term_font(a: App) -> (f64, f64, f64) {
+    let size = a.settings.number("terminal.integrated.fontSize", "", 12.0)
+    size = if size < 6.0 { 6.0 } else if size > 100.0 { 100.0 } else { size }
+    let line = a.settings.number("terminal.integrated.lineHeight", "", 1.0)
+    (size, a.metrics.mono * size, (size * 1.17 * if line < 1.0 { 1.0 } else { line }).ceil())
+}
+
+/// Where the panel is. Its height is 0 if it is closed.
+pub fn App.panel_rect(a: App) -> paint.Rect {
+    let x = ACTIVITY + a.side_width_now()
+    if !a.panel.open { return paint.rect(x, a.h - STATUS, a.w - x, 0.0) }
+    let most = a.h - TITLE - STATUS
+    let h = if a.panel.full { most } else { let h = if a.panel.height == 0.0 { (a.h / 3.0).round() } else { a.panel.height }; if h > most - 100.0 { most - 100.0 } else { h } }
+    if h < 77.0 { h = 77.0 }
+    paint.rect(x, a.h - STATUS - h, a.w - x, h)
+}
+
+/// Gives every shown terminal its place and size.
+fn App.place_terms(mut a: App) {
+    a.panel.spots.clear()
+    let i = a.active_term() ?? return
+    if !a.panel.open { return }
+    let r = a.panel_rect()
+    let w = r.w - if a.panel.terms.len() > 1 && r.w > 400.0 { TERM_LIST } else { 0.0 }
+    let (p, q) = a.term_group(i)
+    let n = (q - p + 1).to_f64()
+    let (_, cw, ch) = a.term_font()
+    for k in p..q + 1 {
+        let all = paint.rect(r.x + (w * (k - p).to_f64() / n).floor(), r.y + PANEL_HEAD, (w / n).floor(), r.h - PANEL_HEAD)
+        let text = paint.rect(all.x + TERM_LEFT, all.y + 2.0, all.w - TERM_LEFT - TERM_RIGHT, all.h - 4.0)
+        a.panel.terms[k].rows = std.num.max(if text.h < 0.0 { 0 } else { (text.h / ch).to_u64() }, 1)
+        a.panel.terms[k].cols = std.num.max(if text.w < 0.0 { 0 } else { (text.w / cw).to_u64() }, 2)
+        a.panel.spots.push(TermSpot { id: a.panel.terms[k].id, all, text })
+    }
+}
+
+fn App.draw_panel(mut a: App, mut l: paint.List) {
+    let r = a.panel_rect()
+    l.fill(r, a.color("panel.background"))
+    l.fill(paint.rect(r.x, r.y, r.w, 1.0), a.color("panel.border"))
+    a.zone(r, .PanelRest)
+    let mid = r.y + 17.5
+    let tw = a.metrics.width(.Ui, 11.0, "TERMINAL")
+    l.text(r.x + 20.0, mid, .Ui, 11.0, a.color("panelTitle.activeForeground"), "TERMINAL")
+    l.fill(paint.rect(r.x + 20.0, r.y + 26.0, tw, 1.0), a.color("panelTitle.activeBorder"))
+    let x = r.x + r.w - 30.0
+    let buttons: [(str, u64); 5] = [("\u{ea76}", 4), (if a.panel.full { "\u{eab4}" } else { "\u{eab7}" }, 3), ("\u{ea81}", 2), ("\u{eb56}", 1), ("\u{ea60}", 0)]
+    for b in buttons { a.draw_option(mut l, x, mid, b.0, false, .PanelButton(b.1)); x -= 24.0 }
+    if a.panel.terms.len() == 1 {
+        let name = a.metrics.fit(.Ui, UI, a.panel.terms[0].title, 200.0)
+        let w = a.metrics.width(.Ui, UI, name)
+        l.text(x - w + 10.0, mid, .Ui, UI, a.color("foreground"), name)
+        l.text(x - w - 10.0, mid, .Icon, 16.0, a.color("icon.foreground"), "\u{ea85}")
+    }
+    for s in a.panel.spots.clone() { if a.term_by(s.id) is .Some(i) { a.draw_term(mut l, s, i) } }
+    if a.panel.terms.len() > 1 && r.w > 400.0 { a.draw_term_list(mut l, paint.rect(r.x + r.w - TERM_LIST, r.y + PANEL_HEAD, TERM_LIST, r.h - PANEL_HEAD)) }
+    if !a.panel.full { a.zone(paint.rect(r.x, r.y - 3.0, r.w, 6.0), .PanelSash) }
+}
+
+fn App.draw_term_list(mut a: App, mut l: paint.List, r: paint.Rect) {
+    l.fill(paint.rect(r.x, r.y, 1.0, r.h), a.color("panel.border"))
+    l.clip(r)
+    for i in 0..a.panel.terms.len() {
+        let row = paint.rect(r.x + 1.0, r.y + i.to_f64() * ROW, r.w - 1.0, ROW)
+        let fg = a.row_look(mut l, row, i == a.panel.at, a.focus is .Terminal)
+        let (p, q) = a.term_group(i)
+        // Split terminals are joined by a line, as in VS Code.
+        let line = if p == q { "" } else if i == p { "┌" } else if i == q { "└" } else { "├" }
+        let x = row.x + 8.0
+        if line.len() > 0 { l.text(x, row.y + 11.0, .Ui, UI, fg, line); x += 14.0 }
+        l.text(x, row.y + 11.0, .Icon, 16.0, fg, "\u{ea85}")
+        let over = a.over(row)
+        l.text(x + 20.0, row.y + 11.0, .Ui, UI, fg, a.metrics.fit(.Ui, UI, a.panel.terms[i].title, row.x + row.w - x - if over { 44.0 } else { 24.0 }))
+        a.zone(row, .TermRow(i))
+        if over { a.draw_option(mut l, row.x + row.w - 24.0, row.y + 11.0, "\u{ea81}", false, .TermKill(i)) }
+    }
+    l.unclip()
+}
+
+fn level_of(v: u32) -> u32 { if v == 0 { 0 } else { 55 + v * 40 } }
+
+/// A colour of a program: one of the theme, of the table of 256, or its own.
+fn App.term_color(a: App, c: vt.Color, bold: bool, default: u32) -> u32 {
+    match c {
+        .Default => default
+        .Rgb { r, g, b } => r.to_u32() << 24 | g.to_u32() << 16 | b.to_u32() << 8 | 0xff
+        .Indexed(n) => {
+            let k = n.to_u32()
+            if k < 16 { return a.color(ANSI[(if k < 8 && bold && a.settings.on("terminal.integrated.drawBoldTextInBrightColors", "") { k + 8 } else { k }).to_u64()]) }
+            if k >= 232 { let g = 8 + (k - 232) * 10; return g << 24 | g << 16 | g << 8 | 0xff }
+            level_of((k - 16) / 36) << 24 | level_of((k - 16) / 6 % 6) << 16 | level_of((k - 16) % 6) << 8 | 0xff
+        }
+    }
+}
+
+fn App.draw_term(mut a: App, mut l: paint.List, s: TermSpot, i: u64) {
+    let (size, cw, ch) = a.term_font()
+    let (p, _) = a.term_group(i)
+    let back = a.color("terminal.background")
+    let fore = a.color("terminal.foreground")
+    let focused = a.focus is .Terminal && i == a.panel.at && a.quick is .None && a.dialog is .None
+    l.fill(s.all, back)
+    if i > p { l.fill(paint.rect(s.all.x, s.all.y, 1.0, s.all.h), a.color("terminal.border")) }
+    a.zone(s.all, .Term(s.id))
+    l.clip(s.all)
+    let seen = vt.Snapshot.empty()
+    std.mem.swap(mut seen, mut a.panel.terms[i].seen)
+    a.panel.terms[i].t.snapshot_into(mut seen)
+    let top = a.panel.terms[i].top()
+    let chosen: Option<(vt.AbsPoint, vt.AbsPoint)> = .None
+    if a.panel.terms[i].t.selection() is .Some(x) { chosen = .Some(x.ordered()) }
+    let reversed = a.panel.terms[i].t.modes().reverse_video
+    if reversed { let b = back; back = fore; fore = b; l.fill(s.text, back) }
+    for r in 0..seen.rows.len() {
+        let row = seen.rows[r]
+        let y = s.text.y + r.to_f64() * ch
+        let mid = y + ch / 2.0
+        for b in row.bg_spans { l.fill(paint.rect(s.text.x + b.start_col.to_f64() * cw, y, (b.end_col - b.start_col).to_f64() * cw, ch), a.term_color(b.color, false, back)) }
+        for k in row.runs {
+            let turned = k.style.attrs & vt.ATTR_REVERSE != 0
+            if turned && k.style.fg.is_default() { l.fill(paint.rect(s.text.x + k.start_col.to_f64() * cw, y, (k.end_col - k.start_col).to_f64() * cw, ch), fore) }
+        }
+        if chosen is .Some((x, z)) {
+            let at = top + r
+            if at >= x.abs_row && at <= z.abs_row {
+                let from = if at == x.abs_row { x.col } else { 0 }
+                let to = if at == z.abs_row { z.col + 1 } else { seen.size.cols }
+                l.fill(paint.rect(s.text.x + from.to_f64() * cw, y, (to - std.num.min(from, to)).to_f64() * cw, ch), a.color("terminal.selectionBackground"))
+            }
+        }
+        for k in row.runs {
+            let bold = k.style.attrs & vt.ATTR_BOLD != 0
+            let italic = k.style.attrs & vt.ATTR_ITALIC != 0
+            let turned = k.style.attrs & vt.ATTR_REVERSE != 0
+            let color = if turned { a.term_color(k.style.bg.to_color(), false, back) } else { a.term_color(k.style.fg.to_color(), bold, fore) }
+            if k.style.attrs & vt.ATTR_DIM != 0 { color = color & 0xffffff00 | 0x80 }
+            if k.style.attrs & vt.ATTR_HIDDEN != 0 { continue }
+            let face: paint.Face = if bold && italic { .MonoBoldItalic } else if bold { .MonoBold } else if italic { .MonoItalic } else { .Mono }
+            let x = s.text.x + k.start_col.to_f64() * cw
+            if k.text.trim().len() > 0 { draw_cells(mut l, x, mid, face, size, cw, color, k.text) }
+            let w = (k.end_col - k.start_col).to_f64() * cw
+            if !(k.style.underline is .None) { l.fill(paint.rect(x, y + ch - 2.0, w, 1.0), if k.style.underline_color.is_default() { color } else { a.term_color(k.style.underline_color.to_color(), false, color) }) }
+            if k.style.attrs & vt.ATTR_STRIKE != 0 { l.fill(paint.rect(x, mid, w, 1.0), color) }
+            if k.style.attrs & vt.ATTR_OVERLINE != 0 { l.fill(paint.rect(x, y, w, 1.0), color) }
+        }
+    }
+    if seen.cursor is .Visible { row, col, shape, .. } {
+        let c = paint.rect(s.text.x + col.to_f64() * cw, s.text.y + row.to_f64() * ch, cw, ch)
+        let color = a.color("terminalCursor.foreground")
+        let g = a.panel.terms[i].glyph(row, col)
+        if std.text.str_width(g) == 2 { c.w = cw * 2.0 }
+        let how = a.settings.text(if focused { "terminal.integrated.cursorStyle" } else { "terminal.integrated.cursorStyleInactive" }, "")
+        // A program may choose another shape than the settings.
+        let look = if !focused { how } else if shape is .Bar { "line" } else if shape is .Underline { "underline" } else { how }
+        match look {
+            "line" => l.fill(paint.rect(c.x, c.y, 1.0, c.h), color)
+            "underline" => l.fill(paint.rect(c.x, c.y + c.h - 1.0, c.w, 1.0), color)
+            "outline" => l.frame(c, color)
+            "none" => ()
+            _ => { l.fill(c, color); draw_cells(mut l, c.x, c.y + ch / 2.0, .Mono, size, cw, a.color("terminalCursor.background"), g) }
+        }
+        if focused {
+            l.caret = c
+            if a.marked.text.len() > 0 {
+                let w = std.text.str_width(a.marked.text).to_f64() * cw
+                l.fill(paint.rect(c.x, c.y, w, ch), back)
+                draw_cells(mut l, c.x, c.y + ch / 2.0, .Mono, size, cw, fore, a.marked.text)
+                l.fill(paint.rect(c.x, c.y + ch - 1.0, w, 1.0), fore)
+                l.caret = paint.rect(c.x + w, c.y, 1.0, ch)
+            }
+        }
+    }
+    l.unclip()
+    let whole = (seen.scroll.scrollback_len + seen.scroll.viewport_rows).to_f64()
+    if seen.scroll.scrollback_len > 0 && (a.over(s.all) || a.drag is .TermBar { .. }) {
+        let track = paint.rect(s.all.x + s.all.w - TERM_RIGHT, s.all.y, TERM_RIGHT, s.all.h)
+        let h = track.h * seen.scroll.viewport_rows.to_f64() / whole
+        if h < 20.0 { h = 20.0 }
+        l.fill(paint.rect(track.x, track.y + (track.h - h) * (1.0 - seen.scroll.viewport_offset.to_f64() / seen.scroll.scrollback_len.to_f64()), track.w, h), a.color("scrollbarSlider.background"))
+        a.zone(track, .TermBar(s.id))
+    }
+    std.mem.swap(mut seen, mut a.panel.terms[i].seen)
+}
+
+/// Every character in its own cell, so that one missing in the font does not move the others.
+fn draw_cells(mut l: paint.List, x: f64, mid: f64, face: paint.Face, size: f64, cw: f64, color: u32, text: str) {
+    let at: u64 = 0
+    let col: u64 = 0
+    while at < text.len() {
+        let s = at
+        while at < text.len() && text.byte(at) < 128 { at += 1 }
+        if at > s { l.text(x + col.to_f64() * cw, mid, face, size, color, text[s..at].clone()); col += at - s; continue }
+        let next = std.text.next_grapheme(text, at)
+        l.text(x + col.to_f64() * cw, mid, face, size, color, text[at..next].clone())
+        col += std.num.max(std.text.str_width(text[at..next]), 1)
+        at = next
+    }
+}
+
+fn App.move_term_bar(mut a: App, id: u64, y: f64) {
+    let i = a.term_by(id) ?? return
+    for s in a.panel.spots.clone() {
+        if s.id != id { continue }
+        let n = a.panel.terms[i].t.scrollback_len().to_f64()
+        let part = 1.0 - (y - s.all.y) / s.all.h
+        let to = (n * if part < 0.0 { 0.0 } else if part > 1.0 { 1.0 } else { part }).round().to_i64()
+        a.panel.terms[i].t.scroll(.Delta(to - a.panel.terms[i].t.viewport_offset().to_i64()))
+    }
+}

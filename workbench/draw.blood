@@ -1,0 +1,890 @@
+/// Lays the window out and draws it. While drawing, every place that reacts to the mouse is
+/// noted in `App.zones`, so what is shown and what can be clicked always agree.
+namespace workbench
+
+@derive(Copy, Eq)
+pub enum Zone {
+    None
+    Side(Side)
+    Sash
+    TreeRow(u64), TreeRest, TreeButton(u64)
+    SearchBox, SearchReplace, SearchOption(u64), SearchRow(u64)
+    Tab { group: u64, tab: u64 }, TabClose { group: u64, tab: u64 }, TabRest(u64)
+    Text(u64), FoldMark { group: u64, line: u64 }, Bar(u64)
+    FindBox, FindReplace, FindButton(u64)
+    QuickBox, QuickRow(u64), QuickRest
+    Dialog(u64), DialogRest
+    Status(u64)
+    NamingBox
+    PanelRest, PanelSash, PanelButton(u64), Term(u64), TermBar(u64), TermRow(u64), TermKill(u64)
+}
+
+/// Where the text of a group of editors is.
+@derive(Copy)
+pub struct Area { pub group: u64, pub all: paint.Rect, pub text: paint.Rect, pub gutter: f64 }
+
+const TITLE: f64 = 35.0
+const ACTIVITY: f64 = 48.0
+const STATUS: f64 = 22.0
+const TABS: f64 = 35.0
+const CRUMBS: f64 = 22.0
+const ROW: f64 = 22.0
+const UI: f64 = 13.0
+
+/// Colours that a theme may leave out, with VS Code's defaults for dark and light themes.
+pub fn App.color(a: App, key: str) -> u32 {
+    let d = a.engine.theme.dark
+    let fg = a.engine.theme.color("foreground", if d { 0xccccccff } else { 0x616161ff })
+    let bg = a.engine.theme.color("editor.background", if d { 0x1e1e1eff } else { 0xffffffff })
+    let other: u32 = match key {
+        "foreground" | "sideBar.foreground" | "tab.activeForeground" | "input.foreground" | "quickInput.foreground" | "sideBarTitle.foreground" | "sideBarSectionHeader.foreground" | "icon.foreground" => fg
+        "editor.background" | "tab.activeBackground" | "editorGutter.background" | "breadcrumb.background" => bg
+        "editor.foreground" => if d { 0xbbbbbbff } else { 0x333333ff }
+        "editorCursor.foreground" => if d { 0xaeafadff } else { 0x000000ff }
+        "editor.selectionBackground" => if d { 0x264f78ff } else { 0xadd6ffff }
+        "editor.lineHighlightBorder" => if d { 0x282828ff } else { 0xeeeeeeff }
+        "editorLineNumber.foreground" => if d { 0x858585ff } else { 0x237893ff }
+        "editorLineNumber.activeForeground" => if d { 0xc6c6c6ff } else { 0x0b216fff }
+        "editorIndentGuide.background1" => if d { 0x404040ff } else { 0xd3d3d3ff }
+        "editorBracketMatch.background" => 0x0064001a
+        "editorBracketMatch.border" => if d { 0x888888ff } else { 0xb9b9b9ff }
+        "editor.findMatchBackground" => if d { 0x515c6aff } else { 0xa8ac94ff }
+        "editor.findMatchHighlightBackground" => 0xea5c0055
+        "editor.selectionHighlightBackground" => 0xadd6ff26
+        "editorWidget.background" | "quickInput.background" => if d { 0x252526ff } else { 0xf3f3f3ff }
+        "widget.border" | "quickInput.border" => if d { 0x454545ff } else { 0xc8c8c8ff }
+        "activityBar.background" => if d { 0x333333ff } else { 0x2c2c2cff }
+        "activityBar.foreground" | "activityBar.activeBorder" => 0xffffffff
+        "activityBar.inactiveForeground" => 0xffffff66
+        "sideBar.background" | "editorGroupHeader.tabsBackground" => if d { 0x252526ff } else { 0xf3f3f3ff }
+        "titleBar.activeBackground" => if d { 0x3c3c3cff } else { 0xddddddff }
+        "titleBar.activeForeground" => if d { 0xccccccff } else { 0x333333ff }
+        "statusBar.background" => 0x007accff
+        "statusBar.foreground" => 0xffffffff
+        "tab.inactiveBackground" => if d { 0x2d2d2dff } else { 0xecececff }
+        "tab.inactiveForeground" => if d { 0xffffff80 } else { 0x333333b3 }
+        "tab.border" => if d { 0x252526ff } else { 0xf3f3f3ff }
+        "list.activeSelectionBackground" => if d { 0x04395eff } else { 0x0060c0ff }
+        "list.activeSelectionForeground" => 0xffffffff
+        "list.inactiveSelectionBackground" => if d { 0x37373dff } else { 0xe4e6f1ff }
+        "list.inactiveSelectionForeground" => fg
+        "list.hoverBackground" => if d { 0x2a2d2eff } else { 0xf0f0f0ff }
+        "list.highlightForeground" => if d { 0x2aaaffff } else { 0x0066bfff }
+        "quickInputList.focusHighlightForeground" => a.color("list.highlightForeground")
+        "quickInputList.focusBackground" => a.color("list.activeSelectionBackground")
+        "quickInputList.focusForeground" => a.color("list.activeSelectionForeground")
+        "input.background" => if d { 0x3c3c3cff } else { 0xffffffff }
+        "input.placeholderForeground" => (fg & 0xffffff00) | 0x80
+        "inputOption.activeBackground" => 0x007fd466
+        "inputOption.activeForeground" => if d { 0xffffffff } else { 0x000000ff }
+        "focusBorder" => if d { 0x007fd4ff } else { 0x0090f1ff }
+        "errorForeground" => if d { 0xf48771ff } else { 0xa1260dff }
+        "descriptionForeground" | "breadcrumb.foreground" => (fg & 0xffffff00) | 0xb3
+        "badge.background" => if d { 0x4d4d4dff } else { 0xc4c4c4ff }
+        "badge.foreground" => if d { 0xffffffff } else { 0x333333ff }
+        "button.background" => if d { 0x0e639cff } else { 0x007accff }
+        "button.foreground" => 0xffffffff
+        "button.secondaryBackground" => if d { 0x3a3d41ff } else { 0x5f6a79ff }
+        "button.secondaryForeground" => 0xffffffff
+        "scrollbarSlider.background" => if d { 0x79797966 } else { 0x64646466 }
+        "widget.shadow" => if d { 0x0000005c } else { 0x00000029 }
+        "panel.background" | "terminal.background" => if key == "panel.background" { bg } else { a.color("panel.background") }
+        "panel.border" => 0x80808059
+        "panelTitle.activeForeground" => if d { 0xe7e7e7ff } else { 0x424242ff }
+        "panelTitle.activeBorder" => a.color("panelTitle.activeForeground")
+        "terminal.foreground" => if d { 0xccccccff } else { 0x333333ff }
+        "terminal.border" => a.color("panel.border")
+        "terminal.selectionBackground" => a.color("editor.selectionBackground")
+        "terminalCursor.foreground" => a.color("terminal.foreground")
+        "terminalCursor.background" => a.color("terminal.background")
+        _ => panel_ansi(key, d) ?? 0
+    }
+    a.engine.theme.color(key, other)
+}
+
+fn App.zone(mut a: App, r: paint.Rect, z: Zone) { a.zones.push((r, z)) }
+
+fn App.over(a: App, r: paint.Rect) -> bool { a.dialog is .None && r.has(a.hover.0, a.hover.1) }
+
+/// Draws the window for its present size.
+pub fn App.draw(mut a: App) -> paint.List needs { std.sys.Fs } {
+    let l = paint.List.new()
+    a.zones.clear()
+    a.stale = false
+    a.layout()
+    l.fill(paint.rect(0.0, 0.0, a.w, a.h), a.color("editor.background"))
+    a.draw_title(mut l)
+    a.draw_activity(mut l)
+    if a.side_open { a.draw_side(mut l) }
+    if !(a.panel.open && a.panel.full) { for i in 0..a.areas.len() { a.draw_group(mut l, a.areas[i]) } }
+    if a.panel.open { a.draw_panel(mut l) }
+    a.draw_status(mut l)
+    if a.quick is .Some(_) { a.draw_quick(mut l) }
+    if a.dialog is .Some(_) { a.draw_dialog(mut l) }
+    l
+}
+
+fn App.side_width_now(a: App) -> f64 { if a.side_open { a.side_width } else { 0.0 } }
+
+/// Places the editors. Called before drawing and before anything that scrolls.
+pub fn App.layout(mut a: App) {
+    let x = ACTIVITY + a.side_width_now()
+    let w = a.w - x
+    let n = a.groups.len()
+    let each = (w / n.to_f64()).floor()
+    // Behind a panel in full size, the editors keep their places.
+    let below = if a.panel.full { 0.0 } else { a.panel_rect().h }
+    let areas: Vec<Area> = []
+    for g in 0..n {
+        let r = paint.rect(x + each * g.to_f64(), TITLE, if g + 1 == n { w - each * g.to_f64() } else { each }, a.h - TITLE - STATUS - below)
+        let digits: u64 = 5
+        if a.groups[g].tabs.len() > 0 { if a.buffer_at(a.groups[g].tabs[a.groups[g].at].buffer) is .Some(b) { digits = std.num.max(5, "${a.buffers[b].d.tree.line_count()}".len()) } }
+        let h = a.line_height()
+        let numbers = if a.settings.text("editor.lineNumbers", "") == "off" { 0.0 } else { digits.to_f64() * a.metrics.mono * a.font_size() }
+        // The margin for icons, the numbers, and 26 points with the marks for folding.
+        let gutter = (h + numbers + 26.0).round()
+        areas.push(Area { group: g, all: r, text: paint.rect(r.x, r.y + TABS + CRUMBS, r.w, r.h - TABS - CRUMBS), gutter })
+    }
+    a.areas = areas
+    for g in 0..n { a.wrap_up(g) }
+    a.place_terms()
+}
+
+/// How the lines of a buffer are broken in an area; `None` if they are not.
+fn App.wrap_rule(a: App, r: Area, b: u64) -> Option<editor.WrapRule> {
+    let l = a.buffers[b].language
+    let how = if a.buffers[b].wrap is .Some(w) { if w { "on" } else { "off" } } else { a.settings.text("editor.wordWrap", l) }
+    // As in VS Code, very large files are never wrapped.
+    if a.buffers[b].plain || (how != "on" && how != "bounded" && how != "wordWrapColumn") { return .None }
+    let own = std.num.max(a.settings.number("editor.wordWrapColumn", l, 80.0), 1.0).to_u64()
+    let seen = std.num.max((r.text.w - r.gutter - 16.0) / (a.metrics.mono * a.font_size()), 1.0).to_u64()
+    let before = a.settings.text("editor.wordWrapBreakBeforeCharacters", l)
+    let after = a.settings.text("editor.wordWrapBreakAfterCharacters", l)
+    .Some(editor.WrapRule {
+        width: if how == "on" { seen } else if how == "bounded" { std.num.min(seen, own) } else { own }, tab: a.buffers[b].tab_size
+        indent: match a.settings.text("editor.wrappingIndent", l) { "none" => .None, "indent" => .Indent, "deepIndent" => .DeepIndent, _ => .Same }
+        before: if before.len() > 0 { before } else { editor.WRAP_BEFORE.clone() }, after: if after.len() > 0 { after } else { editor.WRAP_AFTER.clone() }
+    })
+}
+
+/// Brings the rows of the shown tab of a group up to date.
+fn App.wrap_up(mut a: App, g: u64) {
+    if g >= a.areas.len() || g >= a.groups.len() || a.groups[g].tabs.len() == 0 { return }
+    let t = a.groups[g].at
+    let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return
+    let rule = a.wrap_rule(a.areas[g], b)
+    if rule == a.groups[g].tabs[t].wraps.rule { a.groups[g].tabs[t].lay_out(a.buffers[b].d, rule); return }
+    // With another width, the line at the top stays at the top.
+    let h = a.line_height()
+    let row = (a.groups[g].tabs[t].top / h).to_u64()
+    let line = a.groups[g].tabs[t].line_of(row)
+    let first = a.groups[g].tabs[t].row_of(line) == row
+    a.groups[g].tabs[t].lay_out(a.buffers[b].d, rule)
+    if row > 0 { a.groups[g].tabs[t].top = (a.groups[g].tabs[t].row_of(line) + if first { 0 } else { std.num.min(1, a.groups[g].tabs[t].wrap_of(a.buffers[b].d.tree.line(line)).rows() - 1) }).to_f64() * h }
+    if rule is .Some(_) { a.groups[g].tabs[t].left = 0.0 }
+}
+
+fn App.draw_title(a: App, mut l: paint.List) {
+    l.fill(paint.rect(0.0, 0.0, a.w, TITLE), a.color("titleBar.activeBackground"))
+    l.fill(paint.rect(0.0, TITLE - 1.0, a.w, 1.0), a.color("titleBar.border"))
+    let t = a.metrics.fit(.Ui, 12.0, a.title(), a.w - 200.0)
+    l.text((a.w - a.metrics.width(.Ui, 12.0, t)) / 2.0, TITLE / 2.0, .Ui, 12.0, a.color("titleBar.activeForeground"), t)
+}
+
+fn App.draw_activity(mut a: App, mut l: paint.List) {
+    let h = a.h - TITLE - STATUS
+    l.fill(paint.rect(0.0, TITLE, ACTIVITY, h), a.color("activityBar.background"))
+    l.fill(paint.rect(ACTIVITY - 1.0, TITLE, 1.0, h), a.color("activityBar.border"))
+    let views: Vec<(Side, str)> = [(.Explorer, "\u{eaf0}"), (.Search, "\u{ea6d}")]
+    for i in 0..views.len() {
+        let r = paint.rect(0.0, TITLE + 48.0 * i.to_f64(), ACTIVITY, 48.0)
+        let on = a.side_open && a.side == views[i].0
+        if on {
+            l.fill(r, a.color("activityBar.activeBackground"))
+            l.fill(paint.rect(0.0, r.y, 2.0, 48.0), a.color("activityBar.activeBorder"))
+        }
+        l.text(12.0, r.y + 24.0, .Icon, 24.0, a.color(if on || a.over(r) { "activityBar.foreground" } else { "activityBar.inactiveForeground" }), views[i].1)
+        a.zone(r, .Side(views[i].0))
+    }
+}
+
+/// A text box with its selection and cursor. `on` is whether it has the focus.
+fn App.draw_box(a: App, mut l: paint.List, r: paint.Rect, i: Input, on: bool, hint: str, bad: bool) {
+    l.round(r, a.color("input.background"), 2.0)
+    l.frame(r, if bad { a.color("errorForeground") } else if on { a.color("focusBorder") } else { a.color("input.border") })
+    let text = i.text()
+    let at = std.num.min(i.e.sels[0].head, text.len())
+    let marked = if on { a.marked.text.clone() } else { "" }
+    if marked.len() > 0 { text = "${text[..at]}$marked${text[at..]}" }
+    let caret = at + if on { a.marked.to } else { 0 }
+    let y = r.y + r.h / 2.0
+    let x = r.x + 6.0
+    let room = r.w - 12.0
+    l.clip(paint.rect(r.x + 1.0, r.y, r.w - 2.0, r.h))
+    // The cursor stays visible in a long text.
+    let head = a.metrics.width(.Ui, UI, text[..caret])
+    let shift = if head > room { head - room } else { 0.0 }
+    if text.len() == 0 { l.text(x, y, .Ui, UI, a.color("input.placeholderForeground"), a.metrics.fit(.Ui, UI, hint, room)) }
+    for s in i.e.sels {
+        if s.is_empty() || s.to() > text.len() { continue }
+        let p = a.metrics.width(.Ui, UI, text[..s.from()])
+        let q = a.metrics.width(.Ui, UI, text[..s.to()])
+        l.fill(paint.rect(x - shift + p, y - 8.0, q - p, 16.0), a.color("editor.selectionBackground"))
+    }
+    l.text(x - shift, y, .Ui, UI, a.color("input.foreground"), text)
+    if marked.len() > 0 {
+        let p = a.metrics.width(.Ui, UI, text[..at])
+        l.fill(paint.rect(x - shift + p, y + 7.0, a.metrics.width(.Ui, UI, marked), 1.0), a.color("input.foreground"))
+    }
+    if on {
+        let c = paint.rect((x - shift + head).round(), y - 8.0, 1.0, 16.0)
+        l.fill(c, a.color("editorCursor.foreground"))
+        l.caret = c
+    }
+    l.unclip()
+}
+
+/// A small switch such as "Match Case".
+fn App.draw_option(mut a: App, mut l: paint.List, x: f64, y: f64, icon: str, on: bool, z: Zone) {
+    let r = paint.rect(x, y - 10.0, 20.0, 20.0)
+    if on { l.round(r, a.color("inputOption.activeBackground"), 3.0) } else if a.over(r) { l.round(r, a.color("list.hoverBackground"), 3.0) }
+    l.text(x + 2.0, y, .Icon, 16.0, if on { a.color("inputOption.activeForeground") } else { a.color("icon.foreground") }, icon)
+    a.zone(r, z)
+}
+
+fn App.draw_side(mut a: App, mut l: paint.List) {
+    let r = paint.rect(ACTIVITY, TITLE, a.side_width, a.h - TITLE - STATUS)
+    l.fill(r, a.color("sideBar.background"))
+    l.fill(paint.rect(r.x + r.w - 1.0, r.y, 1.0, r.h), a.color("sideBar.border"))
+    l.clip(r)
+    l.text(r.x + 20.0, r.y + 17.5, .Ui, 11.0, a.color("sideBarTitle.foreground"), if a.side is .Explorer { "EXPLORER" } else { "SEARCH" })
+    let body = paint.rect(r.x, r.y + 35.0, r.w - 1.0, r.h - 35.0)
+    if a.side is .Explorer { a.draw_tree(mut l, body) } else { a.draw_search(mut l, body) }
+    l.unclip()
+    a.zone(paint.rect(r.x + r.w - 3.0, r.y, 6.0, r.h), .Sash)
+}
+
+/// Background and text colour of a list row.
+fn App.row_look(a: App, mut l: paint.List, r: paint.Rect, chosen: bool, focused: bool) -> u32 {
+    if chosen {
+        l.fill(r, a.color(if focused { "list.activeSelectionBackground" } else { "list.inactiveSelectionBackground" }))
+        if focused { l.frame(r, a.color("list.focusOutline")) }
+        return a.color(if focused { "list.activeSelectionForeground" } else { "list.inactiveSelectionForeground" })
+    }
+    if a.over(r) { l.fill(r, a.color("list.hoverBackground")) }
+    a.color("sideBar.foreground")
+}
+
+fn App.tree_room(a: App) -> f64 { a.h - TITLE - STATUS - 35.0 - ROW }
+
+fn App.draw_tree(mut a: App, mut l: paint.List, r: paint.Rect) {
+    if a.folder.len() == 0 {
+        l.text(r.x + 20.0, r.y + 20.0, .Ui, UI, a.color("sideBar.foreground"), "You have not yet opened a folder.")
+        let b = paint.rect(r.x + 20.0, r.y + 40.0, r.w - 40.0, 26.0)
+        l.round(b, a.color("button.background"), 2.0)
+        let w = a.metrics.width(.Ui, UI, "Open Folder")
+        l.text(b.x + (b.w - w) / 2.0, b.y + 13.0, .Ui, UI, a.color("button.foreground"), "Open Folder")
+        a.zone(b, .TreeButton(4))
+        return
+    }
+    let head = paint.rect(r.x, r.y, r.w, ROW)
+    l.fill(head, a.color("sideBarSectionHeader.background"))
+    l.text(r.x + 2.0, r.y + 11.0, .Icon, 16.0, a.color("icon.foreground"), "\u{eab4}")
+    let buttons = r.w > 200.0
+    l.text(r.x + 20.0, r.y + 11.0, .UiBold, 11.0, a.color("sideBarSectionHeader.foreground"), a.metrics.fit(.UiBold, 11.0, std.text.upper(base_name(a.folder)), r.w - if buttons { 120.0 } else { 24.0 }))
+    if buttons {
+        let icons = ["\u{ea7f}", "\u{ea80}", "\u{eb37}", "\u{eac5}"]
+        for i in 0..4 { a.draw_option(mut l, r.x + r.w - 94.0 + 22.0 * i.to_f64(), r.y + 11.0, icons[i], false, .TreeButton(i)) }
+    }
+    let body = paint.rect(r.x, r.y + ROW, r.w, r.h - ROW)
+    a.zone(body, .TreeRest)
+    l.clip(body)
+    let extra: u64 = if a.naming is .Some(n) { if n.old.len() == 0 { 1 } else { 0 } } else { 0 }
+    let n = a.files.rows.len() + extra
+    let most = n.to_f64() * ROW - body.h
+    if a.files.top > most { a.files.top = most }
+    if a.files.top < 0.0 { a.files.top = 0.0 }
+    let first = (a.files.top / ROW).to_u64()
+    let y = body.y - (a.files.top - first.to_f64() * ROW)
+    let focused = a.focus is .Explorer
+    let row = first
+    while row < n && y < body.y + body.h {
+        let line = paint.rect(r.x, y, r.w, ROW)
+        let slot: Option<u64> = if a.naming is .Some(x) { .Some(x.row) } else { .None }
+        let is_name = slot == .Some(row)
+        if is_name { if a.naming is .Some(x) {
+            let at = r.x + 8.0 + x.depth.to_f64() * 8.0 + 18.0
+            l.text(at, y + 11.0, .Icon, 16.0, a.color("icon.foreground"), if x.folder { "\u{ea83}" } else { "\u{ea7b}" })
+            let box = paint.rect(at + 20.0, y, r.x + r.w - at - 26.0, ROW)
+            a.draw_box(mut l, box, x.input, true, "", false)
+        } }
+        if is_name { a.zone(line, .NamingBox); y += ROW; row += 1; continue }
+        let i = if extra == 1 { if slot is .Some(s) { if row > s { row - 1 } else { row } } else { row } } else { row }
+        let e = a.files.rows[i]
+        let fg = a.row_look(mut l, line, a.files.at == .Some(i), focused)
+        let x = r.x + 8.0 + e.depth.to_f64() * 8.0
+        for k in 0..e.depth { l.fill(paint.rect(r.x + 16.0 + k.to_f64() * 8.0, y, 1.0, ROW), a.color("tree.indentGuidesStroke")) }
+        if e.folder { l.text(x, y + 11.0, .Icon, 16.0, fg, if e.open { "\u{eab4}" } else { "\u{eab6}" }) }
+        else { l.text(x + 18.0, y + 11.0, .Icon, 16.0, a.color("icon.foreground"), "\u{ea7b}") }
+        let tx = x + if e.folder { 20.0 } else { 38.0 }
+        let dirty = a.buffers.any({ b => b.path == e.path && b.d.is_dirty() })
+        l.text(tx, y + 11.0, .Ui, UI, fg, a.metrics.fit(.Ui, UI, e.name, r.x + r.w - tx - if dirty { 20.0 } else { 6.0 }))
+        a.zone(line, .TreeRow(i))
+        y += ROW
+        row += 1
+    }
+    l.unclip()
+}
+
+fn App.show_tree_row(mut a: App) {
+    let i = a.files.at ?? return
+    let y = i.to_f64() * ROW
+    let h = a.tree_room()
+    if y < a.files.top { a.files.top = y }
+    if y + ROW > a.files.top + h { a.files.top = y + ROW - h }
+}
+
+fn App.search_head(a: App) -> f64 { 38.0 + if a.search.with_replace { 30.0 } else { 0.0 } + 24.0 }
+
+fn App.show_search_row(mut a: App) {
+    let i = a.search.at ?? return
+    let y = i.to_f64() * ROW
+    let h = a.h - TITLE - STATUS - 35.0 - a.search_head()
+    if y < a.search.top { a.search.top = y }
+    if y + ROW > a.search.top + h { a.search.top = y + ROW - h }
+}
+
+fn App.draw_search(mut a: App, mut l: paint.List, r: paint.Rect) {
+    let x = r.x + 20.0
+    let w = r.w - 32.0
+    l.text(r.x + 2.0, r.y + 17.0, .Icon, 16.0, a.color("icon.foreground"), if a.search.with_replace { "\u{eab4}" } else { "\u{eab6}" })
+    a.zone(paint.rect(r.x, r.y + 4.0, 18.0, 26.0), .SearchOption(3))
+    let b = paint.rect(x, r.y + 4.0, w, 26.0)
+    a.draw_box(mut l, b, a.search.q, a.focus is .SearchBox, "Search", a.search.error.len() > 0)
+    a.zone(b, .SearchBox)
+    a.draw_option(mut l, x + w - 66.0, b.y + 13.0, "\u{eab1}", a.search.match_case, .SearchOption(0))
+    a.draw_option(mut l, x + w - 44.0, b.y + 13.0, "\u{eb7e}", a.search.whole_word, .SearchOption(1))
+    a.draw_option(mut l, x + w - 22.0, b.y + 13.0, "\u{eb38}", a.search.regex, .SearchOption(2))
+    let y = b.y + 34.0
+    if a.search.with_replace {
+        let c = paint.rect(x, b.y + 30.0, w - 26.0, 26.0)
+        a.draw_box(mut l, c, a.search.r, a.focus is .SearchReplace, "Replace", false)
+        a.zone(c, .SearchReplace)
+        a.draw_option(mut l, x + w - 22.0, c.y + 13.0, "\u{eb3c}", false, .SearchOption(4))
+        y += 30.0
+    }
+    let files = a.search.found.len()
+    let note = if a.search.error.len() > 0 { a.search.error.clone() } else if a.search.total > 0 {
+        "${a.search.total} result${if a.search.total == 1 { "" } else { "s" }} in $files file${if files == 1 { "" } else { "s" }}"
+    } else if a.search.q.d.len() == 0 { "" } else if a.search.running { "Searching..." } else if a.folder.len() == 0 { "You have not opened or specified a folder." } else { "No results found. Review your settings for configured exclusions and check your gitignore files." }
+    l.text(x, y + 10.0, .Ui, UI, a.color(if a.search.error.len() > 0 { "errorForeground" } else { "descriptionForeground" }), a.metrics.fit(.Ui, UI, note, w))
+    let body = paint.rect(r.x, r.y + a.search_head(), r.w, r.h - a.search_head())
+    l.clip(body)
+    let n = a.search.rows()
+    let most = n.to_f64() * ROW - body.h
+    if a.search.top > most { a.search.top = most }
+    if a.search.top < 0.0 { a.search.top = 0.0 }
+    let first = (a.search.top / ROW).to_u64()
+    let ry = body.y - (a.search.top - first.to_f64() * ROW)
+    let row = first
+    let focused = a.focus is .SearchList
+    while row < n && ry < body.y + body.h {
+        let line = paint.rect(r.x, ry, r.w, ROW)
+        let fg = a.row_look(mut l, line, a.search.at == .Some(row), focused)
+        let .Some((i, hit)) = a.search.row(row) else { break }
+        let f = a.search.found[i]
+        let mid = ry + 11.0
+        if hit is .Some(k) {
+            let h = f.hits[k]
+            let text = h.text.trim_start_view().to_owned()
+            let cut = h.text.len() - text.len()
+            let left = r.x + 40.0
+            let from = std.num.min(h.from - std.num.min(h.from, cut), text.len())
+            let to = std.num.min(std.num.max(h.to - std.num.min(h.to, cut), from), text.len())
+            if text.is_char_boundary(from) && text.is_char_boundary(to) {
+                let p = a.metrics.width(.Ui, UI, text[..from])
+                l.fill(paint.rect(left + p, ry + 3.0, a.metrics.width(.Ui, UI, text[from..to]), 16.0), a.color("editor.findMatchHighlightBackground"))
+            }
+            l.text(left, mid, .Ui, UI, fg, a.metrics.fit(.Ui, UI, text.replace("\t", " "), r.w - 46.0))
+        } else {
+            let rel = relative(a.folder, f.path)
+            l.text(r.x + 8.0, mid, .Icon, 16.0, fg, if f.open { "\u{eab4}" } else { "\u{eab6}" })
+            let name = base_name(rel)
+            l.text(r.x + 28.0, mid, .Ui, UI, fg, name)
+            let nx = r.x + 34.0 + a.metrics.width(.Ui, UI, name)
+            l.text(nx, mid, .Ui, 11.7, a.color("descriptionForeground"), a.metrics.fit(.Ui, 11.7, folder_of(rel), r.x + r.w - nx - 40.0))
+            let count = "${f.hits.len()}"
+            let cw = a.metrics.width(.Ui, 11.0, count) + 10.0
+            l.round(paint.rect(r.x + r.w - cw - 8.0, ry + 3.0, cw, 16.0), a.color("badge.background"), 8.0)
+            l.text(r.x + r.w - cw - 3.0, mid, .Ui, 11.0, a.color("badge.foreground"), count)
+        }
+        a.zone(line, .SearchRow(row))
+        ry += ROW
+        row += 1
+    }
+    l.unclip()
+}
+
+fn App.draw_group(mut a: App, mut l: paint.List, r: Area) needs { std.sys.Fs } {
+    let g = r.group
+    let bar = paint.rect(r.all.x, r.all.y, r.all.w, TABS)
+    if g > 0 { l.fill(paint.rect(r.all.x, r.all.y, 1.0, r.all.h), a.color("editorGroup.border")) }
+    if a.groups[g].tabs.len() == 0 { a.draw_empty(mut l, r.all); a.zone(r.all, .TabRest(g)); return }
+    l.fill(bar, a.color("editorGroupHeader.tabsBackground"))
+    l.fill(paint.rect(bar.x, bar.y + TABS - 1.0, bar.w, 1.0), a.color("editorGroupHeader.tabsBorder"))
+    a.zone(bar, .TabRest(g))
+    l.clip(bar)
+    // Tabs scroll so that the active one can be seen.
+    let widths: Vec<f64> = []
+    for t in a.groups[g].tabs { let w = 120.0; if a.buffer_at(t.buffer) is .Some(b) { let m = a.metrics.width(.Ui, UI, a.buffers[b].name) + 62.0; if m > w { w = m } }; widths.push(w) }
+    let upto = 0.0
+    for i in 0..a.groups[g].at + 1 { upto += widths[i] }
+    let x = bar.x - if upto > bar.w { upto - bar.w } else { 0.0 }
+    for i in 0..widths.len() {
+        let t = paint.rect(x, bar.y, widths[i], TABS)
+        x += widths[i]
+        let on = i == a.groups[g].at
+        let front = g == a.group
+        let b = a.buffer_at(a.groups[g].tabs[i].buffer) ?? continue
+        l.fill(t, a.color(if on { "tab.activeBackground" } else { "tab.inactiveBackground" }))
+        l.fill(paint.rect(t.x + t.w - 1.0, t.y, 1.0, TABS), a.color("tab.border"))
+        if on { l.fill(paint.rect(t.x, t.y, t.w - 1.0, 1.0), a.color(if front { "tab.activeBorderTop" } else { "tab.unfocusedActiveBorderTop" })) }
+        else { l.fill(paint.rect(t.x, t.y + TABS - 1.0, t.w, 1.0), a.color("editorGroupHeader.tabsBorder")) }
+        let fg = a.color(if on { "tab.activeForeground" } else { "tab.inactiveForeground" })
+        l.text(t.x + 10.0, t.y + 17.5, .Icon, 16.0, a.color("icon.foreground"), "\u{ea7b}")
+        l.text(t.x + 32.0, t.y + 17.5, .Ui, UI, fg, a.buffers[b].name)
+        a.zone(t, .Tab { group: g, tab: i })
+        let close = paint.rect(t.x + t.w - 26.0, t.y + 7.5, 20.0, 20.0)
+        let over = a.over(close)
+        if a.buffers[b].d.is_dirty() && !over { l.text(close.x + 2.0, t.y + 17.5, .Icon, 16.0, fg, "\u{ea71}") }
+        else if on || a.over(t) { if over { l.round(close, a.color("toolbar.hoverBackground"), 4.0) }; l.text(close.x + 2.0, t.y + 17.5, .Icon, 16.0, fg, "\u{ea76}") }
+        a.zone(close, .TabClose { group: g, tab: i })
+    }
+    l.unclip()
+    let t = a.groups[g].at
+    let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return
+    let crumbs = paint.rect(r.all.x, bar.y + TABS, r.all.w, CRUMBS)
+    l.fill(crumbs, a.color("breadcrumb.background"))
+    let path = if a.buffers[b].path.len() > 0 { relative(a.folder, a.buffers[b].path) } else { a.buffers[b].name.clone() }
+    let cx = crumbs.x + 16.0
+    let parts = path.split("/")
+    for i in 0..parts.len() {
+        if parts[i].len() == 0 { continue }
+        if cx > crumbs.x + 17.0 { l.text(cx, crumbs.y + 11.0, .Icon, 16.0, a.color("breadcrumb.foreground"), "\u{eab6}"); cx += 18.0 }
+        l.text(cx, crumbs.y + 11.0, .Ui, UI, a.color("breadcrumb.foreground"), parts[i])
+        cx += a.metrics.width(.Ui, UI, parts[i])
+    }
+    a.draw_text(mut l, r, t, b)
+    if a.find.open && g == a.group { a.draw_find(mut l, r) }
+}
+
+/// Goes on finding the colours of lines that are shown; false while there is more to do.
+pub fn App.colored(mut a: App, most: u64) -> bool needs { std.sys.Fs } {
+    let done = true
+    for r in a.areas.clone() {
+        if r.group >= a.groups.len() || a.groups[r.group].tabs.len() == 0 { continue }
+        let t = a.groups[r.group].at
+        let b = a.buffer_at(a.groups[r.group].tabs[t].buffer) ?? continue
+        let n = a.buffers[b].d.tree.line_count()
+        let last = std.num.min(a.groups[r.group].tabs[t].line_of(((a.groups[r.group].tabs[t].top + r.text.h) / a.line_height()).to_u64() + 1), n - 1)
+        if a.buffers[b].knows(last) { continue }
+        if a.buffers[b].color_to(mut a.engine, last, most) { a.stale = true } else { done = false }
+    }
+    done
+}
+
+/// The names of some commands with their keys, where no editor is open.
+fn App.draw_empty(a: App, mut l: paint.List, r: paint.Rect) {
+    let rows: Vec<(str, str)> = [("Show All Commands", "workbench.action.showCommands"), ("Go to File", "workbench.action.quickOpen"), ("Find in Files", "workbench.action.findInFiles"), ("New Untitled Text File", "workbench.action.files.newUntitledFile"), ("Open File or Folder", "workbench.action.files.openFileFolder")]
+    let y = r.y + r.h / 2.0 - 60.0
+    let fg = a.color("descriptionForeground")
+    for x in rows {
+        l.text(r.x + r.w / 2.0 - 12.0 - a.metrics.width(.Ui, UI, x.0), y, .Ui, UI, fg, x.0)
+        l.text(r.x + r.w / 2.0 + 12.0, y, .Ui, UI, fg, a.keymap.keys_of(x.1))
+        y += 28.0
+    }
+}
+
+/// The part of a long line that is drawn, as in VS Code's `editor.stopRenderingLineAfter`.
+const LONGEST: u64 = 10000
+
+fn App.draw_text(mut a: App, mut l: paint.List, r: Area, t: u64, b: u64) needs { std.sys.Fs } {
+    let g = r.group
+    a.limit_scroll(g)
+    let h = a.line_height()
+    let size = a.font_size()
+    let cw = a.metrics.mono * size
+    let tab = a.buffers[b].tab_size
+    let lines = a.buffers[b].d.tree.line_count()
+    let top = a.groups[g].tabs[t].top
+    let left = a.groups[g].tabs[t].left
+    let first = (top / h).to_u64()
+    let shown = (r.text.h / h).to_u64() + 2
+    let rows = a.groups[g].tabs[t].rows(lines)
+    let x0 = r.text.x + r.gutter
+    let inner = paint.rect(x0, r.text.y, r.text.w - r.gutter, r.text.h)
+    let front = g == a.group
+    let focused = front && a.focus is .Editor
+    let default = a.color("editor.foreground")
+    a.zone(r.text, .Text(g))
+    let sels = a.groups[g].tabs[t].e.sels.clone()
+    let order = sels.clone()
+    order.sort_by { x, y => x.from().cmp(y.from()) }
+    let main_line = a.buffers[b].d.tree.position_at(sels[0].head).line
+    let last_line = a.groups[g].tabs[t].line_of(std.num.min(first + shown, rows - 1))
+    // Colours of lines further down come later, so that a jump to the end does not wait.
+    let _ = a.buffers[b].color_to(mut a.engine, last_line, COLOR_STEP)
+    let marks: Vec<editor.Hit> = []
+    let marks_color = a.color("editor.findMatchHighlightBackground")
+    if a.find.open && front { a.update_find(); marks = a.find.hits.clone() }
+    let pair: Option<(editor.Hit, editor.Hit)> = .None
+    if focused && sels.len() == 1 && sels[0].is_empty() && a.settings.text("editor.matchBrackets", "") != "never" {
+        let near = a.places_near(b, main_line, 60)
+        pair = editor.matching(a.buffers[b].d, a.configs[a.buffers[b].config].1, sels[0].head, { at => place_in(near, at) })
+    }
+    let fold_marks: Vec<editor.Fold> = []
+    let over_gutter = a.over(paint.rect(r.text.x, r.text.y, r.gutter, r.text.h))
+    if over_gutter && lines <= 50000 { fold_marks = editor.folds(a.buffers[b].d, a.configs[a.buffers[b].config].1, tab) }
+    let same = if focused && a.settings.on("editor.selectionHighlight", "") { a.same_as_selection(b, sels) } else { "" }
+    l.clip(r.text)
+    let next_sel: u64 = 0
+    let next_mark: u64 = 0
+    let wrapping = a.groups[g].tabs[t].wraps.rule is .Some(_)
+    let wrap = editor.Wrap.none()
+    let wrapped_line = model.NO_GOAL
+    for row in first..std.num.min(first + shown, rows) {
+        let (line, part) = a.groups[g].tabs[t].place(row)
+        let y = (r.text.y + row.to_f64() * h - top).round()
+        let start = a.buffers[b].d.tree.line_start(line)
+        let full = a.buffers[b].d.tree.line(line)
+        if wrapping && wrapped_line != line { wrap = a.groups[g].tabs[t].wrap_of(full); wrapped_line = line }
+        let cut = if full.len() > LONGEST && !wrapping { full.floor_char_boundary(LONGEST) } else { full.len() }
+        // This row shows the bytes from `low` to `high`, whose first column is `base`.
+        let (low, high) = wrap.span(part, cut)
+        let (base, indent) = wrap.column(part)
+        let last_part = part + 1 >= wrap.rows()
+        let text = full[..cut].clone()
+        let begin = start + low
+        let end = start + high
+        let mid = y + h / 2.0
+        if line == main_line && front && sels.len() == 1 && sels[0].is_empty() {
+            let hl = a.color("editor.lineHighlightBackground")
+            if hl != 0 { l.fill(paint.rect(x0, y, inner.w, h), hl) } else { l.frame(paint.rect(x0, y, inner.w, h), a.color("editor.lineHighlightBorder")) }
+        }
+        if part == 0 && a.settings.text("editor.lineNumbers", "") != "off" {
+            let n = "${line + 1}"
+            l.text(x0 - 26.0 - n.len().to_f64() * cw, mid, .Mono, size, a.color(if line == main_line && front { "editorLineNumber.activeForeground" } else { "editorLineNumber.foreground" }), n)
+        }
+        let folded = a.groups[g].tabs[t].fold_at(line) is .Some(_)
+        if part == 0 && (folded || fold_marks.any({ f => f.from == line })) {
+            let m = paint.rect(x0 - 24.0, y, 16.0, h)
+            l.text(m.x, mid, .Icon, 16.0, a.color("icon.foreground"), if folded { "\u{eab6}" } else { "\u{eab4}" })
+            a.zone(m, .FoldMark { group: g, line })
+        }
+        l.clip(paint.rect(x0, y, inner.w, h))
+        let edge = x0 - left
+        // Where column 0 of the line would be.
+        let x = edge + (indent.to_f64() - base.to_f64()) * cw
+        // Selections, then hits, then the text.
+        while next_sel < order.len() && order[next_sel].to() < begin { next_sel += 1 }
+        let k = next_sel
+        while k < order.len() && order[k].from() <= end {
+            let s = order[k]
+            k += 1
+            if s.is_empty() { continue }
+            let p = editor.column_from(text, low, base, std.num.max(s.from(), begin) - start, tab).to_f64() * cw
+            let q = editor.column_from(text, low, base, std.num.min(std.num.max(s.to(), begin), end) - start, tab).to_f64() * cw
+            // A selected line break shows as a little more than nothing.
+            if s.to() > end && last_part && full.len() == cut { q += cw * 0.6 }
+            l.fill(paint.rect(x + p, y, q - p, h), a.color("editor.selectionBackground"))
+        }
+        if marks.len() > 0 {
+            if next_mark == 0 { let lo: u64 = 0; let hi = marks.len(); while lo < hi { let m = (lo + hi) / 2; if marks[m].to < begin { lo = m + 1 } else { hi = m } }; next_mark = lo }
+            while next_mark < marks.len() && marks[next_mark].to < begin { next_mark += 1 }
+            let m = next_mark
+            while m < marks.len() && marks[m].from <= end {
+                let from = std.num.max(marks[m].from, begin)
+                let to = std.num.min(marks[m].to, end)
+                if to > from {
+                    let p = editor.column_from(text, low, base, from - start, tab).to_f64() * cw
+                    let q = editor.column_from(text, low, base, to - start, tab).to_f64() * cw
+                    let is_now = sels[0].from() == marks[m].from && sels[0].to() == marks[m].to
+                    l.fill(paint.rect(x + p, y, q - p, h), if is_now { a.color("editor.findMatchBackground") } else { marks_color })
+                }
+                m += 1
+            }
+        } else if same.len() > 0 {
+            let at = text.floor_char_boundary(low - std.num.min(low, same.len()))
+            loop {
+                let f: Option<u64> = try text.find_from(same, at)
+                let i = f ?? break
+                if i >= high { break }
+                at = i + same.len()
+                if at <= low { continue }
+                if order.any({ s => s.from() == start + i }) { continue }
+                let p = editor.column_from(text, low, base, std.num.max(i, low), tab).to_f64() * cw
+                let q = editor.column_from(text, low, base, std.num.min(at, high), tab).to_f64() * cw
+                l.fill(paint.rect(x + p, y, q - p, h), a.color("editor.selectionHighlightBackground"))
+            }
+        }
+        if pair is .Some((m, n)) {
+            for k in [m, n] {
+                if k.from < begin || k.to > end { continue }
+                let p = editor.column_from(text, low, base, k.from - start, tab).to_f64() * cw
+                let box = paint.rect(x + p, y, (k.to - k.from).to_f64() * cw, h)
+                l.fill(box, a.color("editorBracketMatch.background"))
+                l.frame(box, a.color("editorBracketMatch.border"))
+            }
+        }
+        if a.settings.on("editor.guides.indentation", "") {
+            let n = if part > 0 { indent } else { editor.visible_column(text, editor.indent_len(text), tab) }
+            let c: u64 = 0
+            while c < n { if c > 0 || n >= tab { l.fill(paint.rect(edge + c.to_f64() * cw, y, 1.0, h), a.color("editorIndentGuide.background1")) }; c += tab }
+        }
+        let tokens = a.buffers[b].tokens(mut a.engine, line)
+        // Unfinished text of an input method stands at the main cursor.
+        let mark = if focused && line == main_line && a.marked.text.len() > 0 && wrap.row(sels[0].head - start, sels[0].before) == part { std.num.min(sels[0].head - start, cut) } else { model.NO_GOAL }
+        if mark != model.NO_GOAL {
+            let (t2, k2) = with_marked(text, tokens, mark, a.marked.text)
+            text = t2
+            tokens = k2
+            high += a.marked.text.len()
+            let p = editor.column_from(text, low, base, mark, tab)
+            let q = editor.column_from(text, low, base, mark + a.marked.text.len(), tab)
+            l.fill(paint.rect(x + p.to_f64() * cw, y + h - 2.0, (q - p).to_f64() * cw, 1.0), default)
+            let u = editor.column_from(text, low, base, mark + a.marked.from, tab)
+            let v = editor.column_from(text, low, base, mark + a.marked.to, tab)
+            l.fill(paint.rect(x + u.to_f64() * cw, y + h - 2.0, (v - u).to_f64() * cw, 2.0), default)
+        }
+        let col = a.draw_line(mut l, x, mid, text, (low, high, base), tokens, tab, default, x0, x0 + inner.w)
+        if folded && last_part { l.text(x + col.to_f64() * cw + 4.0, mid, .Icon, 14.0, a.color("editorGutter.foldingControlForeground"), "\u{ea7c}") }
+        if focused {
+            let k = next_sel
+            while k < order.len() && order[k].from() <= start + full.len() {
+                let head = order[k].head
+                let above = order[k].before
+                k += 1
+                if head < start || head > start + full.len() || wrap.row(head - start, above) != part { continue }
+                let col = std.num.min(head - start, cut)
+                if mark != model.NO_GOAL && col >= mark { col += if col == mark { a.marked.to } else { a.marked.text.len() } }
+                let c = paint.rect((x + editor.column_from(text, low, base, col, tab).to_f64() * cw).round(), y, 2.0, h)
+                l.fill(c, a.color("editorCursor.foreground"))
+                if head == sels[0].head { l.caret = c }
+            }
+        }
+        l.unclip()
+    }
+    // The scroll bar covers everything that can be scrolled to.
+    let whole = rows.to_f64() * h + if a.settings.on("editor.scrollBeyondLastLine", "") { r.text.h - h } else { 0.0 }
+    if whole > r.text.h && (r.all.has(a.hover.0, a.hover.1) || a.drag is .Bar { .. }) {
+        let track = paint.rect(r.text.x + r.text.w - 14.0, r.text.y, 14.0, r.text.h)
+        let size = r.text.h * r.text.h / whole
+        if size < 20.0 { size = 20.0 }
+        l.fill(paint.rect(track.x, track.y + (track.h - size) * top / (whole - r.text.h), 14.0, size), a.color("scrollbarSlider.background"))
+        a.zone(track, .Bar(g))
+    }
+    if top > 0.0 { l.fill(paint.rect(r.text.x, r.text.y, r.text.w, 3.0), a.color("scrollbar.shadow")) }
+    l.unclip()
+}
+
+/// The selected text, if other places with the same text should be marked.
+fn App.same_as_selection(a: App, b: u64, sels: Vec<model.Sel>) -> str {
+    let s = sels[0]
+    if s.is_empty() || s.to() - s.from() > 200 { return "" }
+    let text = a.buffers[b].d.tree.text(s.from(), s.to())
+    if text.trim().len() == 0 || text.contains("\n") { "" } else { text }
+}
+
+/// Draws a part of a line in its colours and returns how many columns it takes. Every
+/// character stands in its own cell, so cursors and selections always fit.
+fn App.draw_line(a: App, mut l: paint.List, x: f64, mid: f64, text: str, part: (u64, u64, u64), tokens: Vec<textmate.Token>, tab: u64, default: u32, from_x: f64, to_x: f64) -> u64 {
+    let size = a.font_size()
+    let cw = a.metrics.mono * size
+    // The part is given by its bytes and the column of the first one.
+    let at = part.0
+    let stop = part.1
+    let col = part.2
+    let k: u64 = 0
+    while at < stop {
+        while k < tokens.len() && tokens[k].end.to_u64() <= at { k += 1 }
+        let end = if k < tokens.len() { std.num.min(tokens[k].end.to_u64(), stop) } else { stop }
+        let style = if k < tokens.len() { a.engine.style_of(tokens[k].scope) } else { textmate.Style {} }
+        let color = if style.fg == 0 { default } else { style.fg }
+        let bold = style.font & textmate.BOLD != 0
+        let italic = style.font & textmate.ITALIC != 0
+        let face: paint.Face = if bold && italic { .MonoBoldItalic } else if bold { .MonoBold } else if italic { .MonoItalic } else { .Mono }
+        let first = col
+        while at < end {
+            let c = text.byte(at)
+            if c == '\t' { col += tab - col % tab; at += 1; continue }
+            if c < 128 {
+                let s = at
+                while at < end && text.byte(at) < 128 && text.byte(at) != '\t' { at += 1 }
+                let px = x + col.to_f64() * cw
+                let n = at - s
+                if px < to_x && px + n.to_f64() * cw > from_x {
+                    // Only what can be seen of a long run.
+                    let skip = if px < from_x { ((from_x - px) / cw).to_u64() } else { 0 }
+                    let most = std.num.min(n, skip + ((to_x - from_x) / cw).to_u64() + 2)
+                    if most > skip { l.text(px + skip.to_f64() * cw, mid, face, size, color, text[s + skip..s + most].clone()) }
+                }
+                col += n
+                continue
+            }
+            let next = std.text.next_grapheme(text, at)
+            let px = x + col.to_f64() * cw
+            if px < to_x && px > from_x - 2.0 * cw { l.text(px, mid, face, size, color, text[at..next].clone()) }
+            col = editor.column_from(text, at, col, next, tab)
+            at = next
+        }
+        let w = (col - first).to_f64() * cw
+        let px = x + first.to_f64() * cw
+        if style.font & textmate.UNDERLINE != 0 { l.fill(paint.rect(px, mid + size * 0.55, w, 1.0), color) }
+        if style.font & textmate.STRIKE != 0 { l.fill(paint.rect(px, mid, w, 1.0), color) }
+    }
+    col
+}
+
+fn App.draw_find(mut a: App, mut l: paint.List, r: Area) {
+    let w = if r.all.w - 40.0 < 419.0 { r.all.w - 40.0 } else { 419.0 }
+    let h = if a.find.with_replace { 64.0 } else { 33.0 }
+    let box = paint.rect(r.all.x + r.all.w - w - 28.0, r.text.y, w, h)
+    l.round(paint.rect(box.x - 2.0, box.y, box.w + 4.0, box.h + 3.0), a.color("widget.shadow"), 4.0)
+    l.round(box, a.color("editorWidget.background"), 4.0)
+    l.frame(box, a.color("widget.border"))
+    a.zone(box, .FindButton(99))
+    l.text(box.x + 3.0, box.y + 16.5, .Icon, 16.0, a.color("icon.foreground"), if a.find.with_replace { "\u{eab4}" } else { "\u{eab6}" })
+    a.zone(paint.rect(box.x, box.y, 20.0, h), .FindButton(0))
+    let iw = w - 200.0
+    let i = paint.rect(box.x + 22.0, box.y + 4.0, iw, 25.0)
+    a.draw_box(mut l, i, a.find.q, a.focus is .FindBox, "Find", a.find.error.len() > 0)
+    a.zone(i, .FindBox)
+    let y = box.y + 16.5
+    a.draw_option(mut l, i.x + iw - 64.0, y, "\u{eab1}", a.find.match_case, .FindButton(1))
+    a.draw_option(mut l, i.x + iw - 43.0, y, "\u{eb7e}", a.find.whole_word, .FindButton(2))
+    a.draw_option(mut l, i.x + iw - 22.0, y, "\u{eb38}", a.find.regex, .FindButton(3))
+    let n = a.find.hits.len()
+    let of = if n >= editor.HIT_LIMIT { "$n+" } else { "$n" }
+    let count = if n == 0 { "No results" } else if a.hit_at() is .Some(k) { "${k + 1} of $of" } else { "? of $of" }
+    l.text(i.x + iw + 6.0, y, .Ui, 12.0, a.color(if n == 0 && a.find.q.d.len() > 0 { "errorForeground" } else { "foreground" }), count)
+    a.draw_option(mut l, box.x + w - 72.0, y, "\u{eaa1}", false, .FindButton(4))
+    a.draw_option(mut l, box.x + w - 50.0, y, "\u{ea9a}", false, .FindButton(5))
+    a.draw_option(mut l, box.x + w - 26.0, y, "\u{ea76}", false, .FindButton(6))
+    if a.find.with_replace {
+        let j = paint.rect(i.x, box.y + 34.0, iw, 25.0)
+        a.draw_box(mut l, j, a.find.r, a.focus is .FindReplace, "Replace", false)
+        a.zone(j, .FindReplace)
+        a.draw_option(mut l, j.x + iw - 22.0, j.y + 12.5, "\u{eb2e}", a.find.keep_case, .FindButton(7))
+        a.draw_option(mut l, j.x + iw + 6.0, j.y + 12.5, "\u{eb3d}", false, .FindButton(8))
+        a.draw_option(mut l, j.x + iw + 30.0, j.y + 12.5, "\u{eb3c}", false, .FindButton(9))
+    }
+}
+
+/// The commands behind the entries of the status bar, from the right.
+pub const STATUS_COMMANDS: [str; 5] = ["workbench.action.editor.changeLanguageMode", "workbench.action.editor.changeEOL", "", "", "workbench.action.gotoLine"]
+
+fn App.draw_status(mut a: App, mut l: paint.List) {
+    let r = paint.rect(0.0, a.h - STATUS, a.w, STATUS)
+    l.fill(r, a.color(if a.folder.len() > 0 { "statusBar.background" } else { "statusBar.noFolderBackground" }) | if a.engine.theme.color("statusBar.noFolderBackground", 0) == 0 { a.color("statusBar.background") } else { 0 })
+    l.fill(paint.rect(0.0, r.y, a.w, 1.0), a.color("statusBar.border"))
+    let fg = a.color("statusBar.foreground")
+    let y = r.y + 11.0
+    let right = a.w - 10.0
+    if a.active() is .Some((g, t, b)) {
+        let e = a.groups[g].tabs[t].e
+        let d = a.buffers[b].d
+        let place = ""
+        if e.sels.len() > 1 {
+            let n: u64 = 0
+            for s in e.sels { n += s.to() - s.from() }
+            place = "${e.sels.len()} selections${if n > 0 { " ($n characters selected)" } else { "" }}"
+        } else {
+            let s = e.sels[0]
+            let p = d.tree.position_at(s.head)
+            let line = d.tree.line(p.line)
+            let col = if p.col > LONGEST { p.col } else { editor.visible_column(line, std.num.min(p.col, line.len()), a.buffers[b].tab_size) }
+            place = "Ln ${p.line + 1}, Col ${col + 1}"
+            if !s.is_empty() { let n = if s.to() - s.from() < 100000 { count_chars(d.tree.text(s.from(), s.to())) } else { s.to() - s.from() }; place = "$place ($n selected)" }
+        }
+        let parts = [a.language_name(a.buffers[b].language), if d.eol is .Lf { "LF" } else { "CRLF" }, d.encoding.label(), "${if a.buffers[b].insert_spaces { "Spaces" } else { "Tab Size" }}: ${a.buffers[b].tab_size}", place]
+        for i in 0..parts.len() {
+            let w = a.metrics.width(.Ui, 12.0, parts[i]) + 10.0
+            right -= w
+            let z = paint.rect(right, r.y, w, STATUS)
+            if a.over(z) { l.fill(z, a.color("statusBarItem.hoverBackground")) }
+            l.text(right + 5.0, y, .Ui, 12.0, fg, parts[i])
+            a.zone(z, .Status(i))
+        }
+    }
+    l.text(10.0, y, .Ui, 12.0, fg, a.metrics.fit(.Ui, 12.0, a.message, right - 20.0))
+}
+
+fn App.draw_quick(mut a: App, mut l: paint.List) {
+    let .Some(q) = a.quick.take() else { return }
+    let w = if a.w * 0.62 < 600.0 { a.w * 0.62 } else { 600.0 }
+    let n = std.num.min(q.rows.len(), QUICK_ROWS)
+    let h = 40.0 + if n == 0 { ROW } else { n.to_f64() * ROW } + 4.0
+    let r = paint.rect(((a.w - w) / 2.0).round(), 6.0, w, h)
+    a.zone(paint.rect(0.0, 0.0, a.w, a.h), .QuickRest)
+    l.round(paint.rect(r.x - 4.0, r.y, r.w + 8.0, r.h + 6.0), a.color("widget.shadow"), 8.0)
+    l.round(r, a.color("quickInput.background"), 6.0)
+    l.frame(r, a.color("widget.border"))
+    let box = paint.rect(r.x + 6.0, r.y + 7.0, w - 12.0, 26.0)
+    a.draw_box(mut l, box, q.input, true, q.hint, false)
+    a.zone(box, .QuickBox)
+    if n == 0 { l.text(r.x + 16.0, r.y + 40.0 + 11.0, .Ui, UI, a.color("quickInput.foreground"), if q.kind is .Files && a.folder.len() == 0 { "No folder is open" } else { "No matching results" }) }
+    for k in 0..n {
+        let i = q.top + k
+        if i >= q.rows.len() { break }
+        let row = q.rows[i]
+        let line = paint.rect(r.x + 6.0, r.y + 40.0 + k.to_f64() * ROW, w - 12.0, ROW)
+        let on = i == q.at && !(q.kind is .Line)
+        if on { l.round(line, a.color("quickInputList.focusBackground"), 3.0) } else if a.over(line) { l.round(line, a.color("list.hoverBackground"), 3.0) }
+        let fg = a.color(if on { "quickInputList.focusForeground" } else { "quickInput.foreground" })
+        let mid = line.y + 11.0
+        let kw = a.metrics.width(.Ui, UI, row.keys)
+        let label = a.metrics.fit(.Ui, UI, row.label, line.w - 20.0 - kw)
+        l.text(line.x + 10.0, mid, .Ui, UI, fg, label)
+        for p in row.hits {
+            if p >= label.len() || !label.is_char_boundary(p) { continue }
+            let next = std.text.next_grapheme(label, p)
+            l.text(line.x + 10.0 + a.metrics.width(.Ui, UI, label[..p]), mid, .Ui, UI, a.color(if on { "quickInputList.focusHighlightForeground" } else { "list.highlightForeground" }), label[p..next].clone())
+        }
+        let dx = line.x + 18.0 + a.metrics.width(.Ui, UI, label)
+        l.text(dx, mid, .Ui, 11.7, a.color("descriptionForeground"), a.metrics.fit(.Ui, 11.7, row.detail, line.x + line.w - dx - kw - 14.0))
+        l.text(line.x + line.w - kw - 10.0, mid, .Ui, UI, a.color("descriptionForeground"), row.keys)
+        a.zone(line, .QuickRow(i))
+    }
+    a.quick = .Some(q)
+}
+
+fn App.draw_dialog(mut a: App, mut l: paint.List) {
+    let .Some(d) = a.dialog.take() else { return }
+    l.fill(paint.rect(0.0, 0.0, a.w, a.h), 0x0000004d)
+    a.zone(paint.rect(0.0, 0.0, a.w, a.h), .DialogRest)
+    let w = a.metrics.width(.UiBold, UI, d.message) + 40.0
+    if w > a.w - 40.0 { w = a.w - 40.0 }
+    if w < 480.0 { w = 480.0 }
+    let lines = d.detail.split("\n")
+    let r = paint.rect(((a.w - w) / 2.0).round(), (a.h / 2.0 - 80.0).round(), w, 112.0 + 18.0 * lines.len().to_f64())
+    l.round(r, a.color("editorWidget.background"), 6.0)
+    l.frame(r, a.color("widget.border"))
+    l.text(r.x + 20.0, r.y + 28.0, .UiBold, UI, a.color("foreground"), a.metrics.fit(.UiBold, UI, d.message, w - 40.0))
+    for i in 0..lines.len() { l.text(r.x + 20.0, r.y + 54.0 + 18.0 * i.to_f64(), .Ui, 12.0, a.color("descriptionForeground"), a.metrics.fit(.Ui, 12.0, lines[i], w - 40.0)) }
+    let x = r.x + w - 16.0
+    let i = d.buttons.len()
+    while i > 0 {
+        i -= 1
+        let bw = a.metrics.width(.Ui, UI, d.buttons[i]) + 28.0
+        x -= bw
+        let b = paint.rect(x, r.y + r.h - 42.0, bw, 28.0)
+        l.round(b, a.color(if i == 0 { "button.background" } else { "button.secondaryBackground" }), 3.0)
+        if i == d.at { l.frame(b, a.color("focusBorder")) }
+        l.text(x + 14.0, b.y + 14.0, .Ui, UI, a.color(if i == 0 { "button.foreground" } else { "button.secondaryForeground" }), d.buttons[i])
+        a.zone(b, .Dialog(i))
+        x -= 8.0
+    }
+    a.dialog = .Some(d)
+}
+
+fn count_chars(s: str) -> u64 { let n: u64 = 0; for i in 0..s.len() { if s.byte(i) & 0xc0 != 0x80 { n += 1 } }; n }

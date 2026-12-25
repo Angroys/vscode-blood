@@ -1,0 +1,108 @@
+C9D1D9 1F2328 C586C0	source.rst markup.italic	*italics*
+BBBEBF 202020 CCCCCC	source.rst	, 
+C9D1D9 1F2328 569CD6	source.rst markup.bold	**bold**
+BBBEBF 202020 CCCCCC	source.rst	, 
+A5D6FF 0A3069 CE9178	source.rst string.interpolated	``literal``
+BBBEBF 202020 CCCCCC	source.rst	.
+C586C0 AF00DB C586C0	source.rst keyword.control	1. 
+BBBEBF 202020 CCCCCC	source.rst	A list
+C586C0 AF00DB C586C0	source.rst keyword.control	2. 
+BBBEBF 202020 CCCCCC	source.rst	With items
+C586C0 AF00DB C586C0	source.rst keyword.control	   - 
+BBBEBF 202020 CCCCCC	source.rst	With sub-lists ...
+C586C0 AF00DB C586C0	source.rst keyword.control	   - 
+BBBEBF 202020 CCCCCC	source.rst	... of things.
+C586C0 AF00DB C586C0	source.rst keyword.control	3. 
+BBBEBF 202020 CCCCCC	source.rst	Other things
+BBBEBF 202020 CCCCCC	source.rst	definition list
+BBBEBF 202020 CCCCCC	source.rst	  A list of terms and their definition
+BBBEBF 202020 CCCCCC	source.rst	Literal block
+C586C0 AF00DB C586C0	source.rst keyword.control	::
+BBBEBF 202020 CCCCCC	source.rst	    x = 2 + 3
+BBBEBF 202020 CCCCCC	source.rst	Section separators are all interchangeable.
+79C0FF 0550AE 569CD6	source.rst markup.heading	=====
+BBBEBF 202020 CCCCCC	source.rst	Title
+79C0FF 0550AE 569CD6	source.rst markup.heading	=====
+79C0FF 0550AE 569CD6	source.rst markup.heading	--------
+BBBEBF 202020 CCCCCC	source.rst	Subtitle
+79C0FF 0550AE 569CD6	source.rst markup.heading	--------
+BBBEBF 202020 CCCCCC	source.rst	Section 1
+79C0FF 0550AE 569CD6	source.rst markup.heading	=========
+BBBEBF 202020 CCCCCC	source.rst	Section 2
+79C0FF 0550AE 569CD6	source.rst markup.heading	---------
+BBBEBF 202020 CCCCCC	source.rst	Section 3
+79C0FF 0550AE 569CD6	source.rst markup.heading	~~~~~~~~~
+C586C0 AF00DB C586C0	source.rst keyword.control	| 
+BBBEBF 202020 CCCCCC	source.rst	Keeping line
+C586C0 AF00DB C586C0	source.rst keyword.control	| 
+BBBEBF 202020 CCCCCC	source.rst	breaks.
+C586C0 AF00DB C586C0	source.rst keyword.control.table	+-------------+--------------+
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+BBBEBF 202020 CCCCCC	source.rst	 Fancy table 
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+BBBEBF 202020 CCCCCC	source.rst	 with columns 
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+C586C0 AF00DB C586C0	source.rst keyword.control.table	+=============+==============+
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+BBBEBF 202020 CCCCCC	source.rst	 row 1, col 1
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+BBBEBF 202020 CCCCCC	source.rst	 row 1, col 2 
+C586C0 AF00DB C586C0	source.rst keyword.control.table	|
+C586C0 AF00DB C586C0	source.rst keyword.control.table	+-------------+--------------+
+C586C0 AF00DB C586C0	source.rst keyword.control.table	============ ============
+BBBEBF 202020 CCCCCC	source.rst	Simple table with columns
+C586C0 AF00DB C586C0	source.rst keyword.control.table	============ ============
+BBBEBF 202020 CCCCCC	source.rst	row 1, col1  row 1, col 2
+C586C0 AF00DB C586C0	source.rst keyword.control.table	============ ============
+BBBEBF 202020 CCCCCC	source.rst	Block quote is indented.
+BBBEBF 202020 CCCCCC	source.rst	  This space intentionally not important.
+BBBEBF 202020 CCCCCC	source.rst	Doctest block
+C586C0 AF00DB C586C0	source.rst keyword.control	>>>
+BBBEBF 202020 CCCCCC	source.rst	 
+B5CEA8 098658 B5CEA8	source.rst constant.numeric.dec.python	2
+BBBEBF 202020 CCCCCC	source.rst	 
+D4D4D4 000000 D4D4D4	source.rst keyword.operator.arithmetic.python	+
+B5CEA8 098658 B5CEA8	source.rst constant.numeric.dec.python	3
+BBBEBF 202020 CCCCCC	source.rst	5
+BBBEBF 202020 CCCCCC	source.rst	A footnote [#note]_.
+7EE787 116329 569CD6	source.rst entity.name.tag	.. [#note]  
+BBBEBF 202020 CCCCCC	source.rst	https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#footnotes
+BBBEBF 202020 CCCCCC	source.rst	Citation 
+7EE787 116329 569CD6	source.rst entity.name.tag	[cite]_
+BBBEBF 202020 CCCCCC	source.rst	.
+7EE787 116329 569CD6	source.rst entity.name.tag	.. [cite] 
+BBBEBF 202020 CCCCCC	source.rst	https://bing.com
+BBBEBF 202020 CCCCCC	source.rst	a simple 
+7EE787 116329 569CD6	source.rst entity.name.tag	link_
+BBBEBF 202020 CCCCCC	source.rst	.
+BBBEBF 202020 CCCCCC	source.rst	A 
+7EE787 116329 569CD6	source.rst entity.name.tag	`fancier link`_
+BBBEBF 202020 CCCCCC	source.rst	 .
+7EE787 116329 569CD6	source.rst entity.name.tag.anchor	.. _link: 
+BBBEBF 202020 CCCCCC	source.rst	https://docutils.sourceforge.io/
+7EE787 116329 569CD6	source.rst entity.name.tag.anchor	.. _fancier link: 
+BBBEBF 202020 CCCCCC	source.rst	https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
+BBBEBF 202020 CCCCCC	source.rst	An 
+7EE787 116329 569CD6	source.rst entity.name.tag	`inline link <https://code.visualstudio.com>`__
+BBBEBF 202020 CCCCCC	source.rst	 .
+C586C0 AF00DB C586C0	source.rst keyword.control	.. image::
+FFA657 953800 9CDCFE	source.rst variable	 https://code.visualstudio.com/assets/images/code-stable.png
+8B949E 6E7781 6A9955	source.rst comment.block	.. function: example()
+8B949E 6E7781 6A9955	source.rst comment.block comment.block	   :module: mod
+C586C0 AF00DB C586C0	source.rst keyword.control	:sub:
+7EE787 116329 569CD6	source.rst entity.name.tag	`subscript`
+C586C0 AF00DB C586C0	source.rst keyword.control	:sup:
+7EE787 116329 569CD6	source.rst entity.name.tag	`superscript`
+8B949E 6E7781 6A9955	source.rst comment.block	.. This is a comment.
+8B949E 6E7781 6A9955	source.rst comment.block	..
+8B949E 6E7781 6A9955	source.rst comment.block	  And a bigger,
+8B949E 6E7781 6A9955	source.rst comment.block	  longer comment.
+BBBEBF 202020 CCCCCC	source.rst	A 
+7EE787 116329 569CD6	source.rst entity.name.tag	|subst|
+BBBEBF 202020 CCCCCC	source.rst	 of something.
+C586C0 AF00DB C586C0	source.rst keyword.control	..
+BBBEBF 202020 CCCCCC	source.rst	 
+7EE787 116329 569CD6	source.rst entity.name.tag	|subst|
+BBBEBF 202020 CCCCCC	source.rst	 
+C586C0 AF00DB C586C0	source.rst keyword.control	replace::
+BBBEBF 202020 CCCCCC	source.rst	 substitution

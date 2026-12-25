@@ -1,0 +1,948 @@
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Hello World
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	Hello world!
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	  Variables:
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	  You can assign values to variables for later use
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	x
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	1
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 x
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+C586C0 AF00DB C586C0	source.groovy keyword.control.new.groovy	new
+BBBEBF 202020 CCCCCC	source.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy storage.type.groovy	java.util.Date
+BBBEBF 202020 CCCCCC	source.groovy	()
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 x
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	-3.1499392
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 x
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+569CD6 0000FF 569CD6	source.groovy constant.language.groovy	false
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 x
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	Groovy!
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 x
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	  Collections and maps
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Creating an empty list
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	technologies
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	** Adding a elements to the list **
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 As with Java
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	add
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy	Grails
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Left shift adds, and returns the list
+BBBEBF 202020 CCCCCC	source.groovy	technologies 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.leftshift.groovy	<<
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Add multiple elements
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	addAll
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy	Gradle
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy	Griffon
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	** Removing elements from the list **
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 As with Java
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	remove
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy	Griffon
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Subtraction works also
+BBBEBF 202020 CCCCCC	source.groovy	technologies 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 technologies 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	-
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy	Grails
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	** Iterating Lists **
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Iterate over elements of a list
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	each { 
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	Technology: 
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	t
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	}
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	eachWithIndex {
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	it
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	i
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.groovy	->
+BBBEBF 202020 CCCCCC	source.groovy	 
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	: 
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	t
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	** Checking List contents **
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Evaluate if a list contains element(s) (boolean)
+BBBEBF 202020 CCCCCC	source.groovy	contained 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	contains
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 Or
+BBBEBF 202020 CCCCCC	source.groovy	contained 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.in.groovy	in
+BBBEBF 202020 CCCCCC	source.groovy	 technologies
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 To sort without mutating original, you can do:
+BBBEBF 202020 CCCCCC	source.groovy	sortedTechnologies 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	sort
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+569CD6 0000FF 569CD6	source.groovy meta.method-call.groovy constant.language.groovy	false
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Replace all elements in the list
+4EC9B0 267F99 4EC9B0	source.groovy storage.type.groovy	Collections
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	replaceAll
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	technologies
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy	Gradle
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy	gradle
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Shuffle a list
+4EC9B0 267F99 4EC9B0	source.groovy storage.type.groovy	Collections
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	shuffle
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	technologies
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+C586C0 AF00DB C586C0	source.groovy meta.method-call.groovy keyword.control.new.groovy	new
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.method-call.groovy storage.type.groovy	Random
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	()
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Clear a list
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	clear
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Creating an empty map
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	devMap
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	:
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Add values
+BBBEBF 202020 CCCCCC	source.groovy	devMap 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	name
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	Roberto
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	framework
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	Grails
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	language
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy	devMap
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	put
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy	lastName
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy	Perez
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Iterate over elements of a map
+BBBEBF 202020 CCCCCC	source.groovy	devMap
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	each { 
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	t
+FF7B72 CF222E 569CD6	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy keyword.other.dereference.groovy	.
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	key
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	: 
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	t
+FF7B72 CF222E 569CD6	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy keyword.other.dereference.groovy	.
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	value
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	 }
+BBBEBF 202020 CCCCCC	source.groovy	devMap
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	eachWithIndex {
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	it
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	i
+BBBEBF 202020 CCCCCC	source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.groovy	->
+BBBEBF 202020 CCCCCC	source.groovy	 
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	: 
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy	$i
+C9D1D9 1F2328 9CDCFE	source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy	t
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Evaluate if a map contains a key
+C586C0 AF00DB C586C0	source.groovy meta.declaration.assertion.groovy keyword.control.assert.groovy	assert
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 devMap
+D4D4D4 000000 D4D4D4	source.groovy meta.declaration.assertion.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy meta.method.groovy	containsKey
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy string.quoted.single.groovy	name
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Get the keys of a map
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 devMap
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	keySet
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+569CD6 0000FF 569CD6	source.groovy meta.definition.class.groovy meta.class.identifier.groovy storage.modifier.groovy	class
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.identifier.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.class.groovy meta.class.identifier.groovy entity.name.type.class.groovy	Foo
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	{
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy	 read only property
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+569CD6 0000FF 569CD6	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy storage.modifier.final.groovy	final
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy storage.type.groovy	String
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	name
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy string.quoted.double.groovy	Roberto
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy	 read only property with public getter and protected setter
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy storage.type.groovy	String
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	language
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy	    
+569CD6 0000FF 569CD6	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.return-type.java storage.modifier.access-control.groovy	protected
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.return-type.java	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.return-type.java storage.type.primitive.groovy	void
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.return-type.java	 
+D2A8FF 8250DF DCDCAA	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java entity.name.function.java	setLanguage
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java	(
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy storage.type.groovy	String
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy variable.parameter.method.groovy	language
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.definition.method.signature.java	)
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java	{ 
+79C0FF 0550AE 569CD6	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java variable.language.groovy	this
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java	language 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy meta.method.body.java	 language 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.method.groovy	}
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy meta.definition.class.groovy meta.class.body.groovy comment.line.double-slash.groovy	 dynamically typed property
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy	    
+FF7B72 CF222E 569CD6	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.class.groovy meta.class.body.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	lastName
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.class.groovy punctuation.section.class.end.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	/*
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy	  Logical Branching and Looping
+8B949E 6E7781 6A9955	source.groovy comment.block.groovy punctuation.definition.comment.groovy	*/
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Groovy supports the usual if - else syntax
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	x
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	3
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	if
+BBBEBF 202020 CCCCCC	source.groovy	(x
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.comparison.groovy	==
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	1
+BBBEBF 202020 CCCCCC	source.groovy	) {
+BBBEBF 202020 CCCCCC	source.groovy	    
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	One
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	} 
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	else
+BBBEBF 202020 CCCCCC	source.groovy	 
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	if
+BBBEBF 202020 CCCCCC	source.groovy	(x
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.comparison.groovy	==
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy	) {
+BBBEBF 202020 CCCCCC	source.groovy	    
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	Two
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	} 
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	else
+BBBEBF 202020 CCCCCC	source.groovy	 {
+BBBEBF 202020 CCCCCC	source.groovy	    
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy	X greater than Two
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Groovy also supports the ternary operator:
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	y
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	10
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	x
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 (y 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.comparison.groovy	>
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	1
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	) 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy keyword.operator.ternary.groovy	?
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy	worked
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy keyword.operator.ternary.expression-seperator.groovy	:
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy	failed
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.evaluation.ternary.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+C586C0 AF00DB C586C0	source.groovy meta.declaration.assertion.groovy keyword.control.assert.groovy	assert
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 x 
+D4D4D4 000000 D4D4D4	source.groovy meta.declaration.assertion.groovy keyword.operator.comparison.groovy	==
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy string.quoted.double.groovy	worked
+A5D6FF 0A3069 CE9178	source.groovy meta.declaration.assertion.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Groovy supports 'The Elvis Operator' too!
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Instead of using the ternary operator:
+BBBEBF 202020 CCCCCC	source.groovy	displayName 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 user
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	name 
+D4D4D4 000000 D4D4D4	source.groovy meta.evaluation.ternary.groovy keyword.operator.ternary.groovy	?
+BBBEBF 202020 CCCCCC	source.groovy meta.evaluation.ternary.groovy	 user
+D4D4D4 000000 D4D4D4	source.groovy meta.evaluation.ternary.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.evaluation.ternary.groovy	name 
+D4D4D4 000000 D4D4D4	source.groovy meta.evaluation.ternary.groovy keyword.operator.ternary.expression-seperator.groovy	:
+BBBEBF 202020 CCCCCC	source.groovy meta.evaluation.ternary.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.evaluation.ternary.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.evaluation.ternary.groovy string.quoted.single.groovy	Anonymous
+A5D6FF 0A3069 CE9178	source.groovy meta.evaluation.ternary.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	We can write it:
+BBBEBF 202020 CCCCCC	source.groovy	displayName 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 user
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	name 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.elvis.groovy	?:
+BBBEBF 202020 CCCCCC	source.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy	Anonymous
+A5D6FF 0A3069 CE9178	source.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	For loop
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Iterate over a range
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	x
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	0
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	for
+BBBEBF 202020 CCCCCC	source.groovy	 (i 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.in.groovy	in
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	0
+BBBEBF 202020 CCCCCC	source.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.range.groovy	..
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	30
+BBBEBF 202020 CCCCCC	source.groovy	) {
+BBBEBF 202020 CCCCCC	source.groovy	    x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	+
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 i
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Iterate over a list
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	0
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	for
+BBBEBF 202020 CCCCCC	source.groovy	( i 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.in.groovy	in
+BBBEBF 202020 CCCCCC	source.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+B5CEA8 098658 B5CEA8	source.groovy meta.structure.groovy constant.numeric.groovy	5
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.structure.groovy constant.numeric.groovy	3
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.structure.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.structure.groovy constant.numeric.groovy	1
+BBBEBF 202020 CCCCCC	source.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy	 ) {
+BBBEBF 202020 CCCCCC	source.groovy	    x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	+
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 i
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Iterate over an array
+BBBEBF 202020 CCCCCC	source.groovy	array 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 (
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	0
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.range.groovy	..
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	20
+BBBEBF 202020 CCCCCC	source.groovy	)
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	toArray
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	0
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	for
+BBBEBF 202020 CCCCCC	source.groovy	 (i 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.in.groovy	in
+BBBEBF 202020 CCCCCC	source.groovy	 array) {
+BBBEBF 202020 CCCCCC	source.groovy	    x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	+
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 i
+BBBEBF 202020 CCCCCC	source.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Iterate over a map
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	map
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	name
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Roberto
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	framework
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Grails
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	language
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy	:
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy	x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy constant.numeric.groovy	0
+C586C0 AF00DB C586C0	source.groovy keyword.control.groovy	for
+BBBEBF 202020 CCCCCC	source.groovy	 ( e 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.in.groovy	in
+BBBEBF 202020 CCCCCC	source.groovy	 map ) {
+BBBEBF 202020 CCCCCC	source.groovy	    x 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	+
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 e
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy	value
+BBBEBF 202020 CCCCCC	source.groovy	}
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	technologies
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Groovy
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Grails
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.separator.groovy	,
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy	'
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy	Gradle
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy meta.structure.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy	'
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy	technologies
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.arithmetic.groovy	*
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	toUpperCase
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+BBBEBF 202020 CCCCCC	source.groovy	 
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	 = to technologies.collect { it?.toUpperCase() }
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	user
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.variable.groovy storage.type.groovy	User
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.navigation.groovy	.
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy meta.method.groovy	get
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy meta.method-call.groovy constant.numeric.groovy	1
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	username
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 user
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.safe-navigation.groovy	?.
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	username
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	clos
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 { 
+DCDCAA 795E26 DCDCAA	source.groovy meta.definition.variable.groovy support.function.print.groovy	println
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy string.quoted.double.groovy	Hello World!
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.variable.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 }
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	sum
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 {
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	a
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy	,
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	b
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.groovy	->
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+DCDCAA 795E26 DCDCAA	source.groovy meta.definition.variable.groovy support.function.print.groovy	println
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 a
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.arithmetic.groovy	+
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	b }
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	sum
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.method-call.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.method-call.groovy constant.numeric.groovy	4
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	x
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy constant.numeric.groovy	5
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	multiplyBy
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 {
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	num
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.groovy	->
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 num 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.arithmetic.groovy	*
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 x }
+DCDCAA 795E26 DCDCAA	source.groovy support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	multiplyBy
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.method-call.groovy constant.numeric.groovy	10
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	clos
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 { 
+DCDCAA 795E26 DCDCAA	source.groovy meta.definition.variable.groovy support.function.print.groovy	print
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 it }
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	clos
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy	hi
+A5D6FF 0A3069 CE9178	source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FF7B72 CF222E 569CD6	source.groovy meta.definition.variable.groovy storage.type.def.groovy	def
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+9CDCFE 001080 9CDCFE	source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy	cl
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy	=
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 {
+FFA657 953800 9CDCFE	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	a
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy	,
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy	b
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.groovy	->
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	    
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy meta.method.groovy	sleep
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.variable.groovy meta.method-call.groovy constant.numeric.groovy	3000
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 
+8B949E 6E7781 6A9955	source.groovy meta.definition.variable.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy meta.definition.variable.groovy comment.line.double-slash.groovy	 simulate some time consuming processing
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	    a 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.variable.groovy keyword.operator.arithmetic.groovy	+
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	 b
+FFA657 953800 CCCCCC	source.groovy meta.definition.variable.groovy	}
+BBBEBF 202020 CCCCCC	source.groovy	mem 
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy	 cl
+D4D4D4 000000 D4D4D4	source.groovy keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	memoize
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+FF7B72 CF222E 569CD6	source.groovy meta.definition.method.groovy meta.method.return-type.java storage.type.def.groovy	def
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.return-type.java	 
+D2A8FF 8250DF DCDCAA	source.groovy meta.definition.method.groovy meta.definition.method.signature.java entity.name.function.java	callClosure
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java	(
+FFA657 953800 9CDCFE	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy variable.parameter.method.groovy	a
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy variable.parameter.method.groovy	b
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java	)
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	{
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+FF7B72 CF222E 569CD6	source.groovy meta.definition.method.groovy meta.method.body.java storage.type.def.groovy	def
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 start 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.body.java storage.type.groovy	System
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.navigation.groovy	.
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy meta.method.groovy	currentTimeMillis
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy meta.method.groovy	mem
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy	a
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy	 b
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+DCDCAA 795E26 DCDCAA	source.groovy meta.definition.method.groovy meta.method.body.java support.function.print.groovy	println
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	Inputs(a = 
+C9D1D9 1F2328 9CDCFE	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy variable.other.interpolated.groovy	$a
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	, b = 
+C9D1D9 1F2328 9CDCFE	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy variable.other.interpolated.groovy	$b
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	) - took 
+FF7B72 CF222E 569CD6	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy source.groovy.embedded.source punctuation.section.embedded.groovy	${
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy source.groovy.embedded.source	System.currentTimeMillis() - start
+FF7B72 CF222E 569CD6	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy source.groovy.embedded.source punctuation.section.embedded.groovy	}
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	 msecs.
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	}
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy meta.method.groovy	callClosure
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.method-call.groovy constant.numeric.groovy	1
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.method-call.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	Another example:
+FF7B72 CF222E 569CD6	source.groovy meta.import.groovy keyword.other.import.groovy	import
+BBBEBF 202020 CCCCCC	source.groovy meta.import.groovy	 
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	groovy
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy punctuation.separator.groovy	.
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	transform
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy punctuation.separator.groovy	.
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	TypeChecked
+4EC9B0 267F99 4EC9B0	source.groovy storage.type.annotation.groovy	@TypeChecked
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.return-type.java storage.type.groovy	Integer
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.return-type.java	 
+D2A8FF 8250DF DCDCAA	source.groovy meta.definition.method.groovy meta.definition.method.signature.java entity.name.function.java	test
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java	()
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	{
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.body.java storage.type.groovy	Integer
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 num 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	1
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.body.java storage.type.object.array.groovy	Integer
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 numbers 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy constant.numeric.groovy	1
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy constant.numeric.groovy	3
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.separator.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy constant.numeric.groovy	4
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.body.java storage.type.groovy	Date
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 date 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.assignment.groovy	=
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 numbers
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.begin.groovy	[
+B5CEA8 098658 B5CEA8	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy constant.numeric.groovy	1
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java meta.structure.groovy punctuation.definition.structure.end.groovy	]
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    
+C586C0 AF00DB C586C0	source.groovy meta.definition.method.groovy meta.method.body.java keyword.control.groovy	return
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.begin.groovy	"
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy	Test
+A5D6FF 0A3069 CE9178	source.groovy meta.definition.method.groovy meta.method.body.java string.quoted.double.groovy punctuation.definition.string.end.groovy	"
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	}
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy	//
+8B949E 6E7781 6A9955	source.groovy comment.line.double-slash.groovy	CompileStatic example:
+FF7B72 CF222E 569CD6	source.groovy meta.import.groovy keyword.other.import.groovy	import
+BBBEBF 202020 CCCCCC	source.groovy meta.import.groovy	 
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	groovy
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy punctuation.separator.groovy	.
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	transform
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy punctuation.separator.groovy	.
+C9D1D9 1F2328 569CD6	source.groovy meta.import.groovy storage.modifier.import.groovy	CompileStatic
+4EC9B0 267F99 4EC9B0	source.groovy storage.type.annotation.groovy	@CompileStatic
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.method.return-type.java storage.type.primitive.groovy	int
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.return-type.java	 
+D2A8FF 8250DF DCDCAA	source.groovy meta.definition.method.groovy meta.definition.method.signature.java entity.name.function.java	sum
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java	(
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy storage.type.primitive.groovy	int
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy variable.parameter.method.groovy	x
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy	,
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy	 
+4EC9B0 267F99 4EC9B0	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy storage.type.primitive.groovy	int
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy	 
+FFA657 953800 9CDCFE	source.groovy meta.definition.method.groovy meta.definition.method.signature.java meta.method.parameters.groovy meta.method.parameter.groovy variable.parameter.method.groovy	y
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.definition.method.signature.java	)
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	{
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	    x 
+D4D4D4 000000 D4D4D4	source.groovy meta.definition.method.groovy meta.method.body.java keyword.operator.arithmetic.groovy	+
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy meta.method.body.java	 y
+BBBEBF 202020 CCCCCC	source.groovy meta.definition.method.groovy	}
+C586C0 AF00DB C586C0	source.groovy meta.declaration.assertion.groovy keyword.control.assert.groovy	assert
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy meta.method.groovy	sum
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy	(
+B5CEA8 098658 B5CEA8	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy constant.numeric.groovy	2
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy punctuation.definition.seperator.parameter.groovy	,
+B5CEA8 098658 B5CEA8	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy constant.numeric.groovy	5
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy	)
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 
+D4D4D4 000000 D4D4D4	source.groovy meta.declaration.assertion.groovy keyword.operator.comparison.groovy	==
+BBBEBF 202020 CCCCCC	source.groovy meta.declaration.assertion.groovy	 
+B5CEA8 098658 B5CEA8	source.groovy meta.declaration.assertion.groovy constant.numeric.groovy	7

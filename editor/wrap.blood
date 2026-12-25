@@ -1,0 +1,173 @@
+/// Breaking long lines at the edge of the editor: VS Code's `MonospaceLineBreaksComputer`.
+namespace editor
+
+@derive(Copy, Eq)
+pub enum WrapIndent { None, Same, Indent, DeepIndent }
+
+/// How to break lines. `width` is in columns.
+@derive(Eq)
+pub struct WrapRule {
+    pub width: u64
+    pub tab: u64 = 4
+    pub indent: WrapIndent = .Same
+    /// Characters before and after which a line may break.
+    pub before: str
+    pub after: str
+}
+
+/// Where the second and later rows of a line begin, in bytes and in screen columns, and how far
+/// those rows are moved to the right.
+@derive(Eq)
+pub struct Wrap { pub breaks: Vec<u64>, pub columns: Vec<u64>, pub indent: u64 }
+
+pub fn Wrap.none() -> Wrap { Wrap { breaks: [], columns: [], indent: 0 } }
+
+/// The row of the line that a byte is in. `end` puts a break at the end of the row before it.
+pub fn Wrap.row(w: Wrap, at: u64, end: bool) -> u64 {
+    let r: u64 = 0
+    while r < w.breaks.len() && (w.breaks[r] < at || (w.breaks[r] == at && !end)) { r += 1 }
+    r
+}
+
+pub fn Wrap.rows(w: Wrap) -> u64 { w.breaks.len() + 1 }
+/// The bytes of a row, for a line with `len` bytes.
+pub fn Wrap.span(w: Wrap, row: u64, len: u64) -> (u64, u64) { (if row == 0 { 0 } else { w.breaks[row - 1] }, if row < w.breaks.len() { w.breaks[row] } else { len }) }
+/// Screen column at which a row starts, and the column where it is drawn.
+pub fn Wrap.column(w: Wrap, row: u64) -> (u64, u64) { if row == 0 { (0, 0) } else { (w.columns[row - 1], w.indent) } }
+
+@derive(Copy, Eq)
+enum Breaks { Plain, Before, After, Ideograph }
+
+fn breaks_at(r: WrapRule, one: str) -> Breaks {
+    if r.before.contains(one) { return .Before }
+    if r.after.contains(one) { return .After }
+    let n: u64 = 0
+    let han = false
+    for c in one.chars() { han = n == 0 && ((c >= 0x3040 && c <= 0x30ff) || (c >= 0x3400 && c <= 0x4dbf) || (c >= 0x4e00 && c <= 0x9fff)); n += 1 }
+    if han { .Ideograph } else { .Plain }
+}
+
+fn may_break(last: Breaks, next: Breaks, space: bool) -> bool {
+    !space && ((last is .After && !(next is .After)) || (!(last is .Before) && next is .Before) || (last is .Ideograph && !(next is .After)) || (next is .Ideograph && !(last is .Before)))
+}
+
+fn wrap_indent(line: str, r: WrapRule) -> u64 {
+    if r.indent is .None { return 0 }
+    let n = indent_len(line)
+    if n == line.len() { return 0 }
+    let out = visible_column(line, n, r.tab)
+    let more: u64 = match r.indent { .Indent => 1, .DeepIndent => 2, _ => 0 }
+    for _ in 0..more { out += r.tab - out % r.tab }
+    // Without room for one wide character, the rows begin at the edge.
+    if out + 2 > r.width { 0 } else { out }
+}
+
+/// Whether a line surely fits, without looking at its characters one by one.
+fn fits(line: str, r: WrapRule) -> bool {
+    if line.len() > r.width { return false }
+    let n: u64 = 0
+    for i in 0..line.len() { let c = line.byte(i); n += if c == '\t' { r.tab } else if c < 32 { 2 } else { 1 } }
+    n <= r.width
+}
+
+/// Breaks one line.
+pub fn wrap_line(line: str, r: WrapRule) -> Wrap {
+    if line.len() <= 1 || r.width == 0 || fits(line, r) { return Wrap.none() }
+    let out = Wrap { breaks: [], columns: [], indent: wrap_indent(line, r) }
+    let room = r.width - out.indent
+    let limit = r.width
+    let at: u64 = 0
+    let column: u64 = 0
+    // Control characters take two columns when deciding, as in VS Code, though they are drawn in one.
+    let extra: u64 = 0
+    let good_extra: u64 = 0
+    // The last place where a break is allowed; 0 for none.
+    let good: u64 = 0
+    let good_column: u64 = 0
+    let last: Breaks = .Plain
+    let last_ascii: Vec<Breaks> = [breaks_at(r, one_char(i)) for i in 0..128]
+    while at < line.len() {
+        let c = line.byte(at)
+        let next = if c < 128 { at + 1 } else { std.text.next_grapheme(line, at) }
+        let class = if c < 128 { last_ascii[c.to_u64()] } else { breaks_at(r, line[at..next]) }
+        let w = if c == '\t' { r.tab - column % r.tab } else if c < 128 { 1 } else { std.text.str_width_range(line, at, next) }
+        if at > 0 && may_break(last, class, c == ' ') { good = at; good_column = column; good_extra = extra }
+        column += w
+        let more: u64 = if c < 32 && c != '\t' { 1 } else { 0 }
+        extra += more
+        if column + extra > limit && at > 0 {
+            if good == 0 || column + extra - good_column - good_extra > room { good = at; good_column = column - w; good_extra = extra - more }
+            let begin = if out.breaks.len() > 0 { out.breaks[out.breaks.len() - 1] } else { 0 }
+            if good > begin {
+                out.breaks.push(good)
+                out.columns.push(good_column)
+                limit = good_column + good_extra + room
+                good = 0
+            }
+        }
+        last = class
+        at = next
+    }
+    if out.breaks.len() == 0 { out.indent = 0 }
+    out
+}
+
+fn one_char(i: u64) -> str { let s = ""; s.push_scalar(i.to_u32()); s }
+
+/// Break characters of VS Code's default settings.
+pub const WRAP_BEFORE: str = "([{‘“〈《「『【〔（［｛｢£¥＄￡￥+＋"
+pub const WRAP_AFTER: str = " \t})]?|/&.,;¢°′″‰℃、。｡､￠，．：；？！％・･ゝゞヽヾーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々〻ｧｨｩｪｫｬｭｮｯｰ”〉》」』】〕）］｝｣"
+
+fn narrow(text: str, width: u64) -> (Editor, model.Document) {
+    let e = Editor.new(Options {})
+    e.wrap = .Some(WrapRule { width, before: WRAP_BEFORE, after: WRAP_AFTER })
+    (e, model.Document.from_text(text))
+}
+
+test "cursors move by rows where lines are broken" {
+    // The rows: "one two ", "three ", "four", "x", "    five ", "    six".
+    let (e, d) = narrow("one two three four\nx\n    five six", 9)
+    e.go(mut d, .Right, false)
+    e.go(mut d, .Down, false)
+    assert e.sels[0].head == 9
+    e.go(mut d, .Down, false)
+    assert e.sels[0].head == 15
+    e.go(mut d, .Down, false)
+    e.go(mut d, .Down, false)
+    e.go(mut d, .Down, false)
+    // Column 1 of the last row is inside its indentation.
+    assert e.sels[0].head == 30
+    e.go(mut d, .Up, false)
+    e.go(mut d, .PageUp(2), false)
+    assert e.sels[0].head == 15
+    e.go(mut d, .PageDown(9), false)
+    assert e.sels[0].head == d.len()
+}
+
+test "home and end stop at the row, then at the line" {
+    let (e, d) = narrow("  one two three four", 9)
+    let at: Vec<u64> = []
+    e.go(mut d, .End, false)
+    at.push(e.sels[0].head)
+    assert e.sels[0].before
+    e.go(mut d, .End, false)
+    at.push(e.sels[0].head)
+    e.select(mut d, [model.Sel.at(12)])
+    e.go(mut d, .Home, false)
+    at.push(e.sels[0].head)
+    e.go(mut d, .Home, false)
+    at.push(e.sels[0].head)
+    e.go(mut d, .Home, false)
+    at.push(e.sels[0].head)
+    assert at == [6u64, 20, 10, 2, 0]
+    e.go(mut d, .LineEnd, true)
+    assert e.sels[0] == model.Sel.range(0, 20)
+}
+
+test "a cursor is added on the next row of the same line" {
+    let (e, d) = narrow("one two three", 9)
+    e.add_cursors(mut d, true)
+    assert [s.head for s in e.sels] == [0u64, 8]
+    e.add_cursors(mut d, true)
+    assert e.sels.len() == 2
+}

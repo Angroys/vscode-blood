@@ -1,0 +1,330 @@
+808080 800000 808080	text.html.php meta.tag.structure.html.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.php meta.tag.structure.html.start.html entity.name.tag.html	html
+808080 800000 808080	text.html.php meta.tag.structure.html.start.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.php meta.tag.structure.head.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.php meta.tag.structure.head.start.html entity.name.tag.html	head
+808080 800000 808080	text.html.php meta.tag.structure.head.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.php	
+808080 800000 808080	text.html.php meta.tag.metadata.title.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.php meta.tag.metadata.title.start.html entity.name.tag.html	title
+808080 800000 808080	text.html.php meta.tag.metadata.title.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.php	Example page
+808080 800000 808080	text.html.php meta.tag.metadata.title.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.php meta.tag.metadata.title.end.html entity.name.tag.html	title
+808080 800000 808080	text.html.php meta.tag.metadata.title.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.php meta.tag.structure.head.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.php meta.tag.structure.head.end.html entity.name.tag.html	head
+808080 800000 808080	text.html.php meta.tag.structure.head.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.php meta.tag.structure.body.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.php meta.tag.structure.body.start.html entity.name.tag.html	body
+808080 800000 808080	text.html.php meta.tag.structure.body.start.html punctuation.definition.tag.end.html	>
+569CD6 800000 569CD6	text.html.php meta.embedded.block.php punctuation.section.embedded.begin.php	<?php
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+FF7B72 CF222E 569CD6	text.html.php meta.embedded.block.php source.php meta.function.php storage.type.function.php	function
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php	 
+D2A8FF 8250DF DCDCAA	text.html.php meta.embedded.block.php source.php meta.function.php entity.name.function.php	functionName
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.whitespace.comment.leading.php	    
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.line.double-slash.php punctuation.definition.comment.php	//
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.line.double-slash.php	 Code to be executed
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.block.php punctuation.definition.comment.php	/*
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.block.php	 Example PHP file
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.block.php	multiline comment
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.block.php	
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.block.php punctuation.definition.comment.php	*/
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	cards
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.array.php support.function.construct.php	array
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.definition.array.begin.bracket.round.php	(
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	ah
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	ac
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	ad
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	as
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	2h
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	2c
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	2d
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php	,
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php	2s
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.array.php punctuation.definition.array.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php	srand
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php support.function.datetime.php	time
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.php source.php keyword.control.for.php	for
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	i
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	0
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	i
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php	<
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	52
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	i
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php	++
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	count
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.array.php	count
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php variable.other.php	cards
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	random
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php	rand
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.arithmetic.php	%
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	count
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.php source.php keyword.control.if.php	if
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	cards
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php	[
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	random
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php	]
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php	==
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	i
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php	--
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.php source.php keyword.control.else.php	else
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	deck
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php	[
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php	]
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	cards
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php	[
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	random
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php	]
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	cards
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php	[
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	random
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php	]
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php	srand
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php support.function.datetime.php	time
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	starting_point
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php	rand
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.arithmetic.php	%
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	51
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.construct.output.php	print
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php	Starting point for cut cards is: 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php	starting_point
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php	<p>
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.whitespace.comment.leading.php	
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.line.double-slash.php punctuation.definition.comment.php	//
+8B949E 6E7781 6A9955	text.html.php meta.embedded.block.php source.php comment.line.double-slash.php	 display shuffled cards (EXAMPLE ONLY)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.php source.php keyword.control.for.php	for
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	index
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	0
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	index
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php	<
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	52
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	index
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php	++
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.php source.php keyword.control.if.php	if
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	starting_point
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php	==
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	52
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	starting_point
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php	=
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+B5CEA8 098658 B5CEA8	text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php	0
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.construct.output.php	print
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php	(
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.begin.php	"
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php	Uncut Point: <strong>
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php	deck
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.section.array.begin.php	[
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.index.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.index.php	index
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.section.array.end.php	]
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php	</strong> 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.end.php	"
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.php source.php variable.other.php	starting_point
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php	++
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php	
+FF7B72 CF222E 569CD6	text.html.php meta.embedded.block.php source.php meta.function.php storage.type.function.php	function
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php	 
+D2A8FF 8250DF DCDCAA	text.html.php meta.embedded.block.php source.php meta.function.php entity.name.function.php	foo bar
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.begin.bracket.round.php	(
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+569CD6 800000 569CD6	text.html.php meta.embedded.block.php punctuation.section.embedded.end.php source.php	?
+569CD6 800000 569CD6	text.html.php meta.embedded.block.php punctuation.section.embedded.end.php	>
+808080 800000 808080	text.html.php meta.tag.structure.body.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.php meta.tag.structure.body.end.html entity.name.tag.html	body
+808080 800000 808080	text.html.php meta.tag.structure.body.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.php meta.tag.structure.html.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.php meta.tag.structure.html.end.html entity.name.tag.html	html
+808080 800000 808080	text.html.php meta.tag.structure.html.end.html punctuation.definition.tag.end.html	>

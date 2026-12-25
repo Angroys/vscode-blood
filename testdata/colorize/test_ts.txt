@@ -1,0 +1,1038 @@
+8B949E 6E7781 6A9955	source.ts comment.block.ts punctuation.definition.comment.ts	/*
+8B949E 6E7781 6A9955	source.ts comment.block.ts	 Game of Life
+8B949E 6E7781 6A9955	source.ts comment.block.ts	 * Implemented in TypeScript
+8B949E 6E7781 6A9955	source.ts comment.block.ts	 * To learn more about TypeScript, please visit http://www.typescriptlang.org/
+8B949E 6E7781 6A9955	source.ts comment.block.ts	 
+8B949E 6E7781 6A9955	source.ts comment.block.ts punctuation.definition.comment.ts	*/
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts storage.type.namespace.ts	module
+BBBEBF 202020 CCCCCC	source.ts meta.namespace.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts entity.name.type.module.ts	Conway
+BBBEBF 202020 CCCCCC	source.ts meta.namespace.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts keyword.control.export.ts	export
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.type.class.ts	class
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts entity.name.type.class.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	row
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	live
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	boolean
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.type.ts	constructor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	row
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	live
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	boolean
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts keyword.control.export.ts	export
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.type.class.ts	class
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts entity.name.type.class.ts	GameOfLife
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	gridSize
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	canvasSize
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	lineColor
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	string
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	liveColor
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	string
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	deadColor
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	string
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	initialLifeProbability
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	animationRate
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	cellSize
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts storage.modifier.ts	private
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	world
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.type.ts	constructor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	50
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	canvasSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	600
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	lineColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts	#cdcdcd
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	liveColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts	#666
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	deadColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts	#eee
+A5D6FF 0A3069 CE9178	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	initialLifeProbability
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	0
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts meta.delimiter.decimal.period.ts	.
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	5
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	animationRate
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	60
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	world
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	createWorld
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	()
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	circleOfLife
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	()
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	createWorld
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	travelWorld
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts variable.parameter.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	  
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts variable.other.object.ts	Math
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts entity.name.function.ts	random
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	()
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.property.ts	initialLifeProbability
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	circleOfLife
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts support.type.primitive.ts	void
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	world
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	travelWorld
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts variable.parameter.ts	cell
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.property.ts	world
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	[
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	][
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts variable.other.property.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	]
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts entity.name.function.ts	draw
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts entity.name.function.ts	resolveNextGeneration
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	setTimeout
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	{
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.function-call.ts entity.name.function.ts	circleOfLife
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts meta.brace.round.ts	()
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	animationRate
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	resolveNextGeneration
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	count
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts	countNeighbors
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	newCell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts	new
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts meta.function-call.ts entity.name.function.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.property.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	count
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	2
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.logical.ts	||
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	count
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	>
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	3
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	newCell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.language.boolean.false.ts	false
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.conditional.ts	else
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	count
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.comparison.ts	==
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	3
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	newCell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.language.boolean.true.ts	true
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	newCell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	countNeighbors
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	neighbors
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.loop.ts	for
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.arithmetic.ts	-
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	<=
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.increment.ts	++
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.control.loop.ts	for
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts keyword.operator.arithmetic.ts	-
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.operator.relational.ts	<=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.operator.increment.ts	++
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.comparison.ts	==
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.logical.ts	&&
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.comparison.ts	==
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.control.loop.ts	continue
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts entity.name.function.ts	isAlive
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.property.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	))
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	neighbors
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts keyword.operator.increment.ts	++
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	neighbors
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	isAlive
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.logical.ts	||
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.logical.ts	||
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	>=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.logical.ts	||
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	>=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.language.boolean.false.ts	false
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	world
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	[
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.array.literal.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	][
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.array.literal.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	]
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	travelWorld
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	callback
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	result
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.array.literal.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts	[]
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.loop.ts	for
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	row
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.increment.ts	++
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	rowData
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.array.literal.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.array.literal.ts meta.brace.square.ts	[]
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.control.loop.ts	for
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+FF7B72 CF222E 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.operator.relational.ts	<
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.operator.increment.ts	++
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts variable.other.object.ts	rowData
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts entity.name.function.ts	push
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts entity.name.function.ts	callback
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts keyword.operator.new.ts	new
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts meta.function-call.ts entity.name.function.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts variable.other.readwrite.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts variable.other.readwrite.ts	col
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts	 
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts constant.language.boolean.false.ts	false
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts new.expr.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.brace.round.ts	))
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.function-call.ts variable.other.object.ts	result
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.function-call.ts entity.name.function.ts	push
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts	rowData
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.readwrite.ts	result
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	draw
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.control.conditional.ts	if
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.comparison.ts	==
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts constant.numeric.decimal.ts	0
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	canvasSize
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.arithmetic.ts	/
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	gridSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.property.ts	context
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	strokeStyle
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	lineColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.other.object.property.ts	context
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	strokeRect
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.arithmetic.ts	*
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.arithmetic.ts	*
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.property.ts	context
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	fillStyle
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	live
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.ternary.ts	?
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	liveColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.ternary.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	deadColor
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts variable.other.object.property.ts	context
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.function-call.ts entity.name.function.ts	fillRect
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	row
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.arithmetic.ts	*
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts	cell
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	col
+D4D4D4 000000 D4D4D4	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts keyword.operator.arithmetic.ts	*
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	 
+79C0FF 0550AE 569CD6	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.language.this.ts	this
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.property.ts	cellSize
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts meta.class.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 CCCCCC	source.ts meta.namespace.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts storage.type.ts	var
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	game
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+569CD6 0000FF 569CD6	source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts	new
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts variable.other.object.ts	Conway
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts entity.name.function.ts	GameOfLife
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts	()
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

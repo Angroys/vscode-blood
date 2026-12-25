@@ -1,0 +1,906 @@
+[
+ {
+  "command": "cursorLeft",
+  "title": ""
+ },
+ {
+  "command": "cursorLeftSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorRight",
+  "title": ""
+ },
+ {
+  "command": "cursorRightSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorUp",
+  "title": ""
+ },
+ {
+  "command": "cursorUpSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorDown",
+  "title": ""
+ },
+ {
+  "command": "cursorDownSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorPageUp",
+  "title": ""
+ },
+ {
+  "command": "cursorPageUpSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorPageDown",
+  "title": ""
+ },
+ {
+  "command": "cursorPageDownSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorHome",
+  "title": ""
+ },
+ {
+  "command": "cursorHomeSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorEnd",
+  "title": ""
+ },
+ {
+  "command": "cursorEndSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorTop",
+  "title": ""
+ },
+ {
+  "command": "cursorTopSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorBottom",
+  "title": ""
+ },
+ {
+  "command": "cursorBottomSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorWordLeft",
+  "title": ""
+ },
+ {
+  "command": "cursorWordLeftSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorWordPartLeft",
+  "title": ""
+ },
+ {
+  "command": "cursorWordPartLeftSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorWordPartRight",
+  "title": ""
+ },
+ {
+  "command": "cursorWordPartRightSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorWordEndRight",
+  "title": ""
+ },
+ {
+  "command": "cursorWordEndRightSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorLineStart",
+  "title": ""
+ },
+ {
+  "command": "cursorLineEnd",
+  "title": ""
+ },
+ {
+  "command": "cursorLineStartSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorLineEndSelect",
+  "title": ""
+ },
+ {
+  "command": "cursorUndo",
+  "title": ""
+ },
+ {
+  "command": "cursorRedo",
+  "title": "Cursor Redo"
+ },
+ {
+  "command": "scrollLineUp",
+  "title": ""
+ },
+ {
+  "command": "scrollLineDown",
+  "title": ""
+ },
+ {
+  "command": "scrollPageUp",
+  "title": ""
+ },
+ {
+  "command": "scrollPageDown",
+  "title": ""
+ },
+ {
+  "command": "cursorColumnSelectDown",
+  "title": ""
+ },
+ {
+  "command": "cursorColumnSelectUp",
+  "title": ""
+ },
+ {
+  "command": "cursorColumnSelectLeft",
+  "title": ""
+ },
+ {
+  "command": "cursorColumnSelectRight",
+  "title": ""
+ },
+ {
+  "command": "deleteLeft",
+  "title": ""
+ },
+ {
+  "command": "deleteRight",
+  "title": ""
+ },
+ {
+  "command": "deleteWordLeft",
+  "title": ""
+ },
+ {
+  "command": "deleteWordRight",
+  "title": ""
+ },
+ {
+  "command": "deleteWordPartLeft",
+  "title": ""
+ },
+ {
+  "command": "deleteWordPartRight",
+  "title": ""
+ },
+ {
+  "command": "deleteAllLeft",
+  "title": ""
+ },
+ {
+  "command": "deleteAllRight",
+  "title": ""
+ },
+ {
+  "command": "lineBreakInsert",
+  "title": ""
+ },
+ {
+  "command": "outdent",
+  "title": ""
+ },
+ {
+  "command": "tab",
+  "title": ""
+ },
+ {
+  "command": "undo",
+  "title": "Undo"
+ },
+ {
+  "command": "redo",
+  "title": "Redo"
+ },
+ {
+  "command": "removeSecondaryCursors",
+  "title": ""
+ },
+ {
+  "command": "cancelSelection",
+  "title": ""
+ },
+ {
+  "command": "editor.action.selectAll",
+  "title": "Select All"
+ },
+ {
+  "command": "editor.action.clipboardCopyAction",
+  "title": "Copy"
+ },
+ {
+  "command": "editor.action.clipboardCutAction",
+  "title": "Cut"
+ },
+ {
+  "command": "editor.action.clipboardPasteAction",
+  "title": "Paste"
+ },
+ {
+  "command": "editor.action.deleteLines",
+  "title": "Delete Line"
+ },
+ {
+  "command": "editor.action.copyLinesDownAction",
+  "title": "Copy Line Down"
+ },
+ {
+  "command": "editor.action.copyLinesUpAction",
+  "title": "Copy Line Up"
+ },
+ {
+  "command": "editor.action.moveLinesDownAction",
+  "title": "Move Line Down"
+ },
+ {
+  "command": "editor.action.moveLinesUpAction",
+  "title": "Move Line Up"
+ },
+ {
+  "command": "editor.action.insertLineAfter",
+  "title": "Insert Line Below"
+ },
+ {
+  "command": "editor.action.insertLineBefore",
+  "title": "Insert Line Above"
+ },
+ {
+  "command": "editor.action.insertCursorAbove",
+  "title": "Add Cursor Above"
+ },
+ {
+  "command": "editor.action.insertCursorBelow",
+  "title": "Add Cursor Below"
+ },
+ {
+  "command": "editor.action.insertCursorAtEndOfEachLineSelected",
+  "title": "Add Cursors to Line Ends"
+ },
+ {
+  "command": "editor.action.commentLine",
+  "title": "Toggle Line Comment"
+ },
+ {
+  "command": "editor.action.blockComment",
+  "title": "Toggle Block Comment"
+ },
+ {
+  "command": "editor.action.indentLines",
+  "title": "Indent Line"
+ },
+ {
+  "command": "editor.action.outdentLines",
+  "title": "Outdent Line"
+ },
+ {
+  "command": "editor.action.jumpToBracket",
+  "title": "Go to Bracket"
+ },
+ {
+  "command": "editor.action.selectToBracket",
+  "title": "Select to Bracket"
+ },
+ {
+  "command": "editor.action.removeBrackets",
+  "title": "Remove Brackets"
+ },
+ {
+  "command": "editor.action.addSelectionToNextFindMatch",
+  "title": "Add Selection To Next Find Match"
+ },
+ {
+  "command": "editor.action.addSelectionToPreviousFindMatch",
+  "title": "Add Selection to Previous Find Match"
+ },
+ {
+  "command": "editor.action.selectHighlights",
+  "title": "Select All Occurrences of Find Match"
+ },
+ {
+  "command": "editor.action.changeAll",
+  "title": "Change All Occurrences"
+ },
+ {
+  "command": "editor.action.joinLines",
+  "title": "Join Lines"
+ },
+ {
+  "command": "editor.action.sortLinesAscending",
+  "title": "Sort Lines Ascending"
+ },
+ {
+  "command": "editor.action.sortLinesDescending",
+  "title": "Sort Lines Descending"
+ },
+ {
+  "command": "editor.action.transposeLetters",
+  "title": "Transpose Letters"
+ },
+ {
+  "command": "editor.action.transformToUppercase",
+  "title": "Transform to Uppercase"
+ },
+ {
+  "command": "editor.action.transformToLowercase",
+  "title": "Transform to Lowercase"
+ },
+ {
+  "command": "editor.action.transformToTitlecase",
+  "title": "Transform to Title Case"
+ },
+ {
+  "command": "editor.action.transformToSnakecase",
+  "title": "Transform to Snake Case"
+ },
+ {
+  "command": "editor.action.transformToCamelcase",
+  "title": "Transform to Camel Case"
+ },
+ {
+  "command": "editor.action.transformToKebabcase",
+  "title": "Transform to Kebab Case"
+ },
+ {
+  "command": "editor.action.transformToPascalcase",
+  "title": "Transform to Pascal Case"
+ },
+ {
+  "command": "editor.action.trimTrailingWhitespace",
+  "title": "Trim Trailing Whitespace"
+ },
+ {
+  "command": "editor.action.duplicateSelection",
+  "title": "Duplicate Selection"
+ },
+ {
+  "command": "editor.action.indentationToSpaces",
+  "title": "Convert Indentation to Spaces"
+ },
+ {
+  "command": "editor.action.indentationToTabs",
+  "title": "Convert Indentation to Tabs"
+ },
+ {
+  "command": "expandLineSelection",
+  "title": "Expand Line Selection"
+ },
+ {
+  "command": "actions.find",
+  "title": "Find"
+ },
+ {
+  "command": "editor.action.startFindReplaceAction",
+  "title": "Replace"
+ },
+ {
+  "command": "editor.action.nextMatchFindAction",
+  "title": "Find Next"
+ },
+ {
+  "command": "editor.action.previousMatchFindAction",
+  "title": "Find Previous"
+ },
+ {
+  "command": "editor.action.selectAllMatches",
+  "title": "Select All Matches"
+ },
+ {
+  "command": "editor.action.replaceOne",
+  "title": ""
+ },
+ {
+  "command": "editor.action.replaceAll",
+  "title": ""
+ },
+ {
+  "command": "toggleFindCaseSensitive",
+  "title": ""
+ },
+ {
+  "command": "toggleFindWholeWord",
+  "title": ""
+ },
+ {
+  "command": "toggleFindRegex",
+  "title": ""
+ },
+ {
+  "command": "togglePreserveCase",
+  "title": ""
+ },
+ {
+  "command": "closeFindWidget",
+  "title": ""
+ },
+ {
+  "command": "editor.fold",
+  "title": "Fold"
+ },
+ {
+  "command": "editor.unfold",
+  "title": "Unfold"
+ },
+ {
+  "command": "editor.foldAll",
+  "title": "Fold All"
+ },
+ {
+  "command": "editor.unfoldAll",
+  "title": "Unfold All"
+ },
+ {
+  "command": "workbench.action.files.newUntitledFile",
+  "title": "New Untitled Text File",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.files.openFileFolder",
+  "title": "Open...",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.files.openFolder",
+  "title": "Open Folder...",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.closeFolder",
+  "title": "Close Workspace",
+  "category": "Workspaces"
+ },
+ {
+  "command": "workbench.action.files.save",
+  "title": "Save",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.files.saveAs",
+  "title": "Save As...",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.files.saveAll",
+  "title": "Save All",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.files.revert",
+  "title": "Revert File",
+  "category": "File"
+ },
+ {
+  "command": "workbench.action.closeActiveEditor",
+  "title": "Close Editor",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.closeAllEditors",
+  "title": "Close All Editors",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.closeOtherEditors",
+  "title": "Close Other Editors in Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.closeUnmodifiedEditors",
+  "title": "Close Saved Editors in Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.reopenClosedEditor",
+  "title": "Reopen Closed Editor",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.nextEditor",
+  "title": "Open Next Editor",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.previousEditor",
+  "title": "Open Previous Editor",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.lastEditorInGroup",
+  "title": "Open Last Editor in Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.moveEditorLeftInGroup",
+  "title": "Move Editor Left",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.moveEditorRightInGroup",
+  "title": "Move Editor Right",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.splitEditor",
+  "title": "Split Editor",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.focusFirstEditorGroup",
+  "title": "Focus First Editor Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.focusSecondEditorGroup",
+  "title": "Focus Second Editor Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.focusThirdEditorGroup",
+  "title": "Focus Third Editor Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.focusActiveEditorGroup",
+  "title": "Focus Active Editor Group",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.quickOpen",
+  "title": "Go to File..."
+ },
+ {
+  "command": "workbench.action.showCommands",
+  "title": "Show All Commands"
+ },
+ {
+  "command": "workbench.action.gotoLine",
+  "title": "Go to Line/Column..."
+ },
+ {
+  "command": "workbench.action.closeQuickOpen",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.toggleSidebarVisibility",
+  "title": "Toggle Primary Side Bar Visibility",
+  "category": "View"
+ },
+ {
+  "command": "workbench.view.explorer",
+  "title": "Show Explorer",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.findInFiles",
+  "title": "Find in Files",
+  "category": "Search"
+ },
+ {
+  "command": "workbench.view.search",
+  "title": "Show Search",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.zoomIn",
+  "title": "Zoom In",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.zoomOut",
+  "title": "Zoom Out",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.zoomReset",
+  "title": "Reset Zoom",
+  "category": "View"
+ },
+ {
+  "command": "editor.action.fontZoomIn",
+  "title": "Increase Editor Font Size"
+ },
+ {
+  "command": "editor.action.fontZoomOut",
+  "title": "Decrease Editor Font Size"
+ },
+ {
+  "command": "editor.action.fontZoomReset",
+  "title": "Reset Editor Font Size"
+ },
+ {
+  "command": "workbench.action.selectTheme",
+  "title": "Color Theme",
+  "category": "Preferences"
+ },
+ {
+  "command": "workbench.action.openSettingsJson",
+  "title": "Open User Settings (JSON)",
+  "category": "Preferences"
+ },
+ {
+  "command": "workbench.action.openGlobalKeybindingsFile",
+  "title": "Open Keyboard Shortcuts (JSON)",
+  "category": "Preferences"
+ },
+ {
+  "command": "workbench.action.editor.changeLanguageMode",
+  "title": "Change Language Mode"
+ },
+ {
+  "command": "workbench.action.editor.changeEOL",
+  "title": "Change End of Line Sequence"
+ },
+ {
+  "command": "workbench.action.files.copyPathOfActiveFile",
+  "title": "Copy Path of Active File",
+  "category": "File"
+ },
+ {
+  "command": "workbench.files.action.collapseExplorerFolders",
+  "title": "Collapse Folders in Explorer",
+  "category": "View"
+ },
+ {
+  "command": "workbench.files.action.refreshFilesExplorer",
+  "title": "Refresh Explorer",
+  "category": "File"
+ },
+ {
+  "command": "workbench.files.action.showActiveFileInExplorer",
+  "title": "Reveal Active File in Explorer View",
+  "category": "File"
+ },
+ {
+  "command": "explorer.newFile",
+  "title": "New File...",
+  "category": "File"
+ },
+ {
+  "command": "explorer.newFolder",
+  "title": "New Folder...",
+  "category": "File"
+ },
+ {
+  "command": "renameFile",
+  "title": ""
+ },
+ {
+  "command": "moveFileToTrash",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.quit",
+  "title": "Quit"
+ },
+ {
+  "command": "editor.action.toggleWordWrap",
+  "title": "Toggle Word Wrap",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.terminal.new",
+  "title": "Create New Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.newWithProfile",
+  "title": "Create New Terminal (With Profile)",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.split",
+  "title": "Split Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.kill",
+  "title": "Kill the Active Terminal Instance",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.killAll",
+  "title": "Kill All Terminals",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.toggleTerminal",
+  "title": "Toggle Terminal",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.terminal.focus",
+  "title": "Focus Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.clear",
+  "title": "Clear",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.copySelection",
+  "title": "Copy Selection",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.copyAndClearSelection",
+  "title": "Copy and Clear Selection",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.paste",
+  "title": "Paste into Active Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.selectAll",
+  "title": "Select All",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.clearSelection",
+  "title": "Clear Selection",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollUp",
+  "title": "Scroll Up (Line)",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollDown",
+  "title": "Scroll Down (Line)",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollUpPage",
+  "title": "Scroll Up (Page)",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollDownPage",
+  "title": "Scroll Down (Page)",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollToTop",
+  "title": "Scroll to Top",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollToBottom",
+  "title": "Scroll to Bottom",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollToPreviousCommand",
+  "title": "Scroll to Previous Command",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.scrollToNextCommand",
+  "title": "Scroll to Next Command",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.focusNext",
+  "title": "Focus Next Terminal Group",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.focusPrevious",
+  "title": "Focus Previous Terminal Group",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.focusNextPane",
+  "title": "Focus Next Terminal in Terminal Group",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.focusPreviousPane",
+  "title": "Focus Previous Terminal in Terminal Group",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.rename",
+  "title": "Rename...",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.runSelectedText",
+  "title": "Run Selected Text In Active Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.runActiveFile",
+  "title": "Run Active File In Active Terminal",
+  "category": "Terminal"
+ },
+ {
+  "command": "workbench.action.terminal.sendSequence",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex1",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex2",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex3",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex4",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex5",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex6",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex7",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex8",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.terminal.focusAtIndex9",
+  "title": ""
+ },
+ {
+  "command": "workbench.action.togglePanel",
+  "title": "Toggle Panel Visibility",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.closePanel",
+  "title": "Hide Panel",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.focusPanel",
+  "title": "Focus into Panel",
+  "category": "View"
+ },
+ {
+  "command": "workbench.action.toggleMaximizedPanel",
+  "title": "Toggle Maximized Panel",
+  "category": "View"
+ }
+]

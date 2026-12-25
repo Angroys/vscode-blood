@@ -1,0 +1,172 @@
+/// Search in all files of the folder.
+namespace workbench
+
+pub struct LineHit { pub line: u64, pub from: u64, pub to: u64, pub text: str, pub at: u64 }
+
+pub struct FileHits { pub path: str, pub open: bool, pub hits: Vec<LineHit> }
+
+pub struct Search {
+    pub q: Input
+    pub r: Input
+    pub with_replace: bool = false
+    pub match_case: bool = false
+    pub whole_word: bool = false
+    pub regex: bool = false
+    pub found: Vec<FileHits> = []
+    pub total: u64 = 0
+    pub error: str = ""
+    pub running: bool = false
+    pub at: Option<u64> = .None
+    pub top: f64 = 0.0
+    priv walk: Walk
+    priv queue: Vec<str> = []
+    priv finder: Option<editor.Finder> = .None
+}
+
+/// `search.maxResults`.
+const MOST_HITS: u64 = 20000
+/// Larger files are not searched.
+const LARGEST: u64 = 100 * 1024 * 1024
+
+pub fn Search.new() -> Search { Search { q: Input.new(), r: Input.new(), walk: Walk.new("", [], false) } }
+
+pub fn Search.clear(mut s: Search) {
+    s.found.clear()
+    s.queue.clear()
+    s.total = 0
+    s.error = ""
+    s.running = false
+    s.finder = .None
+    s.at = .None
+    s.top = 0.0
+}
+
+pub fn Search.query(s: Search) -> editor.Query { editor.Query { text: s.q.text(), regex: s.regex, match_case: s.match_case, whole_word: s.whole_word } }
+
+/// Starts over with what is in the box.
+pub fn App.start_search(mut a: App) {
+    a.stale = true
+    a.search.clear()
+    let q = a.search.query()
+    if q.text.len() == 0 { return }
+    if a.settings.on("search.smartCase", "") && !q.match_case && std.text.lower(q.text) != q.text { q.match_case = true }
+    match editor.Finder.new(q) {
+        .Ok(f) => a.search.finder = .Some(f)
+        .Err(why) => { a.search.error = "Invalid regular expression: $why"; return }
+    }
+    let hidden = platform.globs_of(a.settings.get("files.exclude", ""))
+    hidden.append_move(move platform.globs_of(a.settings.get("search.exclude", "")))
+    a.search.walk = Walk.new(a.folder, move hidden, a.settings.on("search.useIgnoreFiles", ""))
+    a.search.running = true
+}
+
+fn hits_in(f: editor.Finder, bytes: [u8]) -> Vec<LineHit> {
+    let out: Vec<LineHit> = []
+    let line: u64 = 0
+    let start: u64 = 0
+    f.each(bytes) { x, y =>
+        let i = start
+        while i < x { if bytes[i] == '\n' { line += 1; start = i + 1 }; i += 1 }
+        let end = std.num.max(x, start)
+        while end < bytes.len() && bytes[end] != '\n' && bytes[end] != '\r' { end += 1 }
+        // Long lines are shown from a little before the hit.
+        let from = if x - start > 200 { x - 26 } else { start }
+        while from < x && (bytes[from] == ' ' || bytes[from] == '\t' || (bytes[from] >= 0x80 && bytes[from] < 0xc0)) { from += 1 }
+        let upto = std.num.min(std.num.min(end, bytes.len()), from + 400)
+        out.push(LineHit { line, from: x - from, to: std.num.min(std.num.max(y, x), upto) - std.num.min(from, upto), text: std.text.from_utf8_lossy(bytes[from..std.num.max(upto, from)]), at: x })
+        out.len() < 10000
+    }
+    out
+}
+
+/// Searches a few more files. True while there is more to do.
+pub fn App.step_search(mut a: App, files: u64) -> bool needs { std.sys.Fs } {
+    if !a.search.running { return false }
+    let left = files
+    while left > 0 {
+        left -= 1
+        let next: Option<str> = a.search.queue.try_pop()
+        let path = if next is .Some(p) { p } else {
+            if a.search.walk.done() { a.search.running = false; a.stale = true; return false }
+            let more = a.search.walk.step()
+            more.reverse()
+            a.search.queue = more
+            continue
+        }
+        // Open files are searched as they are in the editor.
+        let bytes: Vec<u8> = []
+        let open: Option<u64> = a.buffers.find_index({ b => b.path == path })
+        if open is .Some(i) { bytes = std.bytes.of_str(a.buffers[i].d.tree.all()) } else {
+            if (try std.sys.Fs.stat(path)) is .Ok(s) { if s.len > LARGEST { continue } }
+            if (try std.sys.Fs.read(path)) is .Ok(b) { bytes = b }
+            if is_binary(bytes) { continue }
+        }
+        if a.search.finder is .Some(f) {
+            let hits = hits_in(f, bytes)
+            if hits.len() == 0 { continue }
+            a.search.total += hits.len()
+            a.search.found.push(FileHits { path, open: true, hits })
+            a.stale = true
+            if a.search.total >= MOST_HITS { a.search.running = false; return false }
+        }
+    }
+    true
+}
+
+/// The rows of the result list: a file, or a hit in a file.
+pub fn Search.rows(s: Search) -> u64 { let n: u64 = 0; for f in s.found { n += 1 + if f.open { f.hits.len() } else { 0 } }; n }
+
+pub fn Search.row(s: Search, row: u64) -> Option<(u64, Option<u64>)> {
+    let n = row
+    for i in 0..s.found.len() {
+        if n == 0 { return .Some((i, .None)) }
+        n -= 1
+        if s.found[i].open { if n < s.found[i].hits.len() { return .Some((i, .Some(n))) }; n -= s.found[i].hits.len() }
+    }
+    .None
+}
+
+pub fn App.open_hit(mut a: App, row: u64, keep: bool) needs { std.sys.Fs } {
+    a.search.at = .Some(row)
+    a.stale = true
+    let (i, hit) = a.search.row(row) ?? return
+    let .Some(k) = hit else { let on = a.search.found[i].open; a.search.found[i].open = !on; return }
+    let path = a.search.found[i].path.clone()
+    let from = a.search.found[i].hits[k].at
+    let len = a.search.found[i].hits[k].to - a.search.found[i].hits[k].from
+    if !a.open_file(path, !keep) { return }
+    if a.active() is .Some((g, t, b)) {
+        let n = a.buffers[b].d.len()
+        a.groups[g].tabs[t].e.select(mut a.buffers[b].d, [model.Sel.range(std.num.min(from, n), std.num.min(from + len, n))])
+        a.reveal(true)
+    }
+    if !keep { a.focus = .SearchList }
+}
+
+/// Replaces every hit in every file: open files in the editor, others on disk.
+pub fn App.replace_everywhere(mut a: App) -> u64 needs { std.sys.Fs } {
+    let q = a.search.query()
+    let .Ok(f) = editor.Finder.new(q) else { return 0 }
+    let with = a.search.r.text()
+    let n: u64 = 0
+    let paths = [x.path.clone() for x in a.search.found]
+    for p in paths {
+        let open: Option<u64> = a.buffers.find_index({ b => b.path == p })
+        if open is .Some(i) {
+            let hits = f.all(a.buffers[i].d, 0, a.buffers[i].d.len(), MOST_HITS)
+            let id = a.buffers[i].id
+            let done = false
+            for g in 0..a.groups.len() { for t in 0..a.groups[g].tabs.len() {
+                if !done && a.groups[g].tabs[t].buffer == id { n += a.groups[g].tabs[t].e.replace_hits(mut a.buffers[i].d, f, hits, with, q.regex, false); a.follow(g, t, i); done = true }
+            } }
+            let _ = a.save(i, false)
+            continue
+        }
+        let d = model.Document.from_bytes(std.sys.Fs.read(p) ?? continue)
+        let e = editor.Editor.new(editor.Options {})
+        n += e.replace_hits(mut d, f, f.all(d, 0, d.len(), MOST_HITS), with, q.regex, false)
+        if (try std.sys.Fs.write(p, d.to_bytes())) is .Err(_) { a.message = "Failed to save '${base_name(p)}'" }
+    }
+    a.start_search()
+    n
+}

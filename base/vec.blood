@@ -1,0 +1,7 @@
+namespace base
+
+/// Takes an item out of a list; `None` behind its end.
+pub fn take_at<T>(mut v: Vec<T>, i: u64) -> Option<T> { (try v.remove(i)).ok() }
+
+/// Puts an item into a list; behind the end it is dropped.
+pub fn put_at<T>(mut v: Vec<T>, i: u64, move x: T) { let _ = try v.insert(i, move x) }

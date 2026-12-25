@@ -1,0 +1,1100 @@
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp	include
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.include.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.begin.cuda-cpp	<
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp	stdlib.h
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.end.cuda-cpp	>
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp	include
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.include.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.begin.cuda-cpp	<
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp	stdio.h
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.end.cuda-cpp	>
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp	include
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.include.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.begin.cuda-cpp	<
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp	unistd.h
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.end.cuda-cpp	>
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.include.cuda-cpp keyword.control.directive.include.cuda-cpp	include
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.include.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.begin.cuda-cpp	<
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp	cuda_runtime.h
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.include.cuda-cpp string.quoted.other.lt-gt.include.cuda-cpp punctuation.definition.string.end.cuda-cpp	>
+C586C0 AF00DB C586C0	source.cuda-cpp keyword.control.directive.conditional.if.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp keyword.control.directive.conditional.if.cuda-cpp	if
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.conditional.cuda-cpp	 
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.conditional.cuda-cpp keyword.control.directive.conditional.defined.cuda-cpp	defined
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.conditional.cuda-cpp punctuation.section.parens.control.defined.cuda-cpp	(
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.conditional.cuda-cpp entity.name.function.preprocessor.cuda-cpp	assert
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.conditional.cuda-cpp punctuation.section.parens.control.defined.cuda-cpp	)
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.undef.cuda-cpp keyword.control.directive.undef.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.undef.cuda-cpp keyword.control.directive.undef.cuda-cpp	undef
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.undef.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.undef.cuda-cpp entity.name.function.preprocessor.cuda-cpp	assert
+C586C0 AF00DB C586C0	source.cuda-cpp keyword.control.directive.endif.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp keyword.control.directive.endif.cuda-cpp	endif
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp	define
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp entity.name.function.preprocessor.cuda-cpp	assert
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.begin.preprocessor.cuda-cpp	(
+FFA657 953800 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp variable.parameter.preprocessor.cuda-cpp	c
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.end.preprocessor.cuda-cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp constant.character.escape.line-continuation.cpp	\
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.do.cpp	do
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp punctuation.section.block.begin.bracket.curly.cpp	{
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	        
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp keyword.control.if.cpp	if
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp keyword.operator.logical.cpp	!
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp meta.parens.cpp variable.lower-case.cpp variable.other.unknown.c.cpp	c
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.block.begin.bracket.curly.cpp	{
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.function.call.cpp	fprintf
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp	stderr
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	Assertion 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\"
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%s
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	 failed. (
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%s
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	:
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%d
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	)
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\n
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	                
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp variable.other.macro.argument.cpp	#c
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+FFA657 953800 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.other.preprocessor.macro.predefined.__FILE__.cpp	__FILE__
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+FFA657 953800 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.other.preprocessor.macro.predefined.__LINE__.cpp	__LINE__
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.function.call.cpp	exit
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.numeric.decimal.cpp	1
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	        
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.block.end.bracket.curly.cpp	}
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	    
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp punctuation.section.block.end.bracket.curly.cpp	}
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.while.cpp	while
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp constant.numeric.decimal.cpp	0
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp	define
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp entity.name.function.preprocessor.cuda-cpp	assertSucceeded
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.begin.preprocessor.cuda-cpp	(
+FFA657 953800 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp variable.parameter.preprocessor.cuda-cpp	c
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.end.preprocessor.cuda-cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp constant.character.escape.line-continuation.cpp	\
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.do.cpp	do
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp punctuation.section.block.begin.bracket.curly.cpp	{
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp	        
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	unsigned
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp meta.assignment.cpp variable.other.unknown.__tmp.cpp	__tmp
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp meta.assignment.cpp keyword.operator.assignment.cpp	=
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.assignment.cpp variable.lower-case.cpp variable.other.unknown.c.cpp	c
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	        
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp keyword.control.if.cpp	if
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp variable.other.unknown.__tmp.cpp	__tmp
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp keyword.operator.comparison.cpp	!=
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp variable.camel-case.cpp variable.other.unknown.cudaSuccess.cpp	cudaSuccess
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.block.begin.bracket.curly.cpp	{
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.function.call.cpp	fprintf
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp	stderr
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	Operation 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\"
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%s
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	 failed with error code 
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%x
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	. (
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%s
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	:
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.other.placeholder	%d
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp	)
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp constant.character.escape.cpp	\n
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	                
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp variable.other.macro.argument.cpp	#c
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp meta.parens.cpp variable.other.unknown.__tmp.cpp	__tmp
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+FFA657 953800 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.other.preprocessor.macro.predefined.__FILE__.cpp	__FILE__
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+FFA657 953800 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.other.preprocessor.macro.predefined.__LINE__.cpp	__LINE__
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp entity.name.function.call.cpp	exit
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp variable.other.unknown.__tmp.cpp	__tmp
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp	        
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp meta.block.cpp punctuation.section.block.end.bracket.curly.cpp	}
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	 
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp constant.character.escape.line-continuation.cpp	\
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp	    
+C9D1D9 1F2328 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.block.cpp punctuation.section.block.end.bracket.curly.cpp	}
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.while.cpp	while
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp constant.numeric.decimal.cpp	0
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp punctuation.definition.directive.cuda-cpp	#
+C586C0 AF00DB C586C0	source.cuda-cpp meta.preprocessor.macro.cuda-cpp keyword.control.directive.define.cuda-cpp	define
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp entity.name.function.preprocessor.cuda-cpp	ARRAY_LENGTH
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.begin.preprocessor.cuda-cpp	(
+FFA657 953800 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp variable.parameter.preprocessor.cuda-cpp	x
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp punctuation.definition.parameters.end.preprocessor.cuda-cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp keyword.operator.functionlike.cpp keyword.operator.sizeof.cpp	sizeof
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp meta.arguments.operator.sizeof variable.lower-case.cpp variable.other.unknown.x.cpp	x
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp keyword.operator.arithmetic.cpp	/
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp keyword.operator.functionlike.cpp keyword.operator.sizeof.cpp	sizeof
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp meta.arguments.operator.sizeof meta.bracket.square.access variable.other.object	x
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp meta.arguments.operator.sizeof meta.bracket.square.access constant.numeric.decimal.cpp	0
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.end.bracket.square	]
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp meta.preprocessor.macro.cuda-cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+569CD6 0000FF 569CD6	source.cuda-cpp storage.modifier.specifier.functional.pre-parameters.constexpr.cuda-cpp	constexpr
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 dataLength 
+D4D4D4 000000 D4D4D4	source.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp keyword.operator.bitwise.shift.cuda-cpp	<<
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp constant.numeric.decimal.cuda-cpp	24
+BBBEBF 202020 CCCCCC	source.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+569CD6 0000FF 569CD6	source.cuda-cpp storage.modifier.specifier.functional.pre-parameters.constexpr.cuda-cpp	constexpr
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 threadsPerBlock 
+D4D4D4 000000 D4D4D4	source.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp constant.numeric.decimal.cuda-cpp	128
+BBBEBF 202020 CCCCCC	source.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+FF7B72 CF222E 569CD6	source.cuda-cpp keyword.other.typedef.cuda-cpp	typedef
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	char
+BBBEBF 202020 CCCCCC	source.cuda-cpp	 byte
+BBBEBF 202020 CCCCCC	source.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp storage.type.struct.cuda-cpp	struct
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp	 
+4EC9B0 267F99 4EC9B0	source.cuda-cpp meta.block.struct.cuda-cpp entity.name.type.struct.cuda-cpp	TestType
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp punctuation.section.block.begin.bracket.curly.struct.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.head.union.cuda-cpp storage.type.union.cuda-cpp	union
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp	 
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.head.union.cuda-cpp punctuation.section.block.begin.bracket.curly.union.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	        
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp storage.type.struct.cuda-cpp	struct
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp punctuation.section.block.begin.bracket.curly.struct.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	            
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 lowHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	            
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 highHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.section.block.end.bracket.curly.struct.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp	 halfAndHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp meta.block.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	        
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	long
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	long
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	 whole
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.body.union.cuda-cpp punctuation.section.block.end.bracket.curly.union.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp meta.tail.union.cuda-cpp	 takeYourPick
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.union.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access variable.other.object	arr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	5
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp storage.type.struct.cuda-cpp	struct
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp	 
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.head.struct.cuda-cpp punctuation.section.block.begin.bracket.curly.struct.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	        
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	char
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 a
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	        
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	char
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 b
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.section.block.end.bracket.curly.struct.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp meta.bracket.square.access variable.other.object	structArr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	5
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp meta.tail.struct.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.block.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	float
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access variable.other.object	theFloats
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	2
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	double
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp	 theDouble
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp meta.body.struct.cuda-cpp punctuation.section.block.end.bracket.curly.struct.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.block.struct.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp storage.modifier.__global__.cuda-cpp	__global__
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.qualified_type.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	void
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp	 
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp entity.name.function.definition.cuda-cpp	cudaComputeHash
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.parameters.begin.bracket.round.cuda-cpp	(
+4EC9B0 267F99 4EC9B0	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp entity.name.type.parameter.cuda-cpp	TestType
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp storage.modifier.pointer.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp	 
+FFA657 953800 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp variable.parameter.cuda-cpp	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp storage.modifier.pointer.cuda-cpp	*
+FFA657 953800 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp meta.function.definition.parameters meta.parameter.cuda-cpp variable.parameter.cuda-cpp	results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.parameters.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.block.begin.bracket.curly.function.definition.cuda-cpp	{
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 idx 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	blockIdx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	.x 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 threadsPerBlock 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	threadIdx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	.x
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    TestType
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 myInput 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 input 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 idx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 myResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    myResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.compound.cuda-cpp	+=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.access.cuda-cpp	myInput
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.property.cuda-cpp	takeYourPick
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.property.cuda-cpp	halfAndHalf
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.property.cuda-cpp	lowHalf
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	-
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 idx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    myResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.compound.cuda-cpp	+=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.access.cuda-cpp	myInput
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.property.cuda-cpp	takeYourPick
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.object.property.cuda-cpp	halfAndHalf
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.property.cuda-cpp	highHalf
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	-
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 idx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.control.for.cuda-cpp	for
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp storage.type.cuda-cpp storage.type.built-in.cuda-cpp	size_t
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp entity.name.function.call.cuda-cpp	ARRAY_LENGTH
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp variable.other.object.access.cuda-cpp	myInput
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp variable.other.property.cuda-cpp	arr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        myResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.compound.cuda-cpp	+=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.object.access.cuda-cpp	myInput
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	arr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	-
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 idx
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.control.for.cuda-cpp	for
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp storage.type.cuda-cpp storage.type.built-in.cuda-cpp	size_t
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof variable.other.object.access.cuda-cpp	myInput
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof variable.other.property.cuda-cpp	structArr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        myResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.compound.cuda-cpp	+=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.wordlike.cuda-cpp keyword.operator.cast.reinterpret_cast.cuda-cpp	reinterpret_cast
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	byte 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	*
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp variable.other.object.access.cuda-cpp	myInput
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.separator.pointer-access.cuda-cpp	->
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp variable.other.property.cuda-cpp	structArr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	-
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp punctuation.definition.string.begin.cuda-cpp	'
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp	0
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp punctuation.definition.string.end.cuda-cpp	'
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	__syncthreads
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access variable.other.object	results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access	idx
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 myResult
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.block.end.bracket.curly.function.definition.cuda-cpp	}
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.qualified_type.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp	 
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp entity.name.function.definition.cuda-cpp	main
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.parameters.begin.bracket.round.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.parameters.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.head.function.definition.cuda-cpp punctuation.section.block.begin.bracket.curly.function.definition.cuda-cpp	{
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 cudaDeviceCount
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaGetDeviceCount
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	&
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	cudaDeviceCount
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assert
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	cudaDeviceCount 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaSetDevice
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    TestType
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaMallocManaged
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	&
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof	TestType
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 dataLength
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assert
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.logical.cuda-cpp	!!
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.control.for.cuda-cpp	for
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp storage.type.cuda-cpp storage.type.built-in.cuda-cpp	size_t
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 dataLength
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.object.property.cuda-cpp	takeYourPick
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.object.property.cuda-cpp	halfAndHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	lowHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.object.property.cuda-cpp	takeYourPick
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.object.property.cuda-cpp	halfAndHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	highHalf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	3
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.control.for.cuda-cpp	for
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp storage.type.cuda-cpp storage.type.built-in.cuda-cpp	size_t
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp entity.name.function.call.cuda-cpp	ARRAY_LENGTH
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp variable.other.property.cuda-cpp	arr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	            
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	arr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	j
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 j 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	2
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.control.for.cuda-cpp	for
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp storage.type.cuda-cpp storage.type.built-in.cuda-cpp	size_t
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof variable.other.property.cuda-cpp	structArr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 j
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	            
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.wordlike.cuda-cpp keyword.operator.cast.reinterpret_cast.cuda-cpp	reinterpret_cast
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	byte 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	*
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp variable.other.property.cuda-cpp	structArr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	j
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp punctuation.definition.string.begin.cuda-cpp	'
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp	0
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.single.cuda-cpp punctuation.definition.string.end.cuda-cpp	'
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.wordlike.cuda-cpp keyword.operator.cast.static_cast.cuda-cpp	static_cast
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	char
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.parens.cuda-cpp	i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.parens.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.parens.cuda-cpp	 j
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.cuda-cpp	%
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	10
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	theFloats
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	theFloats
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	theFloats
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	/
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	2
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	theDouble
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	input
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp variable.other.property.cuda-cpp	theFloats
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.operator.cuda-cpp	+
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaMallocManaged
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.wordlike.cuda-cpp keyword.operator.cast.reinterpret_cast.cuda-cpp	reinterpret_cast
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	void
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	**
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.cuda-cpp	&
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 dataLength
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assert
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.logical.cuda-cpp	!!
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.modifier.specifier.functional.pre-parameters.constexpr.cuda-cpp	constexpr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	int
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 blocks 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 dataLength 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	/
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 threadsPerBlock
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    cudaComputeHash
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.bitwise.shift.cuda-cpp	<<
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	blocks
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 threadsPerBlock
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.bitwise.shift.cuda-cpp	>>
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.comparison.cuda-cpp	>
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaDeviceSynchronize
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.modifier.specifier.const.cuda-cpp	const
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 expectedResult 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	        
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	        
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	3
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	        
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	ARRAY_LENGTH
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access variable.other.object	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.property.cuda-cpp	arr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp entity.name.function.call.cuda-cpp	ARRAY_LENGTH
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access variable.other.object	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp variable.other.property.cuda-cpp	arr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.cuda-cpp	-
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	/
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	2
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	        
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	ARRAY_LENGTH
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access variable.other.object	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp variable.other.property.cuda-cpp	arr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	2
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	+
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	        
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access variable.other.object	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.arguments.operator.sizeof variable.other.property.cuda-cpp	structArr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	*
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+569CD6 0000FF 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.functionlike.cuda-cpp keyword.operator.sizeof.cuda-cpp	sizeof
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.begin.bracket.round.operator.sizeof.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access variable.other.object	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof punctuation.separator.dot-access.cuda-cpp	.
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp meta.arguments.operator.sizeof variable.other.property.cuda-cpp	structArr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.arguments.end.bracket.round.operator.sizeof.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.cuda-cpp	-
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.operator.cuda-cpp	/
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	2
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp keyword.control.for.cuda-cpp	for
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+FF7B72 CF222E 569CD6	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp storage.type.primitive.cuda-cpp storage.type.built-in.primitive.cuda-cpp	unsigned
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.assignment.cuda-cpp	=
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	<
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 dataLength
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp	 i
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp keyword.operator.increment.cuda-cpp	++
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	        
+C586C0 AF00DB C586C0	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp keyword.control.if.cuda-cpp	if
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	 
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.begin.bracket.round.cuda-cpp	(
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access variable.other.object	results
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 
+D4D4D4 000000 D4D4D4	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp keyword.operator.comparison.cuda-cpp	!=
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp	 expectedResult
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.parens.cuda-cpp punctuation.section.parens.end.bracket.round.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.begin.bracket.curly.cuda-cpp	{
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp entity.name.function.call.cuda-cpp	fprintf
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	stderr
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp punctuation.definition.string.begin.cuda-cpp	"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp	results[
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp constant.other.placeholder	%u
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp	] (
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp constant.other.placeholder	%u
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp	) != 
+FF7B72 CF222E 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp constant.other.placeholder	%u
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp constant.character.escape.cuda-cpp	\n
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp string.quoted.double.cuda-cpp punctuation.definition.string.end.cuda-cpp	"
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 
+C9D1D9 1F2328 9CDCFE	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access variable.other.object	results
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access	i
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	 expectedResult
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	            
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp entity.name.function.call.cuda-cpp	exit
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp constant.numeric.decimal.cuda-cpp	1
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp	        
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp	    
+C9D1D9 1F2328 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp meta.block.cuda-cpp punctuation.section.block.end.bracket.curly.cuda-cpp	}
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaFree
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	input
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	assertSucceeded
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	cudaFree
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	results
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	))
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	fprintf
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	stderr
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.separator.delimiter.comma.cuda-cpp	,
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	 
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp string.quoted.double.cuda-cpp punctuation.definition.string.begin.cuda-cpp	"
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp string.quoted.double.cuda-cpp	Success
+D7BA7D EE0000 D7BA7D	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp string.quoted.double.cuda-cpp constant.character.escape.cuda-cpp	\n
+A5D6FF 0A3069 CE9178	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp string.quoted.double.cuda-cpp punctuation.definition.string.end.cuda-cpp	"
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp	    
+D2A8FF 8250DF DCDCAA	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp entity.name.function.call.cuda-cpp	exit
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.begin.bracket.round.function.call.cuda-cpp	(
+B5CEA8 098658 B5CEA8	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp constant.numeric.decimal.cuda-cpp	0
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.arguments.end.bracket.round.function.call.cuda-cpp	)
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.terminator.statement.cuda-cpp	;
+BBBEBF 202020 CCCCCC	source.cuda-cpp meta.function.definition.cuda-cpp meta.body.function.definition.cuda-cpp punctuation.section.block.end.bracket.curly.function.definition.cuda-cpp	}

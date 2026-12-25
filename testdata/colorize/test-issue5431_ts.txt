@@ -1,0 +1,47 @@
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	foo
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	isAll
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	startTime
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	endTime
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	source.ts meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	const
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+79C0FF 0550AE 4FC1FF	source.ts meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts	timeRange
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	isAll
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.ternary.ts	?
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.quoted.single.ts	所有时间
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.ternary.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.var.expr.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts punctuation.definition.string.template.begin.ts	`
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts punctuation.definition.template-expression.begin.ts	${
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts meta.embedded.line.ts variable.other.readwrite.ts	startTime
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts punctuation.definition.template-expression.end.ts	}
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts	 - 
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts punctuation.definition.template-expression.begin.ts	${
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts meta.embedded.line.ts variable.other.readwrite.ts	endTime
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts meta.template.expression.ts punctuation.definition.template-expression.end.ts	}
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.var.expr.ts string.template.ts punctuation.definition.string.template.end.ts	`
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.block.ts constant.language.boolean.true.ts	true
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}

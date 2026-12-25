@@ -1,0 +1,63 @@
+/// VS Code's tests of `indentRangeProvider.ts`. Made by a script from `indentRangeProvider.test.ts`;
+/// Copyright (c) Microsoft Corporation, MIT License.
+namespace editor
+
+fn folded(lines: Vec<str>, off_side: bool, marks: bool) -> str {
+    let c = lang.Config.plain()
+    c.off_side = off_side
+    if marks { c.fold_start = lang.Pattern.new(r"^\s*#region\b", false); c.fold_end = lang.Pattern.new(r"^\s*#endregion\b", false) }
+    std.text.join(["${f.from + 1}-${f.to + 1}" for f in folds(model.Document.from_text(std.text.join(lines, "\n")), c, 4)], " ")
+}
+
+test "folds by indentation" {
+    assert folded(["A", "  A", "  A", "  A"], true, false) == "1-4"
+    assert folded(["A", "  A", "  A", "  A"], false, false) == "1-4"
+    assert folded(["A", "  A", "  A", "    A", "    A"], true, false) == "1-5 3-5"
+    assert folded(["A", "  A", "  A", "    A", "    A"], false, false) == "1-5 3-5"
+    assert folded(["A", "  A", "    A", "      A", "A"], true, false) == "1-4 2-4 3-4"
+    assert folded(["A", "  A", "    A", "      A", "A"], false, false) == "1-4 2-4 3-4"
+    assert folded(["    A", "  A", "A"], true, false) == ""
+    assert folded(["    A", "  A", "A"], false, false) == ""
+    // Fold Java
+    assert folded(["class A {", "  void foo() {", "    console.log();", "    console.log();", "  }", "", "  void bar() {", "    console.log();", "  }", "}", "interface B {", "  void bar();", "}"], false, false) == "1-9 2-4 7-8 11-12"
+    // Fold Javadoc
+    assert folded(["/**", " * Comment", " */", "class A {", "  void foo() {", "  }", "}"], false, false) == "1-3 4-6"
+    // Fold Whitespace Java
+    assert folded(["class A {", "", "  void foo() {", "     ", "     return 0;", "  }", "      ", "}"], false, false) == "1-7 3-5"
+    // Fold Whitespace Python
+    assert folded(["def a:", "  pass", "   ", "  def b:", "    pass", "  ", "      ", "def c: # since there was a deintent here"], true, false) == "1-5 4-5"
+    // Fold Tabs
+    assert folded(["class A {", "\t\t", "\tvoid foo() {", "\t \t//hello", "\t    return 0;", "  \t}", "      ", "}"], false, false) == "1-7 3-5"
+    // Inside region, indented
+    assert folded(["class A {", "  #region", "  void foo() {", "     ", "     return 0;", "  }", "  #endregion", "}"], false, true) == "1-7 2-7 3-5"
+    // Inside region, not indented
+    assert folded(["var x;", "#region", "void foo() {", "     ", "     return 0;", "  }", "#endregion", ""], false, true) == "2-7 3-6"
+    // Empty Regions
+    assert folded(["var x;", "#region", "#endregion", "#region", "", "#endregion", "var y;"], false, true) == "2-3 4-6"
+    // Nested Regions
+    assert folded(["var x;", "#region", "#region", "", "#endregion", "#endregion", "var y;"], false, true) == "2-6 3-5"
+    // Nested Regions 2
+    assert folded(["class A {", "  #region", "", "  #region", "", "  #endregion", "  // comment", "  #endregion", "}"], false, true) == "1-8 2-8 4-6"
+    // Incomplete Regions
+    assert folded(["class A {", "#region", "  // comment", "}"], false, true) == "2-3"
+    // Incomplete Regions 2
+    assert folded(["", "#region", "#region", "#region", "  // comment", "#endregion", "#endregion", " // hello"], false, true) == "3-7 4-6"
+    // Indented region before
+    assert folded(["if (x)", "  return;", "", "#region", "  // comment", "#endregion"], false, true) == "1-3 4-6"
+    // Indented region before 2
+    assert folded(["if (x)", "  log();", "", "    #region", "      // comment", "    #endregion"], false, true) == "1-6 2-6 4-6"
+    // Indented region in-between
+    assert folded(["#region", "  // comment", "  if (x)", "    return;", "", "#endregion"], false, true) == "1-6 3-5"
+    // Indented region after
+    assert folded(["#region", "  // comment", "", "#endregion", "  if (x)", "    return;"], false, true) == "1-4 5-6"
+    // With off-side
+    assert folded(["#region", "  ", "", "#endregion", ""], true, true) == "1-4"
+    // Nested with off-side
+    assert folded(["#region", "  ", "#region", "", "#endregion", "", "#endregion", ""], true, true) == "1-7 3-5"
+    // Issue 35981
+    assert folded(["function thisFoldsToEndOfPage() {", "  const variable = []", "    // #region", "    .reduce((a, b) => a,[]);", "}", "", "function thisFoldsProperly() {", "  const foo = \"bar\"", "}"], false, true) == "1-4 2-4 7-8"
+    // Misspelled Markers
+    assert folded(["#Region", "#endregion", "#regionsandmore", "#endregion", "#region", "#end region", "#region", "#endregionff"], true, true) == ""
+    // Issue 79359
+    assert folded(["#region", "", "class A", "  foo", "", "class A", "  foo", "", "#endregion"], true, true) == "1-9 3-4 6-7"
+}

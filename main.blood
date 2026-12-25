@@ -1,0 +1,170 @@
+/// vscode-blood: a code editor that works like Visual Studio Code, without Electron.
+namespace code
+
+const VERSION: str = "0.1.0"
+
+const HELP: str = """
+vscode-blood $VERSION
+
+Usage: vscode-blood [options][paths...]
+
+Options
+  -g --goto <file:line[:character]>  Open a file at the path on the specified line and character position.
+  -h --help                          Print usage.
+  --user-data-dir <dir>              Specifies the directory that user data is kept in.
+  -v --version                       Print version.
+
+Extensions Management
+  --list-extensions                  List the installed extensions.
+
+Testing
+  --hidden                           Show no window. Ends by itself with --measure.
+  --measure                          Open the given files, scroll through them and print the times.
+  --smoke                            Drive the program without a window in a temporary folder, then exit.
+  --smoke-crash <dir> <text>         Used by --smoke: type the text, wait, and get killed.
+"""
+
+fn say(text: str) needs { std.sys.Stdio } { std.sys.Stdio.write_out("$text\n") catch { _ => std.sys.Stdio.eprintln("cannot write to standard output") } }
+
+fn complain(text: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("vscode-blood: $text")
+    1
+}
+
+/// The folder with grammars, themes, key bindings and the icon font: beside the program, in an
+/// app bundle, or in the current folder.
+fn resources() -> Option<str> needs { std.sys.Fs, std.sys.Env, mac.Kit } {
+    let program = mac.program_path()
+    let real = std.sys.Fs.resolve(program) ?? program
+    let here = workbench.folder_of(real)
+    for d in ["$here/resources", "${workbench.folder_of(here)}/Resources/resources", "resources"] {
+        if (try std.sys.Fs.stat("$d/workbench/settings.json")) is .Ok(_) { return .Some(std.sys.Fs.resolve(d) ?? d.clone()) }
+    }
+    .None
+}
+
+/// Splits `file:line:character`. Parts that are not numbers belong to the name.
+fn goto_parts(text: str) -> (str, u64, u64) {
+    let parts = text.split(":")
+    let numbers: Vec<u64> = []
+    while parts.len() > 1 && numbers.len() < 2 {
+        let one: Option<u64> = try std.num.parse_u64(parts[parts.len() - 1])
+        let n = one ?? break
+        let _ = parts.try_pop()
+        numbers.push(n)
+    }
+    let name = std.text.join(parts, ":")
+    match numbers.len() { 0 => (name, 0, 0), 1 => (name, numbers[0], 1), _ => (name, numbers[1], numbers[0]) }
+}
+
+fn is_folder(path: str) -> bool needs { std.sys.Fs } { if (try std.sys.Fs.stat(path)) is .Ok(s) { s.kind is .Dir } else { false } }
+
+fn full_path(path: str) -> str needs { std.sys.Fs } {
+    if path.starts_with("/") { return path.clone() }
+    let here = std.sys.Fs.resolve(".") ?? ""
+    "$here/${if path.starts_with("./") { path[2..].clone() } else { path.clone() }}"
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys, mac.Kit } {
+        let data = ""
+        let smoke = false
+        let crash = ""
+        let typed = ""
+        let hidden = false
+        let measure_it = false
+        let list = false
+        let go = false
+        let paths: Vec<str> = []
+        let args = std.os.args()
+        let i: u64 = 0
+        while i < args.len() {
+            let arg = args[i].clone()
+            i += 1
+            match arg {
+                "--smoke" => smoke = true
+                "--hidden" => hidden = true
+                "--smoke-crash" => {
+                    if i + 1 >= args.len() { return complain("--smoke-crash needs a folder and a text") }
+                    crash = full_path(args[i])
+                    typed = args[i + 1].clone()
+                    i += 2
+                }
+                "--measure" => measure_it = true
+                "--list-extensions" => list = true
+                "-g" | "--goto" => go = true
+                "-v" | "--version" => { say(VERSION); return 0 }
+                "-h" | "--help" => { say(HELP); return 0 }
+                "--user-data-dir" => { if i >= args.len() { return complain("--user-data-dir needs a folder") }; data = full_path(args[i]); i += 1 }
+                _ => {
+                    if arg.starts_with("--user-data-dir=") { data = full_path(arg[16..].clone()) }
+                    else if arg.starts_with("-") { return complain("option $arg is not supported") }
+                    else { paths.push(arg) }
+                }
+            }
+        }
+        let .Some(home) = resources() else { return complain("the folder \"resources\" is missing beside the program") }
+        if smoke { return run_smoke(home) }
+        if crash.len() > 0 { return run_crash(home, crash, typed) }
+        if data.len() == 0 {
+            let root = std.sys.Env.var("HOME") ?? ""
+            if root.len() == 0 { return complain("no home folder") }
+            data = "$root/Library/Application Support/vscode-blood"
+        }
+        let user = "$data/User"
+        if list {
+            for x in ext.load_folder("$user/extensions") { say(x.id) }
+            return 0
+        }
+        if (try std.sys.Fs.make_dir_all(user)) is .Err(_) { return complain("cannot make the folder $user") }
+        let folder = ""
+        for p in paths { if folder.len() == 0 && is_folder(p) { folder = full_path(p) } }
+        let icons = std.sys.Fs.read("$home/fonts/codicon.ttf") ?? []
+        let w = mac.Window.new(move workbench.App.new(home, user, folder, paint.Metrics.fixed()), hidden || measure_it, 1200.0, 800.0, icons)
+        if measure_it { return measure(mut w, paths) }
+        w.a.begin_backups(folder)
+        for p in paths {
+            if is_folder(p) { continue }
+            let (name, line, col): (str, u64, u64) = if go { goto_parts(p) } else { (p.clone(), 0, 0) }
+            let _ = w.a.open_file(full_path(name), false)
+            if line > 0 { w.a.start_at(line, col) }
+        }
+        w.run()
+        w.a.end_terminals()
+        0
+    }
+}
+
+fn millis() -> i64 needs { std.sys.Clock } { std.sys.Clock.wall().ns / 1_000_000 }
+
+/// Prints how long opening and scrolling takes, with every step drawn.
+fn measure(mut w: mac.Window, paths: Vec<str>) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Stdio, mac.Kit, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let start = millis()
+    w.turn(0.0)
+    say("first picture ${millis() - start} ms")
+    for p in paths {
+        if is_folder(p) { continue }
+        let t = millis()
+        if !w.a.open_file(full_path(p), false) { return complain(w.a.message) }
+        w.turn(0.0)
+        say("open ${millis() - t} ms: $p")
+        let s = millis()
+        let worst: i64 = 0
+        for _ in 0..200 {
+            let one = millis()
+            w.a.scroll(700.0, 400.0, 0.0, 180.0)
+            w.show()
+            worst = std.num.max(worst, millis() - one)
+        }
+        say("scroll 2000 lines ${millis() - s} ms in 200 pictures, slowest $worst ms")
+        let e = millis()
+        let _ = w.a.run("cursorBottom")
+        w.show()
+        say("go to the end ${millis() - e} ms")
+        let k = millis()
+        w.a.type_text("x")
+        w.show()
+        say("type a character ${millis() - k} ms")
+    }
+    0
+}

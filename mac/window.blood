@@ -1,0 +1,398 @@
+/// The window: turns AppKit's events into calls of `workbench.App` and shows what it draws.
+namespace mac
+
+pub struct Window {
+    pub a: workbench.App
+    pub canvas: Canvas
+    pub window: Obj
+    pub view: Obj
+    app: Obj
+    layer: Option<Obj>
+    /// Never shown, and nothing outside the program is touched: no clipboard, no panels.
+    pub hidden: bool
+    pub done: bool = false
+    /// The input system answered at least one key; for the smoke run.
+    pub took: bool = false
+    title: str = ""
+    size: (f64, f64)
+    menu: Vec<str>
+    checked: u64 = 0
+    /// The newest fence that came back, and how many were posted.
+    fence: i64 = 0
+    fences: i64 = 0
+    /// Fences that never came back; for the smoke run.
+    pub lost: u64 = 0
+    cursor: u64 = 0
+    /// The terminals whose output wakes the program: number and CFFileDescriptor.
+    wakes: Vec<(u64, Obj)> = []
+}
+
+const SHIFT: u64 = 1 << 17
+const CONTROL: u64 = 1 << 18
+const OPTION: u64 = 1 << 19
+const COMMAND: u64 = 1 << 20
+
+fn class_named(name: str, parent: Class) -> Option<Class> needs { Kit } {
+    provide { std.mem.Arena } { if (try std.ffi.CStr.from_str(name)) is .Ok(n) { Kit.class_pair(parent, n, 0) } else { .None } }
+}
+
+pub fn selector(name: str) -> Sel needs { Kit } {
+    provide { std.mem.Arena } { Kit.sel_register(std.ffi.CStr.from_str(name) ?? std.ffi.cstr_static("none")) }
+}
+
+fn method<F>(c: Class, name: str, code: std.ffi.CFn<F>, types: str) needs { Kit } {
+    provide { std.mem.Arena } { if (try std.ffi.CStr.from_str(types)) is .Ok(t) { let _ = Kit.class_method(c, selector(name), code.raw(), t) } }
+}
+
+/// What the menu bar shows: a menu, then its commands; `-` is a line.
+const MENUS: [(str, str); 7] = [
+    ("vscode-blood", "workbench.action.openSettingsJson workbench.action.openGlobalKeybindingsFile workbench.action.selectTheme - workbench.action.quit")
+    ("File", "workbench.action.files.newUntitledFile - workbench.action.files.openFileFolder workbench.action.files.openFolder - workbench.action.files.save workbench.action.files.saveAs workbench.action.files.saveAll - workbench.action.files.revert workbench.action.closeActiveEditor workbench.action.closeFolder")
+    ("Edit", "undo redo - editor.action.clipboardCutAction editor.action.clipboardCopyAction editor.action.clipboardPasteAction - actions.find editor.action.startFindReplaceAction - workbench.action.findInFiles - editor.action.commentLine editor.action.blockComment")
+    ("Selection", "editor.action.selectAll expandLineSelection - editor.action.copyLinesUpAction editor.action.copyLinesDownAction editor.action.moveLinesUpAction editor.action.moveLinesDownAction editor.action.duplicateSelection - editor.action.insertCursorAbove editor.action.insertCursorBelow editor.action.insertCursorAtEndOfEachLineSelected editor.action.addSelectionToNextFindMatch editor.action.addSelectionToPreviousFindMatch editor.action.selectHighlights")
+    ("View", "workbench.action.showCommands - workbench.view.explorer workbench.view.search - workbench.action.toggleSidebarVisibility workbench.action.togglePanel workbench.action.splitEditor - workbench.action.zoomIn workbench.action.zoomOut workbench.action.zoomReset - editor.action.toggleWordWrap")
+    ("Terminal", "workbench.action.terminal.new workbench.action.terminal.split - workbench.action.terminal.runActiveFile workbench.action.terminal.runSelectedText - workbench.action.terminal.clear workbench.action.terminal.kill")
+    ("Go", "workbench.action.quickOpen workbench.action.gotoLine editor.action.jumpToBracket - workbench.action.nextEditor workbench.action.previousEditor")
+]
+
+fn Window.make_menu(mut w: Window, target: Obj) needs { Kit } {
+    let bar = Kit.new(Kit.menu_class())
+    let none = string("")
+    let fire = selector("fire:")
+    for m in MENUS {
+        let menu = with_string(m.0) { t => Kit.menu_init(Kit.alloc(Kit.menu_class()), t) }
+        for id in m.1.split(" ") {
+            if id == "-" { Kit.menu_add(menu, Kit.item_line(Kit.item_class())); continue }
+            let title = id.clone()
+            for c in w.a.commands { if c.id == id { title = c.title.clone() } }
+            // The keys belong to the key bindings, which may change, so they are only shown.
+            let keys = w.a.keymap.keys_of(id)
+            let i = with_string(if keys.len() > 0 { "$title    $keys" } else { title }) { t => Kit.item_init(Kit.alloc(Kit.item_class()), t, fire, none) }
+            Kit.set_target(i, .Some(target))
+            Kit.set_tag(i, w.menu.len().to_i64())
+            w.menu.push(id.clone())
+            Kit.menu_add(menu, i)
+            Kit.release(i)
+        }
+        let top = Kit.item_init(Kit.alloc(Kit.item_class()), none, fire, none)
+        Kit.item_submenu(top, menu)
+        Kit.menu_add(bar, top)
+        Kit.release(top)
+        Kit.release(menu)
+    }
+    Kit.app_menu(w.app, bar)
+    Kit.release(bar)
+    Kit.release(none)
+}
+
+pub fn Window.new(move a: workbench.App, hidden: bool, width: f64, height: f64, icons: Vec<u8>) -> Window needs { Kit } {
+    let app = Kit.app(Kit.app_class())
+    // Hidden, the program has no Dock icon, no menu bar and can never become active.
+    let _ = Kit.app_policy(app, if hidden { 2 } else { 0 })
+    // Titled, closable, can be minimized, can be resized, content behind the title bar.
+    let window = Kit.window_init(Kit.alloc(Kit.window_class()), move frame(0.0, 0.0, width, height), 1 | 2 | 4 | 8 | (1 << 15), 2, true)
+    Kit.window_released(window, false)
+    Kit.window_transparent(window, true)
+    Kit.window_title(window, 1)
+    Kit.window_moves(window, true)
+    Kit.window_min(window, move Size { w: 400.0, h: 270.0 })
+    let view = make_view(frame(0.0, 0.0, width, height))
+    Kit.window_set_view(window, view)
+    let _ = Kit.window_focus(window, view)
+    // Holding a key repeats it, as in VS Code, unless the user chose the list of accents.
+    let off = Kit.number_bool(Kit.number_class(), false)
+    let hold = string("ApplePressAndHoldEnabled")
+    Kit.defaults_register(Kit.defaults(Kit.defaults_class()), Kit.dictionary_of(Kit.dictionary_class(), [off], [hold], 1))
+    Kit.release(hold)
+    Kit.view_layered(view, true)
+    let layer = Kit.view_layer(view)
+    if layer is .Some(l) { with_string("topLeft") { g => Kit.layer_gravity(l, g) } }
+    let scale = if hidden { 2.0 } else { Kit.window_scale(window) }
+    let family = a.settings.text("editor.fontFamily", "").split(",").get_cloned(0) ?? "Menlo"
+    let canvas = Canvas.new(width, height, scale, family.replace("'", "").replace("\"", "").trim(), icons)
+    a.metrics = canvas.metrics()
+    let w = Window { a, canvas, window, view, app, layer, hidden, size: (width, height), menu: [] }
+    if class_named("CodeDelegate", Kit.object_class()) is .Some(c) {
+        method(c, "fire:", Kit.at_fire(), "v@:@")
+        method(c, "windowDidResize:", Kit.at_resized(), "v@:@")
+        method(c, "windowDidChangeBackingProperties:", Kit.at_resized(), "v@:@")
+        method(c, "windowShouldClose:", Kit.at_should_close(), "B@:@")
+        method(c, "applicationShouldTerminate:", Kit.at_should_quit(), "Q@:@")
+        Kit.class_register(c)
+        let d = Kit.new(c)
+        Kit.set_delegate(window, .Some(d))
+        if !hidden { Kit.set_delegate(app, .Some(d)); w.make_menu(d) }
+    }
+    Kit.app_launch(app)
+    if !hidden {
+        Kit.window_center(window)
+        Kit.window_show(window, .None)
+        Kit.app_activate(app, true)
+    }
+    w
+}
+
+/// Zoom as in VS Code: every level is 20% more.
+fn Window.factor(w: Window) -> f64 {
+    let f: f64 = 1.0
+    let n: f64 = w.a.zoom.round()
+    if n > 8.0 { n = 8.0 }
+    if n < -8.0 { n = -8.0 }
+    while n > 0.0 { f *= 1.2; n -= 1.0 }
+    while n < 0.0 { f /= 1.2; n += 1.0 }
+    f
+}
+
+/// Draws if anything changed.
+pub fn Window.show(mut w: Window) needs { Kit, std.sys.Fs } {
+    let f = w.factor()
+    let cw = w.size.0 / f
+    let ch = w.size.1 / f
+    if w.a.w != cw || w.a.h != ch { w.a.w = cw; w.a.h = ch; w.a.stale = true; w.a.layout() }
+    if !w.a.stale { return }
+    let scale = if w.hidden { 2.0 } else { Kit.window_scale(w.window) }
+    w.canvas.resize(cw, ch, scale * f)
+    let family = w.a.settings.text("editor.fontFamily", "").split(",").get_cloned(0) ?? "Menlo"
+    let old = family.replace("'", "").replace("\"", "").trim().clone()
+    if old != w.canvas.mono_name() { w.canvas.set_mono(old); w.a.metrics = w.canvas.metrics() }
+    let list = w.a.draw()
+    w.canvas.draw(list)
+    w.tell_view(list.caret)
+    if w.canvas.image() is .Some(image) {
+        if w.layer is .Some(l) {
+            let c = Kit.transaction_class()
+            Kit.change_begin(c)
+            Kit.change_plain(c, true)
+            Kit.layer_scale(l, scale * f)
+            Kit.layer_contents(l, image)
+            Kit.change_commit(c)
+        }
+        Kit.cf_release(image)
+    }
+    let title = w.a.title()
+    if title != w.title { with_string(title) { t => Kit.set_title(w.window, t) }; w.title = title }
+    if !w.hidden { Kit.window_edited(w.window, w.a.dirty_count() > 0) }
+}
+
+/// Names of keys by their place on the keyboard, for those that are not letters.
+fn key_name(code: u16) -> str {
+    match code {
+        36 => "enter", 76 => "enter", 48 => "tab", 49 => "space", 51 => "backspace", 53 => "escape", 117 => "delete"
+        123 => "left", 124 => "right", 125 => "down", 126 => "up", 115 => "home", 119 => "end", 116 => "pageup", 121 => "pagedown"
+        122 => "f1", 120 => "f2", 99 => "f3", 118 => "f4", 96 => "f5", 97 => "f6", 98 => "f7", 100 => "f8", 101 => "f9", 109 => "f10", 103 => "f11", 111 => "f12"
+        18 => "1", 19 => "2", 20 => "3", 21 => "4", 23 => "5", 22 => "6", 26 => "7", 28 => "8", 25 => "9", 29 => "0"
+        27 => "-", 24 => "=", 33 => "[", 30 => "]", 42 => "\\", 41 => ";", 39 => "'", 43 => ",", 47 => ".", 44 => "/", 50 => "`"
+        69 => "numpad_add", 78 => "numpad_subtract", 82 => "numpad0"
+        _ => ""
+    }
+}
+
+/// Reads the clipboard into the editor, unless it still holds what the editor put there.
+fn Window.read_clipboard(mut w: Window) needs { Kit } {
+    if w.hidden { return }
+    let p = Kit.pasteboard(Kit.pasteboard_class())
+    let t = with_string("public.utf8-plain-text") { k => text(Kit.pasteboard_get(p, k)) }
+    if t != w.a.clip.text { w.a.clip = workbench.Clip { text: t } }
+}
+
+fn Window.write_clipboard(w: Window) needs { Kit } {
+    if w.hidden { return }
+    let p = Kit.pasteboard(Kit.pasteboard_class())
+    let _ = Kit.pasteboard_clear(p)
+    let kind = string("public.utf8-plain-text")
+    let _ = with_string(w.a.clip.text) { t => Kit.pasteboard_set(p, t, kind) }
+    Kit.release(kind)
+}
+
+/// False leaves the key to AppKit, whose own menu items such as the emoji panel may want it.
+fn Window.key(mut w: Window, e: Obj) -> bool needs { Kit, std.sys.Fs } {
+    // While an input method is at work, every key is for it.
+    if w.a.marked.text.len() > 0 { if Kit.view_input(w.view) is .Some(c) { if Kit.input_event(c, e) { w.take_text(); return true } } }
+
+    let flags = Kit.event_flags(e)
+    let k = platform.Key { shift: flags & SHIFT != 0, ctrl: flags & CONTROL != 0, alt: flags & OPTION != 0, cmd: flags & COMMAND != 0, code: key_name(Kit.event_code(e)) }
+    if k.code.len() == 0 { k.code = std.text.lower(text(Kit.event_bare(e))) }
+    if k.code.len() == 0 && text(Kit.event_chars(e)).len() == 0 && k.alt == false { return false }
+    let typed = if k.cmd || k.ctrl { "" } else { text(Kit.event_chars(e)) }
+    // Arrow and function keys come as characters of a private range.
+    if typed.len() == 3 && typed.byte(0) == 0xef && typed.byte(1) >= 0x9c && typed.byte(1) <= 0x9f { typed = "" }
+    w.read_clipboard()
+    let before = w.a.clip.text.clone()
+    let done = w.a.key(k, "")
+    if w.a.clip.text != before { w.write_clipboard() }
+    if done { return true }
+    if k.cmd || k.ctrl { return false }
+    if !w.a.takes_text() { return true }
+    // The input system turns keys into text: dead keys, input methods, other keyboards.
+    if Kit.view_input(w.view) is .Some(c) { if Kit.input_event(c, e) { w.took = true; w.take_text(); return true } }
+    if typed.len() > 0 && typed.byte(0) >= 32 && typed.byte(0) != 127 { w.a.commit(typed, .None) }
+    true
+}
+
+/// Handles one event; false leaves it to AppKit alone.
+pub fn Window.event(mut w: Window, e: Obj) -> bool needs { Kit, std.sys.Fs } {
+    if note(e) is .Some((kind, data)) {
+        if kind == NOTE_MENU && data >= 0 && data.to_u64() < w.menu.len() {
+            let id = w.menu[data.to_u64()].clone()
+            w.read_clipboard()
+            let before = w.a.clip.text.clone()
+            let _ = w.a.run(id)
+            if w.a.clip.text != before { w.write_clipboard() }
+        }
+        if kind == NOTE_RESIZED { let f = Kit.view_frame(Kit.window_view(w.window)); w.size = (f.size.w, f.size.h); w.a.stale = true }
+        if kind == NOTE_CLOSE { w.a.close_window() }
+        if kind == NOTE_QUIT { w.a.quit() }
+        if kind == NOTE_TEXT { w.take_text() }
+        if kind == NOTE_FENCE { w.fence = data }
+        return true
+    }
+    let kind = Kit.event_type(e)
+    if kind == 10 { return w.key(e) }
+    let mouse = kind >= 1 && kind <= 6 || kind == 22
+    if !mouse { return false }
+    if !w.hidden { if !(Kit.event_window(e) == .Some(w.window)) { return false } }
+    let f = w.factor()
+    let p = Kit.event_at(e)
+    let x = p.x / f
+    let y = (w.size.1 - p.y) / f
+    let flags = Kit.event_flags(e)
+    match kind {
+        1 => {
+            // The title bar moves the window, and AppKit's own buttons stay on it.
+            if p.y > w.size.1 - 28.0 && w.a.quick is .None && w.a.dialog is .None { return false }
+            w.a.mouse_down(x, y, std.num.max(Kit.event_clicks(e), 1).to_u64(), workbench.Mods { shift: flags & SHIFT != 0, alt: flags & OPTION != 0, cmd: flags & COMMAND != 0, ctrl: flags & CONTROL != 0 })
+        }
+        2 => {
+            let before = w.a.clip.text.clone()
+            w.a.mouse_up()
+            if w.a.clip.text != before { w.write_clipboard() }
+            return false
+        }
+        5 => { w.a.mouse_move(x, y); w.point(x, y); return false }
+        6 => { w.a.mouse_move(x, y); w.a.mouse_drag(x, y) }
+        22 => {
+            // A wheel with notches counts lines, a trackpad counts points.
+            let n = if Kit.event_precise(e) { 1.0 / f } else { 3.0 * w.a.line_height() }
+            w.a.scroll(x, y, -Kit.event_dx(e) * n, -Kit.event_dy(e) * n)
+        }
+        _ => return false
+    }
+    true
+}
+
+/// The shape of the mouse pointer.
+fn Window.point(mut w: Window, x: f64, y: f64) needs { Kit } {
+    if w.hidden { return }
+    let shape: u64 = match w.a.zone_at(x, y).1 {
+        .Text(g) => if x >= w.a.areas[g].text.x + w.a.areas[g].gutter { 1 } else { 0 }
+        .SearchBox | .SearchReplace | .FindBox | .FindReplace | .QuickBox | .NamingBox | .Term(_) => 1
+        .Sash => 2
+        _ => 0
+    }
+    if shape == w.cursor { return }
+    w.cursor = shape
+    let c = Kit.cursor_class()
+    Kit.cursor_set(match shape { 1 => Kit.cursor_text(c), 2 => Kit.cursor_sash(c), _ => Kit.cursor_arrow(c) })
+}
+
+fn Window.answer_requests(mut w: Window) needs { Kit, std.sys.Fs } {
+    while w.a.requests.len() > 0 {
+        let .Some(r) = base.take_at(mut w.a.requests, 0) else { return }
+        match r {
+            .Quit => w.done = true
+            .Open { folders, files } => {
+                if w.hidden { continue }
+                let p = Kit.open_panel(Kit.open_panel_class())
+                Kit.panel_folders(p, folders)
+                Kit.panel_files(p, files)
+                if Kit.panel_run(p) == 1 { if Kit.panel_url(p) is .Some(u) { let path = text(Kit.url_path(u)); w.a.open_path(path) } }
+            }
+            .SaveAs { buffer, name } => {
+                if w.hidden { continue }
+                let p = Kit.save_panel(Kit.save_panel_class())
+                with_string(name) { n => Kit.panel_name(p, n) }
+                if Kit.panel_run(p) == 1 { if Kit.panel_url(p) is .Some(u) { let path = text(Kit.url_path(u)); w.a.save_to(buffer, path) } }
+            }
+            .OpenUrl(address) => {
+                if w.hidden { continue }
+                let url = with_string(address) { s => Kit.url_web(Kit.url_class(), s) }
+                if url is .Some(u) { let _ = Kit.open_url(Kit.workspace(Kit.workspace_class()), u) }
+            }
+            .Trash(path) => {
+                if w.hidden { continue }
+                let ok = with_string(path) { s => Kit.files_trash(Kit.files(Kit.files_class()), Kit.url_file(Kit.url_class(), s), .None, .None) }
+                if !ok { w.a.message = "Failed to delete '${workbench.base_name(path)}'" }
+                w.a.refresh_files()
+            }
+        }
+    }
+}
+
+fn millis() -> i64 needs { std.sys.Clock } { std.sys.Clock.wall().ns / 1_000_000 }
+
+/// Lets output of the terminals end the waiting for events.
+fn Window.watch_terminals(mut w: Window) needs { Kit } {
+    let now = w.a.terminal_files()
+    if now.len() == 0 && w.wakes.len() == 0 { return }
+    for x in w.wakes.clone() { if !now.any({ n => n.0 == x.0 }) { Kit.file_end(x.1); Kit.cf_release(x.1) } }
+    w.wakes.retain { x => now.any({ n => n.0 == x.0 }) }
+    for n in now {
+        if w.wakes.any({ x => x.0 == n.0 }) { continue }
+        let f = Kit.file_new(.None, n.1, false, Kit.at_readable(), .None) ?? continue
+        if Kit.file_source(.None, f, 0) is .Some(source) {
+            let mode = string("kCFRunLoopDefaultMode")
+            Kit.loop_add(Kit.loop_main(), source, mode)
+            Kit.release(mode)
+            Kit.cf_release(source)
+        }
+        w.wakes.push((n.0, f))
+    }
+    for x in w.wakes { Kit.file_ask(x.1, 1) }
+}
+
+/// Waits for events for at most `seconds`, handles them, works a little in the background and draws.
+pub fn Window.turn(mut w: Window, seconds: f64) needs { Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let pool = Kit.pool_push()
+    let busy = w.a.quick is .Some(_) && w.a.step_quick(20)
+    if w.a.step_search(20) { busy = true }
+    if !w.a.colored(400) { busy = true }
+    let mode = string("kCFRunLoopDefaultMode")
+    // Everything that waits is handled before drawing once.
+    let next = std.num.min(w.a.step_backups(millis()), w.a.step_terminals(millis()))
+    w.watch_terminals()
+    let wait = if busy || w.a.stale { 0.0 } else { std.num.min(seconds, next.to_f64() / 1000.0) }
+    loop {
+        let e = Kit.app_next(w.app, std.u64.MAX, Kit.date_in(Kit.date_class(), wait), mode, true) ?? break
+        if !w.event(e) { Kit.app_send(w.app, e) }
+        wait = 0.0
+    }
+    Kit.release(mode)
+    let _ = w.a.step_backups(millis())
+    let _ = w.a.step_terminals(millis())
+    w.answer_requests()
+    let now = (std.sys.Clock.wall().ns / 1_000_000_000).to_u64()
+    if now >= w.checked + 2 { w.checked = now; w.a.check_disk() }
+    w.show()
+    Kit.pool_pop(pool)
+}
+
+/// Goes on until everything that was posted so far has been handled. macOS may deliver an event
+/// later than the next turn when the Mac is busy. False if it never came.
+pub fn Window.settle(mut w: Window) -> bool needs { Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    w.fences += 1
+    let want = w.fences
+    post(NOTE_FENCE, want)
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while w.fence < want {
+        if std.sys.Clock.wall().ns > end { return false }
+        w.turn(0.05)
+    }
+    // What the last events changed is drawn, too.
+    w.turn(0.0)
+    true
+}
+
+pub fn Window.run(mut w: Window) needs { Kit, std.sys.Fs, std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    // Files are compared with the disk every other second while the program is in front.
+    while !w.done { w.turn(if Kit.app_active(w.app) { 2.0 } else { 30.0 }) }
+}

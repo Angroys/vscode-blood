@@ -1,0 +1,50 @@
+/// What Objective-C calls. These hold no state: each posts an application event, which the main
+/// loop picks up like a key press.
+namespace mac
+
+const NOTE: u64 = 15
+/// Tells our own events from others.
+const MARK: i16 = 0x5600
+pub const NOTE_MENU: i16 = 1
+pub const NOTE_RESIZED: i16 = 2
+pub const NOTE_CLOSE: i16 = 3
+/// Comes back once everything posted before it was handled; `NOTE_TEXT` is 4.
+pub const NOTE_FENCE: i16 = 5
+pub const NOTE_QUIT: i16 = 6
+/// A terminal has something to read.
+pub const NOTE_TERMINAL: i16 = 7
+
+fn post(kind: i16, data: i64) needs { Kit } {
+    if Kit.event_note(Kit.event_class(), NOTE, move Point { x: 0.0, y: 0.0 }, 0, 0.0, 0, .None, MARK + kind, data, 0) is .Some(e) { Kit.app_post(Kit.app(Kit.app_class()), e, false) }
+}
+
+/// The kind and the number of one of our own events.
+fn note(e: Obj) -> Option<(i16, i64)> needs { Kit } {
+    if Kit.event_type(e) != NOTE { return .None }
+    let k = Kit.event_subtype(e) - MARK
+    if k < 1 || k > 7 { .None } else { .Some((k, Kit.event_data1(e))) }
+}
+
+@c_fn("code_fire")
+pub fn on_fire(this: Obj, cmd: Sel, sender: Obj) { provide { Kit } { post(NOTE_MENU, Kit.tag(sender)) } }
+
+@c_fn("code_resized")
+pub fn on_resized(this: Obj, cmd: Sel, notification: Obj) { provide { Kit } { post(NOTE_RESIZED, 0) } }
+
+/// The window asks about unsaved files itself.
+@c_fn("code_should_close")
+pub fn on_should_close(this: Obj, cmd: Sel, window: Obj) -> bool {
+    provide { Kit } { post(NOTE_CLOSE, 0) }
+    false
+}
+
+/// Quitting from the Dock or by logging out: 0 stops it, and our own question follows.
+@c_fn("code_should_quit")
+pub fn on_should_quit(this: Obj, cmd: Sel, app: Obj) -> u64 {
+    provide { Kit } { post(NOTE_QUIT, 0) }
+    0
+}
+
+/// CoreFoundation tells once and waits until it is asked to tell again.
+@c_fn("code_readable")
+pub fn on_readable(file: Obj, what: u64, info: u64) { provide { Kit } { post(NOTE_TERMINAL, 0) } }

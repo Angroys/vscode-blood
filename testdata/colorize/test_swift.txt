@@ -1,0 +1,73 @@
+FF7B72 CF222E 569CD6	source.swift keyword.other.declaration-specifier.swift	var
+BBBEBF 202020 CCCCCC	source.swift	 teamScore 
+D4D4D4 000000 D4D4D4	source.swift keyword.operator.custom.infix.swift	=
+BBBEBF 202020 CCCCCC	source.swift	 
+B5CEA8 098658 B5CEA8	source.swift constant.numeric.integer.decimal.swift	0
+FF7B72 CF222E 569CD6	source.swift keyword.other.declaration-specifier.swift	var
+BBBEBF 202020 CCCCCC	source.swift	 greeting 
+D4D4D4 000000 D4D4D4	source.swift keyword.operator.custom.infix.swift	=
+BBBEBF 202020 CCCCCC	source.swift	 
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.single-line.swift punctuation.definition.string.begin.swift	"
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.single-line.swift	Hello!
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.single-line.swift punctuation.definition.string.end.swift	"
+FF7B72 CF222E 569CD6	source.swift keyword.other.declaration-specifier.swift	var
+BBBEBF 202020 CCCCCC	source.swift	 multiLineString 
+D4D4D4 000000 D4D4D4	source.swift keyword.operator.custom.infix.swift	=
+BBBEBF 202020 CCCCCC	source.swift	 
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.block.swift punctuation.definition.string.begin.swift	"""
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.block.swift	    This is a multi-line string!
+A5D6FF 0A3069 CE9178	source.swift string.quoted.double.block.swift punctuation.definition.string.end.swift	"""
+FF7B72 CF222E 569CD6	source.swift meta.definition.function.swift storage.type.function.swift	func
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift	 
+D2A8FF 8250DF DCDCAA	source.swift meta.definition.function.swift entity.name.function.swift	hasAnyMatches
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.definition.parameters.begin.swift	(
+D2A8FF 8250DF DCDCAA	source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift entity.name.function.swift	list
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift	: 
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.collection-type.begin.swift	[
+4EC9B0 267F99 4EC9B0	source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift	Int
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.collection-type.end.swift	]
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift	, 
+D2A8FF 8250DF DCDCAA	source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift entity.name.function.swift	condition
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift	: 
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.tuple-type.begin.swift	(
+4EC9B0 267F99 4EC9B0	source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift	Int
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.tuple-type.end.swift	)
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift	 
+D4D4D4 000000 D4D4D4	source.swift meta.definition.function.swift meta.parameter-clause.swift keyword.operator.type.function.swift	->
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift	 
+4EC9B0 267F99 4EC9B0	source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift	Bool
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.definition.parameters.end.swift	)
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift	 
+D4D4D4 000000 D4D4D4	source.swift meta.definition.function.swift meta.function-result.swift keyword.operator.function-result.swift	->
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.function-result.swift	 
+4EC9B0 267F99 4EC9B0	source.swift meta.definition.function.swift meta.function-result.swift support.type.swift	Bool
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.function-result.swift	 
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.function.begin.swift	{
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	    
+C586C0 AF00DB C586C0	source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.loop.swift	for
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 item 
+C586C0 AF00DB C586C0	source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.loop.swift	in
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 list 
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.begin.swift	{
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	        
+C586C0 AF00DB C586C0	source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.branch.swift	if
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 
+DCDCAA 795E26 DCDCAA	source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift support.function.any-method.swift	condition
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift punctuation.definition.arguments.begin.swift	(
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift	item
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift punctuation.definition.arguments.end.swift	)
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.begin.swift	{
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	            
+C586C0 AF00DB C586C0	source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.transfer.swift	return
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 
+569CD6 0000FF 569CD6	source.swift meta.definition.function.swift meta.definition.function.body.swift constant.language.boolean.swift	true
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	        
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.end.swift	}
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	    
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.end.swift	}
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	    
+C586C0 AF00DB C586C0	source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.transfer.swift	return
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift	 
+569CD6 0000FF 569CD6	source.swift meta.definition.function.swift meta.definition.function.body.swift constant.language.boolean.swift	false
+BBBEBF 202020 CCCCCC	source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.function.end.swift	}

@@ -1,0 +1,85 @@
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:29.584
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.view.explorer
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:29.614
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand setContext
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:29.632
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] SCMService#registerSCMProvider
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:29.636
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand setContext
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:32.164
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.action.showCommands
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:33.122
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.action.openLogFile
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:34.249
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.action.openLogViewer
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:48.078
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.action.showCommands
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2017-12-21
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	12:47:49.294
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] [
+8B949E 6E7781 6A9955	text.log comment log.verbose	trace
+BBBEBF 202020 CCCCCC	text.log	] CommandService#executeCommand 
+569CD6 0000FF 569CD6	text.log constant.language log.constant	workbench.action.reloadWindow
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2026-12-04
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	09:00:00.000
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] 
+7EE787 116329 B5CEA8	text.log markup.inserted log.info	[info]
+BBBEBF 202020 CCCCCC	text.log	 Checked out commit 
+569CD6 0000FF 569CD6	text.log constant.language	52c293a05038d865604c2284aa8698bd087915a1
+BBBEBF 202020 CCCCCC	text.log	[
+8B949E 6E7781 6A9955	text.log comment log.date	2026-12-04
+BBBEBF 202020 CCCCCC	text.log	 
+8B949E 6E7781 6A9955	text.log comment log.date	09:00:01.000
+BBBEBF 202020 CCCCCC	text.log	] [renderer1] 
+7EE787 116329 B5CEA8	text.log markup.inserted log.info	[info]
+BBBEBF 202020 CCCCCC	text.log	 Checked out commit 
+569CD6 0000FF 569CD6	text.log constant.language	97c133cfdfb53abc791d4c5c2186bce8b51c7b9f1b63acc2d6c1a1544589175d

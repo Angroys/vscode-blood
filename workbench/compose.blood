@@ -1,0 +1,99 @@
+/// Text that an input method, a dead key or the emoji panel is still making. It is shown at the
+/// cursor, underlined, and only becomes part of the text when it is finished.
+namespace workbench
+
+pub struct Marked {
+    pub text: str = ""
+    /// The part the input method is working on, in bytes of `text`.
+    pub from: u64 = 0
+    pub to: u64 = 0
+}
+
+/// What the input method may ask about the text around the cursor.
+pub struct Spot { pub line: str, pub from: u64, pub to: u64 }
+
+/// Whether typed text would go anywhere.
+pub fn App.takes_text(a: App) -> bool {
+    if a.dialog is .Some(_) { return false }
+    match a.focus { .Explorer | .SearchList => false, .Editor => a.active() is .Some(_), .Terminal => a.panel.terms.len() > 0, _ => true }
+}
+
+/// Shows unfinished text in place of what is selected. Empty text takes it away again.
+pub fn App.compose(mut a: App, text: str, from: u64, to: u64) needs { std.sys.Fs } {
+    if !a.takes_text() { a.marked = Marked {}; return }
+    a.stale = true
+    if a.marked.text.len() == 0 && text.len() > 0 && a.has_selection() { let _ = a.run("deleteLeft") }
+    let one = text.replace("\r", "").replace("\n", " ")
+    a.marked = Marked { text: one.clone(), from: one.floor_char_boundary(std.num.min(from, one.len())), to: one.floor_char_boundary(std.num.min(to, one.len())) }
+    if a.focus is .Editor { a.reveal(false) }
+}
+
+/// Types finished text. `replace` says which bytes of the line it takes the place of.
+pub fn App.commit(mut a: App, text: str, replace: Option<(u64, u64)>) needs { std.sys.Fs } {
+    a.marked = Marked {}
+    a.stale = true
+    if !a.takes_text() { return }
+    if replace is .Some((from, to)) { a.select_in_line(from, to) }
+    if text.len() > 0 { a.type_text(text) }
+}
+
+fn App.has_selection(a: App) -> bool {
+    match a.focus {
+        .Editor => if a.active() is .Some((g, t, _)) { a.groups[g].tabs[t].e.sels.any({ s => !s.is_empty() }) } else { false }
+        .Quick => if a.quick is .Some(q) { !q.input.e.sels[0].is_empty() } else { false }
+        .Naming => if a.naming is .Some(n) { !n.input.e.sels[0].is_empty() } else { false }
+        .SearchBox => !a.search.q.e.sels[0].is_empty(), .SearchReplace => !a.search.r.e.sels[0].is_empty()
+        .FindBox => !a.find.q.e.sels[0].is_empty(), .FindReplace => !a.find.r.e.sels[0].is_empty()
+        _ => false
+    }
+}
+
+fn spot_of(d: model.Document, s: model.Sel) -> Spot {
+    let p = d.tree.position_at(s.from())
+    let line = d.tree.line(p.line)
+    let start = d.tree.line_start(p.line)
+    // A very long line is not handed over at every key.
+    if line.len() > LONGEST { return Spot { line: "", from: 0, to: 0 } }
+    Spot { line: line.clone(), from: std.num.min(p.col, line.len()), to: std.num.min(s.to() - start, line.len()) }
+}
+
+/// The line with the main cursor.
+pub fn App.spot(a: App) -> Spot {
+    let none = Spot { line: "", from: 0, to: 0 }
+    if !a.takes_text() { return none }
+    match a.focus {
+        .Editor => { let .Some((g, t, b)) = a.active() else { return none }; spot_of(a.buffers[b].d, a.groups[g].tabs[t].e.sels[0]) }
+        .Quick => if a.quick is .Some(q) { spot_of(q.input.d, q.input.e.sels[0]) } else { none }
+        .Naming => if a.naming is .Some(n) { spot_of(n.input.d, n.input.e.sels[0]) } else { none }
+        .SearchBox => spot_of(a.search.q.d, a.search.q.e.sels[0]), .SearchReplace => spot_of(a.search.r.d, a.search.r.e.sels[0])
+        .FindBox => spot_of(a.find.q.d, a.find.q.e.sels[0]), .FindReplace => spot_of(a.find.r.d, a.find.r.e.sels[0])
+        _ => none
+    }
+}
+
+fn select_part(mut e: editor.Editor, mut d: model.Document, from: u64, to: u64) {
+    let line = d.tree.position_at(e.sels[0].from()).line
+    let start = d.tree.line_start(line)
+    let text = d.tree.line(line)
+    let p = text.floor_char_boundary(std.num.min(from, text.len()))
+    let q = text.floor_char_boundary(std.num.min(to, text.len()))
+    e.select(mut d, [model.Sel.range(start + p, start + std.num.max(p, q))])
+}
+
+fn App.select_in_line(mut a: App, from: u64, to: u64) {
+    if a.focus is .Editor {
+        let .Some((g, t, b)) = a.active() else { return }
+        select_part(mut a.groups[g].tabs[t].e, mut a.buffers[b].d, from, to)
+        return
+    }
+    let .Some(i) = a.take_box() else { return }
+    select_part(mut i.e, mut i.d, from, to)
+    a.put_box(move i)
+}
+
+/// A line with the unfinished text in it, and its colours: it takes those of the text around it.
+fn with_marked(text: str, tokens: Vec<textmate.Token>, at: u64, m: str) -> (str, Vec<textmate.Token>) {
+    let out: Vec<textmate.Token> = []
+    for t in tokens { let x = t.clone(); if t.end.to_u64() >= at { x.end = (t.end.to_u64() + m.len()).to_u32() }; out.push(x) }
+    ("${text[..at]}$m${text[at..]}", out)
+}

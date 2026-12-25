@@ -1,0 +1,40 @@
+FF7B72 CF222E 569CD6	source.tsx meta.var.expr.tsx storage.type.tsx	let
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	a
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx	 
+D2A8FF 8250DF DCDCAA	source.tsx meta.var.expr.tsx meta.function-call.tsx entity.name.function.tsx	Array
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.begin.tsx	<
+4EC9B0 267F99 4EC9B0	source.tsx meta.var.expr.tsx meta.type.parameters.tsx support.type.primitive.tsx	number
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.end.tsx	>
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx meta.brace.round.tsx	()
+BBBEBF 202020 CCCCCC	source.tsx punctuation.terminator.statement.tsx	;
+BBBEBF 202020 CCCCCC	source.tsx	   
+8B949E 6E7781 6A9955	source.tsx comment.line.double-slash.tsx punctuation.definition.comment.tsx	//
+8B949E 6E7781 6A9955	source.tsx comment.line.double-slash.tsx	 Highlight ok here
+FF7B72 CF222E 569CD6	source.tsx meta.interface.tsx storage.type.interface.tsx	interface
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx	 
+4EC9B0 267F99 4EC9B0	source.tsx meta.interface.tsx entity.name.type.interface.tsx	egGenericsInArray
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx	 
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx punctuation.definition.block.tsx	{
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx meta.field.declaration.tsx	   
+FFA657 953800 9CDCFE	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.definition.property.tsx variable.object.property.tsx	a
+D4D4D4 000000 D4D4D4	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx keyword.operator.type.annotation.tsx	:
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx	 
+4EC9B0 267F99 4EC9B0	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx entity.name.type.tsx	Array
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.begin.tsx	<
+4EC9B0 267F99 4EC9B0	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx support.type.primitive.tsx	number
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.end.tsx	>
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx punctuation.terminator.statement.tsx	;
+BBBEBF 202020 CCCCCC	source.tsx meta.interface.tsx punctuation.definition.block.tsx	}
+FF7B72 CF222E 569CD6	source.tsx meta.var.expr.tsx storage.type.tsx	let
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	s
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+BBBEBF 202020 CCCCCC	source.tsx meta.var.expr.tsx	 
+A5D6FF 0A3069 CE9178	source.tsx meta.var.expr.tsx string.quoted.double.tsx punctuation.definition.string.begin.tsx	"
+A5D6FF 0A3069 CE9178	source.tsx meta.var.expr.tsx string.quoted.double.tsx	nothing should fail here...
+A5D6FF 0A3069 CE9178	source.tsx meta.var.expr.tsx string.quoted.double.tsx punctuation.definition.string.end.tsx	"
+BBBEBF 202020 CCCCCC	source.tsx punctuation.terminator.statement.tsx	;

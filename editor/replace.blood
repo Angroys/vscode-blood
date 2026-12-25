@@ -1,0 +1,143 @@
+/// Replacement texts: `$1`, `$&`, `\n`, `\u$1` and "preserve case", ported from VS Code's
+/// `replacePattern.ts` and `search.ts`.
+namespace editor
+
+enum Piece { Text(str), Group { index: u64, ops: str } }
+
+pub struct Replacement { priv pieces: Vec<Piece> }
+
+/// A text without any special meaning.
+pub fn Replacement.plain(text: str) -> Replacement { Replacement { pieces: [.Text(text.clone())] } }
+
+pub fn Replacement.read(s: str) -> Replacement {
+    let pieces: Vec<Piece> = []
+    let text = ""
+    let ops = ""
+    let i: u64 = 0
+    while i < s.len() {
+        let c = s.byte(i)
+        let next: u8 = if i + 1 < s.len() { s.byte(i + 1) } else { 0 }
+        if c == '\\' && next != 0 {
+            i += 2
+            match next {
+                '\\' => text.push("\\")
+                'n' => text.push("\n")
+                't' => text.push("\t")
+                'u' | 'U' | 'l' | 'L' => ops.push_byte(next)
+                _ => { text.push("\\"); i -= 1 }
+            }
+            continue
+        }
+        if c == '$' {
+            if next == '$' { text.push("$$"); i += 2; continue }
+            if next == '&' || std.text.is_ascii_digit(next) {
+                let index: u64 = if next == '&' { 0 } else { (next - '0').to_u64() }
+                i += 2
+                if index > 0 && i < s.len() && std.text.is_ascii_digit(s.byte(i)) { index = index * 10 + (s.byte(i) - '0').to_u64(); i += 1 }
+                if text.len() > 0 { pieces.push(.Text(text)); text = "" }
+                pieces.push(.Group { index, ops })
+                ops = ""
+                continue
+            }
+        }
+        let to = std.text.next_grapheme(s, i)
+        text.push(s[i..to])
+        i = to
+    }
+    if text.len() > 0 || pieces.len() == 0 { pieces.push(.Text(text)) }
+    Replacement { pieces }
+}
+
+fn group(index: u64, groups: Vec<str>) -> str {
+    let n = index
+    let rest = ""
+    if n == 0 { return groups[0].clone() }
+    while n > 0 {
+        if n < groups.len() { return "${groups[n]}$rest" }
+        rest = "${n % 10}$rest"
+        n = n / 10
+    }
+    "$$$rest"
+}
+
+fn with_ops(s: str, ops: str) -> str {
+    let out = ""
+    let k: u64 = 0
+    for c in s.chars() {
+        let one = ""
+        one.push_char(c)
+        if k >= ops.len() { out.push(one); continue }
+        let op = ops.byte(k)
+        out.push(if op == 'U' || op == 'u' { std.text.upper(one) } else { std.text.lower(one) })
+        if op == 'u' || op == 'l' { k += 1 }
+    }
+    out
+}
+
+/// `groups[0]` is the whole match.
+pub fn Replacement.build(r: Replacement, groups: Vec<str>, keep_case: bool) -> str {
+    if r.pieces.len() == 1 { if r.pieces[0] is .Text(s) { return if keep_case { cased(groups[0], s) } else { s.clone() } } }
+    let out = ""
+    for p in r.pieces {
+        match p {
+            .Text(s) => out.push(s)
+            .Group { index, ops } => out.push(with_ops(group(index, groups), ops))
+        }
+    }
+    out
+}
+
+fn first_char(s: str) -> str { s[..std.text.next_grapheme(s, 0)].clone() }
+
+fn same_parts(found: str, pattern: str, mark: str) -> bool {
+    found.contains(mark) && pattern.contains(mark) && found.split(mark).len() == pattern.split(mark).len()
+}
+
+/// `pattern` in the case of `found`: all upper, all lower or a capital first; part by part for
+/// names with hyphens or underscores.
+pub fn cased(found: str, pattern: str) -> str {
+    if found.len() == 0 { return pattern.clone() }
+    let hyphens = same_parts(found, pattern, "-")
+    let lows = same_parts(found, pattern, "_")
+    if hyphens != lows {
+        let mark = if hyphens { "-" } else { "_" }
+        let a = found.split(mark)
+        let b = pattern.split(mark)
+        let out: Vec<str> = []
+        for i in 0..b.len() { out.push(cased(a[i], b[i])) }
+        return std.text.join(out, mark)
+    }
+    if std.text.upper(found) == found { return std.text.upper(pattern) }
+    if std.text.lower(found) == found { return std.text.lower(pattern) }
+    if pattern.len() == 0 { return "" }
+    let head = first_char(found)
+    let own = first_char(pattern)
+    let rest = pattern[own.len()..]
+    if std.text.upper(head) == head { "${std.text.upper(own)}$rest" } else { "${std.text.lower(own)}$rest" }
+}
+
+test "replacement patterns" {
+    let cases: Vec<(str, str)> = [
+        ("hello", "hello"), ("\\thello", "\thello"), ("h\\tello", "h\tello"), ("\\nhello", "\nhello"), ("\\\\thello", "\\thello"), ("\\\\\\thello", "\\\thello")
+        ("hello\\", "hello\\"), ("hello\\x", "hello\\x"), ("hello\\0", "hello\\0"), ("hello$$&", "hello<0>"), ("hello$$0", "hello<0>"), ("hello$$02", "hello<0>2")
+        ("$$1a", "<1>a"), ("$$2", "$$2"), ("$$12", "<1>2"), ("$$100", "<1>00"), ("$$20", "$$20"), ("hello$$$$0", "hello$$0"), ("hello$$`", "hello$$`"), ("$$", "$$")
+    ]
+    for c in cases { if Replacement.read(c.0).build(["<0>", "<1>"], false) != c.1 { let _ = dbg(c.0.clone()); assert false } }
+    let ops: Vec<(str, str, str)> = [
+        ("privateFunc", "func \\U$$1(", "func PRIVATEFUNC("), ("privateFunc", "func \\u$$1(", "func PrivateFunc("), ("privateFunc", "func \\L$$1(", "func privatefunc(")
+        ("PrivateFunc", "func \\l$$1(", "func privateFunc("), ("gooDbye", "hello\\u\\u\\l\\l\\U$$1", "helloGOodBYE")
+    ]
+    for c in ops { assert Replacement.read(c.1).build(["x", c.0.clone()], false) == c.2 }
+}
+
+/// All rows of VS Code's "preserve case" test.
+test "preserving case" {
+    let rows: Vec<(str, str, str)> = [
+        ("abc", "Def", "def"), ("Abc", "Def", "Def"), ("ABC", "Def", "DEF"), ("aBc", "Def", "def"), ("AbC", "Def", "Def"), ("aBC", "Def", "def"), ("aBc", "DeF", "deF")
+        ("Foo-Bar", "newfoo-newbar", "Newfoo-Newbar"), ("Foo-Bar-Abc", "newfoo-newbar-newabc", "Newfoo-Newbar-Newabc"), ("Foo-Bar-abc", "newfoo-newbar", "Newfoo-newbar")
+        ("foo-Bar", "newfoo-newbar", "newfoo-Newbar"), ("foo-BAR", "newfoo-newbar", "newfoo-NEWBAR"), ("foO-BAR", "NewFoo-NewBar", "newFoo-NEWBAR")
+        ("Foo_Bar", "newfoo_newbar", "Newfoo_Newbar"), ("Foo_Bar_Abc", "newfoo_newbar_newabc", "Newfoo_Newbar_Newabc"), ("Foo_Bar_abc", "newfoo_newbar", "Newfoo_newbar")
+        ("Foo_Bar-abc", "newfoo_newbar-abc", "Newfoo_newbar-abc"), ("foo_Bar", "newfoo_newbar", "newfoo_Newbar"), ("Foo_BAR", "newfoo_newbar", "Newfoo_NEWBAR")
+    ]
+    for r in rows { if Replacement.read(r.1).build([r.0.clone()], true) != r.2 { let _ = dbg(r.0.clone()); assert false } }
+}

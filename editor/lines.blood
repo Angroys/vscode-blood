@@ -1,0 +1,442 @@
+/// Commands on whole lines, comments and letters. The behaviour follows VS Code's
+/// `linesOperations`, `comment` and `caretOperations` contributions (MIT, Microsoft).
+namespace editor
+
+/// Text of the lines `a` to `b`, without the last line break.
+fn lines_text(d: model.Document, a: u64, b: u64) -> str { d.tree.text(d.tree.line_start(a), d.tree.line_end(b)) }
+
+/// Removes every line with a cursor.
+pub fn Editor.delete_lines(mut e: Editor, mut d: model.Document) {
+    let edits: Vec<model.Edit> = []
+    let after: Vec<model.Sel> = []
+    let ranges = e.whole_ranges(d)
+    let gone: u64 = 0
+    for r in ranges {
+        let from = d.tree.line_start(r.0)
+        let to = d.tree.line_end(r.1)
+        let col = d.tree.position_at(e.sels[0].head).col
+        for s in e.sels { let p = d.tree.position_at(s.head); if p.line >= r.0 && p.line <= r.1 { col = p.col; break } }
+        if r.1 + 1 < d.tree.line_count() {
+            to = d.tree.line_start(r.1 + 1)
+            after.push(model.Sel.at(from - gone + std.num.min(col, d.tree.line(r.1 + 1).len())))
+        } else if r.0 > 0 {
+            from = d.tree.line_end(r.0 - 1)
+            let above = d.tree.line_start(r.0 - 1)
+            after.push(model.Sel.at(above - std.num.min(above, gone) + std.num.min(col, from - above)))
+        } else { after.push(model.Sel.at(0)) }
+        edits.push(model.Edit { from, to, text: "" })
+        gone += to - from
+    }
+    edits.retain { x => x.from != x.to }
+    e.commit_edits(mut d, move edits, move after)
+}
+
+/// Like `line_ranges`, but lines that touch are one range.
+fn Editor.whole_ranges(e: Editor, d: model.Document) -> Vec<(u64, u64)> {
+    let out: Vec<(u64, u64)> = []
+    for r in e.line_ranges(d) {
+        let n = out.len()
+        if n > 0 && r.0 <= out[n - 1].1 + 1 { out[n - 1].1 = r.1 } else { out.push(r) }
+    }
+    out
+}
+
+/// Copies the selected lines above or below themselves.
+pub fn Editor.copy_lines(mut e: Editor, mut d: model.Document, down: bool) {
+    let eol = d.eol.text()
+    let edits: Vec<model.Edit> = []
+    let after = e.sels.clone()
+    let added: u64 = 0
+    for r in e.line_ranges(d) {
+        let from = d.tree.line_start(r.0)
+        let end = d.tree.line_end(r.1)
+        let body = lines_text(d, r.0, r.1)
+        let n = body.len() + eol.len()
+        for i in 0..e.sels.len() {
+            let s = e.sels[i]
+            if s.from() < from || d.tree.position_at(s.from()).line > r.1 { continue }
+            let by = added + if down { n } else { 0 }
+            after[i] = model.Sel.range(s.anchor + by, s.head + by)
+        }
+        edits.push(model.Edit { from: end, to: end, text: "$eol$body" })
+        added += n
+    }
+    e.commit_edits(mut d, move edits, move after)
+}
+
+/// Moves the selected lines past the next or the previous line.
+pub fn Editor.move_lines(mut e: Editor, mut d: model.Document, c: lang.Config, down: bool) {
+    let eol = d.eol.text()
+    let count = d.tree.line_count()
+    let edits: Vec<model.Edit> = []
+    let after = e.sels.clone()
+    for r in e.whole_ranges(d) {
+        if (down && r.1 + 1 >= count) || (!down && r.0 == 0) { continue }
+        let other = if down { r.1 + 1 } else { r.0 - 1 }
+        let from = d.tree.line_start(if down { r.0 } else { other })
+        let to = d.tree.line_end(if down { other } else { r.1 })
+        let passed = d.tree.line(other)
+        // The moved lines take the indentation that fits their new place.
+        let shift = if e.options.auto_indent { e.move_shift(d, c, r, down) } else { 0 }
+        let body = ""
+        let grown: Vec<i64> = []
+        for l in r.0..=r.1 {
+            let line = d.tree.line(l)
+            if l > r.0 { body.push(eol) }
+            if shift == 0 || line.trim().len() == 0 { body.push(line); grown.push(0); continue }
+            let n = indent_len(line)
+            let white = e.options.indent(std.num.max(visible_column(line, n, e.options.tab_size).to_i64() + shift, 0).to_u64())
+            grown.push(white.len().to_i64() - n.to_i64())
+            body.push(white)
+            body.push(line[n..])
+        }
+        edits.push(model.Edit { from, to, text: if down { "$passed$eol$body" } else { "$body$eol$passed" } })
+        let start = d.tree.line_start(r.0)
+        let base = if down { from + passed.len() + eol.len() } else { from }
+        let stop = d.tree.line_end(r.1)
+        for i in 0..e.sels.len() {
+            let s = e.sels[i]
+            if s.from() < start || s.from() > stop { continue }
+            let ends: Vec<u64> = [s.anchor, s.head]
+            for at in mut ends {
+                let p = d.tree.position_at(at)
+                let by: i64 = 0
+                for l in r.0..=std.num.min(p.line, r.1) { if l < p.line || p.col > 0 { by += grown[l - r.0] } }
+                // The end of a selection may lie at the start of the line after the moved ones.
+                at = std.num.max((base + at - start).to_i64() + by, base.to_i64()).to_u64()
+            }
+            after[i] = model.Sel.range(ends[0], ends[1])
+        }
+    }
+    if edits.len() > 0 { e.commit_edits(mut d, move edits, move after) }
+}
+
+/// How many columns moved lines shift when they enter or leave a block.
+fn Editor.move_shift(e: Editor, d: model.Document, c: lang.Config, r: (u64, u64), down: bool) -> i64 {
+    if !c.increase.exists() { return 0 }
+    let tab = e.options.tab_size
+    let first = d.tree.line(r.0)
+    if first.trim().len() == 0 { return 0 }
+    let now = visible_column(first, indent_len(first), tab)
+    // The line that will be above the moved ones.
+    let above = if down { r.1 + 1 } else if r.0 >= 2 { r.0 - 2 } else { return 0 }
+    let line = d.tree.line(above)
+    if line.trim().len() == 0 { return 0 }
+    let want = visible_column(line, indent_len(line), tab)
+    if c.increase.matches(line) { want += tab }
+    if c.decrease.matches(first.trim_start_view()) { want = if want >= tab { want - tab } else { 0 } }
+    want.to_i64() - now.to_i64()
+}
+
+/// Joins the selected lines, or the line of a cursor and the next one.
+pub fn Editor.join_lines(mut e: Editor, mut d: model.Document) {
+    let edits: Vec<model.Edit> = []
+    let count = d.tree.line_count()
+    for r in e.line_ranges(d) {
+        let last = if r.0 == r.1 { r.1 + 1 } else { r.1 }
+        for l in r.0..last {
+            if l + 1 >= count { break }
+            let line = d.tree.line(l)
+            let next = d.tree.line(l + 1)
+            let keep = line.trim_end_view().len()
+            let skip = indent_len(next)
+            let gap = if keep == 0 || skip == next.len() { "" } else { " " }
+            edits.push(model.Edit { from: d.tree.line_start(l) + keep, to: d.tree.line_start(l + 1) + skip, text: gap })
+        }
+    }
+    let after: Vec<model.Sel> = []
+    for s in e.sels {
+        if s.is_empty() {
+            // The cursor stands where the lines meet.
+            let line = d.tree.position_at(s.head).line
+            let at = model.moved(edits, s.head)
+            for x in edits { if d.tree.position_at(x.from).line == line { at = model.moved(edits, x.from) - x.text.len(); break } }
+            after.push(model.Sel.at(at))
+        } else { after.push(model.Sel.range(model.moved(edits, s.anchor), model.moved(edits, s.head))) }
+    }
+    if edits.len() > 0 { e.commit_edits(mut d, move edits, move after) }
+}
+
+/// Sorts the selected lines, or the whole document without a selection.
+pub fn Editor.sort_lines(mut e: Editor, mut d: model.Document, descending: bool) {
+    let ranges = e.line_ranges(d)
+    if e.sels.len() == 1 && e.sels[0].is_empty() { ranges = [(0, d.tree.line_count() - 1)] }
+    let edits: Vec<model.Edit> = []
+    for r in ranges {
+        let lines = [d.tree.line(l) for l in r.0..=r.1]
+        lines.sort_by { a, b => if descending { std.text.cmp(b, a) } else { std.text.cmp(a, b) } }
+        edits.push(model.Edit { from: d.tree.line_start(r.0), to: d.tree.line_end(r.1), text: std.text.join(lines, d.eol.text()) })
+    }
+    let after = e.sels.clone()
+    e.commit_edits(mut d, move edits, move after)
+}
+
+/// Adds the line comment to every selected line, or removes it when all of them have it.
+pub fn Editor.toggle_comment(mut e: Editor, mut d: model.Document, c: lang.Config) {
+    if c.line_comment.len() == 0 { e.toggle_block_comment(mut d, c, true); return }
+    let tab = e.options.tab_size
+    let mark = c.line_comment.clone()
+    let edits: Vec<model.Edit> = []
+    for r in e.line_ranges(d) {
+        let remove = true
+        let blank = true
+        let least = std.u64.MAX
+        let spaces = std.u64.MAX
+        for l in r.0..=r.1 {
+            let line = d.tree.line(l)
+            let n = indent_len(line)
+            if n == line.len() { spaces = std.num.min(spaces, visible_column(line, n, tab)); continue }
+            blank = false
+            if !std.text.matches_at(line, n, mark) { remove = false }
+            least = std.num.min(least, visible_column(line, n, tab))
+        }
+        if blank { remove = false; least = spaces }
+        for l in r.0..=r.1 {
+            let line = d.tree.line(l)
+            let n = indent_len(line)
+            if n == line.len() && !blank { continue }
+            let start = d.tree.line_start(l)
+            if remove {
+                let end = n + mark.len()
+                if end < line.len() && line.byte(end) == ' ' { end += 1 }
+                edits.push(model.Edit { from: start + n, to: start + end, text: "" })
+            } else {
+                // All comments start at the same column, on a stop of the least indented line.
+                let want = least / tab * tab
+                let col: u64 = 0
+                let at: u64 = 0
+                while col < n && at < want { at += if line.byte(col) == '\t' { tab - at % tab } else { 1 }; col += 1 }
+                if at > want { col -= 1 }
+                edits.push(model.Edit { from: start + col, to: start + col, text: "$mark " })
+            }
+        }
+    }
+    let after: Vec<model.Sel> = []
+    for s in e.sels { let (a, b) = tracked(d, edits, s); after.push(model.Sel.range(a, b)) }
+    e.commit_edits(mut d, move edits, move after)
+}
+
+/// The last place in `s[..=from]` where `what` starts.
+fn last_index(s: str, what: str, from: u64) -> Option<u64> {
+    if what.len() == 0 || what.len() > s.len() { return .None }
+    let i = std.num.min(from, s.len() - what.len()) + 1
+    while i > 0 {
+        i -= 1
+        if std.text.matches_at(s, i, what) { return .Some(i) }
+    }
+    .None
+}
+
+fn index_from(s: str, what: str, from: u64) -> Option<u64> { (try s.find_from(what, std.num.min(from, s.len()))).ok() }
+
+fn less(a: u64, b: u64) -> u64 { if a > b { a - b } else { 0 } }
+
+/// The block comment around a range: where its opening and closing texts start.
+fn comment_around(d: model.Document, s: model.Sel, open: str, close: str, whole: bool) -> Option<(u64, u64)> {
+    let p = d.tree.position_at(s.from())
+    let q = d.tree.position_at(s.to())
+    let first = d.tree.line(p.line)
+    let last = d.tree.line(q.line)
+    let a_base = d.tree.line_start(p.line)
+    let z_base = d.tree.line_start(q.line)
+    if !whole {
+        let .Some(a) = last_index(first, open, p.col + open.len()) else { return .None }
+        let .Some(z) = index_from(last, close, less(q.col, close.len())) else { return .None }
+        // A closing text in between ends another comment.
+        let inner_from = a + open.len()
+        if p.line == q.line { if z >= inner_from { if index_from(first[..z], close, inner_from) is .Some(_) { return .None } } }
+        else if index_from(first, close, inner_from) is .Some(_) || last[..z].contains(close) { return .None }
+        if z_base + z < a_base + inner_from { return .None }
+        return .Some((a_base + a, z_base + z))
+    }
+    let a = last_index(first, open, close.len() + std.num.max(indent_len(first), p.col))
+    let z = index_from(last, close, less(q.col, open.len()))
+    if a is .Some(x) { if z is .None { z = index_from(first, close, x + open.len()); z_base = a_base } }
+    if z is .Some(x) { if a is .None { a = last_index(last, open, x); a_base = z_base } }
+    if s.is_empty() && (a is .None || z is .None) {
+        a = index_from(first, open, 0)
+        z = if a is .Some(x) { index_from(first, close, x + open.len()) } else { .None }
+    }
+    match (a, z) {
+        (.Some(x), .Some(y)) => if z_base + y >= a_base + x + open.len() { .Some((a_base + x, z_base + y)) } else { .None }
+        _ => .None
+    }
+}
+
+/// Puts block comments around every selection, or removes those that are there. `whole` works on
+/// whole lines, for languages without a line comment.
+pub fn Editor.toggle_block_comment(mut e: Editor, mut d: model.Document, c: lang.Config, whole: bool) {
+    if c.block_open.len() == 0 { return }
+    let open = c.block_open.clone()
+    let close = c.block_close.clone()
+    let edits: Vec<model.Edit> = []
+    // The text between the comment texts, for every cursor.
+    let inner: Vec<(u64, u64)> = []
+    for sel in e.sels {
+        let s = sel
+        let last = d.tree.position_at(s.to())
+        // Whole lines that end with a line break do not reach into the next line.
+        if whole && last.col == 0 && d.tree.position_at(s.from()).line < last.line { s = model.Sel.range(s.from(), d.tree.line_end(last.line - 1)) }
+        if comment_around(d, s, open, close, whole) is .Some((a, z)) {
+            let x = a + open.len()
+            let y = z
+            if d.tree.byte_at(x) == ' ' && x < y { x += 1 }
+            if y > x && d.tree.byte_at(y - 1) == ' ' { y -= 1 }
+            edits.push(model.Edit { from: a, to: x, text: "" })
+            edits.push(model.Edit { from: y, to: z + close.len(), text: "" })
+            inner.push((x, y))
+            continue
+        }
+        let from = s.from()
+        let to = s.to()
+        if whole {
+            let a = d.tree.position_at(from).line
+            from = d.tree.line_start(a) + indent_len(d.tree.line(a))
+            to = std.num.max(from, d.tree.line_end(d.tree.position_at(to).line))
+        }
+        edits.push(model.Edit { from, to: from, text: "$open " })
+        edits.push(model.Edit { from: to, to, text: " $close" })
+        inner.push((from, to))
+    }
+    // Only one of several cursors in the same comment can change it.
+    edits.sort_by { a, b => a.from.cmp(b.from).then(a.to.cmp(b.to)) }
+    let kept: Vec<model.Edit> = []
+    for x in edits { if kept.len() == 0 || kept[kept.len() - 1] != x && kept[kept.len() - 1].to <= x.from { kept.push(x.clone()) } }
+    let after: Vec<model.Sel> = []
+    for i in 0..e.sels.len() {
+        let s = e.sels[i]
+        if whole {
+            let (a, b) = tracked(d, kept, s)
+            after.push(model.Sel.range(a, b))
+            continue
+        }
+        let a = model.moved(kept, inner[i].0)
+        let b = if inner[i].0 == inner[i].1 { a } else { shifted(d, kept, inner[i].1, false) }
+        after.push(model.Sel.range(a, b))
+    }
+    e.commit_edits(mut d, move kept, move after)
+}
+
+/// Where a selection goes: text that is added at its edges stays outside, and an empty selection
+/// moves behind it. This is `NeverGrowsWhenTypingAtEdges` in VS Code.
+fn tracked(d: model.Document, edits: Vec<model.Edit>, s: model.Sel) -> (u64, u64) {
+    let forward = s.anchor <= s.head
+    (shifted(d, edits, s.anchor, s.is_empty() || forward), shifted(d, edits, s.head, s.is_empty() || !forward))
+}
+
+@derive(Copy, Eq)
+pub enum Case { Upper, Lower, Title, Snake, Camel, Kebab, Pascal }
+
+fn split_words(s: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let from: u64 = 0
+    for i in 1..s.len() {
+        let a = s.byte(i - 1)
+        let b = s.byte(i)
+        let sep = b == '_' || b == '-' || b == ' '
+        if sep || a == '_' || a == '-' || a == ' ' || (is_lower(a) && std.text.is_ascii_upper(b)) || (std.text.is_ascii_upper(a) && std.text.is_ascii_upper(b) && i + 1 < s.len() && std.text.is_ascii_lower(s.byte(i + 1))) {
+            out.push(s[from..i].clone())
+            from = i
+        }
+    }
+    out.push(s[from..].clone())
+    out.retain { w => !(w == "_" || w == "-" || w == " " || w == "") }
+    out
+}
+
+fn capital(w: str) -> str {
+    if w.len() == 0 { return "" }
+    let n = std.text.next_grapheme(w, 0)
+    "${std.text.upper(w[..n])}${std.text.lower(w[n..])}"
+}
+
+fn change_case(s: str, how: Case) -> str {
+    match how {
+        .Upper => std.text.upper(s)
+        .Lower => std.text.lower(s)
+        .Title => {
+            let out = ""
+            let start = true
+            for c in s.chars() {
+                let one = std.text.from_scalar(c)
+                out.push(if start { std.text.upper(one) } else { std.text.lower(one) })
+                start = !(std.text.is_alphanumeric(std.text.scalar_char(1, 1, c, true)) || c == '\'')
+            }
+            out
+        }
+        .Snake => std.text.lower(std.text.join(split_words(s), "_"))
+        .Kebab => std.text.lower(std.text.join(split_words(s), "-"))
+        .Pascal => std.text.join([capital(w) for w in split_words(s)], "")
+        .Camel => {
+            let words = [capital(w) for w in split_words(s)]
+            if words.len() > 0 { words[0] = std.text.lower(words[0]) }
+            std.text.join(words, "")
+        }
+    }
+}
+
+/// Changes the letters of every selection, or of the word at the cursor.
+pub fn Editor.transform_case(mut e: Editor, mut d: model.Document, how: Case) {
+    let changes: Vec<Change> = []
+    for i in 0..e.sels.len() {
+        let s = e.sels[i]
+        let from = s.from()
+        let to = s.to()
+        if s.is_empty() {
+            let .Some((a, b)) = e.word_text(d, s.head) else { continue }
+            from = a
+            to = b
+        }
+        let text = change_case(d.tree.text(from, to), how)
+        let n = text.len()
+        let head = if s.is_empty() { std.num.min(s.head - from, n) } else { n }
+        changes.push(Change { who: i, from, to, text, anchor: if s.is_empty() { head } else { 0 }, head })
+    }
+    d.close_group()
+    e.commit(mut d, move changes, .Other)
+    d.close_group()
+}
+
+/// Swaps the letters around the cursor.
+pub fn Editor.transpose(mut e: Editor, mut d: model.Document) {
+    let changes: Vec<Change> = []
+    for i in 0..e.sels.len() {
+        let s = e.sels[i]
+        if !s.is_empty() || s.head == 0 { continue }
+        let end = if s.head == d.tree.line_end(d.tree.position_at(s.head).line) { s.head } else { next_offset(d, s.head) }
+        let mid = prev_offset(d, end)
+        if mid == 0 { continue }
+        let from = prev_offset(d, mid)
+        changes.push(put(i, from, end, "${d.tree.text(mid, end)}${d.tree.text(from, mid)}"))
+    }
+    d.close_group()
+    e.commit(mut d, move changes, .Other)
+}
+
+/// Removes white space at the end of every line, as `files.trimTrailingWhitespace` does on save.
+pub fn Editor.trim_trailing(mut e: Editor, mut d: model.Document) {
+    let edits: Vec<model.Edit> = []
+    for l in 0..d.tree.line_count() {
+        let line = d.tree.line(l)
+        let n = line.len()
+        while n > 0 && is_blank(line.byte(n - 1)) { n -= 1 }
+        if n < line.len() { let s = d.tree.line_start(l); edits.push(model.Edit { from: s + n, to: s + line.len(), text: "" }) }
+    }
+    if edits.len() == 0 { return }
+    let after = [model.Sel.range(model.moved(edits, s.anchor), model.moved(edits, s.head)) for s in e.sels]
+    e.commit_edits(mut d, move edits, move after)
+}
+
+/// Copies every selection behind itself, or the line when nothing is selected.
+pub fn Editor.duplicate(mut e: Editor, mut d: model.Document) {
+    if e.sels.all({ s => s.is_empty() }) { e.copy_lines(mut d, true); return }
+    let changes: Vec<Change> = []
+    for i in 0..e.sels.len() {
+        let s = e.sels[i]
+        let text = d.tree.text(s.from(), s.to())
+        let n = text.len()
+        changes.push(Change { who: i, from: s.to(), to: s.to(), text, anchor: 0, head: n })
+    }
+    d.close_group()
+    e.commit(mut d, move changes, .Other)
+}

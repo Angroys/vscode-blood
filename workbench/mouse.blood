@@ -1,0 +1,297 @@
+/// The mouse. Positions are points from the top left corner of the window.
+namespace workbench
+
+@derive(Copy, Eq)
+pub enum Drag {
+    None
+    /// Selecting text; `unit` is 1 for characters, 2 for words, 3 for lines. `from` and `to` is
+    /// the part that was clicked first and always stays selected.
+    Text { group: u64, unit: u64, from: u64, to: u64 }
+    Columns { group: u64, line: u64, col: u64 }
+    Sash
+    Bar { group: u64, grip: f64 }
+    Box
+    PanelSash
+    /// Selecting in a terminal, from this line of everything kept and these columns.
+    Term { id: u64, unit: u64, row: u64, from: u64, to: u64 }
+    /// The program in the terminal follows the mouse.
+    TermMouse { id: u64, row: u64, col: u64 }
+    TermBar(u64)
+}
+
+pub struct Mods { pub shift: bool = false, pub alt: bool = false, pub cmd: bool = false, pub ctrl: bool = false }
+
+pub fn App.zone_at(a: App, x: f64, y: f64) -> (paint.Rect, Zone) {
+    let i = a.zones.len()
+    while i > 0 { i -= 1; if a.zones[i].0.has(x, y) { return a.zones[i] } }
+    (paint.rect(0.0, 0.0, 0.0, 0.0), .None)
+}
+
+/// A place in the text, its line and the column under the pointer; `before` as in `model.Sel`.
+struct Spotted { at: u64, line: u64, col: u64, before: bool }
+
+/// The place in the text under a point.
+fn App.text_at(mut a: App, g: u64, x: f64, y: f64) -> Option<Spotted> {
+    a.wrap_up(g)
+    for r in a.areas {
+        if r.group != g || a.groups[g].tabs.len() == 0 { continue }
+        let t = a.groups[g].tabs[a.groups[g].at]
+        let b = a.buffer_at(t.buffer) ?? return .None
+        let n = a.buffers[b].d.tree.line_count()
+        let down = y - r.text.y + t.top
+        let row = if down < 0.0 { 0 } else { (down / a.line_height()).to_u64() }
+        let (line, part) = t.place(std.num.min(row, t.rows(n) - 1))
+        if row >= t.rows(n) { let end = a.buffers[b].d.len(); return .Some(Spotted { at: end, line, col: 0, before: false }) }
+        let text = a.buffers[b].d.tree.line(line)
+        let across = (x - r.text.x - r.gutter + t.left) / (a.metrics.mono * a.font_size())
+        let col = if across < 0.0 { 0 } else { across.round().to_u64() }
+        let wrap = t.wrap_of(text)
+        let (low, high) = wrap.span(part, text.len())
+        let (base, indent) = wrap.column(part)
+        col = base + col - std.num.min(col, indent)
+        let to = editor.byte_from(text, low, base, high, col, a.buffers[b].tab_size)
+        return .Some(Spotted { at: a.buffers[b].d.tree.line_start(line) + to, line, col, before: to == high && part + 1 < wrap.rows() })
+    }
+    .None
+}
+
+fn box_offset(a: App, i: Input, r: paint.Rect, x: f64) -> u64 {
+    let text = i.text()
+    let at: u64 = 0
+    let w = 0.0
+    while at < text.len() {
+        let next = std.text.next_grapheme(text, at)
+        let one = a.metrics.width(.Ui, UI, text[at..next])
+        if r.x + 6.0 + w + one / 2.0 > x { break }
+        w += one
+        at = next
+    }
+    at
+}
+
+fn App.click_box(mut a: App, focus: Focus, r: paint.Rect, x: f64, times: u64) {
+    a.focus = focus
+    let at: u64 = 0
+    if focus is .Quick { if a.quick is .Some(q) { at = box_offset(a, q.input, r, x) } }
+    else { at = box_offset(a, match focus { .SearchBox => a.search.q, .SearchReplace => a.search.r, .FindBox => a.find.q, _ => a.find.r }, r, x) }
+    let .Some(i) = a.take_box() else { return }
+    if times > 1 { i.e.select_all(mut i.d) } else { i.e.select(mut i.d, [model.Sel.at(at)]) }
+    a.put_box(move i)
+}
+
+pub fn App.mouse_down(mut a: App, x: f64, y: f64, times: u64, m: Mods) needs { std.sys.Fs } {
+    a.stale = true
+    a.drag = .None
+    // A click finishes what an input method began.
+    if a.marked.text.len() > 0 { let m = a.marked.text.clone(); a.commit(m, .None) }
+    let (r, z) = a.zone_at(x, y)
+    if a.quick is .Some(_) { match z { .QuickBox | .QuickRow(_) => (), _ => { a.close_quick(true); return } } }
+    match z {
+        .PanelRest => a.focus = if a.panel.terms.len() > 0 { .Terminal } else { .Editor }
+        .PanelSash => a.drag = .PanelSash
+        .PanelButton(i) => { let _ = a.run(["workbench.action.terminal.new", "workbench.action.terminal.split", "workbench.action.terminal.kill", "workbench.action.toggleMaximizedPanel", "workbench.action.closePanel"][i]) }
+        .Term(id) => a.click_term(id, x, y, times, m)
+        .TermBar(id) => { a.drag = .TermBar(id); a.move_term_bar(id, y) }
+        .TermRow(i) => { a.panel.at = i; a.focus = .Terminal }
+        .TermKill(i) => a.kill_terminal(i)
+        .None | .TreeRest | .QuickRest | .DialogRest | .NamingBox => { if z is .TreeRest { a.focus = .Explorer; a.files.at = .None } }
+        .Side(s) => { if a.side_open && a.side == s { a.side_open = false; a.focus = .Editor } else { a.show_side(s) } }
+        .Sash => a.drag = .Sash
+        .TreeRow(i) => { a.focus = .Explorer; if times < 2 { a.open_row(i, false) } else if !a.files.rows[i].folder { a.open_row(i, true) } }
+        .TreeButton(i) => { let _ = a.run(["explorer.newFile", "explorer.newFolder", "workbench.files.action.refreshFilesExplorer", "workbench.files.action.collapseExplorerFolders", "workbench.action.files.openFolder"][i]) }
+        .SearchBox => { a.click_box(.SearchBox, r, x, times); a.drag = .Box }
+        .SearchReplace => a.click_box(.SearchReplace, r, x, times)
+        .SearchOption(i) => {
+            match i {
+                0 => a.search.match_case = !a.search.match_case
+                1 => a.search.whole_word = !a.search.whole_word
+                2 => a.search.regex = !a.search.regex
+                3 => { a.search.with_replace = !a.search.with_replace; return }
+                _ => {
+                    let n = a.replace_everywhere()
+                    a.message = "Replaced $n occurrence${if n == 1 { "" } else { "s" }} with '${a.search.r.text()}'."
+                    return
+                }
+            }
+            a.start_search()
+        }
+        .SearchRow(i) => { a.focus = .SearchList; a.open_hit(i, times > 1) }
+        .Tab { group, tab } => { a.group = group; a.groups[group].at = tab; a.focus = .Editor; if times > 1 { a.groups[group].tabs[tab].preview = false }; a.after_open() }
+        .TabClose { group, tab } => a.close_tab(group, tab, false)
+        .TabRest(g) => { a.group = g; a.focus = .Editor; if times > 1 { a.new_file() } }
+        .FoldMark { group, line } => { a.group = group; if a.active() is .Some((g, t, b)) { let open = a.groups[g].tabs[t].fold_at(line) is .None; a.toggle_fold_exact(g, t, b, line, open) } }
+        .Text(g) => a.click_text(g, x, y, times, m)
+        .Bar(g) => a.start_bar(g, r, y)
+        .FindBox => a.click_box(.FindBox, r, x, times)
+        .FindReplace => a.click_box(.FindReplace, r, x, times)
+        .FindButton(i) => {
+            if i == 0 { a.find.with_replace = !a.find.with_replace; return }
+            let ids = ["", "toggleFindCaseSensitive", "toggleFindWholeWord", "toggleFindRegex", "editor.action.previousMatchFindAction", "editor.action.nextMatchFindAction", "closeFindWidget", "togglePreserveCase", "editor.action.replaceOne", "editor.action.replaceAll"]
+            if i < ids.len() { let _ = a.run(ids[i]) }
+        }
+        .QuickBox => a.click_box(.Quick, r, x, times)
+        .QuickRow(i) => { a.pick_quick(i); a.accept_quick() }
+        .Dialog(i) => a.answer(i)
+        .Status(i) => { let id = STATUS_COMMANDS[i]; if id.len() > 0 { let _ = a.run(id) } }
+    }
+}
+
+/// Folds exactly the range that starts at this line.
+fn App.toggle_fold_exact(mut a: App, g: u64, t: u64, b: u64, line: u64, close: bool) {
+    if !close { a.toggle_fold(g, t, b, line, false); return }
+    for f in editor.folds(a.buffers[b].d, a.configs[a.buffers[b].config].1, a.buffers[b].tab_size) { if f.from == line { a.groups[g].tabs[t].fold(f) } }
+    let sels = [model.Sel.at(a.visible_home(g, t, b, s.head)) for s in a.groups[g].tabs[t].e.sels]
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels)
+}
+
+fn App.line_span(a: App, b: u64, line: u64) -> (u64, u64) {
+    let n = a.buffers[b].d.tree.line_count()
+    (a.buffers[b].d.tree.line_start(line), if line + 1 < n { a.buffers[b].d.tree.line_start(line + 1) } else { a.buffers[b].d.len() })
+}
+
+fn App.click_text(mut a: App, g: u64, x: f64, y: f64, times: u64, m: Mods) {
+    a.group = g
+    a.focus = .Editor
+    let .Some((g, t, b)) = a.active() else { return }
+    let .Some(Spotted { at, line, col, before: above }) = a.text_at(g, x, y) else { return }
+    if m.shift && m.alt { a.drag = .Columns { group: g, line, col }; return }
+    let before = a.moved(g, t, b)
+    let unit = if x < a.areas[g].text.x + a.areas[g].gutter { 3 } else { (times - 1) % 4 + 1 }
+    let (from, to): (u64, u64) = match unit {
+        1 => (at, at)
+        2 => a.groups[g].tabs[t].e.word_range(a.buffers[b].d, at)
+        3 => a.line_span(b, line)
+        _ => (0, a.buffers[b].d.len())
+    }
+    let sels: Vec<model.Sel> = [model.Sel { anchor: from, head: to, before: above && unit == 1 }]
+    let old = a.groups[g].tabs[t].e.sels.clone()
+    if m.shift { sels = [model.Sel.range(old[0].anchor, at)]; from = old[0].anchor; to = from }
+    else if m.alt {
+        let same: Option<u64> = old.find_index({ s => s.is_empty() && s.head == at })
+        sels = old.clone()
+        // A second click on a cursor takes it away again.
+        if same is .Some(i) && old.len() > 1 { let _ = base.take_at(mut sels, i); a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels); return }
+        if unit > 1 && sels.len() > 0 { let _ = sels.try_pop() }
+        sels.push(model.Sel.range(from, to))
+    }
+    a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels)
+    a.keep_move(g, t, b, move before)
+    a.drag = .Text { group: g, unit: std.num.min(unit, 3), from, to }
+}
+
+fn App.start_bar(mut a: App, g: u64, r: paint.Rect, y: f64) {
+    if a.groups[g].tabs.len() == 0 { return }
+    let t = a.groups[g].at
+    let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return
+    let h = a.line_height()
+    let whole = a.groups[g].tabs[t].rows(a.buffers[b].d.tree.line_count()).to_f64() * h + r.h - h
+    let size = r.h * r.h / whole
+    if size < 20.0 { size = 20.0 }
+    let at = r.y + (r.h - size) * a.groups[g].tabs[t].top / (whole - r.h)
+    let grip = if y >= at && y < at + size { y - at } else { size / 2.0 }
+    a.drag = .Bar { group: g, grip }
+    a.move_bar(g, grip, y)
+}
+
+fn App.move_bar(mut a: App, g: u64, grip: f64, y: f64) {
+    for r in a.areas.clone() {
+        if r.group != g { continue }
+        let t = a.groups[g].at
+        let b = a.buffer_at(a.groups[g].tabs[t].buffer) ?? return
+        let h = a.line_height()
+        let whole = a.groups[g].tabs[t].rows(a.buffers[b].d.tree.line_count()).to_f64() * h + r.text.h - h
+        let size = r.text.h * r.text.h / whole
+        if size < 20.0 { size = 20.0 }
+        a.groups[g].tabs[t].top = (y - grip - r.text.y) / (r.text.h - size) * (whole - r.text.h)
+        a.limit_scroll(g)
+    }
+}
+
+pub fn App.mouse_drag(mut a: App, x: f64, y: f64) {
+    match a.drag {
+        .None | .Box => return
+        .PanelSash => { a.panel.height = a.h - STATUS - y; if a.panel.height < 77.0 { a.panel.height = 77.0 } }
+        .Term { id, unit, row, from, to } => a.drag_term(id, unit, row, from, to, x, y)
+        .TermMouse { id, row, col } => {
+            let (r, c, _) = a.term_cell(id, x, y) ?? return
+            if (r, c) == (row, col) { return }
+            a.drag = .TermMouse { id, row: r, col: c }
+            if a.term_by(id) is .Some(i) { let _ = a.tell_mouse(i, .Left, .Move, r, c, Mods {}) }
+        }
+        .TermBar(id) => a.move_term_bar(id, y)
+        .Sash => { let w = x - ACTIVITY; a.side_width = if w < 170.0 { 170.0 } else if w > a.w - ACTIVITY - 220.0 { a.w - ACTIVITY - 220.0 } else { w } }
+        .Bar { group, grip } => a.move_bar(group, grip, y)
+        .Columns { group, line, col } => {
+            let .Some((g, t, b)) = a.active() else { return }
+            if a.text_at(group, x, y) is .Some(s) { a.groups[g].tabs[t].e.select_columns(mut a.buffers[b].d, (line, col), (s.line, s.col)) }
+        }
+        .Text { group, unit, from, to } => {
+            let .Some((g, t, b)) = a.active() else { return }
+            let .Some(Spotted { at, line, before: above, .. }) = a.text_at(group, x, y) else { return }
+            let (p, q) = match unit { 1 => (at, at), 2 => a.groups[g].tabs[t].e.word_range(a.buffers[b].d, at), _ => a.line_span(b, line) }
+            let s = if p < from { model.Sel.range(to, p) } else { model.Sel.range(from, std.num.max(q, to)) }
+            s.before = above && unit == 1
+            let sels = a.groups[g].tabs[t].e.sels.clone()
+            if sels.len() > 0 { let k = sels.len() - 1; sels[k] = s }
+            a.groups[g].tabs[t].e.select(mut a.buffers[b].d, sels)
+            a.reveal(false)
+        }
+    }
+    a.stale = true
+}
+
+pub fn App.mouse_up(mut a: App) { a.term_mouse_up(); a.drag = .None }
+
+pub fn App.mouse_move(mut a: App, x: f64, y: f64) {
+    let old = a.zone_at(a.hover.0, a.hover.1)
+    a.hover = (x, y)
+    let new = a.zone_at(x, y)
+    if old.1 != new.1 || new.1 is .Text(_) && (x < a.areas[0].text.x + a.areas[0].gutter) { a.stale = true }
+}
+
+/// Points of scrolling: positive `dy` shows what is further down.
+pub fn App.scroll(mut a: App, x: f64, y: f64, dx: f64, dy: f64) {
+    a.stale = true
+    if a.quick.take() is .Some(v) {
+        let q = v
+        let top = q.top.to_f64() + dy / ROW
+        let most = if q.rows.len() > QUICK_ROWS { (q.rows.len() - QUICK_ROWS).to_f64() } else { 0.0 }
+        q.top = if top < 0.0 { 0 } else if top > most { most.to_u64() } else { top.round().to_u64() }
+        a.quick = .Some(q)
+        return
+    }
+    if a.dialog is .Some(_) { return }
+    if a.panel.open && a.panel_rect().has(x, y) { a.scroll_term(x, y, dy); return }
+    if a.side_open && x >= ACTIVITY && x < ACTIVITY + a.side_width { if a.side is .Explorer { a.files.top += dy } else { a.search.top += dy }; return }
+    for r in a.areas.clone() {
+        if !r.all.has(x, y) || a.groups[r.group].tabs.len() == 0 { continue }
+        let t = a.groups[r.group].at
+        a.groups[r.group].tabs[t].top += dy
+        let left = a.groups[r.group].tabs[t].left + dx
+        a.groups[r.group].tabs[t].left = if left < 0.0 { 0.0 } else { left }
+        if dx != 0.0 { a.limit_left(r) }
+        a.limit_scroll(r.group)
+    }
+}
+
+/// Whether every row ends at the edge of the editor, so that there is nothing to scroll to.
+fn App.wraps_to_view(a: App, r: Area) -> bool {
+    if a.groups[r.group].tabs[a.groups[r.group].at].wraps.rule is .Some(w) { w.width.to_f64() * a.metrics.mono * a.font_size() <= r.text.w - r.gutter } else { false }
+}
+
+/// Sideways scrolling ends where the longest visible line does.
+fn App.limit_left(mut a: App, r: Area) {
+    let t = a.groups[r.group].at
+    let b = a.buffer_at(a.groups[r.group].tabs[t].buffer) ?? return
+    if a.wraps_to_view(r) { a.groups[r.group].tabs[t].left = 0.0; return }
+    let h = a.line_height()
+    let widest: u64 = 0
+    let first = (a.groups[r.group].tabs[t].top / h).to_u64()
+    let n = a.buffers[b].d.tree.line_count()
+    for row in first..std.num.min(first + (r.text.h / h).to_u64() + 1, a.groups[r.group].tabs[t].rows(n)) {
+        let line = a.buffers[b].d.tree.line(a.groups[r.group].tabs[t].line_of(row))
+        widest = std.num.max(widest, if line.len() > LONGEST { LONGEST } else { editor.visible_column(line, line.len(), a.buffers[b].tab_size) })
+    }
+    let most = (widest + 5).to_f64() * a.metrics.mono * a.font_size() - (r.text.w - r.gutter - 14.0)
+    if a.groups[r.group].tabs[t].left > most { a.groups[r.group].tabs[t].left = if most < 0.0 { 0.0 } else { most } }
+}
