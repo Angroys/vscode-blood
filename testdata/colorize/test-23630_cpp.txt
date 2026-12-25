@@ -1,0 +1,11 @@
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.conditional.ifndef.cpp punctuation.definition.directive.cpp	#
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.conditional.ifndef.cpp	ifndef
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.conditional	 
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.conditional entity.name.function.preprocessor.cpp	_UCRT
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.macro.cpp	    
+C586C0 AF00DB C586C0	source.cpp meta.preprocessor.macro.cpp keyword.control.directive.define.cpp punctuation.definition.directive.cpp	#
+C586C0 AF00DB C586C0	source.cpp meta.preprocessor.macro.cpp keyword.control.directive.define.cpp	define
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.macro.cpp	 
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.macro.cpp entity.name.function.preprocessor.cpp	_UCRT
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.endif.cpp punctuation.definition.directive.cpp	#
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.endif.cpp	endif

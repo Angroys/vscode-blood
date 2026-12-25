@@ -1,0 +1,92 @@
+/// Glob patterns as in VS Code's `glob.ts`: `**`, `*`, `?`, `{a,b}`, `[a-z]` and `[!a]`.
+namespace platform
+
+pub struct Glob { priv m: Option<regex.PcreMatcher>, pub text: str }
+
+fn glob_source(s: str) -> str {
+    let out = ""
+    let i: u64 = 0
+    let braces: u64 = 0
+    while i < s.len() {
+        let c = s.byte(i)
+        if c == '*' {
+            let n: u64 = 0
+            while i < s.len() && s.byte(i) == '*' { n += 1; i += 1 }
+            if n == 1 { out.push("[^/]*"); continue }
+            // `**/` also stands for no folder at all.
+            if i < s.len() && s.byte(i) == '/' { out.push("(?:[^/]+/)*"); i += 1 } else { out.push(".*") }
+            continue
+        }
+        if c == '?' { out.push("[^/]") }
+        else if c == '{' { braces += 1; out.push("(?:") }
+        else if c == '}' && braces > 0 { braces -= 1; out.push(")") }
+        else if c == ',' && braces > 0 { out.push("|") }
+        else if c == '[' && s[i..].contains("]") {
+            i += 1
+            out.push("[")
+            if s.byte(i) == '!' || s.byte(i) == '^' { out.push("^"); i += 1 }
+            while s.byte(i) != ']' { if s.byte(i) == '\\' || s.byte(i) == '[' { out.push("\\") }; out.push_byte(s.byte(i)); i += 1 }
+            out.push("]")
+        }
+        else if c < 128 && !std.text.is_ascii_alnum(c) && c != '/' && c != '_' { out.push("\\"); out.push_byte(c) }
+        else { out.push_byte(c) }
+        i += 1
+    }
+    out
+}
+
+pub fn Glob.new(text: str) -> Glob {
+    // `**/a/**` also names the folder `a` itself.
+    let body = if text.ends_with("/**") { "${glob_source(text[..text.len() - 3])}(?:/.*)?" } else { glob_source(text) }
+    Glob { m: (try regex.compile_pcre_with("\\A(?:$body)\\z", regex.PcreOptions { dot_all: true })).ok(), text: text.clone() }
+}
+
+/// `path` is relative to the opened folder and has no leading slash.
+pub fn Glob.matches(g: Glob, path: str) -> bool { if g.m is .Some(m) { m.is_match(path) } else { false } }
+
+/// The patterns that are switched on in a setting such as `files.exclude`.
+pub fn globs_of(v: Option<std.json.Value>) -> Vec<Glob> {
+    let out: Vec<Glob> = []
+    if v is .Some(x) { if x is .Object { keys, values } { for i in 0..keys.len() { if values[i] is .Bool(on) { if on { out.push(Glob.new(keys[i])) } } } } }
+    out
+}
+
+pub fn any_glob(gs: Vec<Glob>, path: str) -> bool { for g in gs { if g.matches(path) { return true } }; false }
+
+/// The rules of one `.gitignore`. Later rules win and `!` takes a path back in.
+pub struct Ignore { priv rules: Vec<(Glob, bool, bool)> }
+
+pub fn Ignore.new(text: str) -> Ignore {
+    let rules: Vec<(Glob, bool, bool)> = []
+    for raw in text.split("\n") {
+        let l = raw.trim().clone()
+        if l.len() == 0 || l.starts_with("#") { continue }
+        let back = l.starts_with("!")
+        if back { l = l[1..].clone() }
+        let folder = l.ends_with("/")
+        if folder { l = l[..l.len() - 1].clone() }
+        let fixed = l.contains("/")
+        if l.starts_with("/") { l = l[1..].clone() }
+        rules.push((Glob.new(if fixed { l } else { "**/$l" }), folder, back))
+    }
+    Ignore { rules }
+}
+
+pub fn Ignore.hides(g: Ignore, path: str, is_folder: bool) -> bool {
+    let out = false
+    for r in g.rules { if (!r.1 || is_folder) && r.0.matches(path) { out = !r.2 } }
+    out
+}
+
+test "globs" {
+    let yes: Vec<(str, str)> = [("**/.git", ".git"), ("**/.git", "a/b/.git"), ("**/node_modules/**", "node_modules/x/y"), ("**/node_modules/**", "node_modules"), ("*.js", "a.js"), ("**/*.{ts,js}", "a/b.ts")
+        ("**/*.[ch]", "x.c"), ("a?c", "abc"), ("**/a.b", "a.b"), ("src/**/x.ts", "src/x.ts"), ("[!a]x", "bx"), ("**", "a/b/c")]
+    let no: Vec<(str, str)> = [("**/.git", ".gitignore"), ("**/.git", "x.git"), ("*.js", "a/b.js"), ("**/*.{ts,js}", "a.tsx"), ("a?c", "a/c"), ("a.b", "axb"), ("[!a]x", "ax")]
+    for t in yes { if !Glob.new(t.0).matches(t.1) { let _ = dbg(t.0.clone()); assert false } }
+    for t in no { if Glob.new(t.0).matches(t.1) { let _ = dbg(t.0.clone()); assert false } }
+    let g = Ignore.new("# x\nout/\n/dist\n*.log\n!keep.log\nlib/a\n")
+    assert g.hides("out", true) && !g.hides("out", false) && g.hides("x/out", true)
+    assert g.hides("dist", true) && !g.hides("x/dist", true)
+    assert g.hides("x/a.log", false) && !g.hides("x/keep.log", false)
+    assert g.hides("lib/a", false) && !g.hides("x/lib/a", false)
+}

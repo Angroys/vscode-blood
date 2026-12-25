@@ -1,0 +1,483 @@
+/// The text buffer: a tree of pieces that point into append-only buffers.
+///
+/// The idea and the behaviour follow VS Code's `pieceTreeBase.ts` (MIT, Microsoft): the original
+/// file is kept as it was read, typed text goes to one change buffer, and the document is a
+/// sequence of pieces of both. VS Code balances the pieces with a red-black tree; this one is a
+/// treap, so an edit is a split and a merge. Offsets and columns are bytes of UTF-8, lines and
+/// columns start at 0, and `\n`, `\r` and `\r\n` each end a line.
+namespace model
+
+/// Index of a node; 0 is the empty tree.
+const NIL: u32 = 0
+/// Typed text is buffer 0.
+const CHANGES: u32 = 0
+
+/// Line `line` and byte `col`, both from 0.
+@derive(Copy, Eq, Ord, Show)
+pub struct Pos {
+    pub line: u64
+    pub col: u64
+}
+
+pub fn pos(line: u64, col: u64) -> Pos { Pos { line, col } }
+
+struct Buffer {
+    bytes: Vec<u8>
+    /// Offsets just after each line break.
+    starts: Vec<u32>
+}
+
+@derive(Copy)
+struct Piece {
+    buffer: u32
+    start: u32
+    len: u32
+    /// Line breaks inside this piece.
+    breaks: u32
+    /// Index in `Buffer.starts` of the first entry past `start`.
+    first: u32
+}
+
+@derive(Copy)
+struct Node {
+    piece: Piece
+    left: u32
+    right: u32
+    order: u32
+    /// Totals of the whole subtree.
+    len: u32
+    breaks: u32
+}
+
+pub struct PieceTree {
+    priv buffers: Vec<Buffer>
+    priv nodes: Vec<Node>
+    priv free: Vec<u32>
+    priv root: u32
+    priv seed: u64
+}
+
+/// Appends the offset after every line break of `bytes[from..]` to `starts`.
+fn scan_breaks(bytes: [u8], from: u64, mut starts: Vec<u32>) {
+    let i = from
+    while i < bytes.len() {
+        let c = bytes[i]
+        i += 1
+        if c == '\n' { starts.push(i.to_u32()) }
+        else if c == '\r' {
+            if i < bytes.len() && bytes[i] == '\n' { i += 1 }
+            starts.push(i.to_u32())
+        }
+    }
+}
+
+/// How many entries of the sorted `xs` are at most `x`.
+fn count_up_to(xs: [u32], x: u32) -> u64 {
+    let lo: u64 = 0
+    let hi: u64 = xs.len()
+    while lo < hi {
+        let mid = (lo + hi) / 2
+        if xs[mid] <= x { lo = mid + 1 } else { hi = mid }
+    }
+    lo
+}
+
+pub fn PieceTree.new() -> PieceTree {
+    let none = Piece { buffer: 0, start: 0, len: 0, breaks: 0, first: 0 }
+    PieceTree {
+        buffers: [Buffer { bytes: [], starts: [] }]
+        nodes: [Node { piece: none, left: NIL, right: NIL, order: 0, len: 0, breaks: 0 }]
+        free: []
+        root: NIL
+        seed: 0x9e3779b97f4a7c15
+    }
+}
+
+/// Takes the text of a file without copying it.
+pub fn PieceTree.from_bytes(move bytes: Vec<u8>) -> PieceTree {
+    let t = PieceTree.new()
+    if bytes.len() > 0 {
+        let starts: Vec<u32> = []
+        scan_breaks(bytes, 0, mut starts)
+        let len = bytes.len()
+        t.buffers.push(Buffer { bytes, starts })
+        let p = t.piece(1, 0, len)
+        t.root = t.node(p)
+    }
+    t
+}
+
+pub fn PieceTree.from_text(text: str) -> PieceTree { PieceTree.from_bytes(std.bytes.of_str(text)) }
+
+/// Bytes in the document.
+pub fn PieceTree.len(t: PieceTree) -> u64 { t.nodes[t.root.to_u64()].len.to_u64() }
+
+/// Lines in the document, at least 1.
+pub fn PieceTree.line_count(t: PieceTree) -> u64 { t.nodes[t.root.to_u64()].breaks.to_u64() + 1 }
+
+/// Pieces in use, for tests and statistics.
+pub fn PieceTree.piece_count(t: PieceTree) -> u64 { t.nodes.len() - 1 - t.free.len() }
+
+/// Describes `len` bytes of a buffer. A `\r` cut off from its `\n` by the end counts as a break.
+fn PieceTree.piece(t: PieceTree, buffer: u32, start: u64, len: u64) -> Piece {
+    let b = t.buffers[buffer.to_u64()]
+    let end = start + len
+    let first = count_up_to(b.starts, start.to_u32())
+    let last = count_up_to(b.starts, end.to_u32())
+    let breaks = last - first
+    if cut_cr(b.bytes, start, end) { breaks += 1 }
+    Piece { buffer, start: start.to_u32(), len: len.to_u32(), breaks: breaks.to_u32(), first: first.to_u32() }
+}
+
+fn cut_cr(bytes: [u8], start: u64, end: u64) -> bool {
+    end > start && bytes[end - 1] == '\r' && end < bytes.len() && bytes[end] == '\n'
+}
+
+fn PieceTree.node(mut t: PieceTree, p: Piece) -> u32 {
+    // xorshift: the shape of the tree only needs to be unrelated to the edits.
+    let s = t.seed
+    s ^= s << 13
+    s ^= s >> 7
+    s ^= s << 17
+    t.seed = s
+    let n = Node { piece: p, left: NIL, right: NIL, order: (s >> 32).to_u32(), len: p.len, breaks: p.breaks }
+    let i = t.free.len()
+    if i > 0 {
+        let slot = t.free[i - 1]
+        t.free.truncate(i - 1)
+        t.nodes[slot.to_u64()] = n
+        return slot
+    }
+    t.nodes.push(n)
+    (t.nodes.len() - 1).to_u32()
+}
+
+fn PieceTree.update(mut t: PieceTree, at: u32) {
+    let i = at.to_u64()
+    let n = t.nodes[i]
+    let l = t.nodes[n.left.to_u64()]
+    let r = t.nodes[n.right.to_u64()]
+    t.nodes[i].len = l.len + n.piece.len + r.len
+    t.nodes[i].breaks = l.breaks + n.piece.breaks + r.breaks
+}
+
+fn PieceTree.merge(mut t: PieceTree, a: u32, b: u32) -> u32 {
+    if a == NIL { return b }
+    if b == NIL { return a }
+    if t.nodes[a.to_u64()].order >= t.nodes[b.to_u64()].order {
+        let r = t.merge(t.nodes[a.to_u64()].right, b)
+        t.nodes[a.to_u64()].right = r
+        t.update(a)
+        a
+    } else {
+        let l = t.merge(a, t.nodes[b.to_u64()].left)
+        t.nodes[b.to_u64()].left = l
+        t.update(b)
+        b
+    }
+}
+
+/// Splits a subtree at the end of a piece.
+fn PieceTree.part(mut t: PieceTree, at: u32, offset: u64) -> (u32, u32) {
+    if at == NIL { return (NIL, NIL) }
+    let i = at.to_u64()
+    let n = t.nodes[i]
+    let before = t.nodes[n.left.to_u64()].len.to_u64()
+    if offset <= before {
+        let (a, b) = t.part(n.left, offset)
+        t.nodes[i].left = b
+        t.update(at)
+        (a, at)
+    } else {
+        let end = std.num.min(before + n.piece.len.to_u64(), offset)
+        let (a, b) = t.part(n.right, offset - end)
+        t.nodes[i].right = a
+        t.update(at)
+        (at, b)
+    }
+}
+
+/// Splits a subtree into its first `offset` bytes and the rest.
+fn PieceTree.split(mut t: PieceTree, at: u32, offset: u64) -> (u32, u32) {
+    let path: Vec<u32> = []
+    let i = at
+    let want = offset
+    while i != NIL {
+        path.push(i)
+        let n = t.nodes[i.to_u64()]
+        let before = t.nodes[n.left.to_u64()].len.to_u64()
+        let end = before + n.piece.len.to_u64()
+        if want <= before { i = n.left; continue }
+        if want >= end { want -= end; i = n.right; continue }
+        // The cut is inside this piece: keep its head and put the tail back as a new node, whose
+        // place in the tree is random like that of any other.
+        let cut = want - before
+        let start = n.piece.start.to_u64()
+        let tail = t.piece(n.piece.buffer, start + cut, n.piece.len.to_u64() - cut)
+        t.nodes[i.to_u64()].piece = t.piece(n.piece.buffer, start, cut)
+        t.update_all(path)
+        let (a, b) = t.part(at, offset)
+        let rest = t.node(tail)
+        return (a, t.merge(rest, b))
+    }
+    t.part(at, offset)
+}
+
+/// Updates the nodes on a path from the top down.
+fn PieceTree.update_all(mut t: PieceTree, path: Vec<u32>) {
+    let i = path.len()
+    while i > 0 {
+        i -= 1
+        t.update(path[i])
+    }
+}
+
+fn PieceTree.recycle(mut t: PieceTree, at: u32) {
+    if at == NIL { return }
+    let stack: Vec<u32> = [at]
+    while stack.len() > 0 {
+        let top = stack[stack.len() - 1]
+        stack.truncate(stack.len() - 1)
+        let n = t.nodes[top.to_u64()]
+        if n.left != NIL { stack.push(n.left) }
+        if n.right != NIL { stack.push(n.right) }
+        t.free.push(top)
+    }
+}
+
+/// The first or last byte of a subtree.
+fn PieceTree.edge(t: PieceTree, at: u32, last: bool) -> Option<u8> {
+    if at == NIL { return .None }
+    let i = at.to_u64()
+    while true {
+        let next = if last { t.nodes[i].right } else { t.nodes[i].left }
+        if next == NIL { break }
+        i = next.to_u64()
+    }
+    let p = t.nodes[i].piece
+    let offset = if last { p.start + p.len - 1 } else { p.start }
+    .Some(t.buffers[p.buffer.to_u64()].bytes[offset.to_u64()])
+}
+
+/// Joins two trees. A `\r` and `\n` that meet become one line break in a piece of their own.
+fn PieceTree.join(mut t: PieceTree, a: u32, b: u32) -> u32 {
+    if t.edge(a, true) == .Some('\r') && t.edge(b, false) == .Some('\n') {
+        let (head, cr) = t.split(a, t.nodes[a.to_u64()].len.to_u64() - 1)
+        let (lf, tail) = t.split(b, 1)
+        t.recycle(cr)
+        t.recycle(lf)
+        let p = t.append("\r\n")
+        let mid = t.node(p)
+        let left = t.merge(head, mid)
+        return t.merge(left, tail)
+    }
+    t.merge(a, b)
+}
+
+/// Adds text to the change buffer.
+fn PieceTree.append(mut t: PieceTree, text: [u8]) -> Piece {
+    let len = t.buffers[0].bytes.len()
+    // A `\n` after an unrelated `\r` would change the breaks that are already recorded.
+    if len > 0 && t.buffers[0].bytes[len - 1] == '\r' && text.len() > 0 && text[0] == '\n' { t.buffers[0].bytes.push('_') }
+    let start = t.buffers[0].bytes.len()
+    t.buffers[0].bytes.push_bytes(text)
+    let starts = std.mem.take(mut t.buffers[0].starts)
+    scan_breaks(t.buffers[0].bytes, start, mut starts)
+    t.buffers[0].starts = starts
+    t.piece(CHANGES, start, text.len())
+}
+
+/// Extends the last piece of `a` when it ends where the change buffer ends, as when typing.
+fn PieceTree.extend(mut t: PieceTree, a: u32, text: [u8]) -> bool {
+    if a == NIL { return false }
+    let path: Vec<u32> = [a]
+    let at = a
+    while t.nodes[at.to_u64()].right != NIL {
+        at = t.nodes[at.to_u64()].right
+        path.push(at)
+    }
+    let p = t.nodes[at.to_u64()].piece
+    let end = t.buffers[CHANGES.to_u64()].bytes.len()
+    if p.buffer != CHANGES || (p.start + p.len).to_u64() != end { return false }
+    if t.buffers[CHANGES.to_u64()].bytes[end - 1] == '\r' { return false }
+    let _ = t.append(text)
+    let grown = t.piece(CHANGES, p.start.to_u64(), p.len.to_u64() + text.len())
+    t.nodes[at.to_u64()].piece = grown
+    t.update_all(path)
+    true
+}
+
+/// Inserts `text` at a byte offset; past the end means at the end.
+pub fn PieceTree.insert(mut t: PieceTree, offset: u64, text: [u8]) {
+    if text.len() == 0 { return }
+    let (a, b) = t.split(t.root, offset)
+    if t.extend(a, text) {
+        t.root = t.join(a, b)
+        return
+    }
+    let p = t.append(text)
+    let n = t.node(p)
+    let left = t.join(a, n)
+    t.root = t.join(left, b)
+}
+
+/// Removes `len` bytes from `offset`, or as many as there are.
+pub fn PieceTree.delete(mut t: PieceTree, offset: u64, len: u64) {
+    if len == 0 { return }
+    let (a, rest) = t.split(t.root, offset)
+    let (gone, b) = t.split(rest, len)
+    t.recycle(gone)
+    t.root = t.join(a, b)
+}
+
+/// Offset of the start of a line; the document's length for lines past the end.
+pub fn PieceTree.line_start(t: PieceTree, line: u64) -> u64 {
+    if line == 0 { return 0 }
+    let at = t.root
+    let want = line
+    let base: u64 = 0
+    while at != NIL {
+        let n = t.nodes[at.to_u64()]
+        let l = t.nodes[n.left.to_u64()]
+        let before = l.breaks.to_u64()
+        if want <= before && before > 0 { at = n.left; continue }
+        want -= before
+        base += l.len.to_u64()
+        if want <= n.piece.breaks.to_u64() {
+            let starts = t.buffers[n.piece.buffer.to_u64()].starts.view_of()
+            let k = n.piece.first.to_u64() + want - 1
+            let end = n.piece.start + n.piece.len
+            // The last break is a cut `\r` when the recorded one lies past the piece.
+            let stop = if k < starts.len() && starts[k] <= end { starts[k] } else { end }
+            return base + (stop - n.piece.start).to_u64()
+        }
+        want -= n.piece.breaks.to_u64()
+        base += n.piece.len.to_u64()
+        at = n.right
+    }
+    t.len()
+}
+
+/// Line and column of an offset; past the end means the end.
+pub fn PieceTree.position_at(t: PieceTree, offset: u64) -> Pos {
+    let offset = std.num.min(offset, t.len())
+    let at = t.root
+    let want = offset
+    let line: u64 = 0
+    while at != NIL {
+        let n = t.nodes[at.to_u64()]
+        let l = t.nodes[n.left.to_u64()]
+        if want < l.len.to_u64() { at = n.left; continue }
+        want -= l.len.to_u64()
+        line += l.breaks.to_u64()
+        if want <= n.piece.len.to_u64() {
+            // At the very end the piece's own count also covers a cut `\r`.
+            if want == n.piece.len.to_u64() { line += n.piece.breaks.to_u64() }
+            else {
+                let b = t.buffers[n.piece.buffer.to_u64()]
+                line += count_up_to(b.starts, n.piece.start + want.to_u32()) - n.piece.first.to_u64()
+            }
+            break
+        }
+        want -= n.piece.len.to_u64()
+        line += n.piece.breaks.to_u64()
+        at = n.right
+    }
+    Pos { line, col: offset - t.line_start(line) }
+}
+
+/// Offset of a position. Columns past the end of the line mean its end, before the line break.
+pub fn PieceTree.offset_at(t: PieceTree, at: Pos) -> u64 {
+    if at.line >= t.line_count() { return t.len() }
+    std.num.min(t.line_start(at.line) + at.col, t.line_end(at.line))
+}
+
+/// Offset of the end of a line, before its line break.
+pub fn PieceTree.line_end(t: PieceTree, line: u64) -> u64 {
+    if line + 1 >= t.line_count() { return t.len() }
+    let next = t.line_start(line + 1)
+    if t.byte_at(next - 1) == '\n' && next >= 2 && t.byte_at(next - 2) == '\r' { return std.num.max(next - 2, t.line_start(line)) }
+    next - 1
+}
+
+/// The byte at an offset, or 0 past the end.
+pub fn PieceTree.byte_at(t: PieceTree, offset: u64) -> u8 {
+    let at = t.root
+    let want = offset
+    while at != NIL {
+        let n = t.nodes[at.to_u64()]
+        let l = t.nodes[n.left.to_u64()].len.to_u64()
+        if want < l { at = n.left; continue }
+        want -= l
+        if want < n.piece.len.to_u64() { return t.buffers[n.piece.buffer.to_u64()].bytes[n.piece.start.to_u64() + want] }
+        want -= n.piece.len.to_u64()
+        at = n.right
+    }
+    0
+}
+
+/// Calls `f` with each run of stored bytes between two offsets, in order, without copying.
+pub fn PieceTree.each(t: PieceTree, from: u64, to: u64, f: [u8] -> ()) {
+    let stack: Vec<(u32, u64)> = []
+    let at = t.root
+    let base: u64 = 0
+    while at != NIL || stack.len() > 0 {
+        if at != NIL {
+            let n = t.nodes[at.to_u64()]
+            let start = base + t.nodes[n.left.to_u64()].len.to_u64()
+            stack.push((at, base))
+            // Skip a left side that ends before the range.
+            at = if start > from { n.left } else { NIL }
+            continue
+        }
+        let (top, top_base) = stack[stack.len() - 1]
+        stack.truncate(stack.len() - 1)
+        let n = t.nodes[top.to_u64()]
+        let start = top_base + t.nodes[n.left.to_u64()].len.to_u64()
+        let end = start + n.piece.len.to_u64()
+        if start >= to { return }
+        if end > from {
+            let a = if from > start { from - start } else { 0 }
+            let b = if to < end { to - start } else { end - start }
+            let p = n.piece.start.to_u64()
+            f(t.buffers[n.piece.buffer.to_u64()].bytes.view_of()[p + a..p + b])
+        }
+        at = n.right
+        base = end
+    }
+}
+
+/// Appends the bytes between two offsets.
+pub fn PieceTree.copy_to(t: PieceTree, from: u64, to: u64, mut out: Vec<u8>) {
+    t.each(from, to) { run => out.push_bytes(run) }
+}
+
+pub fn PieceTree.slice(t: PieceTree, from: u64, to: u64) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(if to > from { std.num.min(to, t.len()) - std.num.min(from, t.len()) } else { 0 })
+    t.copy_to(from, to, mut out)
+    out
+}
+
+/// Text between two offsets; invalid UTF-8 is shown with replacement characters.
+pub fn PieceTree.text(t: PieceTree, from: u64, to: u64) -> str { std.text.from_utf8_lossy(t.slice(from, to)) }
+
+pub fn PieceTree.all(t: PieceTree) -> str { t.text(0, t.len()) }
+
+/// A line without its line break.
+pub fn PieceTree.line(t: PieceTree, line: u64) -> str {
+    if line >= t.line_count() { return "" }
+    t.text(t.line_start(line), t.line_end(line))
+}
+
+/// Checks the totals and the heap order of every node.
+fn PieceTree.is_sound(t: PieceTree) -> bool {
+    for i in 1..t.nodes.len() {
+        if t.free.contains(i.to_u32()) { continue }
+        let n = t.nodes[i]
+        let l = t.nodes[n.left.to_u64()]
+        let r = t.nodes[n.right.to_u64()]
+        if n.piece.len == 0 || n.len != l.len + r.len + n.piece.len || n.breaks != l.breaks + r.breaks + n.piece.breaks { return false }
+        if (n.left != NIL && l.order > n.order) || (n.right != NIL && r.order > n.order) { return false }
+    }
+    true
+}

@@ -1,0 +1,20 @@
+C9D1D9 1F2328 9CDCFE	source.ts meta.function-call.ts variable.other.object.ts	rowData
+BBBEBF 202020 CCCCCC	source.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.function-call.ts entity.name.function.ts	push
+BBBEBF 202020 CCCCCC	source.ts meta.brace.round.ts	(
+D2A8FF 8250DF DCDCAA	source.ts meta.function-call.ts entity.name.function.ts	callback
+BBBEBF 202020 CCCCCC	source.ts meta.brace.round.ts	(
+569CD6 0000FF 569CD6	source.ts new.expr.ts keyword.operator.new.ts	new
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts	 
+D2A8FF 8250DF DCDCAA	source.ts new.expr.ts meta.function-call.ts entity.name.function.ts	Cell
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts new.expr.ts variable.other.readwrite.ts	row
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts new.expr.ts variable.other.readwrite.ts	col
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts	 
+569CD6 0000FF 569CD6	source.ts new.expr.ts constant.language.boolean.false.ts	false
+BBBEBF 202020 CCCCCC	source.ts new.expr.ts meta.brace.round.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.brace.round.ts	))
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

@@ -1,0 +1,35 @@
+FF7B72 CF222E 569CD6	source.sql meta.create.sql keyword.other.create.sql	CREATE
+BBBEBF 202020 CCCCCC	source.sql meta.create.sql	 
+FF7B72 CF222E 569CD6	source.sql meta.create.sql keyword.other.sql	VIEW
+BBBEBF 202020 CCCCCC	source.sql meta.create.sql	 
+D2A8FF 8250DF DCDCAA	source.sql meta.create.sql entity.name.function.sql	METRIC_STATS
+BBBEBF 202020 CCCCCC	source.sql	 (ID, 
+FF7B72 CF222E 569CD6	source.sql keyword.other.sql	MONTH
+BBBEBF 202020 CCCCCC	source.sql	, TEMP_C, RAIN_C) 
+FF7B72 CF222E 569CD6	source.sql keyword.other.alias.sql	AS
+FF7B72 CF222E 569CD6	source.sql keyword.other.DML.sql	SELECT
+BBBEBF 202020 CCCCCC	source.sql	 ID,
+FF7B72 CF222E 569CD6	source.sql keyword.other.sql	MONTH
+BBBEBF 202020 CCCCCC	source.sql	,
+BBBEBF 202020 CCCCCC	source.sql	(TEMP_F 
+D4D4D4 000000 D4D4D4	source.sql keyword.operator.math.sql	-
+BBBEBF 202020 CCCCCC	source.sql	 
+B5CEA8 098658 B5CEA8	source.sql constant.numeric.sql	32
+BBBEBF 202020 CCCCCC	source.sql	) 
+D4D4D4 000000 D4D4D4	source.sql keyword.operator.star.sql	*
+BBBEBF 202020 CCCCCC	source.sql	 
+B5CEA8 098658 B5CEA8	source.sql constant.numeric.sql	5
+BBBEBF 202020 CCCCCC	source.sql	 
+D4D4D4 000000 D4D4D4	source.sql keyword.operator.math.sql	/
+B5CEA8 098658 B5CEA8	source.sql constant.numeric.sql	9
+BBBEBF 202020 CCCCCC	source.sql	,
+BBBEBF 202020 CCCCCC	source.sql	RAIN_I 
+D4D4D4 000000 D4D4D4	source.sql keyword.operator.star.sql	*
+BBBEBF 202020 CCCCCC	source.sql	 
+B5CEA8 098658 B5CEA8	source.sql constant.numeric.sql	0
+BBBEBF 202020 CCCCCC	source.sql	.
+B5CEA8 098658 B5CEA8	source.sql constant.numeric.sql	3937
+FF7B72 CF222E 569CD6	source.sql keyword.other.DML.sql	FROM
+BBBEBF 202020 CCCCCC	source.sql	 
+FF7B72 CF222E 569CD6	source.sql keyword.other.sql	STATS
+BBBEBF 202020 CCCCCC	source.sql	;

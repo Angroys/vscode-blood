@@ -1,0 +1,49 @@
+808080 800000 808080	text.html.php meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.php meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html	script
+808080 800000 808080	text.html.php meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html	>
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js	    
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js keyword.operator.spread.js	...
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js	        
+569CD6 800000 569CD6	text.html.php meta.embedded.block.html source.js meta.embedded.block.php punctuation.section.embedded.begin.php	<?php
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	            
+C586C0 AF00DB C586C0	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php keyword.control.foreach.php	foreach
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php	(
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php	actID
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php keyword.operator.as.php	AS
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	 
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php	act
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php	)
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	 
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php	{
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	                
+DCDCAA 795E26 DCDCAA	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php support.function.construct.output.php	echo
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	 
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php punctuation.definition.string.begin.php	'
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php	divNames.push(
+D7BA7D EE0000 D7BA7D	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php constant.character.escape.php	\'
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php	[nid=
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php punctuation.definition.string.end.php	'
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php keyword.operator.string.php	.
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php	$
+C9D1D9 1F2328 9CDCFE	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php variable.other.php	act
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php keyword.operator.string.php	.
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php punctuation.definition.string.begin.php	'
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php	]
+D7BA7D EE0000 D7BA7D	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php constant.character.escape.php	\'
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php	);
+A5D6FF 0A3069 CE9178	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php string.quoted.single.php punctuation.definition.string.end.php	'
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php punctuation.terminator.expression.php	;
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	             
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php	}
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js meta.embedded.block.php source.php	        
+569CD6 800000 569CD6	text.html.php meta.embedded.block.html source.js meta.embedded.block.php punctuation.section.embedded.end.php source.php	?
+569CD6 800000 569CD6	text.html.php meta.embedded.block.html source.js meta.embedded.block.php punctuation.section.embedded.end.php	>
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js	    
+D4D4D4 000000 D4D4D4	text.html.php meta.embedded.block.html source.js keyword.operator.spread.js	...
+808080 800000 808080	text.html.php meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html source.js-ignored-vscode	<
+808080 800000 808080	text.html.php meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.php meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html	script
+808080 800000 808080	text.html.php meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html	>

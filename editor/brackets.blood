@@ -1,0 +1,169 @@
+/// Matching brackets. Brackets in comments and strings do not count when the caller knows where
+/// those are: `place` answers for an offset.
+namespace editor
+
+/// How far a search for a partner goes.
+const REACH: u64 = 200000
+
+/// The bracket that starts at `at`, and whether it opens.
+fn bracket_at(d: model.Document, c: lang.Config, at: u64) -> Option<(str, bool)> {
+    for b in c.brackets {
+        for t in [b.open.clone(), b.close.clone()] {
+            if at + t.len() > d.len() || d.tree.byte_at(at) != t.byte(0) { continue }
+            if t.len() > 1 && d.tree.text(at, at + t.len()) != t { continue }
+            // `end` is no bracket inside `append`.
+            if std.text.is_ascii_alnum(t.byte(0)) && !word_edge(d.tree.slice(at - std.num.min(at, 1), std.num.min(d.len(), at + t.len() + 1)), std.num.min(at, 1), std.num.min(at, 1) + t.len()) { continue }
+            return .Some((t.clone(), t == b.open))
+        }
+    }
+    .None
+}
+
+/// Start of the partner of the bracket `text` at `at`.
+fn partner_of(d: model.Document, c: lang.Config, at: u64, text: str, opens: bool, place: u64 -> Place) -> Option<u64> {
+    let (other, _) = c.partner(text) ?? return .None
+    let depth: u64 = 0
+    let i = at
+    let own = place(at)
+    let steps: u64 = 0
+    while steps < REACH {
+        steps += 1
+        if opens { i += 1; if i >= d.len() { return .None } } else { if i == 0 { return .None }; i -= 1 }
+        let b = d.tree.byte_at(i)
+        if b != text.byte(0) && b != other.byte(0) { continue }
+        let .Some((t, _)) = bracket_at(d, c, i) else { continue }
+        if t != text && t != other { continue }
+        if place(i) != own { continue }
+        if t == text { depth += 1 } else if depth == 0 { return .Some(i) } else { depth -= 1 }
+    }
+    .None
+}
+
+/// The pair whose bracket touches `at`, as two ranges. The bracket behind the cursor wins.
+pub fn matching(d: model.Document, c: lang.Config, at: u64, place: u64 -> Place) -> Option<(Hit, Hit)> {
+    let tries: Vec<u64> = [at]
+    if at > 0 { tries.push(at - 1) }
+    for i in tries {
+        if i >= d.len() { continue }
+        let .Some((t, opens)) = bracket_at(d, c, i) else { continue }
+        let .Some(j) = partner_of(d, c, i, t, opens, place) else { continue }
+        let (o, _) = c.partner(t) ?? continue
+        return .Some((Hit { from: i, to: i + t.len() }, Hit { from: j, to: j + o.len() }))
+    }
+    .None
+}
+
+/// The pair around `at`.
+fn enclosing(d: model.Document, c: lang.Config, at: u64, place: u64 -> Place) -> Option<(Hit, Hit)> {
+    let depth: Vec<u64> = Vec.filled(c.brackets.len(), 0)
+    let i = at
+    let steps: u64 = 0
+    while i > 0 && steps < REACH {
+        i -= 1
+        steps += 1
+        let .Some((t, opens)) = bracket_at(d, c, i) else { continue }
+        if !(place(i) is .Code) { continue }
+        for k in 0..c.brackets.len() {
+            if !opens { if c.brackets[k].close == t { depth[k] += 1; break }; continue }
+            if c.brackets[k].open != t { continue }
+            if depth[k] > 0 { depth[k] -= 1; break }
+            if partner_of(d, c, i, t, true, place) is .Some(j) {
+                if j >= at { return .Some((Hit { from: i, to: i + t.len() }, Hit { from: j, to: j + c.brackets[k].close.len() })) }
+            }
+            break
+        }
+    }
+    .None
+}
+
+pub fn Editor.jump_to_bracket(mut e: Editor, mut d: model.Document, c: lang.Config, place: u64 -> Place) {
+    let out: Vec<model.Sel> = []
+    for s in e.sels {
+        let at = s.head
+        if matching(d, c, at, place) is .Some((a, b)) {
+            // Jumps in front of the partner; from there the jump leads back.
+            out.push(model.Sel.at(b.from))
+            continue
+        }
+        if enclosing(d, c, at, place) is .Some((_, b)) { out.push(model.Sel.at(b.from)); continue }
+        out.push(model.Sel.at(next_bracket(d, c, at) ?? at))
+    }
+    e.select(mut d, out)
+}
+
+fn next_bracket(d: model.Document, c: lang.Config, at: u64) -> Option<u64> {
+    let i = at
+    while i < d.len() && i < at + REACH { if bracket_at(d, c, i) is .Some(_) { return .Some(i) }; i += 1 }
+    .None
+}
+
+pub fn Editor.select_to_bracket(mut e: Editor, mut d: model.Document, c: lang.Config, with_brackets: bool, place: u64 -> Place) {
+    let out: Vec<model.Sel> = []
+    for s in e.sels {
+        let pair = matching(d, c, s.head, place)
+        if pair is .None { pair = enclosing(d, c, s.head, place) }
+        if pair is .None { if next_bracket(d, c, s.head) is .Some(n) { pair = matching(d, c, n, place) } }
+        let .Some((a, b)) = pair else { out.push(s); continue }
+        let back = b.from < a.from
+        let (x, y) = if back { (b, a) } else { (a, b) }
+        let from = if with_brackets { x.from } else { x.to }
+        let to = if with_brackets { y.to } else { y.from }
+        out.push(if back { model.Sel.range(to, from) } else { model.Sel.range(from, to) })
+    }
+    e.select(mut d, out)
+}
+
+pub fn Editor.remove_brackets(mut e: Editor, mut d: model.Document, c: lang.Config, place: u64 -> Place) {
+    let edits: Vec<model.Edit> = []
+    for s in e.sels {
+        let pair = matching(d, c, s.head, place)
+        if pair is .None { pair = enclosing(d, c, s.head, place) }
+        let .Some((a, b)) = pair else { continue }
+        for h in [a, b] { if !edits.any({ x => x.from == h.from }) { edits.push(model.Edit { from: h.from, to: h.to, text: "" }) } }
+    }
+    if edits.len() == 0 { return }
+    edits.sort_by { x, y => x.from.cmp(y.from) }
+    let after = [model.Sel.at(model.moved(edits, s.head)) for s in e.sels]
+    e.commit_edits(mut d, move edits, move after)
+}
+
+fn jumps(text: str, at: u64, times: u64) -> str {
+    let d = model.Document.from_text(text)
+    let e = Editor.new(Options {})
+    e.sels = [model.Sel.at(at)]
+    let out: Vec<str> = []
+    for _ in 0..times { e.jump_to_bracket(mut d, lang.Config.plain(), { _ => .Code }); out.push("${e.sels[0].head}") }
+    std.text.join(out, " ")
+}
+
+fn chosen(text: str, at: u64, with: bool) -> str {
+    let d = model.Document.from_text(text)
+    let e = Editor.new(Options {})
+    e.sels = [model.Sel.at(at)]
+    e.select_to_bracket(mut d, lang.Config.plain(), with, { _ => .Code })
+    "${e.sels[0].anchor} ${e.sels[0].head}"
+}
+
+/// Most cases of `bracketMatching.test.ts`, with offsets from 0.
+test "brackets" {
+    let v = "var x = (3 + (5-7)) + ((5+3)+5);"
+    assert jumps(v, 19, 3) == "8 18 8"
+    assert jumps(v, 20, 3) == "22 30 22"
+    assert jumps(v, 32, 1) == "32"
+    assert chosen(v, 19, true) == "19 8"
+    assert chosen(v, 9, true) == "8 19"
+    assert chosen(v, 20, true) == "22 31"
+    assert chosen("const x = {\n    something: [1, 2, 3],\n    another: true,\n};", 50, true) == "10 58"
+    assert jumps("const x = {\n    something: [1, 2, 3],\n    another: true,\n};", 50, 1) == "57"
+    assert chosen("const x = {};", 11, false) == "11 11"
+    let d = model.Document.from_text("var x = (3 + (5-7));")
+    let e = Editor.new(Options {})
+    e.sels = [model.Sel.at(17)]
+    e.remove_brackets(mut d, lang.Config.plain(), { _ => .Code })
+    assert d.tree.all() == "var x = (3 + 5-7);"
+    e.remove_brackets(mut d, lang.Config.plain(), { _ => .Code })
+    assert d.tree.all() == "var x = 3 + 5-7;"
+    // A bracket in a string is no partner.
+    let q = model.Document.from_text("(\")\")")
+    assert matching(q, lang.Config.plain(), 0, { at => if at == 2 { .String } else { .Code } }) == .Some((Hit { from: 0, to: 1 }, Hit { from: 4, to: 5 }))
+}

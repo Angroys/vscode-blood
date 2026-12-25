@@ -1,0 +1,545 @@
+C586C0 AF00DB C586C0	source.python keyword.control.import.python	from
+BBBEBF 202020 CCCCCC	source.python	 banana 
+C586C0 AF00DB C586C0	source.python keyword.control.import.python	import
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	*
+FF7B72 CF222E 569CD6	source.python meta.class.python storage.type.class.python	class
+BBBEBF 202020 CCCCCC	source.python meta.class.python	 
+4EC9B0 267F99 4EC9B0	source.python meta.class.python entity.name.type.class.python	Monkey
+BBBEBF 202020 CCCCCC	source.python meta.class.python punctuation.section.class.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	 Bananas the monkey can eat.
+BBBEBF 202020 CCCCCC	source.python	capacity 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	10
+BBBEBF 202020 CCCCCC	source.python meta.function.python	
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	eat
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python variable.parameter.function.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	N
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python punctuation.definition.string.begin.python	'''
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python	Make the monkey eat N bananas!
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python punctuation.definition.string.end.python	'''
+BBBEBF 202020 CCCCCC	source.python	capacity 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 capacity 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	-
+BBBEBF 202020 CCCCCC	source.python	 N
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	*
+BBBEBF 202020 CCCCCC	source.python	banana
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.attribute.python	size
+BBBEBF 202020 CCCCCC	source.python meta.function.python	
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	feeding_frenzy
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python variable.parameter.function.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.generic.python	eat
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+B5CEA8 098658 B5CEA8	source.python meta.function-call.python meta.function-call.arguments.python constant.numeric.float.python	9.25
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	return
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	Yum yum
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python meta.function.python	
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	some_func
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	a
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.annotation.python	:
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	
+FF7B72 CF222E 569CD6	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python storage.type.function.lambda.python	lambda
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python meta.function.lambda.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python meta.function.lambda.parameters.python variable.parameter.function.language.python	x
+D4D4D4 000000 D4D4D4	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python meta.function.lambda.parameters.python keyword.operator.python	=
+569CD6 0000FF 569CD6	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python meta.function.lambda.parameters.python constant.language.python	None
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python meta.lambda-function.python punctuation.section.function.lambda.begin.python	:
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	key
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 val
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	
+C586C0 AF00DB C586C0	source.python meta.function.python meta.function.parameters.python keyword.control.flow.python	for
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 key
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 val 
+C586C0 AF00DB C586C0	source.python meta.function.python meta.function.parameters.python keyword.control.flow.python	in
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.parenthesis.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	x 
+C586C0 AF00DB C586C0	source.python meta.function.python meta.function.parameters.python keyword.control.flow.python	if
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 x 
+569CD6 0000FF 569CD6	source.python meta.function.python meta.function.parameters.python keyword.operator.logical.python	is
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+569CD6 0000FF 569CD6	source.python meta.function.python meta.function.parameters.python keyword.operator.logical.python	not
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+569CD6 0000FF 569CD6	source.python meta.function.python meta.function.parameters.python constant.language.python	None
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+C586C0 AF00DB C586C0	source.python meta.function.python meta.function.parameters.python keyword.control.flow.python	else
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.list.begin.python	[
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.list.end.python	]
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.parenthesis.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.dict.end.python	}
+D4D4D4 000000 D4D4D4	source.python meta.function.python meta.function.parameters.python keyword.operator.assignment.python	=
+B5CEA8 098658 B5CEA8	source.python meta.function.python meta.function.parameters.python constant.numeric.dec.python	42
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	pass
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	pass
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	firstn
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	g
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	n
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	for
+BBBEBF 202020 CCCCCC	source.python	 _ 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	in
+BBBEBF 202020 CCCCCC	source.python	 
+DCDCAA 795E26 DCDCAA	source.python meta.function-call.python support.function.builtin.python	range
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	n
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	yield
+BBBEBF 202020 CCCCCC	source.python	 g
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python	next
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.end.python	)
+D4D4D4 000000 D4D4D4	source.python meta.function-call.python variable.legacy.builtin.python	reduce
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+FF7B72 CF222E 569CD6	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python storage.type.function.lambda.python	lambda
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python meta.function.lambda.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python meta.function.lambda.parameters.python variable.parameter.function.language.python	x
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python meta.function.lambda.parameters.python punctuation.separator.parameters.python	,
+C9D1D9 1F2328 9CDCFE	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python meta.function.lambda.parameters.python variable.parameter.function.language.python	y
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python punctuation.section.function.lambda.begin.python	:
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	 x
+D4D4D4 000000 D4D4D4	source.python meta.function-call.python meta.function-call.arguments.python keyword.operator.arithmetic.python	+
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	y
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.separator.arguments.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	 
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.definition.list.begin.python	[
+B5CEA8 098658 B5CEA8	source.python meta.function-call.python meta.function-call.arguments.python constant.numeric.dec.python	47
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.separator.element.python	,
+B5CEA8 098658 B5CEA8	source.python meta.function-call.python meta.function-call.arguments.python constant.numeric.dec.python	11
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.separator.element.python	,
+B5CEA8 098658 B5CEA8	source.python meta.function-call.python meta.function-call.arguments.python constant.numeric.dec.python	42
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.separator.element.python	,
+B5CEA8 098658 B5CEA8	source.python meta.function-call.python meta.function-call.arguments.python constant.numeric.dec.python	13
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python punctuation.definition.list.end.python	]
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	woerter 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	house
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	Haus
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	cat
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	Katze
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	black
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	schwarz
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+BBBEBF 202020 CCCCCC	source.python	mydictionary 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python	    
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	'
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	foo
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	'
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	23
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	comment
+BBBEBF 202020 CCCCCC	source.python	    
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	'
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	bar
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	'
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	hello
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python	 
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	sqadsad
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	steuern
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	einkommen
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python punctuation.definition.string.begin.python	"""
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python	Berechnung der zu zahlenden Steuern fuer ein zu versteuerndes Einkommen von x
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.multi.python punctuation.definition.string.end.python	"""
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	if
+BBBEBF 202020 CCCCCC	source.python	 einkommen 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.comparison.python	<=
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	8004
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	return
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	0
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	elif
+BBBEBF 202020 CCCCCC	source.python	 einkommen 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.comparison.python	<=
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	13469
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	y 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.parenthesis.begin.python	(
+BBBEBF 202020 CCCCCC	source.python	einkommen 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	-
+B5CEA8 098658 B5CEA8	source.python constant.numeric.float.python	8004.0
+BBBEBF 202020 CCCCCC	source.python punctuation.parenthesis.end.python	)
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	/
+B5CEA8 098658 B5CEA8	source.python constant.numeric.float.python	10000.0
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	return
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.parenthesis.begin.python	(
+B5CEA8 098658 B5CEA8	source.python constant.numeric.float.python	912.17
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	*
+BBBEBF 202020 CCCCCC	source.python	 y 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	+
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	1400
+BBBEBF 202020 CCCCCC	source.python punctuation.parenthesis.end.python	)
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	*
+BBBEBF 202020 CCCCCC	source.python	y
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	else
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	return
+BBBEBF 202020 CCCCCC	source.python	 einkommen 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	*
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.float.python	0.44
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.arithmetic.python	-
+BBBEBF 202020 CCCCCC	source.python	 
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	15694
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+D2A8FF 8250DF DCDCAA	source.python meta.function.python entity.name.function.python	beliebig
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	x
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	y
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+D4D4D4 000000 D4D4D4	source.python meta.function.python meta.function.parameters.python keyword.operator.unpacking.parameter.python	*
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	mehr
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	    
+DCDCAA 795E26 DCDCAA	source.python support.function.builtin.python	print
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	x=
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 x
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	, x=
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 y
+BBBEBF 202020 CCCCCC	source.python	    
+DCDCAA 795E26 DCDCAA	source.python support.function.builtin.python	print
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	mehr: 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 mehr
+FF7B72 CF222E 569CD6	source.python meta.class.python storage.type.class.python	class
+BBBEBF 202020 CCCCCC	source.python meta.class.python	 
+4EC9B0 267F99 4EC9B0	source.python meta.class.python entity.name.type.class.python	Memoize
+BBBEBF 202020 CCCCCC	source.python meta.class.python punctuation.section.class.begin.python	:
+BBBEBF 202020 CCCCCC	source.python meta.function.python	    
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+DCDCAA 795E26 DCDCAA	source.python meta.function.python support.function.magic.python	__init__
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python variable.parameter.function.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	fn
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	        
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.attribute.python	fn
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 fn
+BBBEBF 202020 CCCCCC	source.python	        
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.attribute.python	memo
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+BBBEBF 202020 CCCCCC	source.python meta.function.python	    
+FF7B72 CF222E 569CD6	source.python meta.function.python storage.type.function.python	def
+BBBEBF 202020 CCCCCC	source.python meta.function.python	 
+DCDCAA 795E26 DCDCAA	source.python meta.function.python support.function.magic.python	__call__
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.begin.python	(
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python variable.parameter.function.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.separator.parameters.python	,
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python	 
+D4D4D4 000000 D4D4D4	source.python meta.function.python meta.function.parameters.python keyword.operator.unpacking.parameter.python	*
+C9D1D9 1F2328 9CDCFE	source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python	args
+BBBEBF 202020 CCCCCC	source.python meta.function.python meta.function.parameters.python punctuation.definition.parameters.end.python	)
+BBBEBF 202020 CCCCCC	source.python meta.function.python punctuation.section.function.begin.python	:
+BBBEBF 202020 CCCCCC	source.python	        
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	if
+BBBEBF 202020 CCCCCC	source.python	 args 
+569CD6 0000FF 569CD6	source.python keyword.operator.logical.python	not
+BBBEBF 202020 CCCCCC	source.python	 
+569CD6 0000FF 569CD6	source.python keyword.operator.logical.python	in
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.attribute.python	memo
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	                
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python meta.indexed-name.python	memo
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python punctuation.definition.arguments.begin.python	[
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python meta.item-access.arguments.python	args
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python punctuation.definition.arguments.end.python	]
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python	fn
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+D4D4D4 000000 D4D4D4	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python keyword.operator.unpacking.arguments.python	*
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python	args
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	        
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	return
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python meta.indexed-name.python	memo
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python punctuation.definition.arguments.begin.python	[
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python meta.item-access.arguments.python	args
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.item-access.python punctuation.definition.arguments.end.python	]
+BBBEBF 202020 CCCCCC	source.python	res 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 re
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python	search
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+FF7B72 CF222E 569CD6	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python storage.type.string.python	r
+A5D6FF 0A3069 D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python punctuation.definition.string.begin.python	"
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.begin.regexp	(
+79C0FF 0550AE CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp punctuation.character.set.begin.regexp constant.other.set.regexp	[
+D16969 811F3F D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp constant.character.set.regexp	0-9-
+79C0FF 0550AE CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp punctuation.character.set.end.regexp constant.other.set.regexp	]
+D7BA7D 000000 D7BA7D	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python keyword.operator.quantifier.regexp	*
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.end.regexp	)
+79C0FF 0550AE D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.escape.special.regexp	\s
+D7BA7D 000000 D7BA7D	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python keyword.operator.quantifier.regexp	*
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.begin.regexp	(
+79C0FF 0550AE CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp punctuation.character.set.begin.regexp constant.other.set.regexp	[
+D16969 811F3F D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp constant.character.set.regexp	A-Za-z
+79C0FF 0550AE CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python meta.character.set.regexp punctuation.character.set.end.regexp constant.other.set.regexp	]
+D7BA7D 000000 D7BA7D	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python keyword.operator.quantifier.regexp	+
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.end.regexp	)
+A5D6FF 0A3069 D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python	,
+79C0FF 0550AE D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.escape.special.regexp	\s
+D7BA7D 000000 D7BA7D	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python keyword.operator.quantifier.regexp	+
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.begin.regexp	(
+79C0FF 0550AE D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.match.any.regexp	.
+D7BA7D 000000 D7BA7D	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python keyword.operator.quantifier.regexp	*
+CE9178 D16969 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python support.other.parenthesis.regexp punctuation.parenthesis.end.regexp	)
+A5D6FF 0A3069 D16969	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.regexp.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python punctuation.separator.arguments.python	,
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python	 i
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.end.python	)
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	while
+BBBEBF 202020 CCCCCC	source.python	 
+569CD6 0000FF 569CD6	source.python constant.language.python	True
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	    
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	try
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	        n 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+D4D4D4 000000 D4D4D4	source.python meta.function-call.python variable.legacy.builtin.python	raw_input
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python	Number: 
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	        n 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+4EC9B0 267F99 4EC9B0	source.python meta.function-call.python support.type.python	int
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	n
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	        
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	break
+BBBEBF 202020 CCCCCC	source.python	    
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	except
+BBBEBF 202020 CCCCCC	source.python	 
+4EC9B0 267F99 4EC9B0	source.python support.type.exception.python	ValueError
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	        
+DCDCAA 795E26 DCDCAA	source.python meta.function-call.python support.function.builtin.python	print
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python	Not a number
+A5D6FF 0A3069 CE9178	source.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	async
+BBBEBF 202020 CCCCCC	source.python	 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	with
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE CCCCCC	source.python constant.other.caps.python	EXPR
+BBBEBF 202020 CCCCCC	source.python	 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	as
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE CCCCCC	source.python constant.other.caps.python	VAR
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.colon.python	:
+BBBEBF 202020 CCCCCC	source.python	    
+79C0FF 0550AE CCCCCC	source.python constant.other.caps.python	BLOCK
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	 Comments in dictionary items should be colorized accordingly
+BBBEBF 202020 CCCCCC	source.python	my_dictionary 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python	    
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	'
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	foo
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	'
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+B5CEA8 098658 B5CEA8	source.python constant.numeric.dec.python	23
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	 this should be colorized as comment
+BBBEBF 202020 CCCCCC	source.python	    
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	'
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	bar
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	'
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	foobar
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python	 
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	this should be colorized as comment
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	 test raw strings
+BBBEBF 202020 CCCCCC	source.python	text 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+FF7B72 CF222E 569CD6	source.python string.regexp.quoted.multi.python storage.type.string.python	r
+A5D6FF 0A3069 D16969	source.python string.regexp.quoted.multi.python punctuation.definition.string.begin.python	"""
+A5D6FF 0A3069 D16969	source.python string.regexp.quoted.multi.python	interval ``
+79C0FF 0550AE CE9178	source.python string.regexp.quoted.multi.python meta.character.set.regexp punctuation.character.set.begin.regexp constant.other.set.regexp	[
+D16969 811F3F D16969	source.python string.regexp.quoted.multi.python meta.character.set.regexp constant.character.set.regexp	1,2)`` leads to
+A5D6FF 0A3069 D16969	source.python string.regexp.quoted.multi.python punctuation.definition.string.end.python	"""
+BBBEBF 202020 CCCCCC	source.python	highlight_error 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+569CD6 0000FF 569CD6	source.python constant.language.python	True
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python punctuation.definition.comment.python	#
+8B949E 6E7781 6A9955	source.python comment.line.number-sign.python	 highlight doctests
+FF7B72 CF222E 569CD6	source.python string.quoted.docstring.raw.multi.python storage.type.string.python	r
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python punctuation.definition.string.begin.python	'''
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	Module docstring
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    Some text followed by code sample:
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    
+C586C0 AF00DB C586C0	source.python string.quoted.docstring.raw.multi.python keyword.control.flow.python	>>> 
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	for a in foo(2, b=1,
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    
+C586C0 AF00DB C586C0	source.python string.quoted.docstring.raw.multi.python keyword.control.flow.python	... 
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	                c=3):
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    
+C586C0 AF00DB C586C0	source.python string.quoted.docstring.raw.multi.python keyword.control.flow.python	... 
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	  print(a)
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    0
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python	    1
+A5D6FF 0A3069 CE9178	source.python string.quoted.docstring.raw.multi.python punctuation.definition.string.end.python	'''

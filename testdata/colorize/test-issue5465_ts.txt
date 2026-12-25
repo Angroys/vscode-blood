@@ -1,0 +1,26 @@
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+FF7B72 CF222E 569CD6	source.ts meta.function.ts keyword.generator.asterisk.ts	*
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	foo2
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	yield
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts	bar
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	yield
+FF7B72 CF222E 569CD6	source.ts meta.function.ts meta.block.ts keyword.generator.asterisk.ts	*
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.array.literal.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	[
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.array.literal.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.array.literal.ts string.quoted.single.ts	bar
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts meta.array.literal.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.array.literal.ts meta.brace.square.ts	]
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}

@@ -1,0 +1,349 @@
+/// Text that was not saved, and the open tabs, kept on disk so that neither a crash nor quitting
+/// loses them.
+///
+/// Every running copy owns one folder in `Backups`, locked while it runs. In it, `b1`, `b2` and so
+/// on hold unsaved texts: a line of JSON about the file, then its bytes. `session.json` holds the
+/// tabs. A copy that starts takes over an unlocked folder, and the unsaved texts of all others.
+namespace workbench
+
+/// Milliseconds from the last change until a text is kept, as in VS Code, and the longest time
+/// that typing without a pause can put it off.
+const KEEP_AFTER: i64 = 1000
+const KEEP_LATEST: i64 = 5000
+const SESSION_AFTER: i64 = 2000
+/// Nothing to do.
+pub const NEVER: i64 = 1 << 40
+
+/// What is known about the copy of one buffer.
+pub struct Kept {
+    /// File in the folder of this copy of the program; empty for none.
+    pub file: str = ""
+    /// What the file holds, to see whether it is old.
+    of: str = ""
+    seen: u64 = 0
+    first: i64 = 0
+    last: i64 = 0
+}
+
+pub struct Backups {
+    /// The folder of this copy of the program. Empty if nothing is kept.
+    pub slot: str = ""
+    /// Open file with the lock on it; the system lets go of it when the program ends in any way.
+    lock: Option<i32> = .None
+    session: str = ""
+    session_due: i64 = 0
+    /// Files of texts that were closed.
+    gone: Vec<str> = []
+}
+
+fn App.kept_key(a: App, i: u64) -> str { "${a.buffers[i].d.version} ${a.buffers[i].language} ${a.buffers[i].mtime} ${a.buffers[i].name} ${a.buffers[i].path}" }
+
+/// Takes the lock of a folder. `None` if another copy of the program has it.
+fn lock_slot(slot: str) -> Option<i32> needs { std.sys.Fs } {
+    let fd = std.sys.Fs.open("$slot/lock", .ReadWriteCreateNoFollow) catch { _ => return .None }
+    if (try std.sys.Fs.lock(fd, .ExclusiveNonBlocking)) is .Ok(_) { return .Some(std.os.into_raw(move fd)) }
+    let _ = try std.sys.Fs.close(move fd)
+    .None
+}
+
+/// Takes a lock, after a short wait if another copy of the program has it.
+fn wait_lock(path: str) -> Option<i32> needs { std.sys.Fs } {
+    let fd = std.sys.Fs.open(path, .ReadWriteCreateNoFollow) catch { _ => return .None }
+    if (try std.sys.Fs.lock(fd, .Exclusive)) is .Ok(_) { return .Some(std.os.into_raw(move fd)) }
+    let _ = try std.sys.Fs.close(move fd)
+    .None
+}
+
+fn unlock(l: i32) needs { std.sys.Fs } { let _ = try std.sys.Fs.close(std.os.from_raw(l)) }
+
+fn fresh_name(slot: str) -> str needs { std.sys.Fs } {
+    let n: u64 = 1
+    while std.sys.Fs.exists("$slot/b$n") ?? false { n += 1 }
+    "b$n"
+}
+
+/// Writes the unsaved text of a buffer. The old copy stays until the new one is complete.
+fn App.keep(mut a: App, i: u64) -> bool needs { std.sys.Fs } {
+    if a.backups.slot.len() == 0 { return false }
+    let key = a.kept_key(i)
+    if a.buffers[i].kept.of == key { return true }
+    let name = if a.buffers[i].kept.file.len() > 0 { a.buffers[i].kept.file.clone() } else { fresh_name(a.backups.slot) }
+    let b = a.buffers[i].d.to_bytes()
+    let head = "{\"path\": ${std.json.encode(a.buffers[i].path)}, \"name\": ${std.json.encode(a.buffers[i].name)}, \"language\": ${std.json.encode(a.buffers[i].language)}, \"mtime\": \"${a.buffers[i].mtime}\", \"crlf\": ${a.buffers[i].d.eol is .CrLf}}\n"
+    let out: Vec<u8> = Vec.with_capacity(head.len() + b.len())
+    out.push_bytes(head)
+    out.push_bytes(b)
+    if (try std.sys.Fs.write_atomic("${a.backups.slot}/$name", out)) is .Err(_) {
+        a.message = "Cannot keep a copy of the unsaved changes in '${a.buffers[i].name}'"
+        a.stale = true
+        return false
+    }
+    a.buffers[i].kept.file = name
+    a.buffers[i].kept.of = key
+    true
+}
+
+fn App.drop_copy(mut a: App, i: u64) needs { std.sys.Fs } {
+    let f = a.buffers[i].kept.file.clone()
+    if f.len() > 0 { let _ = try std.sys.Fs.remove("${a.backups.slot}/$f") }
+    a.buffers[i].kept = Kept {}
+}
+
+fn App.drop_gone(mut a: App) needs { std.sys.Fs } {
+    for f in a.backups.gone { let _ = try std.sys.Fs.remove("${a.backups.slot}/$f") }
+    a.backups.gone.clear()
+}
+
+/// Keeps what is due. Returns the milliseconds until there is more to do.
+pub fn App.step_backups(mut a: App, now: i64) -> i64 needs { std.sys.Fs } {
+    if a.backups.slot.len() == 0 { return NEVER }
+    let wait = NEVER
+    a.drop_gone()
+    for i in 0..a.buffers.len() {
+        if !a.buffers[i].d.is_dirty() {
+            if a.buffers[i].kept.file.len() > 0 || a.buffers[i].kept.first != 0 { a.drop_copy(i) }
+            continue
+        }
+        let version = a.buffers[i].d.version
+        if a.buffers[i].kept.first == 0 {
+            if a.buffers[i].kept.of == a.kept_key(i) { continue }
+            a.buffers[i].kept.first = now
+            a.buffers[i].kept.seen = 0
+        }
+        if a.buffers[i].kept.seen != version { a.buffers[i].kept.seen = version; a.buffers[i].kept.last = now }
+        // Copying a very large file takes a moment, so it waits for a longer pause.
+        let k: i64 = if a.buffers[i].plain { 5 } else { 1 }
+        let due = std.num.min(a.buffers[i].kept.last + KEEP_AFTER * k, a.buffers[i].kept.first + KEEP_LATEST * k)
+        if now < due { wait = std.num.min(wait, due - now); continue }
+        // If it fails, it is tried again after the same time.
+        a.buffers[i].kept.first = if a.keep(i) { 0 } else { now }
+        a.buffers[i].kept.last = now
+    }
+    if a.backups.session_due == 0 { if a.session_text() != a.backups.session { a.backups.session_due = now + SESSION_AFTER } }
+    if a.backups.session_due != 0 {
+        if now >= a.backups.session_due { let _ = a.write_session(); a.backups.session_due = 0 } else { wait = std.num.min(wait, a.backups.session_due - now) }
+    }
+    wait
+}
+
+/// Keeps everything at once. False if some text could not be kept.
+pub fn App.keep_all(mut a: App) -> bool needs { std.sys.Fs } {
+    if a.backups.slot.len() == 0 { return a.dirty_count() == 0 }
+    a.drop_gone()
+    let ok = true
+    for i in 0..a.buffers.len() { if a.buffers[i].d.is_dirty() { if !a.keep(i) { ok = false } } else { a.drop_copy(i) } }
+    let _ = a.write_session()
+    ok
+}
+
+/// Lets the unsaved changes go: the user said so.
+fn App.let_go(mut a: App) needs { std.sys.Fs } {
+    for i in 0..a.buffers.len() { a.drop_copy(i) }
+    a.drop_gone()
+    let _ = a.write_session()
+    a.end_backups()
+}
+
+/// Gives the folder free, as the end of the program does by itself.
+pub fn App.end_backups(mut a: App) needs { std.sys.Fs } {
+    if a.backups.lock.take() is .Some(l) { unlock(l) }
+    a.backups.slot = ""
+}
+
+fn App.session_text(a: App) -> str {
+    let groups: Vec<str> = []
+    let front: u64 = 0
+    for g in 0..a.groups.len() {
+        let tabs: Vec<str> = []
+        let at: u64 = 0
+        for k in 0..a.groups[g].tabs.len() {
+            let t = a.groups[g].tabs[k]
+            let b = a.buffer_at(t.buffer) ?? continue
+            // An untitled file without text is not worth keeping.
+            if a.buffers[b].path.len() == 0 && a.buffers[b].kept.file.len() == 0 { continue }
+            if k == a.groups[g].at { at = tabs.len() }
+            let sels: Vec<str> = []
+            for s in t.e.sels { if sels.len() < 100 { sels.push("${s.anchor}, ${s.head}") } }
+            tabs.push("{\"path\": ${std.json.encode(a.buffers[b].path)}, \"copy\": ${std.json.encode(a.buffers[b].kept.file)}, \"preview\": ${t.preview}, \"top\": ${t.top}, \"cursors\": [${std.text.join(sels, ", ")}]}")
+        }
+        if tabs.len() == 0 { continue }
+        if g == a.group { front = groups.len() }
+        groups.push("{\"at\": $at, \"tabs\": [\n    ${std.text.join(tabs, ",\n    ")}\n  ]}")
+    }
+    "{\"folder\": ${std.json.encode(a.folder)}, \"group\": $front, \"groups\": [${std.text.join(groups, ", ")}]}\n"
+}
+
+fn App.write_session(mut a: App) -> bool needs { std.sys.Fs } {
+    let s = a.session_text()
+    if s == a.backups.session { return true }
+    if (try std.sys.Fs.write_atomic("${a.backups.slot}/session.json", std.bytes.of_str(s))) is .Err(_) { return false }
+    a.backups.session = s
+    true
+}
+
+fn is_copy_name(n: str) -> bool {
+    if n.len() < 2 || n.byte(0) != 'b' { return false }
+    for i in 1..n.len() { if n.byte(i) < '0' || n.byte(i) > '9' { return false } }
+    true
+}
+
+fn copies_in(slot: str) -> Vec<str> needs { std.sys.Fs } {
+    let out: Vec<str> = []
+    for e in std.sys.Fs.list(slot) ?? return out { if is_copy_name(e.name) { out.push(e.name.clone()) } }
+    out.sort_by { x, y => x.len().cmp(y.len()).then(x.cmp(y)) }
+    out
+}
+
+/// Finds a folder for this copy of the program and brings back what is in it: the tabs of the last
+/// time, or those that belong to `folder`, and unsaved texts wherever they are.
+pub fn App.begin_backups(mut a: App, folder: str) needs { std.sys.Fs } {
+    if a.user.len() == 0 { return }
+    let root = "${folder_of(a.user)}/Backups"
+    let _ = try std.sys.Fs.make_dir_all(folder_of(a.user))
+    // Unsaved text may be private.
+    let _ = try std.sys.Fs.create_dir_mode(root, 0o700)
+    let free: Vec<(str, i32)> = []
+    let highest: u64 = 0
+    for e in std.sys.Fs.list(root) ?? [] {
+        if !e.name.starts_with("w") { continue }
+        let n: Option<u64> = try std.num.parse_u64(e.name[1..])
+        highest = std.num.max(highest, n ?? continue)
+        if lock_slot("$root/${e.name}") is .Some(l) { free.push((e.name.clone(), l)) }
+    }
+    let best: Option<u64> = .None
+    let empty: Option<u64> = .None
+    let newest: i64 = 0
+    for i in 0..free.len() {
+        let slot = "$root/${free[i].0}"
+        let time = mtime("$slot/session.json")
+        if time == 0 { if copies_in(slot).len() == 0 { empty = .Some(i) }; continue }
+        if folder.len() > 0 { if base.text_at(read_json("$slot/session.json"), "folder") != .Some(folder.clone()) { continue } }
+        if time > newest { newest = time; best = .Some(i) }
+    }
+    let restore = best is .Some(_)
+    if best is .None { best = empty }
+    if best is .Some(i) { if base.take_at(mut free, i) is .Some((name, l)) { a.backups.slot = "$root/$name"; a.backups.lock = .Some(l) } }
+    // Another copy may take the same number at the same moment; then the next one is tried.
+    while a.backups.slot.len() == 0 && highest < 100000 {
+        highest += 1
+        let slot = "$root/w$highest"
+        if (try std.sys.Fs.make_dir_all(slot)) is .Err(_) { break }
+        if lock_slot(slot) is .Some(l) { a.backups.slot = slot; a.backups.lock = .Some(l) }
+    }
+    if a.backups.slot.len() == 0 { a.message = "Unsaved changes cannot be kept: no access to '$root'"; return }
+    let names: Vec<(str, u64)> = []
+    for f in copies_in(a.backups.slot) { if a.take_copy(f) is .Some(id) { names.push((f.clone(), id)) } }
+    if restore { a.restore_tabs(names) }
+    // The texts of copies that are no longer running come along.
+    while free.try_pop() is .Some((name, l)) {
+        for f in copies_in("$root/$name") {
+            let new = fresh_name(a.backups.slot)
+            if (try std.sys.Fs.rename("$root/$name/$f", "${a.backups.slot}/$new")) is .Ok(_) { if a.take_copy(new) is .Some(id) { names.push((new, id)) } }
+        }
+        unlock(l)
+    }
+    for n in names { a.show_restored(n.1) }
+    a.drop_buffers()
+    if a.active() is .Some(_) { a.focus = .Editor }
+    a.after_open()
+}
+
+/// Reads a copy into a buffer. `None` if the file on disk has the same text by now, or if the copy
+/// cannot be read; then it stays where it is.
+fn App.take_copy(mut a: App, file: str) -> Option<u64> needs { std.sys.Fs } {
+    let at = "${a.backups.slot}/$file"
+    let bytes = std.sys.Fs.read(at) catch { _ => { a.message = "Unsaved changes in '$at' cannot be read"; return .None } }
+    let n: u64 = 0
+    while n < bytes.len() && bytes[n] != '\n' { n += 1 }
+    let v = base.parse_data(bytes.view_of()[..n]) ?? .Null
+    let path = base.text_at(v, "path")
+    let name = base.text_at(v, "name")
+    if n >= bytes.len() || path is .None || name is .None { a.message = "Unsaved changes in '$at' cannot be read"; return .None }
+    let path = path ?? ""
+    let name = name ?? ""
+    bytes.drop_front(n + 1)
+    if path.len() > 0 { if (try std.sys.Fs.read(path)) is .Ok(now) { if now == bytes { let _ = try std.sys.Fs.remove(at); return .None } } }
+    let d = model.Document.from_bytes(move bytes)
+    if d.tree.line_count() == 1 && (base.bool_at(v, "crlf") ?? false) { d.eol = .CrLf }
+    d.mark_unsaved()
+    // Two copies of the program may both have changed a file. Both texts stay.
+    if path.len() > 0 && a.buffers.any({ b => b.path == path }) { name = "${base_name(path)} (recovered)"; path = "" }
+    if path.len() == 0 {
+        let k: u64 = 1
+        let first = name.clone()
+        while a.buffers.any({ b => b.path.len() == 0 && b.name == name }) { k += 1; name = if first.starts_with("Untitled-") { "Untitled-$k" } else { "$first $k" } }
+    }
+    let id = a.add_buffer(path, name, move d)
+    let i = a.buffers.len() - 1
+    if base.text_at(v, "language") is .Some(l) { if l.len() > 0 && l != a.buffers[i].language { a.set_language(i, l) } }
+    // The time of the file that was changed, so that saving notices a newer one.
+    let time: Option<i64> = try std.num.parse_i64(base.text_at(v, "mtime") ?? "0")
+    a.buffers[i].mtime = time ?? 0
+    a.buffers[i].kept.file = file.clone()
+    a.buffers[i].kept.of = a.kept_key(i)
+    .Some(id)
+}
+
+/// A tab for a restored text that no tab shows yet.
+fn App.show_restored(mut a: App, id: u64) {
+    for g in a.groups { if g.tabs.any({ t => t.buffer == id }) { return } }
+    let i = a.buffer_at(id) ?? return
+    let g = a.group
+    a.groups[g].tabs.push(Tab { buffer: id, e: editor.Editor.new(a.options(i)) })
+    a.groups[g].at = a.groups[g].tabs.len() - 1
+}
+
+/// Opens the tabs of `session.json`. Files that are gone are left out.
+fn App.restore_tabs(mut a: App, names: Vec<(str, u64)>) needs { std.sys.Fs } {
+    let v = read_json("${a.backups.slot}/session.json")
+    let folder = base.text_at(v, "folder") ?? ""
+    let whole = a.settings.text("window.restoreWindows", "") != "none"
+    if whole && a.folder.len() == 0 && folder.len() > 0 { if (try std.sys.Fs.list(folder)) is .Ok(_) { a.open_folder(folder) } }
+    let out: Vec<Group> = []
+    let front: u64 = 0
+    if v.get_view("groups") is .Some(gs) { if gs.to_owned() is .List(groups) { for g in 0..groups.len() {
+        let group = Group { tabs: [] }
+        let at = (base.number_at(groups[g], "at") ?? 0.0).to_u64()
+        if groups[g].get_view("tabs") is .Some(ts) { if ts.to_owned() is .List(tabs) { for k in 0..tabs.len() {
+            let path = base.text_at(tabs[k], "path") ?? ""
+            let copy = base.text_at(tabs[k], "copy") ?? ""
+            let id: u64 = 0
+            for n in names { if n.0 == copy { id = n.1 } }
+            if id == 0 && !whole { continue }
+            if id == 0 && path.len() > 0 {
+                for b in a.buffers { if b.path == path { id = b.id } }
+                if id == 0 {
+                    let bytes = std.sys.Fs.read(path) ?? continue
+                    if is_binary(bytes) { continue }
+                    id = a.add_buffer(path, base_name(path), model.Document.from_bytes(move bytes))
+                }
+            }
+            let i = a.buffer_at(id) ?? continue
+            let t = Tab { buffer: id, e: editor.Editor.new(a.options(i)), top: base.number_at(tabs[k], "top") ?? 0.0, preview: base.bool_at(tabs[k], "preview") ?? false }
+            let sels: Vec<model.Sel> = []
+            if tabs[k].get_view("cursors") is .Some(cs) { if cs.to_owned() is .List(c) {
+                let j: u64 = 0
+                while j + 1 < c.len() {
+                    sels.push(model.Sel.range(on_border(a.buffers[i].d, (base.number_of(c[j]) ?? 0.0).to_u64()), on_border(a.buffers[i].d, (base.number_of(c[j + 1]) ?? 0.0).to_u64())))
+                    j += 2
+                }
+            } }
+            if sels.len() > 0 { t.e.select(mut a.buffers[i].d, sels) }
+            if k <= at { group.at = group.tabs.len() }
+            group.tabs.push(move t)
+        } } }
+        if group.tabs.len() == 0 { continue }
+        if g.to_f64() <= (base.number_at(v, "group") ?? 0.0) { front = out.len() }
+        out.push(move group)
+    } } }
+    if out.len() == 0 { return }
+    a.groups = out
+    a.group = front
+}
+
+/// The nearest place that is not inside a character; the file may have changed.
+fn on_border(d: model.Document, at: u64) -> u64 {
+    let p = d.tree.position_at(std.num.min(at, d.len()))
+    let line = d.tree.line(p.line)
+    d.tree.line_start(p.line) + line.floor_char_boundary(std.num.min(p.col, line.len()))
+}

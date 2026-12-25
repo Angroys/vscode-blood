@@ -1,0 +1,504 @@
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	obj
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts punctuation.definition.block.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts meta.brace.square.ts	[
+FFA657 953800 9CDCFE	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts variable.parameter.ts	key
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts meta.type.annotation.ts support.type.primitive.ts	string
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.indexer.declaration.ts meta.brace.square.ts	]
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts meta.object.type.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.object.type.ts meta.type.annotation.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts meta.type.annotation.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.object.type.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	destruct
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts punctuation.definition.binding-pattern.object.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts variable.parameter.ts	start
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts variable.parameter.ts	end
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts variable.parameter.ts	message
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.parameter.object-binding-pattern.ts punctuation.definition.binding-pattern.object.ts	}
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	start
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	end
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	message
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	destructArr
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts punctuation.definition.binding-pattern.array.ts	[
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts variable.parameter.ts	first
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts variable.parameter.ts	second
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.paramter.array-binding-pattern.ts punctuation.definition.binding-pattern.array.ts	]
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	first
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.block.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	second
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.interface.ts storage.type.interface.ts	interface
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.interface.ts entity.name.type.interface.ts	WebviewMessageUpdateEverything
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+569CD6 0000FF 569CD6	source.ts meta.interface.ts storage.modifier.ts	extends
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.interface.ts entity.other.inherited-class.ts	WebviewMessageBase
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts punctuation.definition.block.ts	{}
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	NegNum
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 -
+B5CEA8 098658 B5CEA8	source.ts meta.type.declaration.ts constant.numeric.decimal.ts	1
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 -
+B5CEA8 098658 B5CEA8	source.ts meta.type.declaration.ts constant.numeric.decimal.ts	2
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 -
+B5CEA8 098658 B5CEA8	source.ts meta.type.declaration.ts constant.numeric.decimal.ts	10
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts storage.type.ts	const
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+79C0FF 0550AE 4FC1FF	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts	n
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts entity.name.type.ts	NegNum
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.type.annotation.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.arithmetic.ts	-
+B5CEA8 098658 B5CEA8	source.ts meta.var.expr.ts constant.numeric.decimal.ts	10
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+C586C0 AF00DB C586C0	source.ts meta.interface.ts keyword.control.export.ts	export
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.interface.ts storage.type.interface.ts	interface
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.interface.ts entity.name.type.interface.ts	OptionalMethod
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts punctuation.definition.block.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts meta.method.declaration.ts	    
+D2A8FF 8250DF DCDCAA	source.ts meta.interface.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	optMeth
+D4D4D4 000000 D4D4D4	source.ts meta.interface.ts meta.method.declaration.ts keyword.operator.optional.ts	?
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.interface.ts meta.method.declaration.ts meta.return.type.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts punctuation.terminator.statement.ts	;
+BBBEBF 202020 CCCCCC	source.ts meta.interface.ts punctuation.definition.block.ts	}
+C9D1D9 1F2328 9CDCFE	source.ts meta.function-call.ts variable.other.object.ts	window
+BBBEBF 202020 CCCCCC	source.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.function-call.ts entity.name.function.ts	addEventListener
+BBBEBF 202020 CCCCCC	source.ts meta.brace.round.ts	(
+A5D6FF 0A3069 CE9178	source.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts string.quoted.single.ts	message
+A5D6FF 0A3069 CE9178	source.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+BBBEBF 202020 CCCCCC	source.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts	 
+FFA657 953800 9CDCFE	source.ts meta.arrow.ts variable.parameter.ts	event
+BBBEBF 202020 CCCCCC	source.ts meta.arrow.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+BBBEBF 202020 CCCCCC	source.ts meta.arrow.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.arrow.ts meta.block.ts	 
+C586C0 AF00DB C586C0	source.ts meta.arrow.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.arrow.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.arrow.ts meta.block.ts variable.other.readwrite.ts	event
+C9D1D9 1F2328 CCCCCC	source.ts meta.arrow.ts meta.block.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.arrow.ts meta.block.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	source.ts meta.brace.round.ts	)
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+C586C0 AF00DB C586C0	source.ts meta.function.ts keyword.control.export.ts	export
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	dayOfTheWeek
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	date
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.module.ts	dayjs
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts punctuation.accessor.ts	.
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	Dayjs
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts support.type.primitive.ts	string
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts meta.function-call.ts variable.other.object.ts	date
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.function-call.ts punctuation.accessor.ts	.
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.block.ts meta.function-call.ts entity.name.function.ts	format
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.brace.round.ts	(
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts	ddd
+A5D6FF 0A3069 CE9178	source.ts meta.function.ts meta.block.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	N
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.primitive.ts	never
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.primitive.ts	any
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.primitive.ts	unknown
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	Truthy
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts	<
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.parameters.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts	>
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+569CD6 0000FF 569CD6	source.ts meta.type.declaration.ts storage.modifier.ts	extends
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.type.declaration.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.type.declaration.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.type.declaration.ts constant.numeric.decimal.ts	0
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	false
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	null
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	undefined
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.ternary.ts	?
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.primitive.ts	never
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.ternary.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+C586C0 AF00DB C586C0	source.ts meta.function.ts keyword.control.export.ts	export
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	guardedBoolean
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts	<
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.type.parameters.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts	>
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	value
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.return.type.ts variable.parameter.ts	value
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.return.type.ts keyword.operator.expression.is.ts	is
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts entity.name.type.ts	Truthy
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts	<
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts meta.type.parameters.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts	>
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	
+C586C0 AF00DB C586C0	source.ts meta.function.ts meta.block.ts keyword.control.flow.ts	return
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.block.ts meta.function-call.ts entity.name.function.ts	Boolean
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.brace.round.ts	(
+C9D1D9 1F2328 9CDCFE	source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts	value
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts meta.brace.round.ts	)
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	Truthy
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts	<
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.parameters.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.parameters.ts punctuation.definition.typeparameters.end.ts	>
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+569CD6 0000FF 569CD6	source.ts meta.type.declaration.ts storage.modifier.ts	extends
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.type.declaration.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.type.declaration.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.type.declaration.ts constant.numeric.decimal.ts	0
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	false
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	null
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.type.ts	|
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.builtin.ts	undefined
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.ternary.ts	?
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts support.type.primitive.ts	never
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.ternary.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.ts	T
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+569CD6 0000FF 569CD6	source.ts meta.enum.declaration.ts storage.modifier.ts	const
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.enum.declaration.ts storage.type.enum.ts	enum
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.enum.declaration.ts entity.name.type.enum.ts	EnumName
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts punctuation.definition.block.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	    
+79C0FF 0550AE 4FC1FF	source.ts meta.enum.declaration.ts variable.other.enummember.ts	one
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.enum.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.enum.declaration.ts constant.numeric.decimal.ts	1
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.enum.declaration.ts punctuation.definition.block.ts	}
+569CD6 0000FF 569CD6	source.ts keyword.operator.expression.void.ts	void
+BBBEBF 202020 CCCCCC	source.ts	 
+B5CEA8 098658 B5CEA8	source.ts constant.numeric.decimal.ts	0
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+FF7B72 CF222E 569CD6	source.ts meta.function.ts keyword.generator.asterisk.ts	*
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	makeIterator
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	start
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.function.ts meta.parameters.ts constant.numeric.decimal.ts	0
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	end
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+569CD6 0000FF 569CD6	source.ts meta.function.ts meta.parameters.ts constant.language.infinity.ts	Infinity
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	step
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.function.ts meta.parameters.ts constant.numeric.decimal.ts	1
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	makeDate
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	timestamp
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts entity.name.type.ts	Date
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	makeDate
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	m
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	d
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	y
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts entity.name.type.ts	Date
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.function.ts storage.type.function.ts	function
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts	makeDate
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	mOrTimestamp
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	d
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts keyword.operator.optional.ts	?
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.separator.parameter.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts	 
+FFA657 953800 9CDCFE	source.ts meta.function.ts meta.parameters.ts variable.parameter.ts	y
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts keyword.operator.optional.ts	?
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	source.ts meta.function.ts meta.return.type.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.function.ts meta.return.type.ts entity.name.type.ts	Date
+BBBEBF 202020 CCCCCC	source.ts meta.function.ts meta.return.type.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	StringNumberBooleans
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	[
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	string
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts meta.type.tuple.ts keyword.operator.rest.ts	...
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	boolean
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.type.tuple.ts meta.brace.square.ts	[]
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	]
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	StringBooleansNumber
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	[
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	string
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts meta.type.tuple.ts keyword.operator.rest.ts	...
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	boolean
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.type.tuple.ts meta.brace.square.ts	[]
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	]
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.type.declaration.ts storage.type.type.ts	type
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts entity.name.type.alias.ts	BooleansStringNumber
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	[
+D4D4D4 000000 D4D4D4	source.ts meta.type.declaration.ts meta.type.tuple.ts keyword.operator.rest.ts	...
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	boolean
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.type.tuple.ts meta.brace.square.ts	[]
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	string
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts punctuation.separator.comma.ts	,
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.type.declaration.ts meta.type.tuple.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.type.declaration.ts meta.type.tuple.ts meta.brace.square.ts	]
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts storage.type.ts	let
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	s
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+A5D6FF 0A3069 CE9178	source.ts meta.var.expr.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.var.expr.ts string.quoted.single.ts	2
+A5D6FF 0A3069 CE9178	source.ts meta.var.expr.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+D4D4D4 000000 D4D4D4	source.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.readwrite.ts	s
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

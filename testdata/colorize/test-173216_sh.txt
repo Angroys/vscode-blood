@@ -1,0 +1,41 @@
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell meta.shebang.shell punctuation.definition.comment.shebang.shell	#!
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell meta.shebang.shell	/usr/bin/env bash
+569CD6 0000FF 569CD6	source.shell meta.statement.shell meta.expression.assignment.modified.shell storage.modifier.declare.shell	declare
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell	 
+569CD6 0000FF 569CD6	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.unquoted.argument.shell constant.other.option.shell	-A
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell	 
+C9D1D9 1F2328 9CDCFE	source.shell meta.statement.shell meta.expression.assignment.modified.shell variable.other.assignment.shell	juices
+D4D4D4 000000 D4D4D4	source.shell meta.statement.shell meta.expression.assignment.modified.shell keyword.operator.assignment.shell	=
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.array.shell	(
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell	    
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.bracket.named-array.shell	[
+9CDCFE E50000 9CDCFE	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.unquoted.shell entity.other.attribute-name.bracket.shell	'apple'
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.bracket.named-array.shell	]
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.assignment.shell	=
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell	Apple Juice
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell punctuation.definition.string.end.shell	'
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell	    
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.bracket.named-array.shell	[
+9CDCFE E50000 9CDCFE	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.unquoted.shell entity.other.attribute-name.bracket.shell	'orange'
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.bracket.named-array.shell	]
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.assignment.shell	=
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell	Orange Juice
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.expression.assignment.modified.shell string.quoted.single.shell punctuation.definition.string.end.shell	'
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.expression.assignment.modified.shell punctuation.definition.array.shell	)
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell punctuation.definition.comment.shell	#
+8B949E 6E7781 6A9955	source.shell comment.line.number-sign.shell	 This is a comment
+DCDCAA 795E26 DCDCAA	source.shell meta.statement.shell meta.statement.command.shell meta.statement.command.name.shell entity.name.function.call.shell entity.name.command.shell support.function.builtin.shell	echo
+BBBEBF 202020 CCCCCC	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell	 
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.string.begin.shell	"
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.variable.shell	$
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.section.bracket.curly.variable.begin.shell punctuation.definition.variable.shell	{
+C9D1D9 1F2328 9CDCFE	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion variable.other.normal.shell	juices
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion punctuation.section.array.shell	[
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion string.quoted.single.shell punctuation.definition.string.begin.shell	'
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion string.quoted.single.shell	apple
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion string.quoted.single.shell punctuation.definition.string.end.shell	'
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell meta.parameter-expansion punctuation.section.array.shell	]
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.section.bracket.curly.variable.end.shell punctuation.definition.variable.shell	}
+A5D6FF 0A3069 CE9178	source.shell meta.statement.shell meta.statement.command.shell meta.argument.shell string.quoted.double.shell punctuation.definition.string.end.shell	"

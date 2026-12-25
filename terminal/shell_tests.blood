@@ -1,0 +1,205 @@
+namespace terminal
+
+fn until(mut s: Shell, mut all: Vec<u8>, what: str) -> bool needs { std.os.Libc, std.sys.Clock } {
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        let _ = s.flush()
+        let _ = s.read(mut all)
+        if std.text.from_utf8_lossy(all).contains(what) { return true }
+        std.sys.Clock.sleep(std.time.millis(5))
+    }
+    false
+}
+
+test "a program runs in a terminal" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let l = Launch { program: "/bin/sh", args: ["-c", "echo \"$$GREETING $$(tty | cut -c1-8) $$(stty size)\"; read x; echo \"got $$x\"; exit 7"], cwd: "/", set: [("GREETING", "hello")] }
+        let .Ok(s) = Shell.start(l, 30, 100) else { assert false; return }
+        let all: Vec<u8> = []
+        assert until(mut s, mut all, "hello /dev/tty 30 100")
+        assert s.ended() is .None
+        s.send(std.bytes.of_str("abc\r"))
+        assert until(mut s, mut all, "got abc")
+        let end = std.sys.Clock.wall().ns + 20_000_000_000
+        while s.ended() is .None && std.sys.Clock.wall().ns < end { std.sys.Clock.sleep(std.time.millis(5)) }
+        assert s.ended() == .Some(.Code(7))
+        s.close()
+        assert session(s.pid).len() == 0
+    }
+}
+
+/// Runs a script of /bin/sh with an empty home folder.
+fn script(text: str) -> Launch { Launch { program: "/bin/sh", args: ["-c", text.clone()], cwd: "/", set: [("HOME", "/var/empty"), ("PS1", "$$ ")], unset: ["ENV", "HISTFILE"] } }
+
+fn gone(pid: i32) -> bool needs { std.sys.Clock, Sys } {
+    let end = std.sys.Clock.wall().ns + 10_000_000_000
+    while std.sys.Clock.wall().ns < end { if session(pid).len() == 0 { return true }; std.sys.Clock.sleep(std.time.millis(5)) }
+    false
+}
+
+test "a program that ignores hanging up is ended, with all its children" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        // One child in a group of its own, as a job of a shell is, and one started with nohup.
+        let .Ok(s) = Shell.start(script("trap '' HUP INT TERM; set -m; sleep 300 & nohup sleep 301 >/dev/null 2>&1 & echo ready; while :; do sleep 1; done"), 24, 80) else { assert false; return }
+        let all: Vec<u8> = []
+        assert until(mut s, mut all, "ready")
+        assert session(s.pid).len() >= 3
+        s.hang_up()
+        std.sys.Clock.sleep(std.time.millis(200))
+        assert session(s.pid).len() >= 3
+        s.kill()
+        assert gone(s.pid)
+    }
+}
+
+test "children stay behind when the shell went first, until they are ended" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let .Ok(s) = Shell.start(script("trap '' HUP; sleep 302 & echo ready; exit 0"), 24, 80) else { assert false; return }
+        let all: Vec<u8> = []
+        assert until(mut s, mut all, "ready")
+        let end = std.sys.Clock.wall().ns + 10_000_000_000
+        while s.ended() is .None && std.sys.Clock.wall().ns < end { std.sys.Clock.sleep(std.time.millis(5)) }
+        assert s.ended() == .Some(.Code(0)) && session(s.pid).len() == 1
+        s.kill()
+        assert gone(s.pid)
+    }
+}
+
+test "ctrl+c stops the program in front and not the shell" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let l = script("")
+        l.args = ["-i"]
+        let .Ok(s) = Shell.start(l, 24, 80) else { assert false; return }
+        let all: Vec<u8> = []
+        s.send(std.bytes.of_str("echo one; sleep 303\r"))
+        assert until(mut s, mut all, "\none")
+        let end = std.sys.Clock.wall().ns + 10_000_000_000
+        while s.front() != "sleep" && std.sys.Clock.wall().ns < end { std.sys.Clock.sleep(std.time.millis(5)) }
+        assert s.front() == "sleep"
+        s.send([3])
+        s.send(std.bytes.of_str("echo t$${x}wo\r"))
+        assert until(mut s, mut all, "\ntwo")
+        assert s.ended() is .None && s.front() != "sleep"
+        s.kill()
+        assert gone(s.pid)
+    }
+}
+
+test "a paste larger than the program takes at once arrives whole" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let .Ok(s) = Shell.start(script("stty raw -echo; echo ready; head -c 300000 | wc -c; echo done"), 24, 80) else { assert false; return }
+        let all: Vec<u8> = []
+        assert until(mut s, mut all, "ready")
+        let much: Vec<u8> = Vec.filled(300000, 'x')
+        s.send(much)
+        assert s.flush()
+        assert until(mut s, mut all, "done")
+        assert std.text.from_utf8_lossy(all).contains("300000")
+        s.kill()
+    }
+}
+
+test "what cannot be started says why" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        assert Shell.start(Launch { program: "/no/such/shell" }, 24, 80) is .Err("Path to shell executable \"/no/such/shell\" does not exist")
+        assert Shell.start(Launch { program: "/bin/sh", cwd: "/no/such/folder" }, 24, 80) is .Err(_)
+    }
+}
+
+/// Runs a terminal until its screen shows `what`.
+fn show(mut x: Term, what: str) -> bool needs { pty.PtySys, std.os.Libc, Sys, std.sys.Clock, std.sys.Stdio } {
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        let s = x.step(1 << 20)
+        if x.screen().contains(what) { return true }
+        if !s.more { std.sys.Clock.sleep(std.time.millis(3)) }
+    }
+    std.sys.Stdio.eprintln("SCREEN\n${x.screen()[..std.num.min(x.screen().len(), 300)]}")
+    false
+}
+
+fn finish(mut x: Term) -> bool needs { pty.PtySys, std.os.Libc, Sys, std.sys.Clock } {
+    let .Some(s) = x.release() else { return false }
+    s.kill()
+    gone(s.pid)
+}
+
+test "colours, wide characters and a new size" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let x = Term.new(1, 1, script("printf '\\033[31mred\\033[0m \\033[1;38;2;1;2;3mrgb\\033[0m \\033[7m  \\033[0m\\n你好 é 😀|\\n'; trap 'stty size' WINCH; echo ready; while :; do sleep 0.05; done"), 100)
+        x.launch.set.push(("LC_ALL", "en_US.UTF-8"))
+        assert show(mut x, "ready")
+        x.t.snapshot_into(mut x.seen)
+        let r = x.seen.rows[0]
+        assert r.runs[0].text == "red" && r.runs[0].style.fg.to_color() is .Indexed(1)
+        assert r.runs.any({ k => k.text == "rgb" && k.style.fg.to_color() is .Rgb { r: 1, g: 2, b: 3 } && k.style.attrs & vt.ATTR_BOLD != 0 })
+        assert r.runs.any({ k => k.style.attrs & vt.ATTR_REVERSE != 0 && k.end_col - k.start_col == 2 })
+        // Two cells for each wide character: the line ends in column 9.
+        assert x.glyph(1, 9) == "|" && x.glyph(1, 2) == "好"
+        x.rows = 31
+        x.cols = 97
+        assert show(mut x, "31 97")
+        assert finish(mut x)
+    }
+}
+
+test "an editor runs, and leaves the screen as it was" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let dir = base.scratch_dir("vi")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        std.sys.Fs.write("$dir/a.txt", std.bytes.of_str("first\nsecond\n"))?
+        let x = Term.new(1, 1, script("echo before; vi -u NONE -i NONE a.txt; echo after; read x"), 100)
+        x.launch.set.push(("TERM", "xterm-256color"))
+        x.launch.cwd = dir.clone()
+        assert show(mut x, "second")
+        assert x.t.is_alt_screen() && !x.screen().contains("before")
+        x.send(std.bytes.of_str("ohello\x1b"))
+        assert show(mut x, "hello")
+        x.send(std.bytes.of_str(":wq\r"))
+        assert show(mut x, "after")
+        assert !x.t.is_alt_screen() && x.screen().contains("before") && !x.screen().contains("second")
+        assert std.text.from_utf8_lossy(std.sys.Fs.read("$dir/a.txt")?) == "first\nhello\nsecond\n"
+        assert finish(mut x)
+    }
+}
+
+test "large output arrives whole, and old lines are forgotten" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let x = Term.new(1, 1, script("i=0; head -c 6000000 /dev/zero | tr '\\0' 'x' | fold -w 59; seq 1 3000; echo done; read x"), 1000)
+        assert show(mut x, "done")
+        assert x.count >= 6_000_000 && x.t.scrollback_len() >= 1000 && x.t.scrollback_len() < 4000
+        // The newest 1000 lines are there without a gap.
+        let n = x.t.scrollback_len()
+        for i in 0..1000 { assert x.t.scrollback_row_text(n - 1 - i).trim() == "${3002 - x.t.rows() - i}" }
+        assert finish(mut x)
+    }
+}
+
+test "words and what is selected" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let x = Term.new(1, 1, script("echo 'cd /usr/bin (a-b) 你好x'; echo next; read x"), 100)
+        assert show(mut x, "next")
+        let sep = " ()[]{}',\"`─‘’“”|"
+        assert x.word(0, 5, sep) == (3, 10) && x.word(0, 14, sep) == (13, 15) && x.word(0, 12, sep) == (12, 12)
+        assert x.word(0, 19, sep) == (18, 22)
+        let t = x.top()
+        x.select((t, 3), (t + 1, 1))
+        assert x.t.selected_text() == "/usr/bin (a-b) 你好x\nne"
+        assert finish(mut x)
+    }
+}
+
+test "a program does not get the files of the editor" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, Sys } {
+        let dir = base.scratch_dir("fds")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let f = std.sys.Fs.open("$dir/lock", .ReadWriteCreateNoFollow)?
+        let a = Term.new(1, 1, script("read x"), 100)
+        let _ = a.step(1)
+        let x = Term.new(2, 2, script("for i in 3 4 5 6 7 8 9; do if (: <&$$i) 2>/dev/null; then echo open $$i; fi; done; echo end; read x"), 100)
+        assert show(mut x, "end")
+        assert x.screen() == "end"
+        assert finish(mut x) && finish(mut a)
+        let _ = try std.os.close(move f)
+    }
+}

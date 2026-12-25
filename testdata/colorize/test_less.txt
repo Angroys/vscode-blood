@@ -1,0 +1,334 @@
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less	@
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less	import
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less	 
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less string.quoted.double.less punctuation.definition.string.begin.less	"
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less string.quoted.double.less	mystyle.css
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less string.quoted.double.less punctuation.definition.string.end.less	"
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less punctuation.terminator.rule.less	;
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less	@
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less	import
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.at-rule.import.less meta.function-call.less support.function.url.less	url
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.begin.less	(
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.begin.less	"
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less	mystyle.css
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.end.less	"
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less punctuation.terminator.rule.less	;
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less	@
+C586C0 AF00DB C586C0	source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less	import
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.at-rule.import.less meta.function-call.less support.function.url.less	url
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.begin.less	(
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.begin.less	"
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less	bluish.css
+A5D6FF 0A3069 CE9178	source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.end.less	"
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less	 
+CE9178 0451A5 CE9178	source.css.less meta.at-rule.import.less support.constant.media.less	projection
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less punctuation.definition.arbitrary-repetition.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less	 
+CE9178 0451A5 CE9178	source.css.less meta.at-rule.import.less support.constant.media.less	tv
+BBBEBF 202020 CCCCCC	source.css.less meta.at-rule.import.less punctuation.terminator.rule.less	;
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	base
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less meta.property-value.less	 
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less	#
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less	f938ab
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.terminator.rule.less	;
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less	.
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less	box-shadow
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	style
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	c
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+C586C0 AF00DB C586C0	source.css.less meta.selector.less meta.conditional.guarded-namespace.less keyword.control.conditional.less	when
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less punctuation.definition.group.begin.less	(
+DCDCAA 795E26 DCDCAA	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less support.function.type.less	iscolor
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	c
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	border-radius
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	style
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	c
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less	.
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less	box-shadow
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	style
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	alpha
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less meta.property-value.less meta.property-value.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.selector.less meta.group.less meta.property-value.less constant.numeric.less	50
+B5CEA8 098658 B5CEA8	source.css.less meta.selector.less meta.group.less meta.property-value.less constant.numeric.less keyword.other.unit.less	%
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+C586C0 AF00DB C586C0	source.css.less meta.selector.less meta.conditional.guarded-namespace.less keyword.control.conditional.less	when
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less punctuation.definition.group.begin.less	(
+DCDCAA 795E26 DCDCAA	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less support.function.type.less	isnumber
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	alpha
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less meta.conditional.guarded-namespace.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less	.
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less	box-shadow
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	style
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less support.function.color.less	rgba
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less	(
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less	0
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less	0
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less	0
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	alpha
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less	.
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.class.less	box
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less	saturate
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	base
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less	5
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less	%
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	border-color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less	lighten
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	base
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less	30
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less	%
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+D7BA7D 116329 D7BA7D	source.css.less meta.property-list.less meta.selector.less entity.name.tag.less	div
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less	.
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less	box-shadow
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.begin.less	(
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less punctuation.definition.group.begin.less	(
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less	0
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less	0
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less	5
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less keyword.other.unit.less	px
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less constant.numeric.less	30
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less constant.numeric.less keyword.other.unit.less	%
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.end.less	}
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less	#
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less	header
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+D7BA7D 116329 D7BA7D	source.css.less meta.property-list.less meta.selector.less entity.name.tag.less	h1
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less	font-size
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less	26
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less	px
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less	font-weight
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+CE9178 0451A5 CE9178	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less support.constant.property-value.less	bold
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.end.less	}
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+D7BA7D 116329 D7BA7D	source.css.less meta.property-list.less meta.selector.less entity.name.tag.less	p
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	 
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less	font-size
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less	12
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less	px
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	
+D7BA7D 116329 D7BA7D	source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.name.tag.less	a
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less	 
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less support.type.property-name.less	text-decoration
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+CE9178 0451A5 CE9178	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less support.constant.property-value.less	none
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less	
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.parent.less punctuation.definition.entity.less	&
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less meta.function-call.less punctuation.definition.entity.less	:
+D7BA7D 800000 D7BA7D	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less meta.function-call.less entity.other.attribute-name.pseudo-class.less	hover
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less	 
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less support.type.property-name.less	border-width
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less	1
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less	px
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.end.less	}
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less	
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.end.less	}
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.end.less	}
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	the-border
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less meta.property-value.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-value.less constant.numeric.less	1
+B5CEA8 098658 B5CEA8	source.css.less meta.property-value.less constant.numeric.less keyword.other.unit.less	px
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.terminator.rule.less	;
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	base-color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less meta.property-value.less	 
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less	#
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less	111
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.terminator.rule.less	;
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	red
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less meta.property-value.less	        
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less	#
+CE9178 0451A5 CE9178	source.css.less meta.property-value.less constant.other.color.rgb-value.less	842210
+BBBEBF 202020 CCCCCC	source.css.less meta.property-value.less punctuation.terminator.rule.less	;
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less	#
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less	header
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less	base-color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 
+D4D4D4 000000 D4D4D4	source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less	*
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less	3
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	border-left
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less	the-border
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	border-right
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less	the-border
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 
+D4D4D4 000000 D4D4D4	source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less	*
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less	2
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less	#
+D7BA7D 800000 D7BA7D	source.css.less meta.selector.less entity.other.attribute-name.id.less	footer
+BBBEBF 202020 CCCCCC	source.css.less meta.selector.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.definition.block.begin.less	{
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less	base-color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 
+D4D4D4 000000 D4D4D4	source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less	+
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less	 #
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less	003300
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less	
+9CDCFE E50000 9CDCFE	source.css.less meta.property-list.less support.type.property-name.less	border-color
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.separator.key-value.less	:
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less	 
+DCDCAA 795E26 DCDCAA	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less	desaturate
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less	(
+C9D1D9 1F2328 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less	@
+79C0FF 0550AE 9CDCFE	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less	red
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less	,
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less	 
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less	10
+B5CEA8 098658 B5CEA8	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less	%
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less	)
+BBBEBF 202020 CCCCCC	source.css.less meta.property-list.less punctuation.terminator.rule.less	;
+BBBEBF 202020 CCCCCC	source.css.less punctuation.definition.block.end.less	}

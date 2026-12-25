@@ -1,0 +1,100 @@
+8B949E 6E7781 6A9955	text.bibtex comment.block.bibtex	%  a sample bibliography file
+8B949E 6E7781 6A9955	text.bibtex comment.block.bibtex	%
+FF7B72 CF222E 569CD6	text.bibtex meta.entry.braces.bibtex keyword.other.entry-type.bibtex punctuation.definition.keyword.bibtex	@
+FF7B72 CF222E 569CD6	text.bibtex meta.entry.braces.bibtex keyword.other.entry-type.bibtex	article
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex punctuation.section.entry.begin.bibtex	{
+4EC9B0 267F99 4EC9B0	text.bibtex meta.entry.braces.bibtex entity.name.type.entry-key.bibtex	small
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	author
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	Freely, I.P.
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	title
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	A small paper
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	journal
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	The journal of small papers
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	year
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+B5CEA8 098658 B5CEA8	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex constant.numeric.bibtex	1997
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	volume
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	-1
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	note
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	to appear
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex punctuation.section.entry.end.bibtex	}
+FF7B72 CF222E 569CD6	text.bibtex meta.entry.braces.bibtex keyword.other.entry-type.bibtex punctuation.definition.keyword.bibtex	@
+FF7B72 CF222E 569CD6	text.bibtex meta.entry.braces.bibtex keyword.other.entry-type.bibtex	article
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex punctuation.section.entry.begin.bibtex	{
+4EC9B0 267F99 4EC9B0	text.bibtex meta.entry.braces.bibtex entity.name.type.entry-key.bibtex	big
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	author
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	Jass, Hugh
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	title
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	A big paper
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	journal
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	The journal of big papers
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	year
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+B5CEA8 098658 B5CEA8	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex constant.numeric.bibtex	7991
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+DCDCAA 795E26 DCDCAA	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex support.function.key.bibtex	volume
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.separator.key-value.bibtex	=
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	 
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.begin.bibtex	{
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex	MCMXCVII
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex meta.key-assignment.bibtex punctuation.definition.string.end.bibtex	}
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex	,
+BBBEBF 202020 CCCCCC	text.bibtex meta.entry.braces.bibtex punctuation.section.entry.end.bibtex	}
+8B949E 6E7781 6A9955	text.bibtex comment.block.bibtex	%  The authors mentioned here are almost, but not quite,
+8B949E 6E7781 6A9955	text.bibtex comment.block.bibtex	%  entirely unrelated to Matt Groening.

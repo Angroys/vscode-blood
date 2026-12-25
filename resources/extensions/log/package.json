@@ -1,0 +1,29 @@
+{
+ "name": "log",
+ "displayName": "Log",
+ "description": "Provides syntax highlighting for files with .log extension.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "log",
+    "extensions": [
+     ".log",
+     "*.log.?"
+    ],
+    "aliases": [
+     "Log"
+    ]
+   }
+  ],
+  "grammars": [
+   {
+    "language": "log",
+    "scopeName": "text.log",
+    "path": "./syntaxes/log.tmLanguage.json"
+   }
+  ]
+ }
+}

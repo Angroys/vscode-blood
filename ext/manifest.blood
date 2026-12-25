@@ -1,0 +1,143 @@
+/// Extensions and what they contribute without any code: languages, grammars, themes, snippets,
+/// key bindings, commands and settings. The files are those of VS Code extensions.
+namespace ext
+
+pub struct Language {
+    pub id: str
+    pub names: Vec<str>
+    pub extensions: Vec<str>
+    pub filenames: Vec<str>
+    pub patterns: Vec<str>
+    pub first_line: str
+    /// Path of the language configuration, or empty.
+    pub config: str
+}
+
+pub struct GrammarFile { pub language: str, pub scope: str, pub path: str, pub into: Vec<str> }
+
+pub struct ThemeFile { pub id: str, pub label: str, pub base: str, pub path: str }
+
+pub struct SnippetFile { pub language: str, pub path: str }
+
+pub struct Command { pub id: str, pub title: str, pub category: str }
+
+pub struct Extension {
+    pub id: str
+    pub name: str
+    pub version: str
+    pub description: str
+    pub folder: str
+    pub languages: Vec<Language>
+    pub grammars: Vec<GrammarFile>
+    pub themes: Vec<ThemeFile>
+    pub icon_themes: Vec<ThemeFile>
+    pub snippets: Vec<SnippetFile>
+    pub commands: Vec<Command>
+    /// The raw lists, for the parts that read them.
+    pub keybindings: std.json.Value
+    pub defaults: std.json.Value
+    pub configuration: std.json.Value
+    /// Its program, if it has one.
+    pub main: str
+}
+
+fn texts(v: std.json.Value, key: str) -> Vec<str> {
+    let out: Vec<str> = []
+    if v.get_view(key) is .Some(x) {
+        if x is .List(items) { for i in 0..items.len() { if base.text_of(items[i]) is .Some(s) { out.push(s) } } }
+        else if base.text_of(x) is .Some(s) { out.push(s) }
+    }
+    out
+}
+
+fn child(v: std.json.Value, key: str) -> std.json.Value {
+    let out: std.json.Value = .Null
+    if v.get_view(key) is .Some(x) { out = x.to_owned() }
+    out
+}
+
+/// A path inside the extension; one that leaves its folder is refused.
+fn inside(folder: str, path: Option<str>) -> str {
+    let .Some(p) = path else { return "" }
+    let out: Vec<str> = []
+    for part in p.split("/") {
+        if part == "" || part == "." { continue }
+        if part == ".." { return "" }
+        out.push(part.clone())
+    }
+    "$folder/${std.text.join(out, "/")}"
+}
+
+/// Replaces `%key%` with the text of `package.nls.json`.
+fn told(names: std.json.Value, text: str) -> str {
+    if text.len() < 3 || !text.starts_with("%") || !text.ends_with("%") { return text.clone() }
+    let key = text[1..text.len() - 1]
+    if base.text_at(names, key) is .Some(t) { return t }
+    if names.get_view(key) is .Some(v) { if base.text_at(v, "message") is .Some(t) { return t } }
+    text.clone()
+}
+
+fn each(v: std.json.Value, key: str) -> Vec<std.json.Value> {
+    let out: Vec<std.json.Value> = []
+    if v.get_view(key) is .Some(x) { if x is .List(items) { for i in 0..items.len() { out.push(items[i].clone()) } } }
+    out
+}
+
+pub fn Extension.read(folder: str, manifest: std.json.Value, names: std.json.Value) -> Extension {
+    let c = child(manifest, "contributes")
+    let name = base.text_at(manifest, "name") ?? ""
+    let publisher = base.text_at(manifest, "publisher") ?? "local"
+    let e = Extension {
+        id: std.text.lower("$publisher.$name")
+        name: told(names, base.text_at(manifest, "displayName") ?? name)
+        version: base.text_at(manifest, "version") ?? "0.0.0"
+        description: told(names, base.text_at(manifest, "description") ?? "")
+        folder: folder.clone()
+        languages: [], grammars: [], themes: [], icon_themes: [], snippets: [], commands: []
+        keybindings: child(c, "keybindings")
+        defaults: child(c, "configurationDefaults")
+        configuration: child(c, "configuration")
+        main: inside(folder, base.text_at(manifest, "main"))
+    }
+    for l in each(c, "languages") {
+        let config = inside(folder, base.text_at(l, "configuration"))
+        e.languages.push(Language {
+            id: base.text_at(l, "id") ?? "", names: texts(l, "aliases"), extensions: texts(l, "extensions")
+            filenames: texts(l, "filenames"), patterns: texts(l, "filenamePatterns"), first_line: base.text_at(l, "firstLine") ?? "", config
+        })
+    }
+    for g in each(c, "grammars") {
+        e.grammars.push(GrammarFile { language: base.text_at(g, "language") ?? "", scope: base.text_at(g, "scopeName") ?? "", path: inside(folder, base.text_at(g, "path")), into: texts(g, "injectTo") })
+    }
+    for t in each(c, "themes") {
+        let label = told(names, base.text_at(t, "label") ?? "")
+        e.themes.push(ThemeFile { id: base.text_at(t, "id") ?? label.clone(), label, base: base.text_at(t, "uiTheme") ?? "vs-dark", path: inside(folder, base.text_at(t, "path")) })
+    }
+    for t in each(c, "iconThemes") {
+        e.icon_themes.push(ThemeFile { id: base.text_at(t, "id") ?? "", label: told(names, base.text_at(t, "label") ?? ""), base: "", path: inside(folder, base.text_at(t, "path")) })
+    }
+    for s in each(c, "snippets") { e.snippets.push(SnippetFile { language: base.text_at(s, "language") ?? "", path: inside(folder, base.text_at(s, "path")) }) }
+    for x in each(c, "commands") {
+        e.commands.push(Command { id: base.text_at(x, "command") ?? "", title: told(names, base.text_at(x, "title") ?? ""), category: told(names, base.text_at(x, "category") ?? "") })
+    }
+    e
+}
+
+/// Every extension in a folder, ordered by name. Folders without a readable `package.json` are left out.
+pub fn load_folder(folder: str) -> Vec<Extension> needs { std.sys.Fs } {
+    let out: Vec<Extension> = []
+    let found = try std.sys.Fs.list(folder)
+    let .Ok(entries) = found else { return out }
+    let names: Vec<str> = [x.name.clone() for x in entries]
+    names.sort_by { a, b => std.text.cmp(a, b) }
+    for n in names {
+        let read: Option<Vec<u8>> = try std.sys.Fs.read("$folder/$n/package.json")
+        let .Some(bytes) = read else { continue }
+        let .Some(v) = base.parse_jsonc(bytes) else { continue }
+        let texts: Option<Vec<u8>> = try std.sys.Fs.read("$folder/$n/package.nls.json")
+        let nls: std.json.Value = .Null
+        if texts is .Some(t) { nls = base.parse_jsonc(t) ?? .Null }
+        out.push(Extension.read("$folder/$n", v, nls))
+    }
+    out
+}

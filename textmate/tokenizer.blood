@@ -1,0 +1,458 @@
+/// Splits a line into tokens, after `tokenizeString.ts` and `grammar.ts` of vscode-textmate (MIT,
+/// Microsoft).
+namespace textmate
+
+/// Text up to `end` has the scopes `scope`; it starts where the token before ended.
+@derive(Copy, Eq)
+pub struct Token { pub end: u32, pub scope: u32 }
+
+@derive(Copy)
+struct Frame { rule: u32, enter: i64, anchor: i64, eol: bool, close: u32, outer: u32, inner: u32 }
+
+struct Line {
+    out: Vec<Token>
+    done: u64
+}
+
+fn Line.add(mut l: Line, scope: u32, to: u64) {
+    if to <= l.done { return }
+    l.done = to
+    let n = l.out.len()
+    if n > 0 && l.out[n - 1].scope == scope { l.out[n - 1].end = to.to_u32(); return }
+    l.out.push(Token { end: to.to_u32(), scope })
+}
+
+struct Hit { rule: u32, pattern: u32, form: u64, from: u64, at: regex.Span }
+
+/// The rule at the end of a stack is over.
+const CLOSE: u32 = 0xffffffff
+
+fn Engine.search(mut e: Engine, pattern: u32, hay: [u8], from: u64, starts: bool, first: bool) -> Option<regex.Span> {
+    let p = pattern.to_u64()
+    let form: u64 = (if starts && e.patterns[p].uses_start { 1 } else { 0 }) + (if first && e.patterns[p].uses_first { 2 } else { 0 })
+    if !e.patterns[p].forms[form].ready {
+        let parts: Vec<str> = [e.patterns[p].source.clone()]
+        let made: Vec<regex.PcreMatcher> = []
+        while parts.try_pop() is .Some(part) {
+            let (m, why) = compiled(part, starts, first)
+            if m is .Some(_) { if m is .Some(x) { made.push(x.clone()) }; continue }
+            if why.contains("budget") && part.len() > 2000 {
+                if halves(part) is .Some((a, b)) { parts.push(b.clone()); parts.push(a.clone()); continue }
+            }
+            e.refused.push("$why: ${part}")
+        }
+        e.patterns[p].forms[form].ready = true
+        e.patterns[p].forms[form].ms = made
+    }
+    // What an earlier search in this line found is still the next match if it lies ahead.
+    let old = e.patterns[p].forms[form].stamp == e.stamp && e.patterns[p].forms[form].from <= from
+    if old && (form & 1) == 0 {
+        if e.patterns[p].forms[form].hit is .Some(h) { if h.lo >= from { return .Some(h) } } else { return .None }
+    }
+    let found: Option<regex.Span> = .None
+    for i in 0..e.patterns[p].forms[form].ms.len() {
+        if e.scratch.len() == 0 { e.scratch.push(e.patterns[p].forms[form].ms[i].scratch()) }
+        let one = e.patterns[p].forms[form].ms[i].find_at_scratch(hay, from, mut e.scratch[0])
+        let .Some(o) = one else { continue }
+        if found is .Some(f) { if f.lo <= o.lo { continue } }
+        found = one
+        e.patterns[p].forms[form].which = i
+    }
+    if e.patterns[p].uses_line && !((form & 1) == 1 && from == hay.len()) {
+        // PCRE lets `^` match behind the last line break, where Oniguruma sees no line any more.
+        if found is .Some(h) { if h.lo == hay.len() && h.lo > 0 && hay[h.lo - 1] == '\n' { found = .None } }
+    }
+    e.patterns[p].forms[form].stamp = e.stamp
+    e.patterns[p].forms[form].from = from
+    e.patterns[p].forms[form].hit = found
+    found
+}
+
+/// Compiles one expression. The wider the lookbehind and the deeper the calls the better, as far as
+/// the engine allows it.
+fn compiled(source: str, starts: bool, first: bool) -> (Option<regex.PcreMatcher>, str) {
+    let why = ""
+    for level in [(100u64, 3u64), (30, 2), (8, 1), (3, 1)] {
+        let r = try regex.compile_pcre_with(to_pcre(source, starts, first, level.0, level.1), regex.PcreOptions { multi_line: true })
+        if r is .Err(x) { why = x.why.clone() } else { return (r.ok(), "") }
+        if !why.contains("lookbehind") && !why.contains("budget") { break }
+    }
+    (.None, why)
+}
+
+/// The groups of a match that `search` found.
+fn Engine.groups(mut e: Engine, h: Hit, hay: [u8]) -> Vec<Option<regex.Span>> {
+    let p = h.pattern.to_u64()
+    let which = e.patterns[p].forms[h.form].which
+    if e.patterns[p].forms[h.form].ms[which].captures_at_scratch(hay, h.from, mut e.scratch[0]) is .Some(c) { return c }
+    [.Some(h.at)]
+}
+
+/// Adds what a rule tries to `out`; groups are opened up.
+fn Engine.collect(mut e: Engine, id: u32, main: u32, mut seen: Set<u32>, mut out: Vec<(u32, u32)>) needs { std.sys.Fs } {
+    if id == 0 || !seen.insert(id) { return }
+    let next: Vec<u32> = []
+    match e.rules[id.to_u64()] {
+        .Match { pattern, .. } => out.push((id, pattern))
+        .Block(s) | .Lines(s) => out.push((id, s.open))
+        .Group { items } => next = items.clone()
+        .Base => next = [main]
+        .Other { scope, name } => {
+            let scope = scope.clone()
+            let name = name.clone()
+            if e.grammar(scope) is .Some(g) { next = [if name.len() > 0 { e.grammars[g].names.get(name) ?? 0 } else { e.grammars[g].root }] }
+        }
+        _ => ()
+    }
+    for n in next { e.collect(n, main, mut seen, mut out) }
+}
+
+fn Engine.list(mut e: Engine, id: u32, main: u32) -> u64 needs { std.sys.Fs } {
+    if (try e.lists.get((id, main))) is .Ok(known) { return known.to_u64() }
+    let out: Vec<(u32, u32)> = []
+    let seen: Set<u32> = Set.new()
+    let own: Vec<u32> = match e.rules[id.to_u64()] {
+        .Block(s) | .Lines(s) => s.items.clone()
+        _ => [id]
+    }
+    for i in own { e.collect(i, main, mut seen, mut out) }
+    e.tries.push(out)
+    let n = (e.tries.len() - 1).to_u32()
+    let _ = e.lists.insert((id, main), n)
+    n.to_u64()
+}
+
+fn Engine.next_match(mut e: Engine, f: Frame, main: u32, hay: [u8], at: u64, starts: bool, first: bool) -> Option<Hit> needs { std.sys.Fs } {
+    let own = e.own_match(f, main, hay, at, starts, first)
+    let use = e.applying_to(f.inner, main)
+    if use.len() == 0 { return own }
+    let best: Option<Hit> = .None
+    let first_rank: i8 = 0
+    for i in use {
+        let l = e.list(e.injectors[i.to_u64()].rules, main)
+        for k in 0..e.tries[l].len() {
+            let (rule, pattern) = e.tries[l][k]
+            let .Some(h) = e.search(pattern, hay, at, starts, first) else { continue }
+            if best is .Some(b) { if h.lo >= b.at.lo { continue } }
+            best = .Some(Hit { rule, pattern, form: e.form_of(pattern, starts, first), from: at, at: h })
+            first_rank = e.injectors[i.to_u64()].when.rank
+        }
+    }
+    let .Some(b) = best else { return own }
+    // Rules that say `L:` win over the grammar's own at the same place.
+    if own is .Some(o) { if o.at.lo < b.at.lo || (o.at.lo == b.at.lo && first_rank != -1) { return own } }
+    best
+}
+
+/// The injected rules that apply inside a scope, those with `L:` first.
+fn Engine.applying_to(mut e: Engine, scope: u32, main: u32) -> Vec<u32> {
+    if !e.injectors.any({ x => x.main == main }) { return [] }
+    if (try e.applying.get((scope, main))) is .Ok(known) { return known.clone() }
+    let around: Vec<str> = []
+    let at = scope
+    while at != 0 { around.push(e.names[e.scopes[at.to_u64()].name.to_u64()].clone()); at = e.scopes[at.to_u64()].parent }
+    around.reverse()
+    let out: Vec<u32> = []
+    for rank in [-1i8, 0, 1] {
+        for i in 0..e.injectors.len() {
+            if e.injectors[i].main == main && e.injectors[i].when.rank == rank && e.injectors[i].when.matches(around) { out.push(i.to_u32()) }
+        }
+    }
+    let _ = e.applying.insert((scope, main), out.clone())
+    out
+}
+
+/// The match that starts first; of several, the one that is listed first.
+fn Engine.own_match(mut e: Engine, f: Frame, main: u32, hay: [u8], at: u64, starts: bool, first: bool) -> Option<Hit> needs { std.sys.Fs } {
+    let best: Option<Hit> = .None
+    let least = std.u64.MAX
+    let last = false
+    let closes = false
+    if e.rules[f.rule.to_u64()] is .Block(s) { closes = true; last = s.last }
+    if closes && !last {
+        if e.search(f.close, hay, at, starts, first) is .Some(h) {
+            best = .Some(Hit { rule: CLOSE, pattern: f.close, form: e.form_of(f.close, starts, first), from: at, at: h })
+            if h.lo == at { return best }
+            least = h.lo
+        }
+    }
+    let l = e.list(f.rule, main)
+    for i in 0..e.tries[l].len() {
+        let (rule, pattern) = e.tries[l][i]
+        if e.search(pattern, hay, at, starts, first) is .Some(h) {
+            if h.lo < least {
+                least = h.lo
+                best = .Some(Hit { rule, pattern, form: e.form_of(pattern, starts, first), from: at, at: h })
+                if least == at { return best }
+            }
+        }
+    }
+    if closes && last {
+        if e.search(f.close, hay, at, starts, first) is .Some(h) {
+            if h.lo < least { best = .Some(Hit { rule: CLOSE, pattern: f.close, form: e.form_of(f.close, starts, first), from: at, at: h }) }
+        }
+    }
+    best
+}
+
+fn Engine.form_of(e: Engine, pattern: u32, starts: bool, first: bool) -> u64 {
+    (if starts && e.patterns[pattern.to_u64()].uses_start { 1 } else { 0 }) + (if first && e.patterns[pattern.to_u64()].uses_first { 2 } else { 0 })
+}
+
+/// Fills in `$1` and `${1:/downcase}` in the name of a scope.
+fn fill(name: str, hay: [u8], caps: Vec<Option<regex.Span>>) -> str {
+    if !name.contains("$$") { return name.clone() }
+    let out: Vec<u8> = []
+    let i: u64 = 0
+    while i < name.len() {
+        let c = name.byte(i)
+        if c != '$' || i + 1 >= name.len() { out.push(c); i += 1; continue }
+        let k = i + 1
+        let braces = name.byte(k) == '{'
+        if braces { k += 1 }
+        let n: u64 = 0
+        let any = false
+        while k < name.len() && std.text.is_ascii_digit(name.byte(k)) { n = n * 10 + (name.byte(k) - '0').to_u64(); k += 1; any = true }
+        if !any { out.push(c); i += 1; continue }
+        let how = ""
+        if braces {
+            let from = k
+            while k < name.len() && name.byte(k) != '}' { k += 1 }
+            how = name[from..k].clone()
+            k += 1
+        }
+        if n < caps.len() {
+            if caps[n] is .Some(s) {
+                // Dots at the front would make empty scopes.
+                let lo = s.lo
+                while lo < s.hi && hay[lo] == '.' { lo += 1 }
+                let text = std.text.from_utf8_lossy(hay[lo..s.hi])
+                out.push_bytes(std.bytes.of_str(if how == ":/downcase" { std.text.lower(text) } else if how == ":/upcase" { std.text.upper(text) } else { text }))
+            }
+        }
+        i = k
+    }
+    std.text.from_utf8_lossy(out)
+}
+
+/// Puts what the groups matched into an expression that refers to them.
+fn resolve(close: str, hay: [u8], caps: Vec<Option<regex.Span>>) -> str {
+    let out = ""
+    let i: u64 = 0
+    while i < close.len() {
+        if close.byte(i) == '\\' && i + 1 < close.len() {
+            if std.text.is_ascii_digit(close.byte(i + 1)) {
+                let k = i + 1
+                let n: u64 = 0
+                while k < close.len() && std.text.is_ascii_digit(close.byte(k)) { n = n * 10 + (close.byte(k) - '0').to_u64(); k += 1 }
+                if n < caps.len() { if caps[n] is .Some(s) { out.push(quoted(std.text.from_utf8_lossy(hay[s.lo..s.hi]))) } }
+                i = k
+                continue
+            }
+            let next = std.text.next_grapheme(close, i + 1)
+            out.push(close[i..next])
+            i = next
+            continue
+        }
+        let next = i + 1
+        while next < close.len() && close.byte(next) != '\\' { next += 1 }
+        out.push(close[i..next])
+        i = next
+    }
+    out
+}
+
+fn Engine.take_captures(mut e: Engine, main: u32, hay: [u8], first: bool, f: Frame, stack: Vec<Frame>, mut l: Line, rules: Vec<u32>, caps: Vec<Option<regex.Span>>) needs { std.sys.Fs } {
+    if rules.len() == 0 { return }
+    let .Some(all) = caps[0] else { return }
+    let open: Vec<(u32, u64)> = []
+    for i in 0..std.num.min(rules.len(), caps.len()) {
+        if rules[i] == 0 { continue }
+        let .Some(s) = caps[i] else { continue }
+        if s.lo == s.hi { continue }
+        if s.lo > all.hi { break }
+        while open.len() > 0 && open[open.len() - 1].1 <= s.lo {
+            let o = open[open.len() - 1]
+            l.add(o.0, o.1)
+            open.truncate(open.len() - 1)
+        }
+        l.add(if open.len() > 0 { open[open.len() - 1].0 } else { f.inner }, s.lo)
+        let what = ""
+        let content = ""
+        let inner: u32 = 0
+        if e.rules[rules[i].to_u64()] is .Capture { what: a, content: b, inner: c } { what = a.clone(); content = b.clone(); inner = c }
+        if inner != 0 {
+            let outer = e.push_scope(f.inner, fill(what, hay, caps))
+            let deep = e.push_scope(outer, fill(content, hay, caps))
+            let sub = stack.clone()
+            sub.push(Frame { rule: inner, enter: s.lo.to_i64(), anchor: -1, eol: false, close: 0, outer, inner: deep })
+            let old = e.stamp
+            e.fresh()
+            e.run(main, hay[..s.hi], first && s.lo == 0, s.lo, -1, mut sub, mut l)
+            e.stamp = old
+            continue
+        }
+        if what.len() > 0 {
+            let on = if open.len() > 0 { open[open.len() - 1].0 } else { f.inner }
+            let scope = e.push_scope(on, fill(what, hay, caps))
+            open.push((scope, s.hi))
+        }
+    }
+    while open.try_pop() is .Some(o) { l.add(o.0, o.1) }
+}
+
+/// Starts a new text: results of earlier searches do not count any more.
+fn Engine.fresh(mut e: Engine) { e.next_stamp += 1; e.stamp = e.next_stamp }
+
+fn same_rule(stack: Vec<Frame>, f: Frame) -> bool {
+    let i = stack.len()
+    while i > 0 {
+        i -= 1
+        if stack[i].enter != f.enter { return false }
+        if stack[i].rule == f.rule { return true }
+    }
+    false
+}
+
+fn Engine.run(mut e: Engine, main: u32, hay: [u8], first: bool, from: u64, anchor: i64, mut stack: Vec<Frame>, mut l: Line) needs { std.sys.Fs } {
+    let at = from
+    let first = first
+    let anchor = anchor
+    let n = hay.len()
+    while true {
+        let top = stack.len() - 1
+        let f = stack[top]
+        let .Some(h) = e.next_match(f, main, hay, at, at.to_i64() == anchor, first) else { l.add(f.inner, n); return }
+        let moved = h.at.hi > at
+        let caps = e.groups(h, hay)
+        l.add(f.inner, h.at.lo)
+        if h.rule == CLOSE {
+            stack[top].inner = f.outer
+            let rules: Vec<u32> = if e.rules[f.rule.to_u64()] is .Block(s) { s.close_caps.clone() } else { [] }
+            e.take_captures(main, hay, first, stack[top], stack, mut l, rules, caps)
+            l.add(f.outer, h.at.hi)
+            let _ = stack.try_pop()
+            anchor = f.anchor
+            if !moved && f.enter == at.to_i64() {
+                // The rule opened and closed without moving: the grammar would never end.
+                let back = f
+                back.inner = f.outer
+                stack.push(back)
+                l.add(f.outer, n)
+                return
+            }
+        } else {
+            let id = h.rule.to_u64()
+            let what = ""
+            let content = ""
+            let close: u32 = 0
+            let refs = ""
+            let rules: Vec<u32> = []
+            let stays = true
+            match e.rules[id] {
+                .Match { what: w, caps: c, .. } => { what = w.clone(); rules = c.clone(); stays = false }
+                .Block(s) | .Lines(s) => {
+                    what = s.what.clone()
+                    content = s.content.clone()
+                    rules = s.open_caps.clone()
+                    close = s.close_id
+                    if s.close_refs { refs = s.close.clone() }
+                }
+                _ => ()
+            }
+            let outer = if what.len() > 0 { e.push_scope(f.inner, fill(what, hay, caps)) } else { f.inner }
+            let next = Frame { rule: h.rule, enter: at.to_i64(), anchor, eol: h.at.hi == n, close, outer, inner: outer }
+            stack.push(next)
+            e.take_captures(main, hay, first, next, stack, mut l, rules, caps)
+            l.add(outer, h.at.hi)
+            if stays {
+                anchor = h.at.hi.to_i64()
+                if content.len() > 0 { next.inner = e.push_scope(outer, fill(content, hay, caps)) }
+                if refs.len() > 0 { next.close = e.pattern(resolve(refs, hay, caps)) }
+                stack[stack.len() - 1] = next
+                if !moved {
+                    let _ = stack.try_pop()
+                    if same_rule(stack, next) { l.add(f.inner, n); return }
+                    stack.push(next)
+                }
+            } else {
+                let _ = stack.try_pop()
+                if !moved {
+                    if stack.len() > 1 { let _ = stack.try_pop() }
+                    l.add(stack[stack.len() - 1].inner, n)
+                    return
+                }
+            }
+        }
+        if h.at.hi > at { at = h.at.hi; first = false }
+    }
+}
+
+/// Tokens of one line, and the state for the next one. `state` is 0 for the first line.
+pub fn Engine.tokenize(mut e: Engine, scope: str, line: str, state: u32) -> (Vec<Token>, u32) needs { std.sys.Fs } {
+    let n = line.len()
+    let l = Line { out: [], done: 0 }
+    let .Some(g) = e.grammar(scope) else {
+        l.add(e.push_scope(0, scope), n)
+        return (l.out, 0)
+    }
+    let main = e.grammars[g].root
+    let hay: Vec<u8> = Vec.with_capacity(n + 1)
+    hay.push_bytes(std.bytes.of_str(line))
+    hay.push('\n')
+    let stack: Vec<Frame> = []
+    let first = state == 0
+    if first {
+        let root = e.push_scope(0, scope)
+        stack.push(Frame { rule: main, enter: -1, anchor: -1, eol: false, close: 0, outer: root, inner: root })
+    } else {
+        let at = state
+        while at != 0 {
+            let k = e.frames[at.to_u64()]
+            stack.push(Frame { rule: k.rule, enter: -1, anchor: -1, eol: k.eol, close: k.close, outer: k.outer, inner: k.inner })
+            at = k.parent
+        }
+        stack.reverse()
+    }
+    e.fresh()
+    // Rules that go on while lines match are checked from the outside in.
+    let at: u64 = 0
+    let anchor: i64 = if stack[stack.len() - 1].eol { 0 } else { -1 }
+    let i: u64 = 0
+    while i < stack.len() {
+        let f = stack[i]
+        let caps_of: Option<Vec<u32>> = if e.rules[f.rule.to_u64()] is .Lines(s) { .Some(s.close_caps.clone()) } else { .None }
+        if caps_of is .Some(rules) {
+            let starts = at.to_i64() == anchor
+            let .Some(m) = e.search(f.close, hay, at, starts, first) else { stack.truncate(i); break }
+            let h = Hit { rule: f.rule, pattern: f.close, form: e.form_of(f.close, starts, first), from: at, at: m }
+            let caps = e.groups(h, hay)
+            l.add(f.inner, m.lo)
+            let upto = stack.clone()
+            upto.truncate(i + 1)
+            e.take_captures(main, hay, first, f, upto, mut l, rules, caps)
+            l.add(f.inner, m.hi)
+            anchor = m.hi.to_i64()
+            if m.hi > at { at = m.hi; first = false }
+        }
+        i += 1
+    }
+    e.run(main, hay, first, at, anchor, mut stack, mut l)
+    // The line break that was added is not part of the line.
+    let out = l.out
+    while out.len() > 0 {
+        let last = out.len() - 1
+        if out[last].end.to_u64() <= n { break }
+        out[last].end = n.to_u32()
+        if (last > 0 && out[last - 1].end.to_u64() == n) || n == 0 { out.truncate(last) } else { break }
+    }
+    let id: u32 = 0
+    for f in stack {
+        let k = Kept { parent: id, rule: f.rule, eol: f.eol, close: f.close, outer: f.outer, inner: f.inner }
+        if (try e.frame_ids.get(k)) is .Ok(known) { id = known; continue }
+        e.frames.push(k)
+        id = (e.frames.len() - 1).to_u32()
+        let _ = e.frame_ids.insert(k, id)
+    }
+    (out, id)
+}

@@ -1,0 +1,27 @@
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts storage.type.ts	let
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	s1
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts	
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts	k
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts	
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts	k1
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts	 
+C9D1D9 1F2328 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts variable.other.readwrite.ts	s
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts punctuation.separator.comma.ts	,
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts	
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts	k2
+9CDCFE 001080 9CDCFE	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts	:
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts meta.object.member.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts meta.object.member.ts meta.objectliteral.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.objectliteral.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

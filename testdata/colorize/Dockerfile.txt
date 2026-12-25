@@ -1,0 +1,28 @@
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	FROM
+BBBEBF 202020 CCCCCC	source.dockerfile	 mcr.microsoft.com/devcontainers/base:ubuntu
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	MAINTAINER
+BBBEBF 202020 CCCCCC	source.dockerfile	 Microsoft
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 apt-get install -y software-properties-common python
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 add-apt-repository ppa:chris-lea/node.js
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 echo 
+A5D6FF 0A3069 CE9178	source.dockerfile string.quoted.double.dockerfile	"deb http://us.archive.ubuntu.com/ubuntu/ precise universe"
+BBBEBF 202020 CCCCCC	source.dockerfile	 >> /etc/apt/sources.list
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 apt-get update
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 apt-get install -y nodejs
+8B949E 6E7781 6A9955	source.dockerfile comment.line.number-sign.dockerfile punctuation.definition.comment.dockerfile	#
+8B949E 6E7781 6A9955	source.dockerfile comment.line.number-sign.dockerfile	RUN apt-get install -y nodejs=0.6.12~dfsg1-1ubuntu1
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	RUN
+BBBEBF 202020 CCCCCC	source.dockerfile	 mkdir /var/www
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	ADD
+BBBEBF 202020 CCCCCC	source.dockerfile	 app.js /var/www/app.js
+FF7B72 CF222E 569CD6	source.dockerfile keyword.other.special-method.dockerfile	CMD
+BBBEBF 202020 CCCCCC	source.dockerfile	 [
+A5D6FF 0A3069 CE9178	source.dockerfile string.quoted.double.dockerfile	"/usr/bin/node"
+BBBEBF 202020 CCCCCC	source.dockerfile	, 
+A5D6FF 0A3069 CE9178	source.dockerfile string.quoted.double.dockerfile	"/var/www/app.js"
+BBBEBF 202020 CCCCCC	source.dockerfile	]

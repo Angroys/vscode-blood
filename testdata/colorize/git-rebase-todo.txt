@@ -1,0 +1,49 @@
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	pick
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	    
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	1fc6c95
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	Patch A
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	squash
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	fa39187
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	Something to add to patch A
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	pick
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	    
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	7b36971
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	Something to move before patch B
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	pick
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	    
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	6b2481b
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	Patch B
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	fixup
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	   
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	c619268
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	A fix for Patch B
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	edit
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	    
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	dd1475d
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	Something I want to split
+9CDCFE 0451A5 9CDCFE	text.git-rebase meta.commit-command.git-rebase support.function.git-rebase	reword
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+B5CEA8 098658 B5CEA8	text.git-rebase meta.commit-command.git-rebase constant.sha.git-rebase	4ca2acc
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase	  
+BBBEBF 202020 CCCCCC	text.git-rebase meta.commit-command.git-rebase meta.commit-message.git-rebase	i cant' typ goods
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	 Commands:
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  p, pick = use commit
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  r, reword = use commit, but edit the commit message
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  e, edit = use commit, but stop for amending
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  s, squash = use commit, but meld into previous commit
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  f, fixup = like "squash", but discard this commit's log message
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase punctuation.definition.comment.git-rebase	#
+8B949E 6E7781 6A9955	text.git-rebase comment.line.number-sign.git-rebase	  x, exec = run command (the rest of the line) using shell

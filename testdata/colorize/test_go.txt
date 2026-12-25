@@ -1,0 +1,140 @@
+FF7B72 CF222E 569CD6	source.go keyword.package.go	package
+BBBEBF 202020 CCCCCC	source.go	 
+4EC9B0 267F99 4EC9B0	source.go entity.name.type.package.go	main
+C586C0 AF00DB C586C0	source.go keyword.control.import.go	import
+BBBEBF 202020 CCCCCC	source.go	 
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.imports.begin.bracket.round.go	(
+BBBEBF 202020 CCCCCC	source.go	    
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+FFA657 953800 CE9178	source.go string.quoted.double.go entity.name.import.go	encoding/base64
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go	    
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+FFA657 953800 CE9178	source.go string.quoted.double.go entity.name.import.go	fmt
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.imports.end.bracket.round.go	)
+FF7B72 CF222E 569CD6	source.go keyword.function.go	func
+BBBEBF 202020 CCCCCC	source.go	 
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.go	main
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go	 
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.curly.go	{
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	dnsName
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.assignment.go	:=
+BBBEBF 202020 CCCCCC	source.go	 
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	test-vm-from-go
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	storageAccount
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.assignment.go	:=
+BBBEBF 202020 CCCCCC	source.go	 
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	mystorageaccount
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	c
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.assignment.go	:=
+BBBEBF 202020 CCCCCC	source.go	 
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.builtin.go	make
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+FF7B72 CF222E 569CD6	source.go keyword.channel.go	chan
+BBBEBF 202020 CCCCCC	source.go	 
+4EC9B0 267F99 4EC9B0	source.go storage.type.numeric.go	int
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	client
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	err
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.assignment.go	:=
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	management
+BBBEBF 202020 CCCCCC	source.go punctuation.other.period.go	.
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.go	ClientFromPublishSettingsFile
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	path/to/downloaded.publishsettings
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	 
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go	    
+C586C0 AF00DB C586C0	source.go keyword.control.go	if
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	err
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.comparison.go	!=
+BBBEBF 202020 CCCCCC	source.go	 
+569CD6 0000FF 569CD6	source.go constant.language.null.go	nil
+BBBEBF 202020 CCCCCC	source.go	 
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.curly.go	{
+BBBEBF 202020 CCCCCC	source.go	        
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.builtin.go	panic
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	err
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go	    
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.curly.go	}
+BBBEBF 202020 CCCCCC	source.go	    
+8B949E 6E7781 6A9955	source.go comment.line.double-slash.go punctuation.definition.comment.go	//
+8B949E 6E7781 6A9955	source.go comment.line.double-slash.go	 create virtual machine
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.assignment.go	role
+BBBEBF 202020 CCCCCC	source.go	 
+D4D4D4 000000 D4D4D4	source.go keyword.operator.assignment.go	:=
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	vmutils
+BBBEBF 202020 CCCCCC	source.go punctuation.other.period.go	.
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.go	NewVMConfiguration
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	dnsName
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	vmSize
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go	    
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	vmutils
+BBBEBF 202020 CCCCCC	source.go punctuation.other.period.go	.
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.go	ConfigureDeploymentFromPlatformImage
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+BBBEBF 202020 CCCCCC	source.go	        
+D4D4D4 000000 D4D4D4	source.go keyword.operator.address.go	&
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	role
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	        
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	vmImage
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	        
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	fmt
+BBBEBF 202020 CCCCCC	source.go punctuation.other.period.go	.
+D2A8FF 8250DF DCDCAA	source.go entity.name.function.support.go	Sprintf
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.begin.bracket.round.go	(
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	http://
+FF7B72 CF222E 9CDCFE	source.go string.quoted.double.go constant.other.placeholder.go	%s
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	.blob.core.windows.net/sdktest/
+FF7B72 CF222E 9CDCFE	source.go string.quoted.double.go constant.other.placeholder.go	%s
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go	.vhd
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	storageAccount
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	 
+C9D1D9 1F2328 9CDCFE	source.go variable.other.go	dnsName
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go punctuation.other.comma.go	,
+BBBEBF 202020 CCCCCC	source.go	        
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.begin.go	"
+A5D6FF 0A3069 CE9178	source.go string.quoted.double.go punctuation.definition.string.end.go	"
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.round.go	)
+BBBEBF 202020 CCCCCC	source.go punctuation.definition.end.bracket.curly.go	}

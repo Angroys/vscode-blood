@@ -1,0 +1,674 @@
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should highlight math blocks 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	theta
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	theta
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+8B949E 6E7781 6A9955	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex comment.line.math.tex punctuation.definition.comment.math.tex	%
+8B949E 6E7781 6A9955	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex comment.line.math.tex	 comment
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	relax
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	x
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 = 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	int_
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.operator.latex	-
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.character.math.tex	infty
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	infty
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	    
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	hat
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	xi
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	\,e
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	pi
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 i 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	xi
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 x
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	    \,d
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	xi
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+8B949E 6E7781 6A9955	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown comment.line.math.tex punctuation.definition.comment.math.tex	%
+8B949E 6E7781 6A9955	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown comment.line.math.tex	 comment
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	x = 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1.1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	int_
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	begin
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	smallmatrix
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	   
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 & 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown line.separator.math.tex punctuation.line.separator.math.tex	\\
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	   
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	4
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 & 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	3
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	end
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	smallmatrix
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	x = a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	_
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	0
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	_
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	_
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	_
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	3
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	_
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	4
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}}}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	displaystyle
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex punctuation.math.operator.latex	^
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.begin.bracket.round	(
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.operator.latex	-
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.end.bracket.round	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.math.operator.latex	^
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	6
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.round	(
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	-
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.round	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.round	(
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	-
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.round	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	cdots
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	= 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	prod_
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	j=
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	0
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	infty
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.round	(
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	-
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	5
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	j
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.round	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.round	(
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	-
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	q
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	^
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	5
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	j
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	3
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.round	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	, 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	quad
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	quad
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	text
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	for 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	lvert
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 q
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.character.math.tex	rvert
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	<
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	  Should highlight inline 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex	theta
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 aa a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex	theta
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 aa a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex	theta
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex punctuation.definition.constant.math.tex	\
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.character.math.tex	theta
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	  Should not highlight inline cases without whitespace 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$10 $20
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 $10 $20 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 a $10 $20 a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$ \theta $aa a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	a
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$$ \theta 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	aa a 
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	**
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	a
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	**
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should be disabled in comments 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	$$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	\theta % comment
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	$$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should be disabled in fenced code blocks 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language	txt
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	\displaystyle
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	\left( \sum_{k=1}^n a_k b_k \right)^2
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	\leq
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	\left( \sum_{k=1}^n a_k^2 \right)
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	\left( \sum_{k=1}^n b_k^2 \right)
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 #128411 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	-
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	list item
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown	abc
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+FF7B72 CF222E 569CD6	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	begin
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	aligned
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown	    &
+FF7B72 CF222E 569CD6	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	text
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	Any equation
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown line.separator.math.tex punctuation.line.separator.math.tex	\\
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown	    &
+FF7B72 CF222E 569CD6	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	text
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	Inconsistent KaTeX keyword highlighting
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+FF7B72 CF222E 569CD6	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	end
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	aligned
+D4D4D4 000000 D4D4D4	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown	xyz
+C9D1D9 1F2328 569CD6	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Support both \text{stuff} and \text {stuff} 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	text
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	stuff
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	text
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	stuff
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should not highlight inside of raw code block 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown markup.raw.block.markdown	    $$
+BBBEBF 202020 CCCCCC	text.html.markdown markup.raw.block.markdown	    \frac{1}{2}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.raw.block.markdown	    $$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should highlight leading and trailing equations on same line  
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	\vec{a}
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+FF7B72 CF222E 569CD6	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	vec
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	 = [
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	, 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown constant.numeric.math.tex	3
+D4D4D4 000000 D4D4D4	text.html.markdown markup.math.block.markdown meta.embedded.math.markdown	] 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.math.block.markdown punctuation.definition.math.end.markdown	$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should highlight inline blocks 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	b
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	**
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	b
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	md
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	b
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	b
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	p
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	a 
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	b
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	b
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should allow inline code to be followed by non word character #136584 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Should be highlighted 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+FF7B72 CF222E 569CD6	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex punctuation.definition.function.math.tex	\
+D2A8FF 8250DF DCDCAA	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex storage.type.function.math.tex entity.name.function.math.tex	frac
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.begin.math.tex	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex constant.numeric.math.tex	1
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown meta.function.math.tex punctuation.definition.arguments.end.math.tex	}
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.begin.bracket.curly	{
+B5CEA8 098658 B5CEA8	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown constant.numeric.math.tex	2
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.end.bracket.curly	}
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Should not be highlighted $\frac{1}{2}$text
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Should not be highlighted $\frac{1}{2}$10
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should not highlight dollar amount at start of line #136535 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$12.45
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$12.45 x
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	x $12.45
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Should not interpret text for skipped percent (\%) 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 \% Should not be highlighted 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 Escaped dollars must not hide code spans (#335663) 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Literal 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 before 
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown	admin
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 and 
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown	admin
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 before 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Odd 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\\\$\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 before 
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown	code
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 and 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 after.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Even 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x\$ 
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 y
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown line.separator.math.tex punctuation.line.separator.math.tex	\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 and 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x\$$ 
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown punctuation.math.operator.latex	+
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	 y
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown line.separator.math.tex punctuation.line.separator.math.tex	\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Adjacent 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 and 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Adjacent with a final escaped dollar: 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	. And 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.begin.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x\$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown punctuation.definition.math.end.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Not a single opener: 
+D7BA7D EE0000 D7BA7D	text.html.markdown meta.paragraph.markdown constant.character.escape.markdown	\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	$$x$.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Continue 
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	x\$$ past the escaped delimiter
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	    
+D4D4D4 000000 D4D4D4	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown meta.embedded.math.markdown	and close here\\
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown markup.math.inline.markdown	$$
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 outside.

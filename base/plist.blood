@@ -1,0 +1,97 @@
+/// Property lists in XML, which older TextMate grammars and themes use, read as JSON values.
+namespace base
+
+struct Xml { text: str, at: u64 }
+
+/// The next tag without its brackets, or nothing at the end. Comments and declarations are skipped.
+fn Xml.tag(mut x: Xml) -> Option<str> {
+    while true {
+        let open: Option<u64> = try x.text.find_from("<", x.at)
+        let .Some(from) = open else { return .None }
+        if x.text[from..].starts_with("<!--") {
+            let end: Option<u64> = try x.text.find_from("-->", from)
+            x.at = (end ?? return .None) + 3
+            continue
+        }
+        let end: Option<u64> = try x.text.find_from(">", from)
+        let to = end ?? return .None
+        x.at = to + 1
+        let c = x.text.byte(from + 1)
+        if c == '?' || c == '!' { continue }
+        return .Some(x.text[from + 1..to].clone())
+    }
+    .None
+}
+
+/// Text up to the closing tag.
+fn Xml.content(mut x: Xml) -> str {
+    let end: Option<u64> = try x.text.find_from("</", x.at)
+    let to = end ?? x.text.len()
+    let raw = x.text[x.at..to].clone()
+    x.at = to
+    let _ = x.tag()
+    raw.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&#10;", "\n").replace("&#9;", "\t").replace("&amp;", "&")
+}
+
+fn list_of(move items: Vec<std.json.Value>) -> Option<std.json.Value> {
+    let out = std.buf.new<std.json.Value>()
+    for x in items { out.push(x.clone()) }
+    .Some(.List { items: out })
+}
+
+fn Xml.value(mut x: Xml, tag: str, depth: u64) -> Option<std.json.Value> {
+    if depth > 200 { return .None }
+    if tag == "true/" { return .Some(.Bool(true)) }
+    if tag == "false/" { return .Some(.Bool(false)) }
+    if tag == "string/" { return .Some(.Str("")) }
+    if tag == "string" || tag == "date" || tag == "data" { return .Some(.Str(x.content())) }
+    if tag == "integer" || tag == "real" { let t = x.content(); return (try std.json.decode_value_bytes(std.bytes.of_str(t.trim()), 2)).ok() }
+    if tag == "array/" { return list_of([]) }
+    if tag == "dict/" { return .Some(std.json.object().finish()) }
+    if tag == "array" {
+        let out: Vec<std.json.Value> = []
+        while true {
+            let t = x.tag() ?? return .None
+            if t == "/array" { return list_of(move out) }
+            out.push(x.value(t, depth + 1) ?? return .None)
+        }
+    }
+    if tag == "dict" {
+        let out = std.json.object()
+        while true {
+            let t = x.tag() ?? return .None
+            if t == "/dict" { return .Some(out.finish()) }
+            if t != "key" { return .None }
+            let key = x.content()
+            let next = x.tag() ?? return .None
+            out.push(key, x.value(next, depth + 1) ?? return .None)
+        }
+    }
+    .None
+}
+
+pub fn parse_plist(text: str) -> Option<std.json.Value> {
+    let x = Xml { text: text.clone(), at: 0 }
+    let first = x.tag() ?? return .None
+    if !first.starts_with("plist") { return .None }
+    let t = x.tag() ?? return .None
+    x.value(t, 0)
+}
+
+/// Reads JSON with comments or an XML property list, whichever it is.
+pub fn parse_data(bytes: [u8]) -> Option<std.json.Value> {
+    for b in bytes {
+        if b == '<' { return parse_plist(std.text.from_utf8_lossy(bytes)) }
+        if b == '{' || b == '[' { break }
+    }
+    parse_jsonc(bytes)
+}
+
+test "property lists" {
+    let v = parse_plist("<?xml version=\"1.0\"?><!DOCTYPE plist><plist version=\"1.0\"><dict><!-- <a> --><key>a</key><array><string>x &lt; y</string><true/></array><key>n</key><integer>3</integer></dict></plist>")
+    let .Some(v) = v else { assert false; return }
+    let .Some(a) = v.get_view("a") else { assert false; return }
+    assert count_of(a) == 2
+    assert number_at(v, "n") == .Some(3.0)
+    assert parse_plist("<plist><dict><key>a</key>") is .None
+}

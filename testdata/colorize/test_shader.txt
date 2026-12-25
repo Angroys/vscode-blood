@@ -1,0 +1,52 @@
+FF7B72 CF222E 569CD6	source.shaderlab storage.type.structure.shaderlab	Shader
+BBBEBF 202020 CCCCCC	source.shaderlab	 
+A5D6FF 0A3069 CE9178	source.shaderlab string.quoted.double.shaderlab	"Example/Diffuse Simple"
+BBBEBF 202020 CCCCCC	source.shaderlab	 {
+BBBEBF 202020 CCCCCC	source.shaderlab	    
+FF7B72 CF222E 569CD6	source.shaderlab storage.type.structure.shaderlab	SubShader
+BBBEBF 202020 CCCCCC	source.shaderlab	 {
+BBBEBF 202020 CCCCCC	source.shaderlab	      
+4EC9B0 267F99 4EC9B0	source.shaderlab support.type.propertyname.shaderlab	Tags
+BBBEBF 202020 CCCCCC	source.shaderlab	 { 
+A5D6FF 0A3069 CE9178	source.shaderlab string.quoted.double.shaderlab	"RenderType"
+BBBEBF 202020 CCCCCC	source.shaderlab	 = 
+A5D6FF 0A3069 CE9178	source.shaderlab string.quoted.double.shaderlab	"Opaque"
+BBBEBF 202020 CCCCCC	source.shaderlab	 }
+BBBEBF 202020 CCCCCC	source.shaderlab	      
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock keyword.other	CGPROGRAM
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock keyword.preprocessor.hlsl	      #pragma
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 surface surf Lambert
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	      
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock storage.type.structured.hlsl	struct
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 
+4EC9B0 267F99 4EC9B0	source.shaderlab meta.cgblock support.class.surface.shaderlab	Input
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 {
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	          
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock storage.type.basic.hlsl	float4
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 color : 
+79C0FF 0550AE 9CDCFE	source.shaderlab meta.cgblock support.variable.semantic.hlsl	COLOR
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	;
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	      };
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	      
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock storage.type.basic.hlsl	void
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 
+DCDCAA 795E26 DCDCAA	source.shaderlab meta.cgblock support.function.hlsl	surf
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 (
+4EC9B0 267F99 4EC9B0	source.shaderlab meta.cgblock support.class.surface.shaderlab	Input
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 IN, 
+569CD6 0000FF 569CD6	source.shaderlab meta.cgblock storage.modifier.hlsl	inout
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 
+4EC9B0 267F99 4EC9B0	source.shaderlab meta.cgblock support.class.surface.shaderlab	SurfaceOutput
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	 o) {
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	          o.Albedo = 
+B5CEA8 098658 B5CEA8	source.shaderlab meta.cgblock constant.numeric.decimal.hlsl	1
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	;
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	      }
+BBBEBF 202020 CCCCCC	source.shaderlab meta.cgblock	      
+FF7B72 CF222E 569CD6	source.shaderlab meta.cgblock keyword.other	ENDCG
+BBBEBF 202020 CCCCCC	source.shaderlab	    }
+BBBEBF 202020 CCCCCC	source.shaderlab	    
+4EC9B0 267F99 4EC9B0	source.shaderlab support.type.propertyname.shaderlab	Fallback
+BBBEBF 202020 CCCCCC	source.shaderlab	 
+A5D6FF 0A3069 CE9178	source.shaderlab string.quoted.double.shaderlab	"Diffuse"
+BBBEBF 202020 CCCCCC	source.shaderlab	  }

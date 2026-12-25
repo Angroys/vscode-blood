@@ -1,0 +1,148 @@
+/// Words on a line, and the steps between them. A port of VS Code's `cursorWordOperations.ts`
+/// (MIT, Microsoft); columns are bytes and start at 0.
+namespace editor
+
+pub const SEPARATORS: str = "`~!@#$$%^&*()-=+[{]}\\|;:'\",.<>/?"
+
+@derive(Copy, Eq)
+pub enum Class { Word, Space, Separator }
+
+/// Which kind of run a word is, and what follows it in the direction of the search.
+@derive(Copy, Eq)
+pub struct Word {
+    pub start: u64
+    pub end: u64
+    pub class: Class
+    pub next: Class
+}
+
+@derive(Copy, Eq)
+pub enum Stop { Start, StartFast, End }
+
+pub fn class_of(separators: str, c: u8) -> Class {
+    if c == ' ' || c == '\t' { return .Space }
+    if c >= 128 { return .Word }
+    for i in 0..separators.len() { if separators.byte(i) == c { return .Separator } }
+    .Word
+}
+
+/// The end of the run of `class` that starts at `from`.
+fn run_end(line: str, seps: str, class: Class, from: u64) -> u64 {
+    let i = from
+    while i < line.len() && class_of(seps, line.byte(i)) == class { i += 1 }
+    i
+}
+
+fn run_start(line: str, seps: str, class: Class, from: u64) -> u64 {
+    let i = from
+    while i > 0 && class_of(seps, line.byte(i - 1)) == class { i -= 1 }
+    i
+}
+
+/// The last word that starts before `col`.
+pub fn word_before(line: str, seps: str, col: u64) -> Option<Word> {
+    let i = col
+    while i > 0 && class_of(seps, line.byte(i - 1)) is .Space { i -= 1 }
+    if i == 0 { return .None }
+    let class = class_of(seps, line.byte(i - 1))
+    let start = run_start(line, seps, class, i)
+    let next: Class = if start == 0 { .Space } else { class_of(seps, line.byte(start - 1)) }
+    .Some(Word { start, end: run_end(line, seps, class, start), class, next })
+}
+
+/// The first word that ends after `col`.
+pub fn word_after(line: str, seps: str, col: u64) -> Option<Word> {
+    let i = col
+    while i < line.len() && class_of(seps, line.byte(i)) is .Space { i += 1 }
+    if i >= line.len() { return .None }
+    let class = class_of(seps, line.byte(i))
+    let end = run_end(line, seps, class, i)
+    let next: Class = if end == line.len() { .Space } else { class_of(seps, line.byte(end)) }
+    .Some(Word { start: run_start(line, seps, class, i), end, class, next })
+}
+
+/// The word that touches `col`, if it is made of word characters.
+pub fn word_at(line: str, seps: str, col: u64) -> Option<Word> {
+    if word_before(line, seps, col) is .Some(w) { if w.class is .Word && w.start <= col && col <= w.end { return .Some(w) } }
+    if word_after(line, seps, col) is .Some(w) { if w.class is .Word && w.start <= col && col <= w.end { return .Some(w) } }
+    .None
+}
+
+fn Word.touches(w: Word, col: u64) -> bool { w.start <= col && (col < w.end || (w.class is .Word && col == w.end)) }
+
+/// What a double click selects.
+pub fn word_span(line: str, seps: str, col: u64) -> (u64, u64) {
+    let before = word_before(line, seps, col)
+    let after = word_after(line, seps, col)
+    if before is .Some(w) { if w.touches(col) { return (w.start, w.end) } }
+    if after is .Some(w) { if w.touches(col) { return (w.start, w.end) } }
+    let start = if before is .Some(w) { w.end } else { 0 }
+    let end = if after is .Some(w) { w.start } else { line.len() }
+    (start, end)
+}
+
+/// Where a step to the left stops on this line.
+pub fn left_on_line(line: str, seps: str, col: u64, stop: Stop, several: bool) -> u64 {
+    let w = word_before(line, seps, col)
+    if stop is .End {
+        if w is .Some(x) { if col <= x.end { w = word_before(line, seps, x.start) } }
+        return if w is .Some(x) { x.end } else { 0 }
+    }
+    if stop is .StartFast && !several {
+        // A single separator before a word belongs to that word.
+        if w is .Some(x) { if x.class is .Separator && x.end - x.start == 1 && x.next is .Word { w = word_before(line, seps, x.start) } }
+    }
+    if w is .Some(x) { x.start } else { 0 }
+}
+
+/// Where a step to the right stops on this line. `fresh` means the cursor just came to this line.
+pub fn right_on_line(line: str, seps: str, col: u64, stop: Stop, fresh: bool) -> u64 {
+    let w = word_after(line, seps, col)
+    if stop is .End {
+        if w is .Some(x) { if x.class is .Separator && x.end - x.start == 1 && x.next is .Word { w = word_after(line, seps, x.end) } }
+        return if w is .Some(x) { x.end } else { line.len() }
+    }
+    if w is .Some(x) { if !fresh && col >= x.start { w = word_after(line, seps, x.end) } }
+    if w is .Some(x) { x.start } else { line.len() }
+}
+
+fn is_lower(c: u8) -> bool { std.text.is_ascii_lower(c) || std.text.is_ascii_digit(c) }
+
+/// A border inside `snake_case`, `kebab-case` and `camelCase` before column `i`.
+fn is_part_border(line: str, i: u64, leftwards: bool) -> bool {
+    let a = line.byte(i - 1)
+    let b = line.byte(i)
+    for mark in b"_-" {
+        if leftwards && a == mark && b != mark { return true }
+        if !leftwards && a != mark && b == mark { return true }
+    }
+    if is_lower(a) && std.text.is_ascii_upper(b) { return true }
+    std.text.is_ascii_upper(a) && std.text.is_ascii_upper(b) && i + 1 < line.len() && is_lower(line.byte(i + 1))
+}
+
+pub fn part_left(line: str, col: u64) -> u64 {
+    let i = col
+    while i > 1 {
+        i -= 1
+        if is_part_border(line, i, true) { return i }
+    }
+    0
+}
+
+pub fn part_right(line: str, col: u64) -> u64 {
+    let i = col + 1
+    while i < line.len() {
+        if is_part_border(line, i, false) { return i }
+        i += 1
+    }
+    line.len()
+}
+
+/// Steps through parts of words also stop where steps through words do.
+pub fn part_stop_left(line: str, seps: str, col: u64) -> u64 {
+    std.num.max(part_left(line, col), std.num.max(left_on_line(line, seps, col, .Start, false), left_on_line(line, seps, col, .End, false)))
+}
+
+pub fn part_stop_right(line: str, seps: str, col: u64) -> u64 {
+    std.num.min(part_right(line, col), std.num.min(right_on_line(line, seps, col, .Start, false), right_on_line(line, seps, col, .End, false)))
+}

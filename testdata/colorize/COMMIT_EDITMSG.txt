@@ -1,0 +1,15 @@
+BBBEBF 202020 CCCCCC	text.git-commit meta.scope.message.git-commit meta.scope.subject.git-commit	This is the summary line. It can't be too long.
+BBBEBF 202020 CCCCCC	text.git-commit meta.scope.message.git-commit	After I can write a much more detailed description without quite the same restrictions on length.
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	# Please enter the commit message for your changes. Lines starting
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	# with '#' will be ignored, and an empty message aborts the commit.
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	# On branch master
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	# Your branch is up-to-date with 'origin/master'.
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	#
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	# Changes to be committed:
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	#
+FFA198 82071E CE9178	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit markup.deleted.git-commit	deleted:    README.md
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	#
+FFA657 953800 569CD6	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit markup.changed.git-commit	modified:   index.less
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	#
+7EE787 116329 B5CEA8	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit markup.inserted.git-commit	new file:   spec/COMMIT_EDITMSG
+8B949E 6E7781 6A9955	text.git-commit meta.scope.metadata.git-commit comment.line.number-sign.git-commit	#

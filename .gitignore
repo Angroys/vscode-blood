@@ -1,0 +1,8 @@
+/vscode-blood
+*.o
+.DS_Store
+.env
+.env.*
+.DS_Store
+*.log
+.blood/

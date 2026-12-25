@@ -1,0 +1,131 @@
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	 Example taken from https://en.wikipedia.org/wiki/Raku_(programming_language)
+FF7B72 CF222E 569CD6	source.perl.6 meta.class.perl.6 storage.type.class.perl.6	class
+BBBEBF 202020 CCCCCC	source.perl.6 meta.class.perl.6	 
+4EC9B0 267F99 4EC9B0	source.perl.6 meta.class.perl.6 entity.name.type.class.perl.6	Point
+BBBEBF 202020 CCCCCC	source.perl.6	 
+569CD6 0000FF 569CD6	source.perl.6 storage.modifier.type.constraints.perl	is
+BBBEBF 202020 CCCCCC	source.perl.6	 
+569CD6 0000FF 569CD6	source.perl.6 storage.modifier.perl	rw
+BBBEBF 202020 CCCCCC	source.perl.6	 {
+BBBEBF 202020 CCCCCC	source.perl.6	    
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.variable.perl	has
+BBBEBF 202020 CCCCCC	source.perl.6	 $.
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	;
+BBBEBF 202020 CCCCCC	source.perl.6	    
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.variable.perl	has
+BBBEBF 202020 CCCCCC	source.perl.6	 $.y;
+BBBEBF 202020 CCCCCC	source.perl.6	    
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.declare.routine.perl	method
+BBBEBF 202020 CCCCCC	source.perl.6	 distance( Point 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$p
+BBBEBF 202020 CCCCCC	source.perl.6	 ) {
+BBBEBF 202020 CCCCCC	source.perl.6	        
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	sqrt
+BBBEBF 202020 CCCCCC	source.perl.6	((
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$!x
+BBBEBF 202020 CCCCCC	source.perl.6	 - 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$p
+BBBEBF 202020 CCCCCC	source.perl.6	.
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	) ** 2 + (
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$!y
+BBBEBF 202020 CCCCCC	source.perl.6	 - 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$p
+BBBEBF 202020 CCCCCC	source.perl.6	.y) ** 2)
+BBBEBF 202020 CCCCCC	source.perl.6	    }
+BBBEBF 202020 CCCCCC	source.perl.6	    
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.declare.routine.perl	method
+BBBEBF 202020 CCCCCC	source.perl.6	 distance-
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	to
+BBBEBF 202020 CCCCCC	source.perl.6	-center {
+BBBEBF 202020 CCCCCC	source.perl.6	        
+79C0FF 0550AE 569CD6	source.perl.6 variable.language.perl	self
+BBBEBF 202020 CCCCCC	source.perl.6	.distance: Point.
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	new
+BBBEBF 202020 CCCCCC	source.perl.6	(
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	 => 0, y => 0)
+BBBEBF 202020 CCCCCC	source.perl.6	    }
+BBBEBF 202020 CCCCCC	source.perl.6	}
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.variable.perl	my
+BBBEBF 202020 CCCCCC	source.perl.6	 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	 = Point.
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	new
+BBBEBF 202020 CCCCCC	source.perl.6	( 
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	 => 1.2, y => -3.7 );
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	say
+BBBEBF 202020 CCCCCC	source.perl.6	 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl punctuation.definition.string.begin.perl	"
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl	Point's location: (
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.begin.perl	'
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl	, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.end.perl	'
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.y, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.begin.perl	'
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl	)
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.end.perl	'
+BBBEBF 202020 CCCCCC	source.perl.6	;
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	 OUTPUT: Point's location: (1.2, -3.7)
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	 Changing x and y (note methods "x" and "y" used as lvalues):
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	 = 3;
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.y = 4;
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	say
+BBBEBF 202020 CCCCCC	source.perl.6	 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl punctuation.definition.string.begin.perl	"
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl	Point's location: (
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.double.perl punctuation.definition.string.end.perl	"
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.begin.perl	'
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl	, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.end.perl	'
+BBBEBF 202020 CCCCCC	source.perl.6	, 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.y, 
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.begin.perl	'
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl	)
+A5D6FF 0A3069 CE9178	source.perl.6 string.quoted.single.perl punctuation.definition.string.end.perl	'
+BBBEBF 202020 CCCCCC	source.perl.6	;
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	 OUTPUT: Point's location: (3, 4)
+FF7B72 CF222E 569CD6	source.perl.6 storage.type.variable.perl	my
+BBBEBF 202020 CCCCCC	source.perl.6	 
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$other-point
+BBBEBF 202020 CCCCCC	source.perl.6	 = Point.
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	new
+BBBEBF 202020 CCCCCC	source.perl.6	(
+D4D4D4 000000 D4D4D4	source.perl.6 keyword.operator.perl	x
+BBBEBF 202020 CCCCCC	source.perl.6	 => -5, y => 10);
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.distance(
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$other-point
+BBBEBF 202020 CCCCCC	source.perl.6	); 
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	=> 10
+C9D1D9 1F2328 9CDCFE	source.perl.6 variable.other.identifier.perl.6	$point
+BBBEBF 202020 CCCCCC	source.perl.6	.distance-
+DCDCAA 795E26 DCDCAA	source.perl.6 support.function.perl	to
+BBBEBF 202020 CCCCCC	source.perl.6	-center;     
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl punctuation.definition.comment.perl	#
+8B949E 6E7781 6A9955	source.perl.6 comment.line.number-sign.perl	=> 5

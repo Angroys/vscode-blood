@@ -1,0 +1,59 @@
+BBBEBF 202020 CCCCCC	source.python	record 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python	    
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	headers
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.begin.python	{
+BBBEBF 202020 CCCCCC	source.python	k
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.dict.python	:
+BBBEBF 202020 CCCCCC	source.python	 
+4EC9B0 267F99 4EC9B0	source.python meta.function-call.python support.type.python	str
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python meta.function-call.arguments.python	v
+BBBEBF 202020 CCCCCC	source.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	for
+BBBEBF 202020 CCCCCC	source.python	 k
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.element.python	,
+BBBEBF 202020 CCCCCC	source.python	 v 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	in
+BBBEBF 202020 CCCCCC	source.python	 
+79C0FF 0550AE 569CD6	source.python variable.language.special.self.python	self
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.attribute.python	request
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+79C0FF 0550AE CCCCCC	source.python meta.member.access.python constant.other.caps.python	META
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python	items
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python	 
+C586C0 AF00DB C586C0	source.python keyword.control.flow.python	if
+BBBEBF 202020 CCCCCC	source.python	 k
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python punctuation.separator.period.python	.
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python	startswith
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.begin.python	(
+A5D6FF 0A3069 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.begin.python	'
+A5D6FF 0A3069 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python	HTTP_
+A5D6FF 0A3069 CE9178	source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python string.quoted.single.python punctuation.definition.string.end.python	'
+BBBEBF 202020 CCCCCC	source.python meta.member.access.python meta.function-call.python punctuation.definition.arguments.end.python	)
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+BBBEBF 202020 CCCCCC	source.python punctuation.definition.dict.end.python	}
+BBBEBF 202020 CCCCCC	source.python	cmd 
+D4D4D4 000000 D4D4D4	source.python keyword.operator.assignment.python	=
+BBBEBF 202020 CCCCCC	source.python	 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.begin.python	"
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	git-clang-format --style=
+D7BA7D EE0000 D7BA7D	source.python string.quoted.single.python constant.character.escape.python	\"
+FF7B72 CF222E 569CD6	source.python string.quoted.single.python meta.format.brace.python constant.character.format.placeholder.other.python	{{
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python	BasedOnStyle: Google, ColumnLimit: 100, IndentWidth: 2, 
+A5D6FF 0A3069 CE9178	source.python string.quoted.single.python punctuation.definition.string.end.python	"
+BBBEBF 202020 CCCCCC	source.python	 
+BBBEBF 202020 CCCCCC	source.python punctuation.separator.continuation.line.python	\
+BBBEBF 202020 CCCCCC	source.python	 
+FFA198 82071E F44747	source.python invalid.illegal.line.continuation.python	"AlignConsecutiveAssignments: true}}\" {COMMIT_SHA} -- ./**/*.proto > {OUTPUT}".format(

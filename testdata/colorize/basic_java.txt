@@ -1,0 +1,210 @@
+FF7B72 CF222E 569CD6	source.java meta.package.java keyword.other.package.java	package
+BBBEBF 202020 CCCCCC	source.java meta.package.java	 
+D4D4D4 000000 D4D4D4	source.java meta.package.java storage.modifier.package.java	foo
+BBBEBF 202020 CCCCCC	source.java meta.package.java punctuation.terminator.java	;
+FF7B72 CF222E 569CD6	source.java meta.import.java keyword.other.import.java	import
+BBBEBF 202020 CCCCCC	source.java meta.import.java	 
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	org
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java punctuation.separator.java	.
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	junit
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java punctuation.separator.java	.
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	Test
+BBBEBF 202020 CCCCCC	source.java meta.import.java punctuation.terminator.java	;
+FF7B72 CF222E 569CD6	source.java meta.import.java keyword.other.import.java	import
+BBBEBF 202020 CCCCCC	source.java meta.import.java	 
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	org
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java punctuation.separator.java	.
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	junit
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java punctuation.separator.java	.
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java	runners
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java punctuation.separator.java	.
+D4D4D4 000000 D4D4D4	source.java meta.import.java storage.modifier.import.java variable.language.wildcard.java	*
+BBBEBF 202020 CCCCCC	source.java meta.import.java punctuation.terminator.java	;
+8B949E 6E7781 6A9955	source.java comment.block.java punctuation.definition.comment.java	/*
+8B949E 6E7781 6A9955	source.java comment.block.java	 * Multi line comment
+8B949E 6E7781 6A9955	source.java comment.block.java	 
+8B949E 6E7781 6A9955	source.java comment.block.java punctuation.definition.comment.java	*/
+569CD6 0000FF 569CD6	source.java meta.class.java storage.modifier.java	public
+BBBEBF 202020 CCCCCC	source.java meta.class.java	 
+569CD6 0000FF 569CD6	source.java meta.class.java meta.class.identifier.java storage.modifier.java	class
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.identifier.java	 
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.identifier.java entity.name.type.class.java	TestClass
+BBBEBF 202020 CCCCCC	source.java meta.class.java	 
+BBBEBF 202020 CCCCCC	source.java meta.class.java punctuation.section.class.begin.bracket.curly.java	{
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+569CD6 0000FF 569CD6	source.java meta.class.java meta.class.body.java storage.modifier.java	private
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	 
+C9D1D9 1F2328 4EC9B0	source.java meta.class.java meta.class.body.java meta.definition.variable.java storage.type.java	String
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.definition.variable.java variable.other.definition.java	aString
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java punctuation.terminator.java	;
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java	
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java punctuation.definition.comment.java	/**
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java	 * <p>Note:</p> Hello
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java	 * 
+FF7B72 CF222E 569CD6	source.java meta.class.java meta.class.body.java comment.block.javadoc.java keyword.other.documentation.javadoc.java	@param
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java	 
+FFA657 953800 9CDCFE	source.java meta.class.java meta.class.body.java comment.block.javadoc.java variable.parameter.java	args
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java	 
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.javadoc.java punctuation.definition.comment.java	*/
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+569CD6 0000FF 569CD6	source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java	public
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java	void
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+D2A8FF 8250DF DCDCAA	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java	doSomething
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java	(
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java storage.type.primitive.java	int
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java	 
+FFA657 953800 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java variable.parameter.java	a
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java	{
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java	double
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	b
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	0.0
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java	double
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	c
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	10e3
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java	long
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	l
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	134l
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java	}
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.java punctuation.definition.comment.java	/*
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.java	 * multiline comment
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.java	 
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.block.java punctuation.definition.comment.java	*/
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation.java	@
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java storage.type.annotation.java	SuppressWarnings
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation-arguments.begin.bracket.round.java	(
+79C0FF 0550AE CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java constant.other.key.java	value
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java	 
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java punctuation.definition.string.begin.java	"
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java	aString
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java punctuation.definition.string.end.java	"
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation-arguments.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+569CD6 0000FF 569CD6	source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java	private
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java	long
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+D2A8FF 8250DF DCDCAA	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java	privateMethod
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java	(
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java storage.type.primitive.java	long
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java	 
+FFA657 953800 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java variable.parameter.java	b
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java	{
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+C586C0 AF00DB C586C0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.java	for
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.bracket.round.java	(
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java	int
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	i
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	0
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 i 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.comparison.java	<
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	9
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 i
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.increment-decrement.java	++
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.section.block.begin.bracket.curly.java	{
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java variable.other.object.java	System
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.separator.period.java	.
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java variable.other.object.property.java	out
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.separator.period.java	.
+D2A8FF 8250DF DCDCAA	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java entity.name.function.java	println
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.definition.parameters.begin.bracket.round.java	(
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java punctuation.definition.string.begin.java	"
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java	Hello
+A5D6FF 0A3069 CE9178	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java punctuation.definition.string.end.java	"
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java keyword.operator.arithmetic.java	+
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java	 i
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.definition.parameters.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.section.block.end.bracket.curly.java	}
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+C586C0 AF00DB C586C0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.java	return
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java	10
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java	}
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java punctuation.whitespace.comment.leading.java	
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.line.double-slash.java punctuation.definition.comment.java	//
+8B949E 6E7781 6A9955	source.java meta.class.java meta.class.body.java comment.line.double-slash.java	single line comment
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation.java	@
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.declaration.annotation.java storage.type.annotation.java	Test
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java	
+569CD6 0000FF 569CD6	source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java	public
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java	void
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+D2A8FF 8250DF DCDCAA	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java	someTests
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java	(
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java	 
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java	{
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java	int
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	hex
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+B5CEA8 098658 B5CEA8	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.hex.java	0x5
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+C9D1D9 1F2328 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.java	Vector
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java punctuation.bracket.angle.java	<
+4EC9B0 267F99 4EC9B0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.generic.java	Number
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java punctuation.bracket.angle.java	>
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+C9D1D9 1F2328 9CDCFE	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java	v
+FFA657 953800 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java	 
+D4D4D4 000000 D4D4D4	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java	=
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+C586C0 AF00DB C586C0	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.new.java	new
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	 
+D2A8FF 8250DF DCDCAA	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java entity.name.function.java	Vector
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java punctuation.definition.parameters.begin.bracket.round.java	(
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java punctuation.definition.parameters.end.bracket.round.java	)
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java	;
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java	
+BBBEBF 202020 CCCCCC	source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java	}
+BBBEBF 202020 CCCCCC	source.java meta.class.java punctuation.section.class.end.bracket.curly.java	}

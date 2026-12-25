@@ -1,0 +1,311 @@
+/// The panel with real programs. They get a home folder of their own.
+namespace workbench
+
+/// The word of a visible terminal, once it is there.
+fn wait_term(mut a: App, what: str) -> bool needs { std.sys.Clock, std.sys.Stdio, std.sys.Fs, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        let next = a.step_terminals(std.sys.Clock.wall().ns / 1_000_000)
+        if a.panel.terms.len() > 0 { if a.panel.terms[a.panel.at].screen().contains(what) { return true } }
+        if next > 0 { std.sys.Clock.sleep(std.time.millis(3)) }
+    }
+    if a.panel.terms.len() > 0 { std.sys.Stdio.eprintln("SCREEN\n${a.panel.terms[a.panel.at].screen()}") }
+    false
+}
+
+/// Goes on until this holds, or for 20 seconds.
+fn wait_until(mut a: App, done: App -> bool) -> bool needs { std.sys.Clock, pty.PtySys, std.os.Libc, terminal.Sys } {
+    let end = std.sys.Clock.wall().ns + 20_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        let _ = a.step_terminals(std.sys.Clock.wall().ns / 1_000_000)
+        if done(a) { return true }
+        std.sys.Clock.sleep(std.time.millis(3))
+    }
+    false
+}
+
+/// A shell without the user's files: /bin/sh in an empty home folder.
+fn plain_shell(mut a: App, dir: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$dir/home")?
+    let s = "{\"terminal.integrated.profiles.osx\": {\"sh\": {\"path\": \"/bin/sh\", \"args\": [\"-i\"]}}, \"terminal.integrated.defaultProfile.osx\": \"sh\", \"terminal.integrated.env.osx\": {\"HOME\": \"$dir/home\", \"PS1\": \"% \", \"ENV\": null, \"HISTFILE\": null}}"
+    a.settings.set_layer("test", base.parse_jsonc(std.bytes.of_str(s)) ?? .Null)
+}
+
+fn pids(a: App) -> Vec<i32> { let out: Vec<i32> = []; for t in a.panel.terms { if t.shell is .Some(s) { out.push(s.pid) } }; out }
+
+fn all_gone(all: Vec<i32>) -> bool needs { terminal.Sys, std.sys.Clock } {
+    let end = std.sys.Clock.wall().ns + 10_000_000_000
+    while std.sys.Clock.wall().ns < end {
+        if !all.any({ p => terminal.session(p).len() > 0 }) { return true }
+        std.sys.Clock.sleep(std.time.millis(5))
+    }
+    false
+}
+
+test "the terminal opens, runs commands and closes" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("term")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        let _ = a.draw()
+        let before = a.areas[0].text.h
+        press(mut a, "ctrl+`")
+        assert a.panel.open && a.focus is .Terminal && a.panel.terms.len() == 1
+        // Typed before the shell is there, and not lost.
+        write(mut a, "echo in $$PWD $$HOME $$TERM_PROGRAM")
+        press(mut a, "enter")
+        assert wait_term(mut a, "vscode-blood\n")
+        assert a.panel.terms[0].screen().replace("\n", "").contains("/work $dir/home vscode-blood")
+        let _ = a.draw()
+        assert a.areas[0].text.h < before - 100.0 && a.panel.terms[0].t.cols() > 60 && a.panel.terms[0].t.rows() > 5
+        let words = a.draw().words()
+        assert words.contains("TERMINAL\n") && words.contains("sh\n")
+        // Letters go to the terminal, not into the file that is open.
+        let _ = a.open_file("$dir/work/File2.txt", false)
+        press(mut a, "ctrl+`")
+        assert a.panel.open && a.focus is .Terminal
+        write(mut a, "echo x")
+        press(mut a, "cmd+x enter")
+        assert text(a) == "two"
+        // Hiding keeps the program; ctrl+` and cmd+j both do it.
+        let all = pids(a)
+        press(mut a, "ctrl+`")
+        let _ = a.draw()
+        assert !a.panel.open && a.focus is .Editor && a.areas[0].text.h == before && a.panel.terms.len() == 1
+        press(mut a, "cmd+j")
+        assert a.panel.open && pids(a) == all
+        write(mut a, "exit 3")
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms.len() == 0 })
+        assert !a.panel.open && a.focus is .Editor
+        assert a.message == "The terminal process \"/bin/sh '-i'\" terminated with exit code: 3."
+        assert all_gone(all)
+    }
+}
+
+test "keys that belong to the program and keys that belong to the window" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("termkeys")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        press(mut a, "ctrl+`")
+        write(mut a, "cat -v")
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms[0].title == "cat" })
+        // ctrl+g is "go to line" in an editor; ctrl+f moves the cursor there.
+        press(mut a, "ctrl+g ctrl+f alt+left alt+right up shift+tab f5 enter")
+        assert wait_term(mut a, "^G^F^[b^[f^[[A^[[Z^[[15~")
+        press(mut a, "ctrl+c")
+        assert wait_until(mut a, { x => x.panel.terms[0].title.ends_with("sh") })
+        press(mut a, "cmd+p")
+        assert a.quick is .Some(_)
+        press(mut a, "escape")
+        assert a.focus is .Terminal
+        // Text of an input method goes to the program when it is finished.
+        a.compose("´", 0, 2)
+        assert a.draw().words().contains("´\n")
+        a.commit("é", .None)
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms[0].screen().contains("é") || x.panel.terms[0].screen().contains("\\303\\251") })
+        a.end_terminals()
+    }
+}
+
+test "copying, pasting and selecting with the mouse" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("termcopy")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        press(mut a, "ctrl+`")
+        write(mut a, "clear; echo alpha beta.txt:7 gamma")
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms[0].screen().starts_with("alpha") })
+        let _ = a.draw()
+        let r = a.panel.spots[0].text
+        let (_, cw, ch) = a.term_font()
+        let x = r.x + 7.5 * cw
+        let y = r.y + ch / 2.0
+        a.mouse_down(x, y, 2, Mods {})
+        a.mouse_up()
+        assert a.panel.terms[0].t.selected_text() == "beta.txt:7"
+        press(mut a, "cmd+c")
+        assert a.clip.text == "beta.txt:7"
+        a.mouse_down(r.x + 0.5 * cw, y, 1, Mods {})
+        a.mouse_drag(r.x + 4.2 * cw, y)
+        a.mouse_up()
+        assert a.panel.terms[0].t.selected_text() == "alpha"
+        press(mut a, "escape")
+        assert a.panel.terms[0].t.selection() is .None
+        // Several lines would run at once, so there is a question.
+        a.clip = Clip { text: "echo o''ne\necho t''wo\n" }
+        press(mut a, "cmd+v")
+        assert a.draw().words().contains("Are you sure you want to paste 3 lines of text into the terminal?\n")
+        press(mut a, "escape cmd+v enter")
+        assert wait_term(mut a, "\ntwo")
+        // The line break at the end of one line is left out, so nothing runs by itself.
+        a.clip = Clip { text: "echo th''ree\n" }
+        press(mut a, "cmd+v")
+        assert a.dialog is .None && wait_term(mut a, "th''ree")
+        press(mut a, "enter")
+        assert wait_term(mut a, "\nthree")
+        press(mut a, "cmd+k")
+        assert !a.panel.terms[0].screen().contains("three")
+        a.end_terminals()
+    }
+}
+
+test "files and web pages in the terminal open with cmd and a click" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("termlink")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        std.sys.Fs.write("$dir/work/notes.txt", std.bytes.of_str("one\ntwo\nthree\n"))?
+        press(mut a, "ctrl+`")
+        write(mut a, "clear; echo ./notes.txt:3:2 https://example.org/a.")
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms[0].screen().starts_with("./notes") })
+        let _ = a.draw()
+        let r = a.panel.spots[0].text
+        let (_, cw, ch) = a.term_font()
+        a.mouse_down(r.x + 20.5 * cw, r.y + ch / 2.0, 1, Mods { cmd: true })
+        assert a.requests.len() == 1 && a.requests[0] == .OpenUrl("https://example.org/a")
+        a.mouse_down(r.x + 5.5 * cw, r.y + ch / 2.0, 1, Mods { cmd: true })
+        assert text(a) == "one\ntwo\nthree\n" && say(a) == "9-9"
+        a.end_terminals()
+    }
+}
+
+test "split terminals, groups and closing them" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("termsplit")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        press(mut a, "ctrl+`")
+        assert wait_term(mut a, "%")
+        press(mut a, "cmd+\\")
+        assert a.panel.terms.len() == 2 && a.panel.terms[0].group == a.panel.terms[1].group && a.panel.at == 1
+        let _ = a.draw()
+        assert a.panel.spots.len() == 2 && a.panel.terms[0].cols < 60
+        // The program learns of its new size.
+        assert wait_term(mut a, "%")
+        write(mut a, "stty size")
+        press(mut a, "enter")
+        let size = "${a.panel.terms[1].rows} ${a.panel.terms[1].cols}"
+        assert wait_term(mut a, "\n$size")
+        press(mut a, "ctrl+shift+`")
+        assert a.panel.terms.len() == 3 && a.panel.terms[2].group != a.panel.terms[0].group
+        let _ = a.draw()
+        assert a.panel.spots.len() == 1
+        press(mut a, "shift+cmd+]")
+        assert a.panel.at == 0
+        press(mut a, "alt+cmd+right")
+        assert a.panel.at == 1
+        press(mut a, "shift+cmd+[")
+        assert a.panel.at == 2 && wait_term(mut a, "%")
+        // A program that ignores everything, with a child of its own.
+        write(mut a, "trap '' HUP TERM INT; sleep 304 & echo rea''dy; while :; do sleep 1; done")
+        press(mut a, "enter")
+        assert wait_term(mut a, "\nready")
+        let all = pids(a)
+        assert all.len() == 3
+        click(mut a, .PanelButton(2), 1)
+        assert a.panel.terms.len() == 2
+        assert wait_until(mut a, { x => x.panel.ending.len() == 0 })
+        assert all_gone([all[2]]) && !all_gone_now([all[0]])
+        click(mut a, .PanelButton(4), 1)
+        assert !a.panel.open && a.panel.terms.len() == 2
+        a.end_terminals()
+        assert a.panel.terms.len() == 0 && all_gone(all)
+    }
+}
+
+fn all_gone_now(all: Vec<i32>) -> bool needs { terminal.Sys } { !all.any({ p => terminal.session(p).len() > 0 }) }
+
+test "scrolling, the size of the panel and running text of the editor" {
+    provide { std.sys.Host, std.os.Libc, pty.PtySys, terminal.Sys } {
+        let dir = base.scratch_dir("termscroll")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        plain_shell(mut a, dir)?
+        std.sys.Fs.write("$dir/work/run.txt", std.bytes.of_str("echo f''rom the editor\n"))?
+        let _ = a.open_file("$dir/work/run.txt", false)
+        assert a.run("workbench.action.terminal.runSelectedText")
+        assert a.focus is .Editor && wait_term(mut a, "\nfrom the editor")
+        press(mut a, "ctrl+`")
+        write(mut a, "seq 1 200")
+        press(mut a, "enter")
+        assert wait_term(mut a, "\n200\n")
+        press(mut a, "cmd+home")
+        assert !a.panel.terms[0].screen().contains("\n200")
+        press(mut a, "pagedown cmd+end")
+        assert a.panel.terms[0].screen().contains("\n200")
+        let _ = a.draw()
+        let r = a.panel.spots[0].text
+        a.scroll(r.x + 50.0, r.y + 50.0, 0.0, -100.0)
+        assert a.panel.terms[0].t.viewport_offset() > 3
+        // Typing shows the end again.
+        write(mut a, "#")
+        assert a.panel.terms[0].t.viewport_offset() == 0
+        let p = a.panel_rect()
+        a.mouse_down(p.x + 100.0, p.y, 1, Mods {})
+        a.mouse_drag(p.x + 100.0, p.y - 150.0)
+        a.mouse_up()
+        assert a.panel_rect().h == p.h + 150.0
+        let _ = a.draw()
+        assert a.panel.terms[0].rows > 20
+        click(mut a, .PanelButton(3), 1)
+        assert a.panel_rect().y == TITLE
+        click(mut a, .PanelButton(3), 1)
+        assert a.panel_rect().h == p.h + 150.0
+        // A program that wants the mouse gets it.
+        press(mut a, "ctrl+u")
+        write(mut a, "clear; printf '\\033[?1000h\\033[?1006h'; cat -v")
+        press(mut a, "enter")
+        assert wait_until(mut a, { x => x.panel.terms[0].title == "cat" && !(x.panel.terms[0].t.modes().mouse_tracking is .None) })
+        let _ = a.draw()
+        let q = a.panel.spots[0].text
+        a.mouse_down(q.x + 1.0, q.y + 1.0, 1, Mods {})
+        a.mouse_up()
+        assert wait_term(mut a, "^[[<0;1;1M^[[<0;1;1m")
+        a.end_terminals()
+    }
+}
+
+test "which shell is started, and with what" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("termenv")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        a.around = Around { shell: "/bin/zsh", home: "/nowhere", path: "/bin", lang: "" }
+        let l = a.launch("")
+        assert l.program == "/bin/zsh" && l.args == ["-l"] && l.cwd == "$dir/work"
+        assert l.set.contains(("LANG", "en_US.UTF-8")) && l.set.contains(("TERM", "xterm-256color"))
+        a.around.lang = "de_DE.UTF-8"
+        assert !a.launch("").set.any({ x => x.0 == "LANG" })
+        assert a.launch("bash").program == "/bin/bash" && a.launch("bash").args == ["-l"]
+        assert a.profiles().any({ p => p.0 == "zsh" && p.1 == "/bin/zsh" })
+        a.settings.set_layer("test", base.parse_jsonc(std.bytes.of_str("{\"terminal.integrated.profiles.osx\": {\"x\": {\"path\": [\"/no/such\", \"/bin/sh\"], \"args\": [\"-e\"], \"env\": {\"A\": \"1\"}}}, \"terminal.integrated.env.osx\": {\"B\": \"2\", \"C\": null}, \"terminal.integrated.cwd\": \"src\"}")) ?? .Null)
+        let x = a.launch("x")
+        assert x.program == "/bin/sh" && x.args == ["-e"] && x.cwd == "$dir/work/src"
+        assert x.set.contains(("A", "1")) && x.set.contains(("B", "2")) && x.unset == ["C"]
+        assert unescape("/a%20b%C3%A9") == "/a bé" && path_of_url("file://host/tmp/x") == "/tmp/x"
+        assert quoted("/a/b.c") == "/a/b.c" && quoted("/a b/it's") == "'/a b/it'\\''s'"
+    }
+}
+
+test "colours of the terminal" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("termcolor")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        assert a.term_color(.Rgb { r: 1, g: 2, b: 3 }, false, 0) == 0x010203ff
+        assert a.term_color(.Indexed(196), false, 0) == 0xff0000ff && a.term_color(.Indexed(232), false, 0) == 0x080808ff && a.term_color(.Indexed(67), false, 0) == 0x5f87afff
+        assert a.term_color(.Indexed(1), true, 0) == a.color("terminal.ansiBrightRed") && a.term_color(.Indexed(1), false, 0) == a.color("terminal.ansiRed")
+        assert a.color("terminal.ansiRed") != 0
+    }
+}

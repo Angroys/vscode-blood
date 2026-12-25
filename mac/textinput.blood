@@ -1,0 +1,202 @@
+/// The view that macOS types into: dead keys, input methods, dictation and the emoji panel.
+///
+/// AppKit calls the functions here, which hold no state of their own. What they need to know and
+/// what they learn is attached to the view as strings: the program puts the line around the
+/// cursor there, and picks up a list of things that happened.
+namespace mac
+
+@derive(Copy)
+@repr(C) pub struct Span { pub at: u64, pub len: u64 }
+
+/// AppKit's "nowhere".
+pub const NOWHERE: u64 = 0x7fffffffffffffff
+/// Asks the main loop to pick up what was typed.
+pub const NOTE_TEXT: i16 = 4
+
+fn attached(view: Obj, name: str) -> str needs { Kit } { text(Kit.attached(view, selector(name))) }
+
+fn attach(view: Obj, name: str, value: str) needs { Kit } { with_string(value) { s => Kit.attach(view, selector(name), .Some(s), 1) } }
+
+fn units(s: str) -> u64 { let n: u64 = 0; for c in s.chars() { n += if c >= 0x10000 { 2 } else { 1 } }; n }
+
+/// The byte offset of a UTF-16 offset.
+fn byte_of(s: str, unit: u64) -> u64 {
+    let n: u64 = 0
+    let at: u64 = 0
+    for c in s.chars() {
+        if n >= unit { break }
+        n += if c >= 0x10000 { 2 } else { 1 }
+        at += if c < 0x80 { 1 } else if c < 0x800 { 2 } else if c < 0x10000 { 3 } else { 4 }
+    }
+    at
+}
+
+fn told(view: Obj, kind: str, a: u64, b: u64, what: str) needs { Kit } {
+    let list = Kit.attached(view, selector("codeQueue")) ?? return
+    with_string("$kind|$a|$b|$what") { s => Kit.array_add(list, s) }
+    post(NOTE_TEXT, 0)
+}
+
+/// Text comes as NSString or NSAttributedString.
+fn plain(o: Obj) -> str needs { Kit } { if Kit.is_kind(o, Kit.attributed_class()) { text(.Some(Kit.attributed_text(o))) } else { text(.Some(o)) } }
+
+/// Start and length of the selection in the line, in UTF-16.
+fn selection(view: Obj) -> Span needs { Kit } {
+    let p = attached(view, "codeSpot").split("|")
+    if p.len() < 2 { return Span { at: 0, len: 0 } }
+    let at: Option<u64> = try std.num.parse_u64(p[0])
+    let len: Option<u64> = try std.num.parse_u64(p[1])
+    Span { at: at ?? 0, len: len ?? 0 }
+}
+
+@c_fn("code_yes")
+pub fn on_yes(this: Obj, cmd: Sel) -> bool { true }
+
+@c_fn("code_insert")
+pub fn on_insert(this: Obj, cmd: Sel, what: Obj, move replace: Span) {
+    provide { Kit } {
+        attach(this, "codeMarked", "")
+        told(this, "i", replace.at, replace.len, plain(what))
+    }
+}
+
+@c_fn("code_mark")
+pub fn on_mark(this: Obj, cmd: Sel, what: Obj, move chosen: Span, move replace: Span) {
+    provide { Kit } {
+        let s = plain(what)
+        attach(this, "codeMarked", s)
+        attach(this, "codeChosen", "${if chosen.at < NOWHERE { chosen.at } else { units(s) }}|${chosen.len}")
+        if replace.at < NOWHERE && replace.len > 0 { told(this, "r", replace.at, replace.len, "") }
+        told(this, "m", chosen.at, chosen.len, s)
+    }
+}
+
+@c_fn("code_unmark")
+pub fn on_unmark(this: Obj, cmd: Sel) {
+    provide { Kit } {
+        let s = attached(this, "codeMarked")
+        attach(this, "codeMarked", "")
+        if s.len() > 0 { told(this, "i", NOWHERE, 0, s) }
+    }
+}
+
+@c_fn("code_has_marked")
+pub fn on_has_marked(this: Obj, cmd: Sel) -> bool { provide { Kit } { attached(this, "codeMarked").len() > 0 } }
+
+@c_fn("code_marked_range")
+pub fn on_marked_range(this: Obj, cmd: Sel) -> Span {
+    provide { Kit } {
+        let n = units(attached(this, "codeMarked"))
+        if n == 0 { Span { at: NOWHERE, len: 0 } } else { Span { at: selection(this).at, len: n } }
+    }
+}
+
+@c_fn("code_selected_range")
+pub fn on_selected_range(this: Obj, cmd: Sel) -> Span {
+    provide { Kit } {
+        let s = selection(this)
+        if attached(this, "codeMarked").len() == 0 { return s }
+        let p = attached(this, "codeChosen").split("|")
+        let at: Option<u64> = try std.num.parse_u64(p[0])
+        let len: Option<u64> = if p.len() > 1 { try std.num.parse_u64(p[1]) } else { .None }
+        Span { at: s.at + (at ?? 0), len: len ?? 0 }
+    }
+}
+
+@c_fn("code_attributes")
+pub fn on_attributes(this: Obj, cmd: Sel) -> Obj { provide { Kit } { Kit.array_empty(Kit.array_class()) } }
+
+/// The text around the cursor, which input methods use to guess and to convert again.
+@c_fn("code_substring")
+pub fn on_substring(this: Obj, cmd: Sel, move range: Span, actual: u64) -> Option<Obj> {
+    provide { Kit } {
+        let line = attached(this, "codeLine")
+        let n = units(line)
+        if range.at >= n || range.len == 0 || attached(this, "codeMarked").len() > 0 { return .None }
+        let from = byte_of(line, range.at)
+        let to = byte_of(line, range.at + std.num.min(range.len, n - range.at))
+        with_string(line[from..to].clone()) { s => .Some(Kit.autorelease(Kit.attributed_init(Kit.alloc(Kit.attributed_class()), s))) }
+    }
+}
+
+/// Where the cursor is on the screen, so that the list of candidates opens beside it.
+@c_fn("code_first_rect")
+pub fn on_first_rect(this: Obj, cmd: Sel, move range: Span, actual: u64) -> Frame {
+    provide { Kit } {
+        let n: Vec<f64> = []
+        for p in attached(this, "codeCaret").split("|") { let v: Option<f64> = try std.num.parse_f64(p); n.push(v ?? 0.0) }
+        if n.len() < 4 { return frame(0.0, 0.0, 0.0, 0.0) }
+        let r = frame(n[0], n[1], n[2], n[3])
+        if Kit.view_window(this) is .Some(w) { Kit.window_to_screen(w, move r) } else { r }
+    }
+}
+
+@c_fn("code_index_at")
+pub fn on_index_at(this: Obj, cmd: Sel, move at: Point) -> u64 { NOWHERE }
+
+/// Commands such as "insert a new line" are the job of the key bindings.
+@c_fn("code_command")
+pub fn on_command(this: Obj, cmd: Sel, what: Sel) {}
+
+fn make_view(size: Frame) -> Obj needs { Kit } {
+    let c = class_named("CodeView", Kit.view_class()) ?? Kit.view_class()
+    method(c, "acceptsFirstResponder", Kit.at_yes(), "B@:")
+    method(c, "insertText:replacementRange:", Kit.at_insert(), "v@:@{_NSRange=QQ}")
+    method(c, "setMarkedText:selectedRange:replacementRange:", Kit.at_mark(), "v@:@{_NSRange=QQ}{_NSRange=QQ}")
+    method(c, "unmarkText", Kit.at_unmark(), "v@:")
+    method(c, "hasMarkedText", Kit.at_has_marked(), "B@:")
+    method(c, "markedRange", Kit.at_marked_range(), "{_NSRange=QQ}@:")
+    method(c, "selectedRange", Kit.at_selected_range(), "{_NSRange=QQ}@:")
+    method(c, "validAttributesForMarkedText", Kit.at_attributes(), "@@:")
+    method(c, "attributedSubstringForProposedRange:actualRange:", Kit.at_substring(), "@@:{_NSRange=QQ}^{_NSRange=QQ}")
+    method(c, "firstRectForCharacterRange:actualRange:", Kit.at_first_rect(), "{CGRect={CGPoint=dd}{CGSize=dd}}@:{_NSRange=QQ}^{_NSRange=QQ}")
+    method(c, "characterIndexForPoint:", Kit.at_index_at(), "Q@:{CGPoint=dd}")
+    method(c, "doCommandBySelector:", Kit.at_command(), "v@::")
+    provide { std.mem.Arena } {
+        if (try std.ffi.CStr.from_str("NSTextInputClient")) is .Ok(n) { if Kit.protocol(n) is .Some(p) { let _ = Kit.class_adopt(c, p) } }
+    }
+    Kit.class_register(c)
+    let v = Kit.view_init(Kit.alloc(c), move size)
+    let list = Kit.new(Kit.array_class_mutable())
+    Kit.attach(v, selector("codeQueue"), .Some(list), 1)
+    Kit.release(list)
+    v
+}
+
+/// Tells the view what is around the cursor.
+fn Window.tell_view(w: Window, caret: paint.Rect) needs { Kit } {
+    let s = w.a.spot()
+    attach(w.view, "codeLine", s.line)
+    attach(w.view, "codeSpot", "${units(s.line[..s.from])}|${units(s.line[s.from..s.to])}")
+    let f = w.factor()
+    attach(w.view, "codeCaret", "${caret.x * f}|${w.size.1 - (caret.y + caret.h) * f}|${caret.w * f}|${caret.h * f}")
+    // The program ended the unfinished text by itself, for example after a click.
+    if w.a.marked.text.len() == 0 && attached(w.view, "codeMarked").len() > 0 {
+        attach(w.view, "codeMarked", "")
+        if Kit.view_input(w.view) is .Some(c) { Kit.input_discard(c) }
+    }
+}
+
+/// Does what the input method asked for since the last time.
+fn Window.take_text(mut w: Window) needs { Kit, std.sys.Fs } {
+    let list = Kit.attached(w.view, selector("codeQueue")) ?? return
+    let all: Vec<str> = []
+    for i in 0..Kit.array_count(list) { all.push(text(.Some(Kit.array_at(list, i)))) }
+    Kit.array_clear(list)
+    let line = w.a.spot().line
+    for x in all {
+        let p = x.split("|")
+        if p.len() < 4 { continue }
+        let from: Option<u64> = try std.num.parse_u64(p[1])
+        let len: Option<u64> = try std.num.parse_u64(p[2])
+        let at = from ?? NOWHERE
+        let n = len ?? 0
+        let what = x[p[0].len() + p[1].len() + p[2].len() + 3..].clone()
+        let range: Option<(u64, u64)> = if at < NOWHERE { .Some((byte_of(line, at), byte_of(line, at + n))) } else { .None }
+        match p[0] {
+            "i" => w.a.commit(what, if w.a.marked.text.len() > 0 { .None } else { range })
+            "r" => { if w.a.marked.text.len() == 0 { w.a.commit("", range) } }
+            _ => w.a.compose(what, byte_of(what, at), byte_of(what, if at < NOWHERE { at + n } else { at }))
+        }
+    }
+}

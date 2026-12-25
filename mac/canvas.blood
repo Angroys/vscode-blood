@@ -1,0 +1,191 @@
+/// Draws a `paint.List` into a bitmap with CoreText. The window shows the bitmap; tests save it.
+namespace mac
+
+struct Font { face: paint.Face, size: f64, font: Obj, glyphs: Vec<u16>, advances: Vec<f64>, cap: f64 }
+
+pub struct Canvas {
+    pub w: f64
+    pub h: f64
+    pub scale: f64
+    priv context: Obj
+    priv fonts: Vec<Font>
+    priv mono: str
+    priv icons: Option<Obj>
+}
+
+fn context(w: f64, h: f64, scale: f64) -> Obj needs { Kit } {
+    let pw = std.num.max((w * scale).to_u64(), 1)
+    let ph = std.num.max((h * scale).to_u64(), 1)
+    let space = with_string("kCGColorSpaceSRGB") { n => Kit.color_space(n) }
+    // Premultiplied, 32 bits, little endian: what the window server uses itself.
+    let c = Kit.bitmap(.None, pw, ph, 8, pw * 4, space, 8194) ?? Obj { raw: 0 }
+    Kit.cf_release(space)
+    // The origin is at the top left from here on.
+    Kit.translate(c, 0.0, ph.to_f64())
+    Kit.scale(c, scale, -scale)
+    Kit.smooth(c, false)
+    c
+}
+
+/// `icons` holds the codicon font.
+pub fn Canvas.new(w: f64, h: f64, scale: f64, mono: str, icons: Vec<u8>) -> Canvas needs { Kit } {
+    let d: Option<Obj> = .None
+    if icons.len() > 0 { let data = Kit.data(Kit.data_class(), icons, icons.len()); d = Kit.font_descriptor(data) }
+    Canvas { w, h, scale, context: context(w, h, scale), fonts: [], mono: mono.clone(), icons: d }
+}
+
+pub fn Canvas.resize(mut c: Canvas, w: f64, h: f64, scale: f64) needs { Kit } {
+    if w == c.w && h == c.h && scale == c.scale { return }
+    Kit.cf_release(c.context)
+    c.context = context(w, h, scale)
+    c.w = w
+    c.h = h
+    c.scale = scale
+}
+
+fn Canvas.make(c: Canvas, face: paint.Face, size: f64) -> Obj needs { Kit } {
+    match face {
+        .Ui => Kit.font_ui(2, size, .None)
+        .UiBold => Kit.font_ui(3, size, .None)
+        .Icon => if c.icons is .Some(d) { Kit.font_from(d, size, .None) } else { Kit.font_ui(2, size, .None) }
+        _ => {
+            let f = with_string(c.mono) { n => Kit.font_named(n, size, .None) }
+            let traits: u32 = match face { .MonoBold => 2, .MonoItalic => 1, .MonoBoldItalic => 3, _ => 0 }
+            if traits != 0 { if Kit.font_traits(f, size, .None, traits, traits) is .Some(g) { Kit.cf_release(f); return g } }
+            f
+        }
+    }
+}
+
+fn Canvas.font(mut c: Canvas, face: paint.Face, size: f64) -> u64 needs { Kit } {
+    for i in 0..c.fonts.len() { if c.fonts[i].face == face && c.fonts[i].size == size { return i } }
+    let font = c.make(face, size)
+    let chars: Vec<u16> = [i.to_u16() for i in 0..128]
+    let glyphs: Vec<u16> = Vec.filled(128, 0)
+    let _ = Kit.glyphs(font, chars, mut glyphs, 128)
+    let sizes: Vec<Size> = Vec.filled(128, Size { w: 0.0, h: 0.0 })
+    let _ = Kit.advances(font, 0, glyphs, mut sizes, 128)
+    c.fonts.push(Font { face, size, font, glyphs, advances: [s.w for s in sizes], cap: Kit.cap_height(font) })
+    c.fonts.len() - 1
+}
+
+/// Forgets the editor's fonts after its name changed.
+pub fn Canvas.set_mono(mut c: Canvas, name: str) needs { Kit } {
+    if name == c.mono { return }
+    c.mono = name.clone()
+    for f in c.fonts { Kit.cf_release(f.font) }
+    c.fonts.clear()
+}
+
+pub fn Canvas.mono_name(c: Canvas) -> str { c.mono.clone() }
+
+pub fn Canvas.metrics(mut c: Canvas) -> paint.Metrics needs { Kit } {
+    // The system font is spaced differently at every size, so it is measured at the usual one.
+    let a = c.font(.Ui, 13.0)
+    let b = c.font(.UiBold, 13.0)
+    let m = c.font(.Mono, 100.0)
+    paint.Metrics { ui: [x / 13.0 for x in c.fonts[a].advances], ui_bold: [x / 13.0 for x in c.fonts[b].advances], mono: c.fonts[m].advances[120] / 100.0 }
+}
+
+fn place(r: paint.Rect) -> Frame { frame(r.x, r.y, r.w, r.h) }
+
+fn set_color(c: Obj, color: u32) needs { Kit } {
+    Kit.color(c, (color >> 24).to_f64() / 255.0, ((color >> 16) & 255).to_f64() / 255.0, ((color >> 8) & 255).to_f64() / 255.0, (color & 255).to_f64() / 255.0)
+}
+
+fn is_ascii(s: str) -> bool { for i in 0..s.len() { if s.byte(i) >= 128 { return false } }; true }
+
+fn Canvas.words(mut c: Canvas, x: f64, y: f64, face: paint.Face, size: f64, text: str) needs { Kit } {
+    let f = c.font(face, size)
+    let mid = if face is .Icon { size / 2.0 } else { c.fonts[f].cap / 2.0 }
+    // Whole pixels keep every line equally sharp.
+    let base = ((y + mid) * c.scale).round() / c.scale
+    Kit.save(c.context)
+    Kit.translate(c.context, x, base)
+    Kit.scale(c.context, 1.0, -1.0)
+    Kit.text_at(c.context, 0.0, 0.0)
+    if is_ascii(text) {
+        let glyphs: Vec<u16> = []
+        let at: Vec<Point> = []
+        let pen = 0.0
+        for i in 0..text.len() {
+            let b = text.byte(i).to_u64()
+            if b > 32 { glyphs.push(c.fonts[f].glyphs[b]); at.push(Point { x: pen, y: 0.0 }) }
+            pen += c.fonts[f].advances[b]
+        }
+        if glyphs.len() > 0 { Kit.draw_glyphs(c.fonts[f].font, glyphs, at, glyphs.len(), c.context) }
+    } else {
+        let s = string(text)
+        let k1 = string("NSFont")
+        let k2 = string("CTForegroundColorFromContext")
+        let d = Kit.dictionary_of(Kit.dictionary_class(), [c.fonts[f].font, Kit.number_bool(Kit.number_class(), true)], [k1, k2], 2)
+        let a = Kit.attributed(.None, s, d)
+        let l = Kit.line_new(a)
+        Kit.line_draw(l, c.context)
+        for o in [l, a, s, k1, k2] { Kit.cf_release(o) }
+    }
+    Kit.restore(c.context)
+}
+
+pub fn Canvas.draw(mut c: Canvas, l: paint.List) needs { Kit } {
+    let pool = Kit.pool_push()
+    let depth: u64 = 0
+    for o in l.ops {
+        match o {
+            .Fill { r, color, radius } => {
+                set_color(c.context, color)
+                if radius > 0.0 {
+                    let most = std.num.min(r.w, r.h) / 2.0
+                    let k = if radius < most { radius } else { most }
+                    let p = Kit.round_path(move place(r), k, k, .None)
+                    Kit.add_path(c.context, p)
+                    Kit.fill_path(c.context)
+                    Kit.cf_release(p)
+                } else { Kit.fill(c.context, move place(r)) }
+            }
+            .Text { x, y, face, size, color, text } => { set_color(c.context, color); c.words(x, y, face, size, text) }
+            .Clip(r) => { Kit.save(c.context); Kit.clip(c.context, move place(r)); depth += 1 }
+            .Unclip => if depth > 0 { Kit.restore(c.context); depth -= 1 }
+        }
+    }
+    while depth > 0 { Kit.restore(c.context); depth -= 1 }
+    Kit.pool_pop(pool)
+}
+
+/// A retained CGImage of what was drawn.
+pub fn Canvas.image(c: Canvas) -> Option<Obj> needs { Kit } { Kit.bitmap_image(c.context) }
+
+pub fn Canvas.save_png(c: Canvas, path: str) -> bool needs { Kit } {
+    let .Some(image) = c.image() else { return false }
+    let pool = Kit.pool_push()
+    let rep = Kit.rep_init(Kit.alloc(Kit.rep_class()), image)
+    let empty = Kit.new(Kit.dictionary_class())
+    let ok = false
+    if Kit.rep_data(rep, 4, empty) is .Some(d) { ok = with_string(path) { p => Kit.data_write(d, p, true) } }
+    Kit.release(empty)
+    Kit.release(rep)
+    Kit.cf_release(image)
+    Kit.pool_pop(pool)
+    ok
+}
+
+test "drawing into a bitmap" {
+    provide { std.sys.Host, Kit } {
+        let icons = std.sys.Fs.read("resources/fonts/codicon.ttf") ?? []
+        assert icons.len() > 1000
+        let c = Canvas.new(300.0, 100.0, 2.0, "Menlo", icons)
+        let m = c.metrics()
+        assert m.mono > 0.59 && m.mono < 0.61
+        assert m.ui[105] < m.ui[109]
+        let l = paint.List.new()
+        l.fill(paint.rect(0.0, 0.0, 300.0, 100.0), 0x181818ff)
+        l.round(paint.rect(10.0, 10.0, 60.0, 24.0), 0x0078d4ff, 4.0)
+        l.text(80.0, 22.0, .Ui, 13.0, 0xccccccff, "Explorer")
+        l.text(10.0, 60.0, .Mono, 12.0, 0xccccccff, "let x = 1; // é 你好")
+        l.text(200.0, 22.0, .Icon, 16.0, 0xffffffff, "\u{ea83}")
+        c.draw(l)
+        let dir = std.sys.Env.var("PNG_DIR") ?? ""
+        if dir.len() > 0 { assert c.save_png("$dir/canvas.png") }
+        assert c.image() is .Some(_)
+    }
+}

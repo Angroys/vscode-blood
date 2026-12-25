@@ -1,0 +1,198 @@
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 Copyright (c) Microsoft Corporation. All rights reserved.
+FF7B72 CF222E 569CD6	source.asp.vb.net storage.type.asp	Public Sub 
+D2A8FF 8250DF DCDCAA	source.asp.vb.net support.function.asp entity.name.function.asp	LongTask
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	ByVal
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 Duration 
+D4D4D4 000000 D4D4D4	source.asp.vb.net meta.round-brackets keyword.operator.asp	As
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 
+4EC9B0 267F99 4EC9B0	source.asp.vb.net meta.round-brackets support.type.vb.asp	Single
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	,
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 _
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space	 
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	ByVal MinimumInterval 
+D4D4D4 000000 D4D4D4	source.asp.vb.net meta.round-brackets keyword.operator.asp	As
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 
+4EC9B0 267F99 4EC9B0	source.asp.vb.net meta.round-brackets support.type.vb.asp	Single
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+FF7B72 CF222E 569CD6	source.asp.vb.net variable.other.dim.asp storage.type.asp	Dim
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp	Threshold
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.asp	As
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+4EC9B0 267F99 4EC9B0	source.asp.vb.net support.type.vb.asp	Single
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+FF7B72 CF222E 569CD6	source.asp.vb.net variable.other.dim.asp storage.type.asp	Dim
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp	Start
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.asp	As
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+4EC9B0 267F99 4EC9B0	source.asp.vb.net support.type.vb.asp	Single
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+FF7B72 CF222E 569CD6	source.asp.vb.net variable.other.dim.asp storage.type.asp	Dim
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp	blnCancel
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.dim.asp	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.asp	As
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+4EC9B0 267F99 4EC9B0	source.asp.vb.net support.type.vb.asp	Boolean
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 The Timer property of the DateAndTime object returns the seconds
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 and milliseconds that have passed since midnight.
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	Start
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	=
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+DCDCAA 795E26 DCDCAA	source.asp.vb.net support.function.vb.asp	CSng
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+DCDCAA 795E26 DCDCAA	source.asp.vb.net meta.round-brackets support.function.vb.asp	Timer
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	Threshold
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	=
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	 MinimumInterval
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	Do
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	While
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+DCDCAA 795E26 DCDCAA	source.asp.vb.net support.function.vb.asp	CSng
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+DCDCAA 795E26 DCDCAA	source.asp.vb.net meta.round-brackets support.function.vb.asp	Timer
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	<
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	Start
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net meta.round-brackets keyword.operator.js	+
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 Duration
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 In a real application, some unit of work would
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 be done here each time through the loop.
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	If
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+DCDCAA 795E26 DCDCAA	source.asp.vb.net support.function.vb.asp	CSng
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+DCDCAA 795E26 DCDCAA	source.asp.vb.net meta.round-brackets support.function.vb.asp	Timer
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	>
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	Start
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net meta.round-brackets keyword.operator.js	+
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 Threshold
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	Then
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net	RaiseEvent 
+D2A8FF 8250DF DCDCAA	source.asp.vb.net support.function.asp entity.name.function.asp	PercentDone
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp	(
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 _
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces	  
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	Threshold
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	 /
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 Duration
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets	,
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net meta.round-brackets variable.other.asp	 blnCancel
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp	)
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp	'
+8B949E 6E7781 6A9955	source.asp.vb.net comment.line.apostrophe.asp	 Check to see if the operation was canceled.
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	If
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 blnCancel 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	Then
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	Exit Sub
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	Threshold
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	=
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	 Threshold
+BBBEBF 202020 CCCCCC	source.asp.vb.net	 
+D4D4D4 000000 D4D4D4	source.asp.vb.net keyword.operator.js	+
+C9D1D9 1F2328 9CDCFE	source.asp.vb.net variable.other.asp	 MinimumInterval
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	End If
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.odd-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space meta.even-tab.spaces	  
+BBBEBF 202020 CCCCCC	source.asp.vb.net meta.leading-space	 
+C586C0 AF00DB C586C0	source.asp.vb.net keyword.control.asp	Loop
+FF7B72 CF222E 569CD6	source.asp.vb.net storage.type.asp	End Sub

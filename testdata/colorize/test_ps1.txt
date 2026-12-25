@@ -1,0 +1,263 @@
+8B949E 6E7781 6A9955	source.powershell comment.line.powershell punctuation.definition.comment.powershell	#
+8B949E 6E7781 6A9955	source.powershell comment.line.powershell	 Copyright Microsoft Corporation
+FF7B72 CF222E 569CD6	source.powershell meta.function.powershell storage.type.powershell	function
+BBBEBF 202020 CCCCCC	source.powershell meta.function.powershell	 
+D2A8FF 8250DF DCDCAA	source.powershell meta.function.powershell entity.name.function.powershell	Test-IsAdmin
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell keyword.control.powershell	try
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	identity
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	=
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.begin.powershell	[
+FF7B72 CF222E 569CD6	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell storage.type.powershell	Security.Principal.WindowsIdentity
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.end.powershell	]
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	::GetCurrent
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	principal
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	=
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+DCDCAA 795E26 DCDCAA	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.function.powershell	New-Object
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 Security.Principal.WindowsPrincipal 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	ArgumentList 
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	identity
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell	return
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	principal
+DCDCAA 795E26 DCDCAA	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell variable.other.member.powershell	.IsInRole
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell	[
+FF7B72 CF222E 569CD6	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell storage.type.powershell	Security.Principal.WindowsBuiltInRole
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell	]
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	::Administrator 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	    
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell keyword.control.powershell	catch
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell	throw
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell	"
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell	Failed to determine if the current user has elevated privileges. The error was: '{0}'.
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell	"
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.string-format.powershell	-f
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.variable.automatic.powershell	_
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	    
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+FF7B72 CF222E 569CD6	source.powershell meta.function.powershell storage.type.powershell	function
+BBBEBF 202020 CCCCCC	source.powershell meta.function.powershell	 
+D2A8FF 8250DF DCDCAA	source.powershell meta.function.powershell entity.name.function.powershell	Invoke-Environment
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell keyword.control.powershell	param
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	        
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.bracket.begin.powershell	[
+DCDCAA 795E26 DCDCAA	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell support.function.attribute.powershell	Parameter
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.group.begin.powershell	(
+FFA657 953800 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell variable.parameter.attribute.powershell	Mandatory
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell keyword.operator.assignment.powershell	=
+B5CEA8 098658 B5CEA8	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell constant.numeric.integer.powershell	1
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.bracket.end.powershell	]
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell	[
+FF7B72 CF222E 569CD6	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell storage.type.powershell	string
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell	]
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell variable.other.readwrite.powershell	Command
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	    
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell keyword.control.powershell	foreach
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell	_
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.control.powershell	in
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 cmd 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.assignment.powershell	/
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	c 
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell	"
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell	Command
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell	  2>&1 & set
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell	"
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+C586C0 AF00DB C586C0	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell	if
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell	_
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.comparison.powershell	-match
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell	'
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell	^([^=]+)=(.*)
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell	'
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell	            
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.begin.powershell	[
+FF7B72 CF222E 569CD6	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell storage.type.powershell	System.Environment
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.end.powershell	]
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell	::SetEnvironmentVariable
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell	matches
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell	[
+B5CEA8 098658 B5CEA8	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell constant.numeric.integer.powershell	1
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell	]
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.other.powershell	,
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell	 
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell	matches
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell	[
+B5CEA8 098658 B5CEA8	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell constant.numeric.integer.powershell	2
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell	]
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell	        
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell	    
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+DCDCAA 795E26 DCDCAA	source.powershell support.function.powershell	Write-Host
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell	Object 
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell	'
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell	Initializing Azure PowerShell environment...
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell	'
+BBBEBF 202020 CCCCCC	source.powershell punctuation.terminator.statement.powershell	;
+8B949E 6E7781 6A9955	source.powershell comment.line.powershell punctuation.definition.comment.powershell	#
+8B949E 6E7781 6A9955	source.powershell comment.line.powershell	 PowerShell commands need elevation for dependencies installation and running tests
+C586C0 AF00DB C586C0	source.powershell keyword.control.powershell	if
+BBBEBF 202020 CCCCCC	source.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+D4D4D4 000000 D4D4D4	source.powershell meta.group.simple.subexpression.powershell keyword.operator.unary.powershell	!
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+DCDCAA 795E26 DCDCAA	source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell support.function.powershell	Test-IsAdmin
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+DCDCAA 795E26 DCDCAA	source.powershell meta.scriptblock.powershell support.function.powershell	Write-Host
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	Object 
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell	'
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.single.powershell	Please launch command under administrator account. It is needed for environment setting up and unit test.
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell	'
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	ForegroundColor Red
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.terminator.statement.powershell	;
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell variable.other.readwrite.powershell support.variable.drive.powershell	env:
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	AzurePSRoot
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	=
+BBBEBF 202020 CCCCCC	source.powershell	 
+DCDCAA 795E26 DCDCAA	source.powershell support.function.powershell	Split-Path
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell	Parent 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell	Path 
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell variable.other.readwrite.powershell support.variable.drive.powershell	env:
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	AzurePSRoot
+BBBEBF 202020 CCCCCC	source.powershell punctuation.terminator.statement.powershell	;
+C586C0 AF00DB C586C0	source.powershell keyword.control.powershell	if
+BBBEBF 202020 CCCCCC	source.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell	(
+DCDCAA 795E26 DCDCAA	source.powershell meta.group.simple.subexpression.powershell support.function.powershell	Test-Path
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell meta.group.simple.subexpression.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell	Path 
+A5D6FF 0A3069 CE9178	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell	"
+C9D1D9 1F2328 9CDCFE	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell support.variable.drive.powershell	env:
+C9D1D9 1F2328 9CDCFE	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell	ADXSDKProgramFiles
+A5D6FF 0A3069 CE9178	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell	\Microsoft Visual Studio 12.0
+A5D6FF 0A3069 CE9178	source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell	"
+BBBEBF 202020 CCCCCC	source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell	)
+BBBEBF 202020 CCCCCC	source.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	vsVersion
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	=
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell	"
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell	12.0
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell	"
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+BBBEBF 202020 CCCCCC	source.powershell	 
+C586C0 AF00DB C586C0	source.powershell keyword.control.powershell	else
+BBBEBF 202020 CCCCCC	source.powershell	 
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell	{
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell	    
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell	vsVersion
+D4D4D4 000000 D4D4D4	source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell	=
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell	"
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell	11.0
+A5D6FF 0A3069 CE9178	source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell	"
+BBBEBF 202020 CCCCCC	source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell	}
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	setVSEnv
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	=
+BBBEBF 202020 CCCCCC	source.powershell	 
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell	'
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell	"{0}\Microsoft Visual Studio {1}\VC\vcvarsall.bat" x64
+A5D6FF 0A3069 CE9178	source.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell	'
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.string-format.powershell	-f
+BBBEBF 202020 CCCCCC	source.powershell	 
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+79C0FF 0550AE 9CDCFE	source.powershell variable.other.readwrite.powershell support.variable.drive.powershell	env:
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	ADXSDKProgramFiles
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.other.powershell	,
+BBBEBF 202020 CCCCCC	source.powershell	 
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	vsVersion
+BBBEBF 202020 CCCCCC	source.powershell punctuation.terminator.statement.powershell	;
+DCDCAA 795E26 DCDCAA	source.powershell support.function.powershell	Invoke-Environment
+BBBEBF 202020 CCCCCC	source.powershell	 
+D4D4D4 000000 D4D4D4	source.powershell keyword.operator.assignment.powershell	-
+BBBEBF 202020 CCCCCC	source.powershell	Command 
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell	$
+C9D1D9 1F2328 9CDCFE	source.powershell variable.other.readwrite.powershell	setVSEnv
+BBBEBF 202020 CCCCCC	source.powershell punctuation.terminator.statement.powershell	;

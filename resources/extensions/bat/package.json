@@ -1,0 +1,37 @@
+{
+ "name": "bat",
+ "displayName": "Windows Bat Language Basics",
+ "description": "Provides snippets, syntax highlighting, bracket matching and folding in Windows batch files.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "bat",
+    "extensions": [
+     ".bat",
+     ".cmd"
+    ],
+    "aliases": [
+     "Batch",
+     "bat"
+    ],
+    "configuration": "./language-configuration.json"
+   }
+  ],
+  "grammars": [
+   {
+    "language": "bat",
+    "scopeName": "source.batchfile",
+    "path": "./syntaxes/batchfile.tmLanguage.json"
+   }
+  ],
+  "snippets": [
+   {
+    "language": "bat",
+    "path": "./snippets/batchfile.code-snippets"
+   }
+  ]
+ }
+}

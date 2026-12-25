@@ -1,0 +1,99 @@
+/// What to draw, as a plain list. The workbench makes it without knowing AppKit, tests read it,
+/// and `mac/canvas.blood` draws it.
+namespace paint
+
+@derive(Copy, Eq, Show)
+pub struct Rect { pub x: f64, pub y: f64, pub w: f64, pub h: f64 }
+
+pub fn rect(x: f64, y: f64, w: f64, h: f64) -> Rect { Rect { x, y, w, h } }
+pub fn Rect.has(r: Rect, x: f64, y: f64) -> bool { x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h }
+
+@derive(Copy, Eq, Show)
+pub enum Face { Ui, UiBold, Mono, MonoBold, MonoItalic, MonoBoldItalic, Icon }
+
+/// Colours are `0xRRGGBBAA`.
+@derive(Eq)
+pub enum Op {
+    Fill { r: Rect, color: u32, radius: f64 }
+    /// `y` is the middle of the line of text.
+    Text { x: f64, y: f64, face: Face, size: f64, color: u32, text: str }
+    Clip(Rect)
+    Unclip
+}
+
+/// How wide text is. Filled in by the real fonts, or with fixed numbers in tests.
+pub struct Metrics {
+    /// Advance of every ASCII character at size 1, for `Ui` and `UiBold`.
+    pub ui: Vec<f64>
+    pub ui_bold: Vec<f64>
+    /// Advance of the editor's font at size 1.
+    pub mono: f64
+}
+
+pub fn Metrics.fixed() -> Metrics { Metrics { ui: Vec.filled(128, 0.55), ui_bold: Vec.filled(128, 0.6), mono: 0.6 } }
+
+pub fn Metrics.width(m: Metrics, face: Face, size: f64, text: str) -> f64 {
+    let w = 0.0
+    for c in text.chars() {
+        let one: f64 = match face {
+            .Ui => if c < 128 { m.ui[c.to_u64()] } else if std.text.char_width(c) > 1 { 1.0 } else { 0.6 }
+            .UiBold => if c < 128 { m.ui_bold[c.to_u64()] } else if std.text.char_width(c) > 1 { 1.0 } else { 0.65 }
+            .Icon => 1.0
+            _ => m.mono * std.text.char_width(c).to_f64()
+        }
+        w += one
+    }
+    w * size
+}
+
+/// The text, cut with an ellipsis if it is wider than `room`.
+pub fn Metrics.fit(m: Metrics, face: Face, size: f64, text: str, room: f64) -> str {
+    if m.width(face, size, text) <= room { return text.clone() }
+    let dots = m.width(face, size, "…")
+    let at: u64 = 0
+    let w = 0.0
+    while at < text.len() {
+        let next = std.text.next_grapheme(text, at)
+        w += m.width(face, size, text[at..next])
+        if w + dots > room { break }
+        at = next
+    }
+    if at == 0 && dots > room { return "" }
+    "${text[..at]}…"
+}
+
+/// `caret` is where the text cursor with the focus was drawn, for input methods.
+pub struct List { pub ops: Vec<Op>, pub caret: Rect = Rect { x: 0.0, y: 0.0, w: 0.0, h: 0.0 } }
+
+pub fn List.new() -> List { List { ops: [] } }
+
+pub fn List.fill(mut l: List, r: Rect, color: u32) { if color & 0xff != 0 && r.w > 0.0 && r.h > 0.0 { l.ops.push(.Fill { r, color, radius: 0.0 }) } }
+pub fn List.round(mut l: List, r: Rect, color: u32, radius: f64) { if color & 0xff != 0 && r.w > 0.0 && r.h > 0.0 { l.ops.push(.Fill { r, color, radius }) } }
+
+/// A frame one point wide, drawn inside `r`.
+pub fn List.frame(mut l: List, r: Rect, color: u32) {
+    l.fill(rect(r.x, r.y, r.w, 1.0), color)
+    l.fill(rect(r.x, r.y + r.h - 1.0, r.w, 1.0), color)
+    l.fill(rect(r.x, r.y + 1.0, 1.0, r.h - 2.0), color)
+    l.fill(rect(r.x + r.w - 1.0, r.y + 1.0, 1.0, r.h - 2.0), color)
+}
+
+pub fn List.text(mut l: List, x: f64, y: f64, face: Face, size: f64, color: u32, text: str) {
+    if text.len() > 0 { l.ops.push(.Text { x, y, face, size, color, text: text.clone() }) }
+}
+pub fn List.clip(mut l: List, r: Rect) { l.ops.push(.Clip(r)) }
+pub fn List.unclip(mut l: List) { l.ops.push(.Unclip) }
+
+/// All text in drawing order, one piece per line; for tests.
+pub fn List.words(l: List) -> str {
+    let out = ""
+    for o in l.ops { if o is .Text { text, .. } { out.push(text); out.push("\n") } }
+    out
+}
+
+test "text is cut to fit" {
+    let m = Metrics.fixed()
+    assert m.fit(.Mono, 10.0, "abcdef", 36.0) == "abcdef"
+    assert m.fit(.Mono, 10.0, "abcdef", 30.0) == "abcd…"
+    assert m.fit(.Mono, 10.0, "abcdef", 1.0) == ""
+}

@@ -1,0 +1,51 @@
+FF7B72 CF222E 569CD6	source.cpp meta.block.struct.cpp meta.head.struct.cpp storage.type.struct.cpp	struct
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp	 
+4EC9B0 267F99 4EC9B0	source.cpp meta.block.struct.cpp entity.name.type.struct.cpp	Foo
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp	 
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.head.struct.cpp punctuation.section.block.begin.bracket.curly.struct.cpp	{
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.function.definition.special.constructor.cpp	  
+D2A8FF 8250DF DCDCAA	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp entity.name.function.constructor.cpp entity.name.function.definition.special.constructor.cpp	Foo
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.parameters.begin.bracket.round.special.constructor.cpp	(
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.parameters.end.bracket.round.special.constructor.cpp	)
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	  
+FF7B72 CF222E 569CD6	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	int
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.declaration.cpp variable.lower-case.cpp variable.other.declare.cpp	a
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	  
+FF7B72 CF222E 569CD6	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	int
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.declaration.cpp variable.lower-case.cpp variable.other.declare.cpp	b
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	  
+FF7B72 CF222E 569CD6	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	int
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.block.struct.cpp meta.body.struct.cpp meta.declaration.cpp meta.declaration.cpp variable.lower-case.cpp variable.other.declare.cpp	c
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp meta.body.struct.cpp punctuation.section.block.end.bracket.curly.struct.cpp	}
+C9D1D9 1F2328 CCCCCC	source.cpp meta.block.struct.cpp punctuation.terminator.statement.cpp	;
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.special.constructor.cpp entity.name.type.constructor.cpp	Foo
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp punctuation.separator.namespace.access.cpp punctuation.separator.scope-resolution.constructor.cpp	::
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.special.constructor.cpp entity.name.function.definition.special.constructor.cpp	Foo
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.parameters.begin.bracket.round.special.constructor.cpp	(
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.parameters.end.bracket.round.special.constructor.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp	    
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.separator.initializers.cpp	:
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp entity.name.function.call.initializer.cpp	a
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.arguments.begin.bracket.round.function.call.initializer.cpp	(
+B5CEA8 098658 B5CEA8	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp meta.parameter.initialization constant.numeric.decimal.cpp	1
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.arguments.end.bracket.round.function.call.initializer.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.separator.delimiter.comma.cpp	,
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp comment.line.double-slash.cpp	      
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp	//
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp comment.line.double-slash.cpp	     b(2),
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp	      
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp entity.name.function.call.initializer.cpp	c
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.arguments.begin.bracket.round.function.call.initializer.cpp	(
+B5CEA8 098658 B5CEA8	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp meta.parameter.initialization constant.numeric.decimal.cpp	3
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.arguments.end.bracket.round.function.call.initializer.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp	 
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.head.function.definition.special.constructor.cpp punctuation.section.block.begin.bracket.curly.function.definition.special.constructor.cpp	{
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.special.constructor.cpp meta.body.function.definition.special.constructor.cpp punctuation.section.block.end.bracket.curly.function.definition.special.constructor.cpp	}

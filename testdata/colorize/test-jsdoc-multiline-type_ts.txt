@@ -1,0 +1,62 @@
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts punctuation.definition.comment.ts	/**
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 * 
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc	@
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc	typedef
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc	{
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	{
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   id: number,
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   fn: !Function,
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   context: (!Object|undefined)
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	 }
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc	}
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 * 
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc	@
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc	private
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts punctuation.definition.comment.ts	*/
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.ts	goog
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.property.ts	dom
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.property.ts	animationFrame
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.property.ts	Task_
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts punctuation.definition.comment.ts	/**
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 * 
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc	@
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc	typedef
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc	{
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	{
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   measureTask: goog.dom.animationFrame.Task_,
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   mutateTask: goog.dom.animationFrame.Task_,
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   state: (!Object|undefined),
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   args: (!Array|undefined),
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	   isScheduled: boolean
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 *
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc	 }
+4EC9B0 267F99 4EC9B0	source.ts comment.block.documentation.ts entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc	}
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 * 
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc punctuation.definition.block.tag.jsdoc	@
+FF7B72 CF222E 569CD6	source.ts comment.block.documentation.ts storage.type.class.jsdoc	private
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts	 
+8B949E 6E7781 6A9955	source.ts comment.block.documentation.ts punctuation.definition.comment.ts	*/
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.ts	goog
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.property.ts	dom
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.object.property.ts	animationFrame
+BBBEBF 202020 CCCCCC	source.ts punctuation.accessor.ts	.
+C9D1D9 1F2328 9CDCFE	source.ts variable.other.property.ts	TaskSet_
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

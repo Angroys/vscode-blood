@@ -1,0 +1,131 @@
+/// Keys, chords and the search for the command of a key.
+namespace platform
+
+@derive(Eq)
+pub struct Key { pub ctrl: bool = false, pub shift: bool = false, pub alt: bool = false, pub cmd: bool = false, pub code: str }
+
+/// Reads one key such as `shift+cmd+p`.
+pub fn Key.read(text: str) -> Option<Key> {
+    let k = Key { code: "" }
+    let rest = std.text.lower(text.trim())
+    while true {
+        let cut: Option<u64> = try rest.find("+")
+        let .Some(at) = cut else { break }
+        if at == 0 { break }
+        let m = rest[..at].clone()
+        if m == "ctrl" { k.ctrl = true } else if m == "shift" { k.shift = true } else if m == "alt" || m == "option" { k.alt = true }
+        else if m == "cmd" || m == "meta" || m == "win" { k.cmd = true } else { return .None }
+        rest = rest[at + 1..].clone()
+    }
+    if rest.len() == 0 { return .None }
+    // `[KeyA]` names a key by its place on the keyboard.
+    k.code = if rest.starts_with("[key") && rest.len() == 6 { rest[4..5].clone() } else if rest.starts_with("[digit") && rest.len() == 8 { rest[6..7].clone() } else { rest }
+    .Some(k)
+}
+
+/// The key as macOS menus show it.
+pub fn Key.symbols(k: Key) -> str {
+    let out = ""
+    if k.ctrl { out.push("⌃") }
+    if k.alt { out.push("⌥") }
+    if k.shift { out.push("⇧") }
+    if k.cmd { out.push("⌘") }
+    out.push(match k.code {
+        "enter" => "⏎", "backspace" => "⌫", "delete" => "⌦", "escape" => "⎋", "tab" => "⇥", "left" => "←", "right" => "→", "up" => "↑", "down" => "↓"
+        "pageup" => "⇞", "pagedown" => "⇟", "home" => "↖", "end" => "↘", "space" => "Space"
+        _ => std.text.upper(k.code)
+    })
+    out
+}
+
+pub fn read_chord(text: str) -> Option<Vec<Key>> {
+    let out: Vec<Key> = []
+    for part in text.split(" ") { if part.len() > 0 { out.push(Key.read(part) ?? return .None) } }
+    if out.len() == 0 { .None } else { .Some(out) }
+}
+
+pub fn show_chord(keys: Vec<Key>) -> str { std.text.join([k.symbols() for k in keys], " ") }
+
+pub struct Binding {
+    pub keys: Vec<Key>
+    pub command: str
+    pub when: When
+    pub when_text: str
+    pub args: std.json.Value
+    /// `Default`, `User` or the name of an extension.
+    pub source: str
+}
+
+pub struct Keymap { pub bindings: Vec<Binding>, pub problems: Vec<str> }
+
+pub enum Lookup {
+    None
+    /// The keys so far are the start of a longer chord.
+    More
+    Found { command: str, args: std.json.Value }
+}
+
+pub fn Keymap.new() -> Keymap { Keymap { bindings: [], problems: [] } }
+
+/// Adds a list like the one in `keybindings.json`. A command that starts with `-` takes the
+/// binding away again.
+pub fn Keymap.add(mut m: Keymap, list: std.json.Value, source: str) {
+    let .List(items) = list else { return }
+    for i in 0..items.len() {
+        let v = items[i]
+        let text = base.text_at(v, "mac") ?? base.text_at(v, "key") ?? ""
+        let command = base.text_at(v, "command") ?? ""
+        let when_text = base.text_at(v, "when") ?? ""
+        let .Some(keys) = read_chord(text) else { m.problems.push("$source: unknown key \"$text\""); continue }
+        if command.len() == 0 { m.problems.push("$source: \"$text\" has no command"); continue }
+        if command.starts_with("-") {
+            let gone = command[1..].clone()
+            m.bindings.retain { b => !(b.command == gone && b.keys == keys && (when_text.len() == 0 || when_text == b.when_text)) }
+            continue
+        }
+        let .Some(when) = When.read(when_text) else { m.problems.push("$source: broken condition \"$when_text\""); continue }
+        let args: std.json.Value = .Null
+        if v.get_view("args") is .Some(a) { args = a.to_owned() }
+        m.bindings.push(Binding { keys, command, when, when_text, args, source: source.clone() })
+    }
+}
+
+/// The last binding that fits wins, as in VS Code.
+pub fn Keymap.find(m: Keymap, pressed: Vec<Key>, c: Context) -> Lookup {
+    let i = m.bindings.len()
+    while i > 0 {
+        i -= 1
+        let b = m.bindings[i]
+        if b.keys.len() < pressed.len() { continue }
+        let fits = true
+        for k in 0..pressed.len() { if b.keys[k] != pressed[k] { fits = false; break } }
+        if !fits || !b.when.holds(c) { continue }
+        if b.keys.len() > pressed.len() { return .More }
+        return .Found { command: b.command.clone(), args: b.args.clone() }
+    }
+    .None
+}
+
+/// The keys to show beside a command.
+pub fn Keymap.keys_of(m: Keymap, command: str) -> str {
+    let i = m.bindings.len()
+    while i > 0 { i -= 1; if m.bindings[i].command == command { return show_chord(m.bindings[i].keys) } }
+    ""
+}
+
+test "key bindings" {
+    let m = Keymap.new()
+    let c = Context.new()
+    m.add(base.parse_jsonc("[{\"key\": \"cmd+k cmd+s\", \"command\": \"keys\"}, {\"key\": \"cmd+k\", \"command\": \"one\", \"when\": \"x\"}, {\"key\": \"shift+cmd+p\", \"command\": \"palette\"}, {\"key\": \"cmd++\", \"command\": \"zoom\"}]") ?? .Null, "Default")
+    assert m.problems.len() == 0
+    let ck = Key.read("cmd+k") ?? Key { code: "" }
+    assert m.find([ck.clone()], c) is .More
+    c.flag("x", true)
+    assert m.find([ck.clone()], c) is .Found { .. }
+    assert m.find([Key.read("cmd+shift+p") ?? Key { code: "" }], c) is .Found { .. }
+    assert m.keys_of("keys") == "⌘K ⌘S"
+    assert m.keys_of("zoom") == "⌘+"
+    m.add(base.parse_jsonc("[{\"key\": \"shift+cmd+p\", \"command\": \"-palette\"}, {\"key\": \"hyper+x\", \"command\": \"y\"}]") ?? .Null, "User")
+    assert m.keys_of("palette") == ""
+    assert m.problems.len() == 1
+}

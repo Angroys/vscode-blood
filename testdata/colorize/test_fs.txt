@@ -1,0 +1,128 @@
+8B949E 6E7781 6A9955	source.fsharp comment.line.double-slash.fsharp	// from https://msdn.microsoft.com/en-us/library/dd233160.aspx
+8B949E 6E7781 6A9955	source.fsharp comment.line.double-slash.fsharp	// The declaration creates a constructor that takes two values, name and age.
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.fsharp	type
+BBBEBF 202020 CCCCCC	source.fsharp record.fsharp	 
+4EC9B0 267F99 4EC9B0	source.fsharp record.fsharp entity.name.type.fsharp	Person
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	(
+FFA657 953800 9CDCFE	source.fsharp record.fsharp variable.parameter.fsharp	name
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	:
+4EC9B0 267F99 4EC9B0	source.fsharp record.fsharp entity.name.type.fsharp	string
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	,
+BBBEBF 202020 CCCCCC	source.fsharp record.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp record.fsharp variable.parameter.fsharp	age
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	:
+4EC9B0 267F99 4EC9B0	source.fsharp record.fsharp entity.name.type.fsharp	int
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	)
+BBBEBF 202020 CCCCCC	source.fsharp record.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp record.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	let mutable
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	internalAge
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 age
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp keyword.fsharp	new
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	(
+BBBEBF 202020 CCCCCC	source.fsharp	name
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	:
+BBBEBF 202020 CCCCCC	source.fsharp	string
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	)
+BBBEBF 202020 CCCCCC	source.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 Person
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	(
+BBBEBF 202020 CCCCCC	source.fsharp	name
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	,
+BBBEBF 202020 CCCCCC	source.fsharp	 
+B5CEA8 098658 B5CEA8	source.fsharp constant.numeric.integer.nativeint.fsharp	0
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	)
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	member
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	this.Name
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 name
+BBBEBF 202020 CCCCCC	source.fsharp	    
+8B949E 6E7781 6A9955	source.fsharp comment.line.double-slash.fsharp	// A read/write property.
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	member
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	this.Age
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	        
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	with
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 get
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	()
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 internalAge
+BBBEBF 202020 CCCCCC	source.fsharp	        
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	and
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	set
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	(
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.parameter.fsharp	value
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	)
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 internalAge 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.arrow.fsharp	<-
+BBBEBF 202020 CCCCCC	source.fsharp	 value
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	member
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	this.HasABirthday
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.parameter.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	()
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 internalAge 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.arrow.fsharp	<-
+BBBEBF 202020 CCCCCC	source.fsharp	 internalAge 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	+
+BBBEBF 202020 CCCCCC	source.fsharp	 
+B5CEA8 098658 B5CEA8	source.fsharp constant.numeric.integer.nativeint.fsharp	1
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	member
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	this.IsOfAge
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.parameter.fsharp	 targetAge 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	 internalAge 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	>=
+BBBEBF 202020 CCCCCC	source.fsharp	 targetAge
+BBBEBF 202020 CCCCCC	source.fsharp	    
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.fsharp	override
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.fsharp	this.ToString
+FFA657 953800 9CDCFE	source.fsharp binding.fsharp variable.parameter.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	()
+BBBEBF 202020 CCCCCC	source.fsharp binding.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp binding.fsharp keyword.symbol.fsharp	=
+BBBEBF 202020 CCCCCC	source.fsharp	        
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp	"
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp	Name:  
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp	"
+BBBEBF 202020 CCCCCC	source.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	+
+BBBEBF 202020 CCCCCC	source.fsharp	 name 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	+
+BBBEBF 202020 CCCCCC	source.fsharp	 
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp	"
+FF7B72 CF222E 569CD6	source.fsharp string.quoted.double.fsharp constant.character.string.escape.fsharp	\n
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp	"
+BBBEBF 202020 CCCCCC	source.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	+
+BBBEBF 202020 CCCCCC	source.fsharp	 
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp	"
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp	Age:   
+A5D6FF 0A3069 CE9178	source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp	"
+BBBEBF 202020 CCCCCC	source.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	+
+BBBEBF 202020 CCCCCC	source.fsharp	 
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	(
+BBBEBF 202020 CCCCCC	source.fsharp	string
+FF7B72 CF222E 569CD6	source.fsharp keyword.symbol.fsharp	)
+BBBEBF 202020 CCCCCC	source.fsharp	internalAge

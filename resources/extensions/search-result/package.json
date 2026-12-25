@@ -1,0 +1,33 @@
+{
+ "name": "search-result",
+ "displayName": "Search Result",
+ "description": "Provides syntax highlighting and language features for tabbed search results.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "search-result",
+    "extensions": [
+     ".code-search"
+    ],
+    "aliases": [
+     "Search Result"
+    ]
+   }
+  ],
+  "grammars": [
+   {
+    "language": "search-result",
+    "scopeName": "text.searchResult",
+    "path": "./syntaxes/searchResult.tmLanguage.json"
+   }
+  ],
+  "configurationDefaults": {
+   "[search-result]": {
+    "editor.lineNumbers": "off"
+   }
+  }
+ }
+}

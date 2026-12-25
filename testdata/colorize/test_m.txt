@@ -1,0 +1,298 @@
+8B949E 6E7781 6A9955	source.objc comment.line.double-slash.objc punctuation.definition.comment.objc	//
+8B949E 6E7781 6A9955	source.objc comment.line.double-slash.objc punctuation.definition.comment.objc	//
+8B949E 6E7781 6A9955	source.objc comment.line.double-slash.objc	  Copyright (c) Microsoft Corporation. All rights reserved.
+8B949E 6E7781 6A9955	source.objc comment.line.double-slash.objc punctuation.definition.comment.objc	//
+C586C0 AF00DB C586C0	source.objc meta.preprocessor.include.objc keyword.control.directive.import.objc punctuation.definition.directive.objc	#
+C586C0 AF00DB C586C0	source.objc meta.preprocessor.include.objc keyword.control.directive.import.objc	import
+569CD6 0000FF 569CD6	source.objc meta.preprocessor.include.objc	 
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.double.include.objc punctuation.definition.string.begin.objc	"
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.double.include.objc	UseQuotes.h
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.double.include.objc punctuation.definition.string.end.objc	"
+C586C0 AF00DB C586C0	source.objc meta.preprocessor.include.objc keyword.control.directive.import.objc punctuation.definition.directive.objc	#
+C586C0 AF00DB C586C0	source.objc meta.preprocessor.include.objc keyword.control.directive.import.objc	import
+569CD6 0000FF 569CD6	source.objc meta.preprocessor.include.objc	 
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.other.lt-gt.include.objc punctuation.definition.string.begin.objc	<
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.other.lt-gt.include.objc	Use/GTLT.h
+A5D6FF 0A3069 CE9178	source.objc meta.preprocessor.include.objc string.quoted.other.lt-gt.include.objc punctuation.definition.string.end.objc	>
+8B949E 6E7781 6A9955	source.objc comment.block.objc punctuation.definition.comment.begin.objc	/*
+8B949E 6E7781 6A9955	source.objc comment.block.objc	Multi
+8B949E 6E7781 6A9955	source.objc comment.block.objc	Line
+8B949E 6E7781 6A9955	source.objc comment.block.objc	Comments
+8B949E 6E7781 6A9955	source.objc comment.block.objc punctuation.definition.comment.end.objc	*/
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc storage.type.objc punctuation.definition.storage.type.objc	@
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc storage.type.objc	implementation
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc	 
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc entity.name.type.objc	Test
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc	- 
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc storage.type.built-in.primitive.objc	void
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.end.objc	)
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc	 
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc entity.name.function.objc	applicationWillFinishLaunching
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc entity.name.function.name-of-parameter.objc punctuation.separator.arguments.objc	:
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.begin.objc	(
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc support.class.cocoa.objc	NSNotification
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc	 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc keyword.operator.objc	*
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.end.objc	)
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc variable.parameter.function.objc	notification
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.begin.bracket.curly.objc	{
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.end.bracket.curly.objc	}
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc	- 
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc storage.type.objc	IBAction
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.end.objc	)
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc entity.name.function.objc	onSelectInput
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc entity.name.function.name-of-parameter.objc punctuation.separator.arguments.objc	:
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc storage.type.id.objc	id
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.end.objc	)
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc variable.parameter.function.objc	sender
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.begin.bracket.curly.objc	{
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc support.class.cocoa.objc	NSString
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.objc	*
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 defaultDir 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.whitespace.support.function.leading.cocoa.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc support.function.cocoa.objc	NSSearchPathForDirectoriesInDomains
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc punctuation.section.parens.begin.bracket.round.objc	(
+79C0FF 0550AE CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc support.constant.cocoa.objc	NSDocumentDirectory
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc punctuation.separator.delimiter.objc	,
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc	 
+79C0FF 0550AE CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc support.constant.cocoa.objc	NSUserDomainMask
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc punctuation.separator.delimiter.objc	,
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc	 
+569CD6 0000FF 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc constant.language.objc	true
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.parens.block.objc punctuation.section.parens.end.bracket.round.objc	)
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc constant.numeric.decimal.objc	0
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc support.class.cocoa.objc	NSOpenPanel
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.objc	*
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 panel 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc support.class.cocoa.objc	NSOpenPanel
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	openPanel
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	panel 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	setAllowedFileTypes
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.bracketed.objc support.class.cocoa.objc	NSArray
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.bracketed.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	alloc
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	initWithObjects
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.begin.objc	@"
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc	ipa
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.end.objc	"
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc punctuation.separator.delimiter.objc	,
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc	 
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.begin.objc	@"
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc	xcarchive
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.end.objc	"
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc punctuation.separator.delimiter.objc	,
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc	 
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.begin.objc	@"
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc	app
+A5D6FF 0A3069 CE9178	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc string.quoted.double.objc punctuation.definition.string.end.objc	"
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc punctuation.separator.delimiter.objc	,
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc	 
+569CD6 0000FF 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc constant.language.objc	nil
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	panel 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	beginWithCompletionHandler
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc keyword.operator.objc	^
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.parens.objc punctuation.section.parens.begin.bracket.round.objc	(
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.parens.objc support.type.cocoa.leopard.objc	NSInteger
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.parens.objc	 result
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.parens.objc punctuation.section.parens.end.bracket.round.objc	)
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc	     
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc punctuation.section.block.begin.bracket.curly.objc	{
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc	         
+C586C0 AF00DB C586C0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc keyword.control.objc	if
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc	 
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc punctuation.section.parens.begin.bracket.round.objc	(
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc	result 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc keyword.operator.comparison.objc	==
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc	 
+79C0FF 0550AE CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc support.constant.cocoa.objc	NSFileHandlingPanelOKButton
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.parens.block.objc punctuation.section.parens.end.bracket.round.objc	)
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc	             
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+79C0FF 0550AE 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc variable.language.objc	self
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc	.inputTextField 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	setStringValue
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc	panel.URL 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	path
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc	     
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.block.objc punctuation.section.block.end.bracket.curly.objc	}
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	     
+C586C0 AF00DB C586C0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.control.objc	return
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+569CD6 0000FF 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.language.objc	YES
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	     
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc storage.type.built-in.primitive.objc	int
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 hex 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.other.unit.hexadecimal.objc	0x
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.hexadecimal.objc	FEF1F0F
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc storage.type.built-in.primitive.objc	float
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 ing 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	3
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.point.objc	.
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	14
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 ing 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	3
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.point.objc	.
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	14
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.other.unit.exponent.decimal.objc	e
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.exponent.decimal.objc	0
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 ing 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	31
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.point.objc	.
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.decimal.objc	4
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.other.unit.exponent.decimal.objc	e
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.minus.exponent.decimal.objc	-
+B5CEA8 098658 B5CEA8	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.numeric.exponent.decimal.objc	2
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.end.bracket.curly.objc	}
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc	-
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc storage.type.id.objc	id
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc punctuation.definition.type.end.objc	)
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc	 
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.return-type.objc entity.name.function.objc	initWithParams
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc entity.name.function.name-of-parameter.objc punctuation.separator.arguments.objc	:
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc storage.type.objc	id
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc punctuation.section.scope.begin.objc	<
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc	anObject
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc punctuation.section.scope.end.objc	>
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.end.objc	)
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc	 
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc variable.parameter.function.objc	aHandler
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc	 
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc entity.name.function.name-of-parameter.objc	withDeviceStateManager
+D2A8FF 8250DF DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc entity.name.function.name-of-parameter.objc punctuation.separator.arguments.objc	:
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.begin.objc	(
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc storage.type.objc	id
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc punctuation.section.scope.begin.objc	<
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc	anotherObject
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc meta.id-with-protocol.objc meta.protocol-list.objc punctuation.section.scope.end.objc	>
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc punctuation.definition.type.end.objc	)
+BBBEBF 202020 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc	 
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.function.objc meta.argument-type.objc variable.parameter.function.objc	deviceStateManager
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.begin.bracket.curly.objc	{
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.whitespace.comment.leading.objc	    
+8B949E 6E7781 6A9955	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc comment.line.double-slash.objc punctuation.definition.comment.objc	//
+8B949E 6E7781 6A9955	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc comment.line.double-slash.objc	 add a tap gesture recognizer
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    UITapGestureRecognizer 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.objc	*
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	tapGesture 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.bracketed.objc	UITapGestureRecognizer 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	alloc
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	initWithTarget
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+79C0FF 0550AE 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc variable.language.objc	self
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.name-of-parameter.objc	action
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.name-of-parameter.objc punctuation.separator.arguments.objc	:
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.selector.objc storage.type.objc punctuation.definition.storage.type.objc	@
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.selector.objc storage.type.objc	selector
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.selector.objc punctuation.definition.storage.type.objc	(
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.selector.objc meta.selector.method-name.objc support.function.any-method.name-of-parameter.objc	handleTap:
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc meta.selector.objc punctuation.definition.storage.type.objc	)
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc support.class.cocoa.objc	NSMutableArray
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.objc	*
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	gestureRecognizers 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+4EC9B0 267F99 4EC9B0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc support.class.cocoa.objc	NSMutableArray
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	array
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	gestureRecognizers 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	addObject
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc	tapGesture
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.begin.objc	[
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc	gestureRecognizers 
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc	addObjectsFromArray
+DCDCAA 795E26 DCDCAA	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc support.function.any-method.objc punctuation.separator.arguments.objc	:
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc meta.function-call.objc	scnView.gestureRecognizers
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc meta.bracketed.objc punctuation.section.scope.end.objc	]
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	    
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc variable.other.object.access.objc	scnView
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.separator.dot-access.objc	.
+C9D1D9 1F2328 9CDCFE	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc variable.other.member.objc	gestureRecognizers
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+D4D4D4 000000 D4D4D4	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.operator.assignment.objc	=
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 gestureRecognizers
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	
+C586C0 AF00DB C586C0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.control.objc	return
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 tapGesture
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	
+C586C0 AF00DB C586C0	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc keyword.control.objc	return
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc	 
+569CD6 0000FF 569CD6	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc constant.language.objc	nil
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.terminator.statement.objc	;
+C9D1D9 1F2328 CCCCCC	source.objc meta.implementation.objc meta.scope.implementation.objc meta.function-with-body.objc meta.block.objc punctuation.section.block.end.bracket.curly.objc	}
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc storage.type.objc punctuation.definition.storage.type.objc	@
+FF7B72 CF222E 569CD6	source.objc meta.implementation.objc storage.type.objc	end

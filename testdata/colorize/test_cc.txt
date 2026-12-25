@@ -1,0 +1,187 @@
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.conditional.if.cpp punctuation.definition.directive.cpp	#
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.conditional.if.cpp	if
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.conditional	 
+569CD6 0000FF 569CD6	source.cpp meta.preprocessor.conditional entity.name.function.preprocessor.cpp	B4G_DEBUG_CHECK
+BBBEBF 202020 CCCCCC	source.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp entity.name.function.call.cpp	fprintf
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp	stderr
+BBBEBF 202020 CCCCCC	source.cpp punctuation.separator.delimiter.comma.cpp	,
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp	num_candidate_ret=
+FF7B72 CF222E 9CDCFE	source.cpp string.quoted.double.cpp constant.other.placeholder	%d
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp	:
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp punctuation.separator.delimiter.comma.cpp	,
+BBBEBF 202020 CCCCCC	source.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp variable.snake-case.cpp variable.other.unknown.num_candidate.cpp	num_candidate
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp	 
+C586C0 AF00DB C586C0	source.cpp keyword.control.for.cpp	for
+BBBEBF 202020 CCCCCC	source.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp	(
+FF7B72 CF222E 569CD6	source.cpp meta.parens.cpp meta.parens.control.for.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	int
+BBBEBF 202020 CCCCCC	source.cpp meta.parens.cpp meta.parens.control.for.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp	i
+D4D4D4 000000 D4D4D4	source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.assignment.cpp	=
+B5CEA8 098658 B5CEA8	source.cpp meta.parens.cpp meta.parens.control.for.cpp constant.numeric.decimal.cpp	0
+BBBEBF 202020 CCCCCC	source.cpp meta.parens.cpp meta.parens.control.for.cpp punctuation.terminator.statement.cpp	;
+C9D1D9 1F2328 9CDCFE	source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp	i
+D4D4D4 000000 D4D4D4	source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.comparison.cpp	<
+C9D1D9 1F2328 9CDCFE	source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.snake-case.cpp variable.other.unknown.num_candidate.cpp	num_candidate
+BBBEBF 202020 CCCCCC	source.cpp meta.parens.cpp meta.parens.control.for.cpp punctuation.terminator.statement.cpp	;
+D4D4D4 000000 D4D4D4	source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.increment.cpp	++
+C9D1D9 1F2328 9CDCFE	source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp	i
+BBBEBF 202020 CCCCCC	source.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp entity.name.function.call.cpp	fprintf
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp	stderr
+BBBEBF 202020 CCCCCC	source.cpp punctuation.separator.delimiter.comma.cpp	,
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+FF7B72 CF222E 9CDCFE	source.cpp string.quoted.double.cpp constant.other.placeholder	%d
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp	,
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp punctuation.separator.delimiter.comma.cpp	,
+C9D1D9 1F2328 9CDCFE	source.cpp meta.bracket.square.access variable.other.object	user_candidate
+BBBEBF 202020 CCCCCC	source.cpp meta.bracket.square.access punctuation.definition.begin.bracket.square	[
+C9D1D9 1F2328 9CDCFE	source.cpp meta.bracket.square.access variable.lower-case.cpp variable.other.unknown.i.cpp	i
+BBBEBF 202020 CCCCCC	source.cpp meta.bracket.square.access punctuation.definition.end.bracket.square	]
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp entity.name.function.call.cpp	fprintf
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp	stderr
+BBBEBF 202020 CCCCCC	source.cpp punctuation.separator.delimiter.comma.cpp	,
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp	;
+A5D6FF 0A3069 CE9178	source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp punctuation.terminator.statement.cpp	;
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.endif.cpp punctuation.definition.directive.cpp	#
+C586C0 AF00DB C586C0	source.cpp keyword.control.directive.endif.cpp	endif
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp	 
+FF7B72 CF222E 569CD6	source.cpp meta.function.definition.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	void
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp entity.name.function.definition.cpp	main
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.begin.bracket.round.cpp	(
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp entity.name.type.parameter.cpp	O
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp	 
+FFA657 953800 9CDCFE	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp variable.parameter.cpp	obj
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.end.bracket.round.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp	 
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.block.begin.bracket.curly.function.definition.cpp	{
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.upper-case.cpp entity.name.function.call.cpp	LOG_INFO
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp	(
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	not hilighted as string
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.upper-case.cpp entity.name.function.call.cpp	LOG_INFO
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.unknown.obj.cpp	obj
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+D4D4D4 000000 D4D4D4	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp	<<
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	, even worse; 
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+D4D4D4 000000 D4D4D4	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp	<<
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.object.access.obj.cpp	obj
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.dot-access.cpp	.
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.other.property.cpp	x
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+D4D4D4 000000 D4D4D4	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp	<<
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	 check this out.
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	    
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp	//
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	 everything from this point on is interpeted as a string literal...
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp	    
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp meta.qualified-type.cpp entity.name.type.cpp	O
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp meta.declaration.cpp variable.lower-case.cpp variable.other.declare.cpp	x
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.scope-resolution.cpp	std
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.namespace.access.cpp punctuation.separator.scope-resolution.cpp	::
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp entity.name.type.cpp	unique_ptr
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp punctuation.section.angle-brackets.begin.template.call.cpp	<
+4EC9B0 267F99 4EC9B0	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp meta.qualified-type.cpp entity.name.type.cpp	O
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp punctuation.section.angle-brackets.end.template.call.cpp	>
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp	o
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C586C0 AF00DB C586C0	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.wordlike.cpp keyword.operator.new.cpp	new
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.upper-case.cpp variable.other.unknown.O.cpp	O
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	    
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp	//
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	 sadness.
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp	sprintf
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+C9D1D9 1F2328 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.unknown.options.cpp	options
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.delimiter.comma.cpp	,
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	STYLE=Keramik;TITLE=
+FF7B72 CF222E 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp constant.other.placeholder	%s
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	;THEME=
+FF7B72 CF222E 9CDCFE	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp constant.other.placeholder	%s
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.delimiter.comma.cpp	,
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	 ...
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.block.end.bracket.curly.function.definition.cpp	}
+FF7B72 CF222E 569CD6	source.cpp meta.function.definition.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp	int
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp	 
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp entity.name.function.definition.cpp	main2
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.begin.bracket.round.cpp	(
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.end.bracket.round.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp	 
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.block.begin.bracket.curly.function.definition.cpp	{
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp	printf
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	;
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	    
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp	//
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	 the rest of
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+FF7B72 CF222E 569CD6	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp storage.type.asm.cpp	asm
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp punctuation.section.parens.begin.bracket.round.assembly.cpp	(
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp punctuation.definition.string.begin.assembly.cpp	"
+CE9178 A31515 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp meta.embedded.assembly	movw $0x38, %ax; ltr %ax
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp punctuation.definition.string.end.assembly.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp punctuation.section.parens.end.bracket.round.assembly.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp	    
+D2A8FF 8250DF DCDCAA	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp	fn
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp	(
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp	"
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp	{};
+A5D6FF 0A3069 CE9178	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp	"
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp	)
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp	;
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	    
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp	//
+8B949E 6E7781 6A9955	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp	 the rest of
+BBBEBF 202020 CCCCCC	source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.block.end.bracket.curly.function.definition.cpp	}

@@ -1,0 +1,31 @@
+{
+ "name": "sql",
+ "displayName": "SQL Language Basics",
+ "description": "Provides syntax highlighting and bracket matching in SQL files.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "sql",
+    "extensions": [
+     ".sql",
+     ".dsql"
+    ],
+    "aliases": [
+     "MS SQL",
+     "T-SQL"
+    ],
+    "configuration": "./language-configuration.json"
+   }
+  ],
+  "grammars": [
+   {
+    "language": "sql",
+    "scopeName": "source.sql",
+    "path": "./syntaxes/sql.tmLanguage.json"
+   }
+  ]
+ }
+}

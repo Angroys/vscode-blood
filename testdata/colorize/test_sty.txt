@@ -1,0 +1,148 @@
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	message
+BBBEBF 202020 CCCCCC	text.tex	{Document style option `aer.sty' (29 May 1993) for LaTeX 2.09.}
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	textwidth
+BBBEBF 202020 CCCCCC	text.tex	=28pc
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	textheight
+BBBEBF 202020 CCCCCC	text.tex	=46pc
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	def
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	bysame
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	leavevmode
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	hbox
+BBBEBF 202020 CCCCCC	text.tex	 to
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	leftmargin
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	leaders
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	hrule
+BBBEBF 202020 CCCCCC	text.tex	 height 3pt depth -2.5pt
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	hfill
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	,
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	,
+BBBEBF 202020 CCCCCC	text.tex	}}
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	def
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	thebibliography
+BBBEBF 202020 CCCCCC	text.tex	#1{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	section
+BBBEBF 202020 CCCCCC	text.tex	*{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	refname
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	@mkboth
+BBBEBF 202020 CCCCCC	text.tex	  {
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	uppercase
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	refname
+BBBEBF 202020 CCCCCC	text.tex	}}{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	uppercase
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	refname
+BBBEBF 202020 CCCCCC	text.tex	}}}
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	list
+BBBEBF 202020 CCCCCC	text.tex	  {
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	@biblabel
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	arabic
+BBBEBF 202020 CCCCCC	text.tex	{enumiv}}}{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	labelwidth
+BBBEBF 202020 CCCCCC	text.tex	=12pt
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	labelsep
+BBBEBF 202020 CCCCCC	text.tex	=0pt
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	leftmargin
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	labelwidth
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	advance
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	leftmargin
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	labelsep
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	itemsep
+BBBEBF 202020 CCCCCC	text.tex	=0pt
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	parsep
+BBBEBF 202020 CCCCCC	text.tex	=0pt
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	usecounter
+BBBEBF 202020 CCCCCC	text.tex	{enumiv}
+8B949E 6E7781 6A9955	text.tex comment.line.percentage.tex punctuation.definition.comment.tex	%
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	let
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	p@enumiv
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	@empty
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	def
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	theenumiv
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	arabic
+BBBEBF 202020 CCCCCC	text.tex	{enumiv}}}
+8B949E 6E7781 6A9955	text.tex comment.line.percentage.tex punctuation.definition.comment.tex	%
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	def
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	newblock
+BBBEBF 202020 CCCCCC	text.tex	{
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	hskip
+BBBEBF 202020 CCCCCC	text.tex	 .11em plus.33em minus.07em}
+8B949E 6E7781 6A9955	text.tex comment.line.percentage.tex punctuation.definition.comment.tex	%
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	sloppy
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	clubpenalty
+BBBEBF 202020 CCCCCC	text.tex	4000
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	widowpenalty
+BBBEBF 202020 CCCCCC	text.tex	4000
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	raggedright
+BBBEBF 202020 CCCCCC	text.tex	    
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	sfcode
+BBBEBF 202020 CCCCCC	text.tex	`
+D7BA7D EE0000 D7BA7D	text.tex constant.character.escape.tex punctuation.definition.keyword.tex	\
+D7BA7D EE0000 D7BA7D	text.tex constant.character.escape.tex	.
+BBBEBF 202020 CCCCCC	text.tex	=1000
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex punctuation.definition.function.tex	\
+DCDCAA 795E26 DCDCAA	text.tex support.function.general.tex	relax
+BBBEBF 202020 CCCCCC	text.tex	}

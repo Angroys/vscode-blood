@@ -1,0 +1,66 @@
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	regex
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee	 
+A5D6FF 0A3069 D16969	source.coffee string.regexp.coffee punctuation.definition.string.begin.coffee	/
+A5D6FF 0A3069 D16969	source.coffee string.regexp.coffee	Hello 
+CE9178 D16969 CE9178	source.coffee string.regexp.coffee meta.group.regexp punctuation.definition.group.regexp	(
+D16969 811F3F D16969	source.coffee string.regexp.coffee meta.group.regexp constant.character.character-class.regexp	\d
+D7BA7D 000000 D7BA7D	source.coffee string.regexp.coffee meta.group.regexp keyword.operator.quantifier.regexp	+
+CE9178 D16969 CE9178	source.coffee string.regexp.coffee meta.group.regexp punctuation.definition.group.regexp	)
+A5D6FF 0A3069 D16969	source.coffee string.regexp.coffee	 #{user}
+A5D6FF 0A3069 D16969	source.coffee string.regexp.coffee punctuation.definition.string.end.coffee	/
+A5D6FF 0A3069 D16969	source.coffee string.regexp.coffee	g
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	2
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	/
+BBBEBF 202020 CCCCCC	source.coffee	 
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	3
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	2
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	/
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	3
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	a
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee	 b
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	/
+BBBEBF 202020 CCCCCC	source.coffee	c 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	+
+BBBEBF 202020 CCCCCC	source.coffee	 d
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	/
+BBBEBF 202020 CCCCCC	source.coffee	g
+BBBEBF 202020 CCCCCC	source.coffee	someOtherStuff
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	name
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee	"
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee	hello
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee	"
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	test
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee punctuation.definition.string.begin.coffee	///
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	 
+FF7B72 CF222E 569CD6	source.coffee string.regexp.multiline.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	#{
+9CDCFE E50000 9CDCFE	source.coffee string.regexp.multiline.coffee source.coffee.embedded.source	name
+FF7B72 CF222E 569CD6	source.coffee string.regexp.multiline.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	}
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	fancyRegExp = 
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee punctuation.definition.string.end.coffee	///
+BBBEBF 202020 CCCCCC	source.coffee	
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee	\d
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	+
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee	
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee	 numbers
+BBBEBF 202020 CCCCCC	source.coffee	
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee	\w
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.coffee	*
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee	
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee	 letters
+BBBEBF 202020 CCCCCC	source.coffee	$
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee comment.line.number-sign.coffee	 the end
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee punctuation.definition.string.begin.coffee	///

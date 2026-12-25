@@ -1,0 +1,71 @@
+namespace model
+
+fn typed(mut d: Document, at: u64, text: str, kind: EditKind) {
+    d.edit([Edit { from: at, to: at, text: text.clone() }], kind, [Sel.at(at)], [Sel.at(at + text.len())])
+}
+
+test "undo stops between words like VS Code" {
+    let d = Document.empty()
+    typed(mut d, 0, "a", .Typing)
+    typed(mut d, 1, "b", .Typing)
+    typed(mut d, 2, " ", .FirstSpace)
+    typed(mut d, 3, "c", .Typing)
+    assert d.tree.all() == "ab c" && d.is_dirty()
+    assert d.undo() == .Some([Sel.at(2)]) && d.tree.all() == "ab"
+    assert d.undo() == .Some([Sel.at(0)]) && d.tree.all() == "" && !d.is_dirty()
+    assert d.undo() is .None
+    assert d.redo() == .Some([Sel.at(2)]) && d.redo() == .Some([Sel.at(4)]) && d.tree.all() == "ab c"
+    assert d.redo() is .None
+}
+
+test "saved state follows undo and redo" {
+    let d = Document.from_text("x")
+    typed(mut d, 1, "y", .Typing)
+    d.mark_saved()
+    assert !d.is_dirty()
+    typed(mut d, 2, "z", .Typing)
+    assert d.is_dirty()
+    let _ = d.undo()
+    assert !d.is_dirty() && d.tree.all() == "xy"
+    let _ = d.undo()
+    assert d.is_dirty()
+    let _ = d.redo()
+    assert !d.is_dirty()
+}
+
+test "several edits at once undo exactly" {
+    let d = Document.from_text("one two three")
+    let edits: Vec<Edit> = [Edit { from: 0, to: 3, text: "1" }, Edit { from: 4, to: 7, text: "twenty" }, Edit { from: 13, to: 13, text: "!" }]
+    assert moved(edits, 0) == 1 && moved(edits, 5) == 8 && moved(edits, 8) == 9 && moved(edits, 13) == 15
+    d.edit(edits, .Other, [Sel.at(0)], [Sel.at(0)])
+    assert d.tree.all() == "1 twenty three!"
+    let _ = d.undo()
+    assert d.tree.all() == "one two three"
+    let _ = d.redo()
+    assert d.tree.all() == "1 twenty three!"
+}
+
+test "encodings survive a round trip" {
+    let le: Vec<u8> = b"\xff\xfea\x00\n\x00\x3d\xd8\x00\xde"
+    let d = Document.from_bytes(le.clone())
+    assert d.encoding is .Utf16Le && d.tree.all() == "a\n\u{1F600}" && d.to_bytes() == le
+    let be: Vec<u8> = b"\xfe\xff\x00a"
+    let e = Document.from_bytes(be.clone())
+    assert e.encoding is .Utf16Be && e.to_bytes() == be
+    let bom: Vec<u8> = b"\xef\xbb\xbfhi"
+    let f = Document.from_bytes(bom.clone())
+    assert f.encoding is .Utf8Bom && f.tree.all() == "hi" && f.to_bytes() == bom
+    let bad: Vec<u8> = b"a\xffb"
+    let g = Document.from_bytes(bad.clone())
+    assert g.to_bytes() == bad
+}
+
+test "mixed line breaks become the most used kind" {
+    let d = Document.from_text("a\r\nb\r\nc\nd")
+    assert d.eol is .CrLf && d.tree.all() == "a\r\nb\r\nc\r\nd"
+    let e = Document.from_text("a\nb\nc\r\nd")
+    assert e.eol is .Lf && e.tree.all() == "a\nb\nc\nd"
+    assert e.fit("1\r\n2\r3") == "1\n2\n3"
+    let s = d.set_eol(.Lf, [Sel.at(3)])
+    assert d.tree.all() == "a\nb\nc\nd" && s == [Sel.at(2)]
+}

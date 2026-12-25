@@ -1,0 +1,61 @@
+8B949E 6E7781 6A9955	source.dart comment.line.double-slash.dart	// from https://flutter.dev/
+FF7B72 CF222E 569CD6	source.dart meta.declaration.dart keyword.other.import.dart	import
+BBBEBF 202020 CCCCCC	source.dart meta.declaration.dart	 
+A5D6FF 0A3069 CE9178	source.dart meta.declaration.dart string.interpolated.single.dart	'package:flutter/material.dart'
+BBBEBF 202020 CCCCCC	source.dart meta.declaration.dart punctuation.terminator.dart	;
+FF7B72 CF222E 569CD6	source.dart storage.type.primitive.dart	void
+BBBEBF 202020 CCCCCC	source.dart	 
+D2A8FF 8250DF DCDCAA	source.dart entity.name.function.dart	main
+BBBEBF 202020 CCCCCC	source.dart	() 
+C586C0 AF00DB C586C0	source.dart keyword.control.dart	async
+BBBEBF 202020 CCCCCC	source.dart	 {
+BBBEBF 202020 CCCCCC	source.dart	  
+D2A8FF 8250DF DCDCAA	source.dart entity.name.function.dart	runApp
+BBBEBF 202020 CCCCCC	source.dart	(
+BBBEBF 202020 CCCCCC	source.dart	    
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	MaterialApp
+BBBEBF 202020 CCCCCC	source.dart	(
+BBBEBF 202020 CCCCCC	source.dart	      debugShowCheckedModeBanner
+D4D4D4 000000 D4D4D4	source.dart keyword.operator.ternary.dart	:
+BBBEBF 202020 CCCCCC	source.dart	 
+569CD6 0000FF 569CD6	source.dart constant.language.dart	false
+BBBEBF 202020 CCCCCC	source.dart punctuation.comma.dart	,
+BBBEBF 202020 CCCCCC	source.dart	      home
+D4D4D4 000000 D4D4D4	source.dart keyword.operator.ternary.dart	:
+BBBEBF 202020 CCCCCC	source.dart	 
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	Scaffold
+BBBEBF 202020 CCCCCC	source.dart	(
+BBBEBF 202020 CCCCCC	source.dart	        body
+D4D4D4 000000 D4D4D4	source.dart keyword.operator.ternary.dart	:
+BBBEBF 202020 CCCCCC	source.dart	 
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	MyApp
+BBBEBF 202020 CCCCCC	source.dart	()
+BBBEBF 202020 CCCCCC	source.dart punctuation.comma.dart	,
+BBBEBF 202020 CCCCCC	source.dart	      )
+BBBEBF 202020 CCCCCC	source.dart punctuation.comma.dart	,
+BBBEBF 202020 CCCCCC	source.dart	    )
+BBBEBF 202020 CCCCCC	source.dart punctuation.comma.dart	,
+BBBEBF 202020 CCCCCC	source.dart	  )
+BBBEBF 202020 CCCCCC	source.dart punctuation.terminator.dart	;
+BBBEBF 202020 CCCCCC	source.dart	}
+FF7B72 CF222E 569CD6	source.dart keyword.declaration.dart	class
+BBBEBF 202020 CCCCCC	source.dart	 
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	MyApp
+BBBEBF 202020 CCCCCC	source.dart	 
+FF7B72 CF222E 569CD6	source.dart keyword.declaration.dart	extends
+BBBEBF 202020 CCCCCC	source.dart	 
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	StatefulWidget
+BBBEBF 202020 CCCCCC	source.dart	 {
+BBBEBF 202020 CCCCCC	source.dart	  
+FF7B72 CF222E 569CD6	source.dart storage.type.annotation.dart	@override
+BBBEBF 202020 CCCCCC	source.dart	  
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	_MyAppState
+BBBEBF 202020 CCCCCC	source.dart	 
+D2A8FF 8250DF DCDCAA	source.dart entity.name.function.dart	createState
+BBBEBF 202020 CCCCCC	source.dart	() 
+D4D4D4 000000 D4D4D4	source.dart keyword.operator.closure.dart	=>
+BBBEBF 202020 CCCCCC	source.dart	 
+4EC9B0 267F99 4EC9B0	source.dart support.class.dart	_MyAppState
+BBBEBF 202020 CCCCCC	source.dart	()
+BBBEBF 202020 CCCCCC	source.dart punctuation.terminator.dart	;
+BBBEBF 202020 CCCCCC	source.dart	}

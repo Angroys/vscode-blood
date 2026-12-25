@@ -1,0 +1,50 @@
+D7BA7D 800000 D7BA7D	source.css.scss entity.other.attribute-name.pseudo-class.css punctuation.definition.entity.css	:
+D7BA7D 800000 D7BA7D	source.css.scss entity.other.attribute-name.pseudo-class.css	root
+BBBEBF 202020 CCCCCC	source.css.scss	 
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.section.property-list.begin.bracket.curly.scss	{
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	    
+9CDCFE E50000 9CDCFE	source.css.scss meta.property-list.scss variable.scss	--spacing-unit
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.separator.key-value.scss	:
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	 
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css	6
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.terminator.rule.scss	;
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	    
+9CDCFE E50000 9CDCFE	source.css.scss meta.property-list.scss variable.scss	--cell-padding
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.separator.key-value.scss	:
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	 
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.definition.begin.bracket.round.scss	(
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css	4
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss	 
+D4D4D4 000000 D4D4D4	source.css.scss meta.property-list.scss meta.property-value.scss keyword.operator.css	*
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss	 
+DCDCAA 795E26 DCDCAA	source.css.scss meta.property-list.scss meta.property-value.scss support.function.misc.scss	var
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.section.function.scss	(
+9CDCFE E50000 9CDCFE	source.css.scss meta.property-list.scss meta.property-value.scss variable.scss	--spacing-unit
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.section.function.scss	)
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.definition.end.bracket.round.scss	)
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.terminator.rule.scss	;
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.section.property-list.end.bracket.curly.scss	}
+D7BA7D 116329 D7BA7D	source.css.scss entity.name.tag.css	body
+BBBEBF 202020 CCCCCC	source.css.scss	 
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.section.property-list.begin.bracket.curly.scss	{
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	    
+9CDCFE E50000 9CDCFE	source.css.scss meta.property-list.scss meta.property-name.scss meta.property-name.css support.type.property-name.css	padding-left
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.separator.key-value.scss	:
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss	 
+DCDCAA 795E26 DCDCAA	source.css.scss meta.property-list.scss meta.property-value.scss support.function.misc.scss	calc
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.section.function.scss	(
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css	4
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss	 
+D4D4D4 000000 D4D4D4	source.css.scss meta.property-list.scss meta.property-value.scss keyword.operator.css	*
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss	 
+DCDCAA 795E26 DCDCAA	source.css.scss meta.property-list.scss meta.property-value.scss support.function.misc.scss	var
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.section.function.scss	(
+9CDCFE E50000 9CDCFE	source.css.scss meta.property-list.scss meta.property-value.scss variable.scss	--spacing-unit
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.separator.delimiter.scss	,
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss	 
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css	5
+B5CEA8 098658 B5CEA8	source.css.scss meta.property-list.scss meta.property-value.scss constant.numeric.css keyword.other.unit.px.css	px
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss meta.property-value.scss punctuation.section.function.scss	))
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.terminator.rule.scss	;
+BBBEBF 202020 CCCCCC	source.css.scss meta.property-list.scss punctuation.section.property-list.end.bracket.curly.scss	}

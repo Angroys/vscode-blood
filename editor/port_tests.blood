@@ -1,0 +1,304 @@
+/// Cases from VS Code's own editor tests (MIT, Microsoft Corporation): `wordOperations.test.ts`,
+/// `wordPartOperations.test.ts`, `copyLinesCommand.test.ts`, `moveLinesCommand.test.ts`,
+/// `lineCommentCommand.test.ts` and `blockCommentCommand.test.ts`. Offsets are in bytes.
+namespace editor
+
+test "words: cursorWordLeft - simple" { assert stops(.Go(.WordLeft(.StartFast)), std.u64.MAX, "|    \t|My |First |Line\t \n|\t|My |Second |Line\n|    |Third |Line🐶\n|\n|1") == "|    \t|My |First |Line\t \n|\t|My |Second |Line\n|    |Third |Line🐶\n|\n|1" }
+
+test "words: cursorWordLeft - issue #832" { assert stops(.Go(.WordLeft(.StartFast)), std.u64.MAX, "|   |/* |Just |some   |more   |text |a|+= |3 |+|5-|3 |+ |7 |*/  ") == "|   |/* |Just |some   |more   |text |a|+= |3 |+|5-|3 |+ |7 |*/  " }
+
+test "words: cursorWordLeft - issue #48046: Word selection doesn't work as usual" { assert stops(.Go(.WordLeft(.StartFast)), 20, "|deep.|object.|property") == "|deep.|object.|property" }
+
+test "words: cursorWordStartLeft" { assert stops(.Go(.WordLeft(.Start)), std.u64.MAX, "|   |/* |Just |some   |more   |text |a|+= |3 |+|5|-|3 |+ |7 |*/  ") == "|   |/* |Just |some   |more   |text |a|+= |3 |+|5|-|3 |+ |7 |*/  " }
+
+test "words: cursorWordStartLeft - issue #51119: regression makes VS compatibility impossible" { assert stops(.Go(.WordLeft(.Start)), std.u64.MAX, "|this|.|is|.|a|.|test") == "|this|.|is|.|a|.|test" }
+
+test "words: cursorWordEndLeft" { assert stops(.Go(.WordLeft(.End)), std.u64.MAX, "|   /*| Just| some|   more|   text| a|+=| 3| +|5|-|3| +| 7| */|  ") == "|   /*| Just| some|   more|   text| a|+=| 3| +|5|-|3| +| 7| */|  " }
+
+test "words: cursorWordRight - simple" { assert stops(.Go(.WordRight(.End)), 0, "    \tMy| First| Line|\t |\n\tMy| Second| Line|\n    Third| Line🐶|\n|\n1|") == "    \tMy| First| Line|\t |\n\tMy| Second| Line|\n    Third| Line🐶|\n|\n1|" }
+
+test "words: cursorWordRight - issue #832" { assert stops(.Go(.WordRight(.End)), 0, "   /*| Just| some|   more|   text| a|+=| 3| +5|-3| +| 7| */|  |") == "   /*| Just| some|   more|   text| a|+=| 3| +5|-3| +| 7| */|  |" }
+
+test "words: cursorWordRight - issue #41199" { assert stops(.Go(.WordRight(.End)), 0, "console|.log|(err|)|") == "console|.log|(err|)|" }
+
+test "words: moveWordEndRight" { assert stops(.Go(.WordRight(.End)), 0, "   /*| Just| some|   more|   text| a|+=| 3| +5|-3| +| 7| */|  |") == "   /*| Just| some|   more|   text| a|+=| 3| +5|-3| +| 7| */|  |" }
+
+test "words: moveWordStartRight" { assert stops(.Go(.WordRight(.Start)), 0, "   |/* |Just |some   |more   |text |a|+= |3 |+|5|-|3 |+ |7 |*/  |") == "   |/* |Just |some   |more   |text |a|+= |3 |+|5|-|3 |+ |7 |*/  |" }
+
+test "words: issue #51119: cursorWordStartRight regression makes VS compatibility impossible" { assert stops(.Go(.WordRight(.Start)), 0, "this|.|is|.|a|.|test|") == "this|.|is|.|a|.|test|" }
+
+test "words: issue #64810: cursorWordStartRight skips first word after newline" { assert stops(.Go(.WordRight(.Start)), 0, "Hello |World|\n|Hei |mailman|") == "Hello |World|\n|Hei |mailman|" }
+
+test "words: deleteWordLeft - issue #832" { assert stops(.Cut(.WordLeft { stop: .Start, spaces: true }), std.u64.MAX, "|   |/* |Just |some |text |a|+= |3 |+|5 |*/|  ") == "|   |/* |Just |some |text |a|+= |3 |+|5 |*/|  " }
+
+test "words: deleteWordStartLeft" { assert stops(.Cut(.WordLeft { stop: .Start, spaces: false }), std.u64.MAX, "|   |/* |Just |some |text |a|+= |3 |+|5 |*/  ") == "|   |/* |Just |some |text |a|+= |3 |+|5 |*/  " }
+
+test "words: deleteWordEndLeft" { assert stops(.Cut(.WordLeft { stop: .End, spaces: false }), std.u64.MAX, "|   /*| Just| some| text| a|+=| 3| +|5| */|  ") == "|   /*| Just| some| text| a|+=| 3| +|5| */|  " }
+
+test "words: deleteWordRight - issue #832" { assert stops(.Cut(.WordRight { stop: .End, spaces: true }), 0, "   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |") == "   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |" }
+
+test "words: deleteWordStartRight" { assert stops(.Cut(.WordRight { stop: .Start, spaces: false }), 0, "   |/* |Just |some |text |a|+= |3 |+|5|-|3 |*/  |") == "   |/* |Just |some |text |a|+= |3 |+|5|-|3 |*/  |" }
+
+test "words: deleteWordEndRight" { assert stops(.Cut(.WordRight { stop: .End, spaces: false }), 0, "   /*| Just| some| text| a|+=| 3| +|5|-|3| */|  |") == "   /*| Just| some| text| a|+=| 3| +|5|-|3| */|  |" }
+
+test "word parts: cursorWordPartLeft - basic" { assert stops(.Go(.PartLeft), std.u64.MAX, "|start| |line|\n|this|Is|A|Camel|Case|Var|  |this_|is_|a_|snake_|case_|var| |THIS_|IS_|CAPS_|SNAKE| |this_|IS|Mixed|Use|\n|end| |line") == "|start| |line|\n|this|Is|A|Camel|Case|Var|  |this_|is_|a_|snake_|case_|var| |THIS_|IS_|CAPS_|SNAKE| |this_|IS|Mixed|Use|\n|end| |line" }
+
+test "word parts: cursorWordPartLeft - issue #53899: whitespace" { assert stops(.Go(.PartLeft), std.u64.MAX, "|myvar| |=| |'|demonstration|     |of| |selection| |with| |space|'") == "|myvar| |=| |'|demonstration|     |of| |selection| |with| |space|'" }
+
+test "word parts: cursorWordPartLeft - issue #53899: underscores" { assert stops(.Go(.PartLeft), std.u64.MAX, "|myvar| |=| |'|demonstration_____|of| |selection| |with| |space|'") == "|myvar| |=| |'|demonstration_____|of| |selection| |with| |space|'" }
+
+test "word parts: cursorWordPartRight - basic" { assert stops(.Go(.PartRight), 0, "start| |line|\n|this|Is|A|Camel|Case|Var|  |this|_is|_a|_snake|_case|_var| |THIS|_IS|_CAPS|_SNAKE| |this|_IS|Mixed|Use|\n|end| |line|") == "start| |line|\n|this|Is|A|Camel|Case|Var|  |this|_is|_a|_snake|_case|_var| |THIS|_IS|_CAPS|_SNAKE| |this|_IS|Mixed|Use|\n|end| |line|" }
+
+test "word parts: cursorWordPartRight - issue #53899: whitespace" { assert stops(.Go(.PartRight), 0, "myvar| |=| |'|demonstration|     |of| |selection| |with| |space|'|") == "myvar| |=| |'|demonstration|     |of| |selection| |with| |space|'|" }
+
+test "word parts: cursorWordPartRight - issue #53899: underscores" { assert stops(.Go(.PartRight), 0, "myvar| |=| |'|demonstration|_____of| |selection| |with| |space|'|") == "myvar| |=| |'|demonstration|_____of| |selection| |with| |space|'|" }
+
+test "word parts: cursorWordPartRight - issue #53899: second case" { assert stops(.Go(.PartRight), 0, ";| |--| |1|\n|;|        |--| |2|\n|;|    |#|3|\n|;|   |#|4|") == ";| |--| |1|\n|;|        |--| |2|\n|;|    |#|3|\n|;|   |#|4|" }
+
+test "word parts: issue #93239 - cursorWordPartRight" { assert stops(.Go(.PartRight), 0, "foo|_bar|") == "foo|_bar|" }
+
+test "word parts: issue #93239 - cursorWordPartLeft" { assert stops(.Go(.PartLeft), 7, "|foo_|bar") == "|foo_|bar" }
+
+test "word parts: deleteWordPartLeft - basic" { assert stops(.Cut(.PartLeft), std.u64.MAX, "|   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |this|Is|A|Camel|Case|Var|  |this_|is_|a_|snake_|case_|var| |THIS_|IS_|CAPS_|SNAKE| |this_|IS|Mixed|Use") == "|   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |this|Is|A|Camel|Case|Var|  |this_|is_|a_|snake_|case_|var| |THIS_|IS_|CAPS_|SNAKE| |this_|IS|Mixed|Use" }
+
+test "word parts: deleteWordPartRight - basic" { assert stops(.Cut(.PartRight), 0, "   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |this|Is|A|Camel|Case|Var|  |this|_is|_a|_snake|_case|_var| |THIS|_IS|_CAPS|_SNAKE| |this|_IS|Mixed|Use|") == "   |/*| |Just| |some| |text| |a|+=| |3| |+|5|-|3| |*/|  |this|Is|A|Camel|Case|Var|  |this|_is|_a|_snake|_case|_var| |THIS|_IS|_CAPS|_SNAKE| |this|_IS|Mixed|Use|" }
+
+test "word parts: issue #158667: cursorWordPartLeft stops at \"-\" even when \"-\" is not in word separators" { assert stops_with("!\"#&'()*+,./:;<=>?@[\\]^`{|}·", .Go(.PartLeft), std.u64.MAX, "|this-|is-|a-|kebab-|case-|var| |THIS-|IS-|CAPS-|KEBAB| |this-|IS|Mixed|Use") == "|this-|is-|a-|kebab-|case-|var| |THIS-|IS-|CAPS-|KEBAB| |this-|IS|Mixed|Use" }
+
+test "word parts: issue #158667: cursorWordPartRight stops at \"-\" even when \"-\" is not in word separators" { assert stops_with("!\"#&'()*+,./:;<=>?@[\\]^`{|}·", .Go(.PartRight), 0, "this|-is|-a|-kebab|-case|-var| |THIS|-IS|-CAPS|-KEBAB| |this|-IS|Mixed|Use|") == "this|-is|-a|-kebab|-case|-var| |THIS|-IS|-CAPS|-KEBAB| |this|-IS|Mixed|Use|" }
+
+test "word parts: issue #158667: deleteWordPartLeft stops at \"-\" even when \"-\" is not in word separators" { assert stops_with("!\"#&'()*+,./:;<=>?@[\\]^`{|}·", .Cut(.PartLeft), std.u64.MAX, "|this-|is-|a-|kebab-|case-|var| |THIS-|IS-|CAPS-|KEBAB| |this-|IS|Mixed|Use") == "|this-|is-|a-|kebab-|case-|var| |THIS-|IS-|CAPS-|KEBAB| |this-|IS|Mixed|Use" }
+
+test "word parts: issue #158667: deleteWordPartRight stops at \"-\" even when \"-\" is not in word separators" { assert stops_with("!\"#&'()*+,./:;<=>?@[\\]^`{|}·", .Cut(.PartRight), 0, "this|-is|-a|-kebab|-case|-var| |THIS|-IS|-CAPS|-KEBAB| |this|-IS|Mixed|Use|") == "this|-is|-a|-kebab|-case|-var| |THIS|-IS|-CAPS|-KEBAB| |this|-IS|Mixed|Use|" }
+
+test "copy lines: copy first line down" {
+    assert after(.Copy(true), "first\nsecond line\nthird line\nfourth line\nfifth", 2, 0) == state("first\nfirst\nsecond line\nthird line\nfourth line\nfifth", 8, 6)
+}
+
+test "copy lines: copy first line up" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 2, 0) == state("first\nfirst\nsecond line\nthird line\nfourth line\nfifth", 2, 0)
+}
+
+test "copy lines: copy last line down" {
+    assert after(.Copy(true), "first\nsecond line\nthird line\nfourth line\nfifth", 43, 41) == state("first\nsecond line\nthird line\nfourth line\nfifth\nfifth", 49, 47)
+}
+
+test "copy lines: copy last line up" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 43, 41) == state("first\nsecond line\nthird line\nfourth line\nfifth\nfifth", 43, 41)
+}
+
+test "copy lines: issue #1322: copy line up" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 28, 28) == state("first\nsecond line\nthird line\nthird line\nfourth line\nfifth", 28, 28)
+}
+
+test "copy lines: issue #1322: copy last line up" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 46, 46) == state("first\nsecond line\nthird line\nfourth line\nfifth\nfifth", 46, 46)
+}
+
+test "copy lines: copy many lines up" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 31, 6) == state("first\nsecond line\nthird line\nfourth line\nsecond line\nthird line\nfourth line\nfifth", 31, 6)
+}
+
+test "copy lines: ignore empty selection" {
+    assert after(.Copy(false), "first\nsecond line\nthird line\nfourth line\nfifth", 6, 0) == state("first\nfirst\nsecond line\nthird line\nfourth line\nfifth", 6, 0)
+}
+
+test "move lines: move first up / last down disabled" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 0, 0) == state("first\nsecond line\nthird line\nfourth line\nfifth", 0, 0)
+    assert after(.Move(true), "first\nsecond line\nthird line\nfourth line\nfifth", 41, 41) == state("first\nsecond line\nthird line\nfourth line\nfifth", 41, 41)
+}
+
+test "move lines: move first line down" {
+    assert after(.Move(true), "first\nsecond line\nthird line\nfourth line\nfifth", 3, 0) == state("second line\nfirst\nthird line\nfourth line\nfifth", 15, 12)
+}
+
+test "move lines: move 2nd line up" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 6, 6) == state("second line\nfirst\nthird line\nfourth line\nfifth", 0, 0)
+}
+
+test "move lines: issue #1322a: move 2nd line up" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 17, 17) == state("second line\nfirst\nthird line\nfourth line\nfifth", 11, 11)
+}
+
+test "move lines: issue #1322b: move last line up" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 46, 46) == state("first\nsecond line\nthird line\nfifth\nfourth line", 34, 34)
+}
+
+test "move lines: issue #1322c: move last line selected up" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 46, 41) == state("first\nsecond line\nthird line\nfifth\nfourth line", 34, 29)
+}
+
+test "move lines: move last line up" {
+    assert after(.Move(false), "first\nsecond line\nthird line\nfourth line\nfifth", 41, 41) == state("first\nsecond line\nthird line\nfifth\nfourth line", 29, 29)
+}
+
+test "move lines: move 4th line down" {
+    assert after(.Move(true), "first\nsecond line\nthird line\nfourth line\nfifth", 29, 29) == state("first\nsecond line\nthird line\nfifth\nfourth line", 35, 35)
+}
+
+test "move lines: move multiple lines down" {
+    assert after(.Move(true), "first\nsecond line\nthird line\nfourth line\nfifth", 32, 7) == state("first\nfifth\nsecond line\nthird line\nfourth line", 38, 13)
+}
+
+test "move lines: invisible selection is ignored" {
+    assert after(.Move(true), "first\nsecond line\nthird line\nfourth line\nfifth", 6, 0) == state("second line\nfirst\nthird line\nfourth line\nfifth", 18, 12)
+}
+
+test "comment: comment single line" {
+    assert after(.Comment, "some text\n\tsome more text", 0, 0) == state("!@# some text\n\tsome more text", 4, 4)
+}
+
+test "comment: detects indentation" {
+    assert after(.Comment, "\tsome text\n\tsome more text", 12, 0) == state("\t!@# some text\n\t!@# some more text", 16, 0)
+}
+
+test "comment: detects mixed indentation" {
+    assert after(.Comment, "\tsome text\n    some more text", 12, 0) == state("\t!@# some text\n    !@# some more text", 16, 0)
+}
+
+test "comment: ignores whitespace lines" {
+    assert after(.Comment, "\tsome text\n\t   \n\n\tsome more text", 18, 0) == state("\t!@# some text\n\t   \n\n\t!@# some more text", 22, 0)
+}
+
+test "comment: removes its own" {
+    assert after(.Comment, "\t!@# some text\n\t   \n\t\t!@# some more text", 21, 0) == state("\tsome text\n\t   \n\t\tsome more text", 17, 0)
+}
+
+test "comment: works in only whitespace" {
+    assert after(.Comment, "\t    \n\t\n\t\tsome more text", 8, 0) == state("\t!@#     \n\t!@# \n\t\tsome more text", 16, 0)
+}
+
+test "comment: bug 9697 - whitespace before comment token" {
+    assert after(.Comment, "\t !@#first\n\tsecond line", 0, 0) == state("\t first\n\tsecond line", 0, 0)
+}
+
+test "comment: bug 10162 - line comment before caret" {
+    assert after(.Comment, "first!@#\n\tsecond line", 0, 0) == state("!@# first!@#\n\tsecond line", 4, 4)
+}
+
+test "comment: comment single line - leading whitespace" {
+    assert after(.Comment, "first!@#\n\tsecond line", 11, 9) == state("first!@#\n\t!@# second line", 15, 9)
+}
+
+test "comment: ignores invisible selection" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 6, 0) == state("!@# first\n\tsecond line\nthird line\nfourth line\nfifth", 10, 4)
+}
+
+test "comment: multiple lines" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 9, 0) == state("!@# first\n!@# \tsecond line\nthird line\nfourth line\nfifth", 17, 4)
+}
+
+test "comment: multiple modes on multiple lines" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 33, 19) == state("first\n\tsecond line\n!@# third line\n!@# fourth line\nfifth", 41, 23)
+}
+
+test "comment: toggle single line" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 0) == state("!@# first\n\tsecond line\nthird line\nfourth line\nfifth", 4, 4)
+    assert after(.Comment, "!@# first\n\tsecond line\nthird line\nfourth line\nfifth", 3, 3) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 0)
+}
+
+test "comment: toggle multiple lines" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 9, 0) == state("!@# first\n!@# \tsecond line\nthird line\nfourth line\nfifth", 17, 4)
+    assert after(.Comment, "!@# first\n!@# \tsecond line\nthird line\nfourth line\nfifth", 16, 3) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 8, 0)
+}
+
+test "comment: issue #5964: Ctrl+/ to create comment when cursor is at the beginning of the line puts the cursor in a strange position" {
+    assert after(.Comment, "first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 0) == state("!@# first\n\tsecond line\nthird line\nfourth line\nfifth", 4, 4)
+}
+
+test "comment: issue #35673: Comment hotkeys throws the cursor before the comment" {
+    assert after(.Comment, "first\n\n\tsecond line\nthird line\nfourth line\nfifth", 6, 6) == state("first\n!@# \n\tsecond line\nthird line\nfourth line\nfifth", 10, 10)
+    assert after(.Comment, "first\n\t\n\tsecond line\nthird line\nfourth line\nfifth", 7, 7) == state("first\n\t!@# \n\tsecond line\nthird line\nfourth line\nfifth", 11, 11)
+}
+
+test "comment as block: fall back to block comment command" {
+    assert after(.Wrap("(", ")"), "first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 0) == state("( first )\n\tsecond line\nthird line\nfourth line\nfifth", 2, 2)
+}
+
+test "comment as block: fall back to block comment command - toggle" {
+    assert after(.Wrap("(", ")"), "(first)\n\tsecond line\nthird line\nfourth line\nfifth", 6, 1) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 5, 0)
+}
+
+test "comment as block: bug 9513 - expand single line to uncomment auto block" {
+    assert after(.Wrap("(", ")"), "first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 0) == state("( first )\n\tsecond line\nthird line\nfourth line\nfifth", 2, 2)
+}
+
+test "comment as block: bug 9691 - always expand selection to line boundaries" {
+    assert after(.Wrap("(", ")"), "first\n\tsecond line\nthird line\nfourth line\nfifth", 20, 2) == state("( first\n\tsecond line\nthird line )\nfourth line\nfifth", 22, 4)
+    assert after(.Wrap("(", ")"), "(first\n\tsecond line\nthird line)\nfourth line\nfifth", 30, 1) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 29, 0)
+}
+
+test "comment as block 2: no selection => uses indentation" {
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 0, 0) == state("\t\t<!@# first\t     #@!>\n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 0, 0)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\t<!@#first\t    #@!>\n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 0, 0) == state("\t\tfirst\t   \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 0, 0)
+}
+
+test "comment as block 2: can remove" {
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 51, 51) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 51, 51)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 53, 53) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 53, 53)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 54, 54) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 53, 53)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 66, 53) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 58, 53)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 62, 57) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 58, 53)
+    assert after(.Wrap("<!@#", "#@!>"), "\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\t<!@#fifth#@!>\t\t", 68, 68) == state("\t\tfirst\t    \n\t\tsecond line\n\tthird line\nfourth line\n\t\tfifth\t\t", 60, 60)
+}
+
+test "comment as block 2: issue #993: Remove comment does not work consistently in HTML" {
+    assert after(.Wrap("<!@#", "#@!>"), "     asd qwe\n     asd qwe\n", 0, 26) == state("     <!@# asd qwe\n     asd qwe #@!>\n", 0, 36)
+    assert after(.Wrap("<!@#", "#@!>"), "     <!@#asd qwe\n     asd qwe#@!>\n", 0, 34) == state("     asd qwe\n     asd qwe\n", 0, 26)
+}
+
+test "block comment: empty selection wraps itself" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 2, 2) == state("fi<0  0>rst\n\tsecond line\nthird line\nfourth line\nfifth", 5, 5)
+}
+
+test "block comment: invisible selection ignored" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 6, 0) == state("<0 first\n 0>\tsecond line\nthird line\nfourth line\nfifth", 3, 9)
+}
+
+test "block comment: bug9511" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 5, 0) == state("<0 first 0>\n\tsecond line\nthird line\nfourth line\nfifth", 3, 8)
+    assert after(.Block, "<0first0>\n\tsecond line\nthird line\nfourth line\nfifth", 7, 2) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 5)
+}
+
+test "block comment: one line selection" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 5, 2) == state("fi<0 rst 0>\n\tsecond line\nthird line\nfourth line\nfifth", 5, 8)
+}
+
+test "block comment: one line selection toggle" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 5, 2) == state("fi<0 rst 0>\n\tsecond line\nthird line\nfourth line\nfifth", 5, 8)
+    assert after(.Block, "fi<0rst0>\n\tsecond line\nthird line\nfourth line\nfifth", 7, 4) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 2, 5)
+    assert after(.Block, "<0 first 0>\n\tsecond line\nthird line\nfourth line\nfifth", 9, 0) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 5)
+    assert after(.Block, "<0 first0>\n\tsecond line\nthird line\nfourth line\nfifth", 8, 0) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 5)
+    assert after(.Block, "<0first 0>\n\tsecond line\nthird line\nfourth line\nfifth", 8, 0) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 5)
+    assert after(.Block, "fi<0rst0>\n\tsecond line\nthird line\nfourth line\nfifth", 7, 4) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 2, 5)
+}
+
+test "block comment: multi line selection" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 9, 0) == state("<0 first\n\tse 0>cond line\nthird line\nfourth line\nfifth", 3, 12)
+}
+
+test "block comment: multi line selection toggle" {
+    assert after(.Block, "first\n\tsecond line\nthird line\nfourth line\nfifth", 9, 0) == state("<0 first\n\tse 0>cond line\nthird line\nfourth line\nfifth", 3, 12)
+    assert after(.Block, "<0first\n\tse0>cond line\nthird line\nfourth line\nfifth", 11, 2) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 9)
+    assert after(.Block, "<0 first\n\tse0>cond line\nthird line\nfourth line\nfifth", 12, 2) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 9)
+    assert after(.Block, "<0first\n\tse 0>cond line\nthird line\nfourth line\nfifth", 11, 2) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 9)
+    assert after(.Block, "<0 first\n\tse 0>cond line\nthird line\nfourth line\nfifth", 12, 2) == state("first\n\tsecond line\nthird line\nfourth line\nfifth", 0, 9)
+}
+
+test "block comment: fuzzy removes" {
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 15, 6) == state("asd qwe\nasd qwe", 4, 11)
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 15, 5) == state("asd qwe\nasd qwe", 4, 11)
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 15, 4) == state("asd qwe\nasd qwe", 4, 11)
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 15, 10) == state("asd qwe\nasd qwe", 4, 11)
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 11, 10) == state("asd qwe\nasd qwe", 4, 11)
+    assert after(.Block, "asd <0 qwe\nasd 0> qwe", 17, 10) == state("asd qwe\nasd qwe", 4, 11)
+}
+
+test "block comment: bug #30358" {
+    assert after(.Block, "<0 start 0> middle end", 19, 22) == state("<0 start 0> middle <0 end 0>", 22, 25)
+    assert after(.Block, "<0 start 0> middle <0 end 0>", 12, 18) == state("<0 start 0> <0 middle 0> <0 end 0>", 15, 21)
+}
+
+test "block comment: issue #34618" {
+    assert after(.Block, "<0  0> middle end", 3, 3) == state(" middle end", 0, 0)
+}

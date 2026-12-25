@@ -1,0 +1,292 @@
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language.markdown	c#
+569CD6 0000FF 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.modifier.public.cs	public
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.type.class.cs	class
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+4EC9B0 267F99 4EC9B0	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.type.class.cs	A
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.curlybrace.open.cs	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+569CD6 0000FF 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.modifier.public.cs	public
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+569CD6 0000FF 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.modifier.unsafe.cs	unsafe
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.type.void.cs	void
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.function.cs	F
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.parenthesis.open.cs	(
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.type.int.cs	int
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.parameter.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.separator.comma.cs	,
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 Data* ptr
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.parenthesis.close.cs	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.curlybrace.open.cs	{
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.type.var.cs	var
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.local.cs	a
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.cs	=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.readwrite.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.relational.cs	>
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp constant.numeric.decimal.cs	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.type.var.cs	var
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.local.cs	b
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.cs	=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.readwrite.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.bitwise.shift.cs	>>
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp constant.numeric.decimal.cs	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.type.var.cs	var
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.local.cs	c
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.cs	=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.readwrite.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.compound.bitwise.cs	>>=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp constant.numeric.decimal.cs	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp storage.type.var.cs	var
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.local.cs	d
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.cs	=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.readwrite.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.compound.bitwise.cs	>>>=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp constant.numeric.decimal.cs	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.type.int.cs	int
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.function.cs	G
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.parenthesis.open.cs	(
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.parenthesis.close.cs	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.arrow.cs	=>
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.readwrite.cs	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.arithmetic.cs	+
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp constant.numeric.decimal.cs	1
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	        
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.type.int.cs	int
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+9CDCFE 001080 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp entity.name.variable.local.cs	ptrAccess
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp keyword.operator.assignment.cs	=
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.object.cs	ptr
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.accessor.pointer.cs	->
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp variable.other.object.property.cs	field
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.terminator.statement.cs	;
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp	
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.curlybrace.close.cs	}
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.csharp punctuation.curlybrace.close.cs	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language.markdown	ts
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts storage.type.function.ts	function
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.definition.function.ts entity.name.function.ts	f
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts variable.parameter.ts	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts meta.type.annotation.ts support.type.primitive.ts	number
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts	 
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	a
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.relational.ts	>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	b
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.bitwise.shift.ts	>>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	c
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.compound.bitwise.ts	>>=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts	d
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.compound.bitwise.ts	>>>=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts storage.type.ts	const
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts entity.name.function.ts	G
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts	 
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.return.type.arrow.ts keyword.operator.type.annotation.ts	:
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.return.type.arrow.ts	 
+4EC9B0 267F99 4EC9B0	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.return.type.arrow.ts support.type.primitive.ts	number
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts meta.return.type.arrow.ts	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts meta.arrow.ts	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts variable.other.readwrite.ts	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts keyword.operator.arithmetic.ts	+
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts meta.var.expr.ts constant.numeric.decimal.ts	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.terminator.statement.ts	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescript meta.function.ts meta.block.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language.markdown	tsx
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx storage.type.function.tsx	function
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.definition.function.tsx entity.name.function.tsx	Component
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx punctuation.definition.parameters.begin.tsx	(
+FFA657 953800 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx variable.parameter.tsx	i
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx meta.type.annotation.tsx keyword.operator.type.annotation.tsx	:
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx meta.type.annotation.tsx	 
+4EC9B0 267F99 4EC9B0	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx meta.type.annotation.tsx support.type.primitive.tsx	number
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.parameters.tsx punctuation.definition.parameters.end.tsx	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx	 
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.definition.block.tsx	{
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	a
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx variable.other.readwrite.tsx	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.relational.tsx	>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx constant.numeric.decimal.tsx	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.terminator.statement.tsx	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	b
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx variable.other.readwrite.tsx	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.bitwise.shift.tsx	>>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx constant.numeric.decimal.tsx	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.terminator.statement.tsx	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	c
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx variable.other.readwrite.tsx	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.compound.bitwise.tsx	>>=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx constant.numeric.decimal.tsx	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.terminator.statement.tsx	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx	var
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx	d
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx variable.other.readwrite.tsx	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.compound.bitwise.tsx	>>>=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx constant.numeric.decimal.tsx	1
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.terminator.statement.tsx	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx	
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx	const
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx	 
+D2A8FF 8250DF DCDCAA	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx entity.name.function.tsx	G
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx	=
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx	 
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.parameters.tsx punctuation.definition.parameters.begin.tsx	(
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.parameters.tsx punctuation.definition.parameters.end.tsx	)
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.return.type.arrow.tsx keyword.operator.type.annotation.tsx	:
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.return.type.arrow.tsx	 
+4EC9B0 267F99 4EC9B0	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.return.type.arrow.tsx support.type.primitive.tsx	number
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.return.type.arrow.tsx	 
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx storage.type.function.arrow.tsx	=>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx	 
+808080 800000 808080	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx	<
+7EE787 116329 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx entity.name.tag.tsx	span
+808080 800000 808080	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx	>
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx punctuation.section.embedded.begin.tsx	{
+C9D1D9 1F2328 9CDCFE	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.embedded.expression.tsx variable.other.readwrite.tsx	i
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.embedded.expression.tsx	 
+D4D4D4 000000 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.embedded.expression.tsx keyword.operator.arithmetic.tsx	+
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.embedded.expression.tsx	 
+B5CEA8 098658 B5CEA8	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx meta.embedded.expression.tsx constant.numeric.decimal.tsx	1
+FF7B72 CF222E 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx meta.jsx.children.tsx punctuation.section.embedded.end.tsx	}
+808080 800000 808080	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.begin.tsx	</
+7EE787 116329 569CD6	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx entity.name.tag.tsx	span
+808080 800000 808080	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx meta.var.expr.tsx meta.arrow.tsx meta.tag.without-attributes.tsx punctuation.definition.tag.end.tsx	>
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.terminator.statement.tsx	;
+C9D1D9 1F2328 D4D4D4	text.html.markdown markup.fenced_code.block.markdown meta.embedded.block.typescriptreact meta.function.tsx meta.block.tsx punctuation.definition.block.tsx	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	```

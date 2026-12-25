@@ -1,0 +1,94 @@
+FF7B72 CF222E 569CD6	source.rust keyword.other.rust storage.type.rust	let
+BBBEBF 202020 CCCCCC	source.rust	 
+C9D1D9 1F2328 9CDCFE	source.rust variable.other.rust	_
+BBBEBF 202020 CCCCCC	source.rust	 
+D4D4D4 000000 D4D4D4	source.rust keyword.operator.assignment.equal.rust	=
+BBBEBF 202020 CCCCCC	source.rust	 
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust string.quoted.byte.raw.rust	b
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x00
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x01
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x02
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x03
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x04
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x05
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x06
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x07
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x08
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x09
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0a
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0b
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0c
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0d
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0e
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.bit.rust	x0f
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a0
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a1
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a2
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a3
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a4
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a5
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a6
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a7
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a8
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	a9
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	aa
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	ab
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	ac
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	ad
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	ae
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	x
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust	af\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust constant.character.escape.backslash.rust	\
+D7BA7D EE0000 D7BA7D	source.rust string.quoted.double.rust constant.character.escape.rust	n
+A5D6FF 0A3069 CE9178	source.rust string.quoted.double.rust punctuation.definition.string.rust	"
+BBBEBF 202020 CCCCCC	source.rust punctuation.semi.rust	;

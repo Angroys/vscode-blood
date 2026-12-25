@@ -1,0 +1,164 @@
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	project
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	    
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	target
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	name
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	jar
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	mkdir
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	dir
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	build/jar
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	/>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	jar
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	destfile
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	build/jar/HelloWorld.jar
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	basedir
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	build/classes
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	            
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	manifest
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	                
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	attribute
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	name
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	Main-Class
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	value
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	oata.HelloWorld
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	/>
+BBBEBF 202020 CCCCCC	text.xml	            
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	manifest
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	jar
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	    
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	target
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	    
+8B949E 6E7781 6A9955	text.xml comment.block.xml punctuation.definition.comment.xml	<!--
+8B949E 6E7781 6A9955	text.xml comment.block.xml	 The stuff below was added for extra tokenizer testing 
+8B949E 6E7781 6A9955	text.xml comment.block.xml punctuation.definition.comment.xml	-->
+BBBEBF 202020 CCCCCC	text.xml	   
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	character
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	id
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	Lucy
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.namespace.xml	hr
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml	:
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	name
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	Lucy
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.namespace.xml	hr
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml	:
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	name
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.namespace.xml	hr
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml	:
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	born
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	1952-03-03
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.namespace.xml	hr
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml	:
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	born
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	qualification
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	bossy, crabby and selfish
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	qualification
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	   
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	character
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	    
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	VisualState.Setters
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	Setter
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	Target
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	inputPanel.Orientation
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	Value
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	Vertical
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	/>
+BBBEBF 202020 CCCCCC	text.xml	        
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	<
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	Setter
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	Target
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	inputButton.Margin
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	 
+9CDCFE E50000 9CDCFE	text.xml meta.tag.xml entity.other.attribute-name.localname.xml	Value
+BBBEBF 202020 CCCCCC	text.xml meta.tag.xml	=
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml	"
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml	0,4,0,0
+A5D6FF 0000FF CE9178	text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml	"
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	/>
+BBBEBF 202020 CCCCCC	text.xml	    
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	VisualState.Setters
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	</
+7EE787 116329 569CD6	text.xml meta.tag.xml entity.name.tag.localname.xml	project
+808080 800000 808080	text.xml meta.tag.xml punctuation.definition.tag.xml	>

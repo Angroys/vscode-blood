@@ -1,0 +1,123 @@
+/// Scope selectors of injected rules, after `matcher.ts` of vscode-textmate (MIT, Microsoft).
+namespace textmate
+
+enum Test {
+    /// These scopes, in this order, with others in between.
+    Path(Vec<str>)
+    Not(u64)
+    All(Vec<u64>)
+    Any(Vec<u64>)
+}
+
+struct Selector { rank: i8, tests: Vec<Test>, root: u64 }
+
+fn selector_words(s: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let i: u64 = 0
+    while i < s.len() {
+        let c = s.byte(i)
+        if (c == 'L' || c == 'R') && i + 1 < s.len() && s.byte(i + 1) == ':' { out.push(s[i..i + 2].clone()); i += 2; continue }
+        if name_byte(c) {
+            let from = i
+            while i < s.len() && (name_byte(s.byte(i)) || s.byte(i) == ':' || s.byte(i) == '-') { i += 1 }
+            out.push(s[from..i].clone())
+            continue
+        }
+        if c == ',' || c == '|' || c == '-' || c == '(' || c == ')' { out.push(s[i..i + 1].clone()) }
+        i += 1
+    }
+    out
+}
+
+fn name_byte(c: u8) -> bool { std.text.is_ascii_alnum(c) || c == '.' || c == '_' || c == '*' }
+
+fn Selector.read(text: str) -> Vec<Selector> {
+    let words = selector_words(text)
+    let out: Vec<Selector> = []
+    let at: u64 = 0
+    while at < words.len() {
+        let s = Selector { rank: 0, tests: [], root: 0 }
+        if words[at] == "L:" { s.rank = -1; at += 1 } else if words[at] == "R:" { s.rank = 1; at += 1 }
+        let (root, next) = s.both(words, at)
+        s.root = root
+        out.push(s)
+        at = next
+        if at >= words.len() || words[at] != "," { break }
+        at += 1
+    }
+    out
+}
+
+fn Selector.put(mut s: Selector, move t: Test) -> u64 { s.tests.push(t); s.tests.len() - 1 }
+
+/// Conditions side by side must all hold.
+fn Selector.both(mut s: Selector, words: Vec<str>, from: u64) -> (u64, u64) {
+    let all: Vec<u64> = []
+    let at = from
+    while true {
+        let (one, next) = s.one(words, at)
+        let .Some(id) = one else { break }
+        all.push(id)
+        at = next
+    }
+    (s.put(.All(all)), at)
+}
+
+fn Selector.one(mut s: Selector, words: Vec<str>, from: u64) -> (Option<u64>, u64) {
+    if from >= words.len() { return (.None, from) }
+    if words[from] == "-" {
+        let (inner, next) = s.one(words, from + 1)
+        // Something that is always false is negated when nothing follows.
+        let id = inner ?? s.put(.Any([]))
+        return (.Some(s.put(.Not(id))), next)
+    }
+    if words[from] == "(" {
+        let any: Vec<u64> = []
+        let at = from + 1
+        while true {
+            let (id, next) = s.both(words, at)
+            any.push(id)
+            at = next
+            if at < words.len() && (words[at] == "|" || words[at] == ",") { at += 1; continue }
+            break
+        }
+        if at < words.len() && words[at] == ")" { at += 1 }
+        return (.Some(s.put(.Any(any))), at)
+    }
+    let path: Vec<str> = []
+    let at = from
+    while at < words.len() && name_byte(words[at].byte(0)) { path.push(words[at].clone()); at += 1 }
+    if path.len() == 0 { return (.None, from) }
+    (.Some(s.put(.Path(path))), at)
+}
+
+fn Selector.holds(s: Selector, id: u64, around: Vec<str>) -> bool {
+    match s.tests[id] {
+        .Not(x) => !s.holds(x, around)
+        .All(xs) => { for x in xs { if !s.holds(x, around) { return false } }; true }
+        .Any(xs) => { for x in xs { if s.holds(x, around) { return true } }; false }
+        .Path(path) => {
+            let at: u64 = 0
+            for p in path {
+                let found = false
+                while at < around.len() && !found { found = scope_matches(around[at], p); at += 1 }
+                if !found { return false }
+            }
+            true
+        }
+    }
+}
+
+/// `around` starts with the outermost scope.
+fn Selector.matches(s: Selector, around: Vec<str>) -> bool { s.holds(s.root, around) }
+
+test "selectors" {
+    let s = Selector.read("L:text.html - (comment | meta.tag), R:source.js string")
+    assert s.len() == 2
+    assert s[0].rank == -1 && s[1].rank == 1
+    assert s[0].matches(["text.html.basic"])
+    assert !s[0].matches(["text.html.basic", "comment.block.html"])
+    assert !s[0].matches(["text.html.basic", "meta.tag"])
+    assert s[1].matches(["source.js", "meta.x", "string.quoted"])
+    assert !s[1].matches(["string.quoted", "source.js"])
+}

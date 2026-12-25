@@ -1,0 +1,37 @@
+FF7B72 CF222E 569CD6	source.ts meta.class.ts storage.type.class.ts	class
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.class.ts entity.name.type.class.ts	A2
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	 
+569CD6 0000FF 569CD6	source.ts meta.class.ts storage.modifier.ts	extends
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.class.ts entity.other.inherited-class.ts	B1
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts punctuation.definition.block.ts	{
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.class.ts storage.modifier.ts	public
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.field.declaration.ts	 
+FFA657 953800 9CDCFE	source.ts meta.class.ts meta.field.declaration.ts meta.definition.property.ts variable.object.property.ts	count
+D4D4D4 000000 D4D4D4	source.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts support.type.primitive.ts	number
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.class.ts meta.field.declaration.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.field.declaration.ts	 
+B5CEA8 098658 B5CEA8	source.ts meta.class.ts meta.field.declaration.ts constant.numeric.decimal.ts	9
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts punctuation.terminator.statement.ts	;
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts	
+569CD6 0000FF 569CD6	source.ts meta.class.ts meta.method.declaration.ts storage.modifier.ts	public
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts	resolveNextGeneration
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+FFA657 953800 9CDCFE	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts variable.parameter.ts	cell
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts keyword.operator.type.annotation.ts	:
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts	 
+4EC9B0 267F99 4EC9B0	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts	A2
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts	 
+C9D1D9 1F2328 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	{
+C9D1D9 1F2328 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.block.ts	
+C9D1D9 1F2328 CCCCCC	source.ts meta.class.ts meta.method.declaration.ts meta.block.ts punctuation.definition.block.ts	}
+BBBEBF 202020 CCCCCC	source.ts meta.class.ts punctuation.definition.block.ts	}

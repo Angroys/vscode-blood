@@ -1,0 +1,248 @@
+/// Moving and extending cursors.
+namespace editor
+
+@derive(Copy, Eq)
+pub enum Move {
+    Left, Right, Up, Down
+    PageUp(u64), PageDown(u64)
+    /// First the first character that is not white space, then the start of the line.
+    Home
+    /// The end of the row on screen, then the end of the line.
+    End
+    /// The start and the end of the line, always.
+    LineStart, LineEnd
+    Top, Bottom
+    WordLeft(Stop), WordRight(Stop)
+    PartLeft, PartRight
+}
+
+fn next_offset(d: model.Document, at: u64) -> u64 {
+    if at >= d.len() { return d.len() }
+    let c = d.tree.byte_at(at)
+    if c == '\r' && d.tree.byte_at(at + 1) == '\n' { return at + 2 }
+    if c < 128 && d.tree.byte_at(at + 1) < 128 { return at + 1 }
+    let p = d.tree.position_at(at)
+    let line = d.tree.line(p.line)
+    if p.col >= line.len() { return at + 1 }
+    let col = line.floor_char_boundary(p.col)
+    d.tree.line_start(p.line) + std.text.next_grapheme(line, col)
+}
+
+fn prev_offset(d: model.Document, at: u64) -> u64 {
+    if at == 0 { return 0 }
+    let c = d.tree.byte_at(at - 1)
+    if c == '\n' && at >= 2 && d.tree.byte_at(at - 2) == '\r' { return at - 2 }
+    if c < 128 { return at - 1 }
+    let p = d.tree.position_at(at)
+    let line = d.tree.line(p.line)
+    let col = line.floor_char_boundary(std.num.min(p.col, line.len()))
+    if col == 0 { return at - 1 }
+    d.tree.line_start(p.line) + std.text.prev_grapheme(line, col)
+}
+
+/// How a line of the document is broken on screen.
+pub fn Editor.breaks(e: Editor, line: str) -> Wrap { if e.wrap is .Some(r) { wrap_line(line, r) } else { Wrap.none() } }
+
+/// Moves up or down by rows on screen and keeps the column that the cursor started from.
+fn Editor.vertical(e: Editor, d: model.Document, s: model.Sel, from: u64, lines: i64) -> model.Sel {
+    let tab = e.options.tab_size
+    let p = d.tree.position_at(from)
+    let text = d.tree.line(p.line)
+    let w = e.breaks(text)
+    let row = w.row(p.col, s.before && from == s.head)
+    let (base, indent) = w.column(row)
+    let goal = if s.goal == model.NO_GOAL { visible_column(text, p.col, tab) - base + indent } else { s.goal }
+    let last = d.tree.line_count() - 1
+    let out = s
+    out.before = false
+    let line = p.line
+    let left = (if lines < 0 { -lines } else { lines }).to_u64()
+    if lines < 0 {
+        loop {
+            if left <= row { row -= left; break }
+            left -= row + 1
+            if line == 0 || (e.wrap is .None && left > line - 1) { out.head = 0; out.goal = NO_COLUMN; return out }
+            line -= 1
+            // Without broken lines there is no need to look at the ones between.
+            if e.wrap is .None { line -= left; left = 0 } else { w = e.breaks(d.tree.line(line)) }
+            row = w.rows() - 1
+        }
+    } else {
+        loop {
+            let rest = w.rows() - 1 - row
+            if left <= rest { row += left; break }
+            left -= rest + 1
+            if line == last || (e.wrap is .None && line + 1 + left > last) { out.head = d.len(); out.goal = NO_COLUMN; return out }
+            line += 1
+            if e.wrap is .None { line += left; left = 0 } else { w = e.breaks(d.tree.line(line)) }
+            row = 0
+        }
+    }
+    let there = d.tree.line(line)
+    let (a, z) = w.span(row, there.len())
+    let (start, moved) = w.column(row)
+    let at = byte_from(there, a, start, z, start + if goal > moved { goal - moved } else { 0 }, tab)
+    out.head = d.tree.line_start(line) + at
+    out.before = at == z && row + 1 < w.rows()
+    out.goal = goal
+    out
+}
+
+/// Whether there is a row above or below.
+fn Editor.can_step(e: Editor, d: model.Document, s: model.Sel, down: bool) -> bool {
+    let p = d.tree.position_at(s.head)
+    let w = e.breaks(d.tree.line(p.line))
+    let row = w.row(p.col, s.before)
+    if down { row + 1 < w.rows() || p.line + 1 < d.tree.line_count() } else { row > 0 || p.line > 0 }
+}
+
+const NO_COLUMN: u64 = model.NO_GOAL
+
+/// Where one cursor goes, as the new head and the column to remember.
+fn Editor.target(e: Editor, d: model.Document, s: model.Sel, how: Move, extend: bool) -> model.Sel {
+    let seps = e.options.separators
+    let several = e.sels.len() > 1
+    let at = s.head
+    let p = d.tree.position_at(at)
+    let base = at - p.col
+    let head: u64 = match how {
+        .Left => if !extend && !s.is_empty() { s.from() } else { prev_offset(d, at) }
+        .Right => if !extend && !s.is_empty() { s.to() } else { next_offset(d, at) }
+        .Up => return e.vertical(d, s, if extend { at } else { s.from() }, -1)
+        .Down => return e.vertical(d, s, if extend { at } else { s.to() }, 1)
+        .PageUp(n) => return e.vertical(d, s, at, -n.to_i64())
+        .PageDown(n) => return e.vertical(d, s, at, n.to_i64())
+        .Home => {
+            let line = d.tree.line(p.line)
+            let w = e.breaks(line)
+            let row = w.row(p.col, s.before)
+            if row > 0 {
+                let (a, z) = w.span(row, line.len())
+                let begin = a + indent_len(line[a..z])
+                if p.col != begin { return model.Sel { anchor: s.anchor, head: base + begin } }
+            }
+            let first = indent_len(line)
+            if p.col == first { base } else { base + first }
+        }
+        .LineStart => base
+        .End => {
+            let line = d.tree.line(p.line)
+            let w = e.breaks(line)
+            let row = w.row(p.col, s.before)
+            let z = w.span(row, line.len()).1
+            if row + 1 < w.rows() && p.col != z { return model.Sel { anchor: s.anchor, head: base + z, before: true } }
+            d.tree.line_end(p.line)
+        }
+        .LineEnd => d.tree.line_end(p.line)
+        .Top => 0
+        .Bottom => d.len()
+        .WordLeft(stop) => {
+            if p.col == 0 && p.line > 0 {
+                let line = d.tree.line(p.line - 1)
+                d.tree.line_start(p.line - 1) + left_on_line(line, seps, line.len(), stop, several)
+            } else { base + left_on_line(d.tree.line(p.line), seps, p.col, stop, several) }
+        }
+        .WordRight(stop) => {
+            let line = d.tree.line(p.line)
+            if p.col >= line.len() && p.line + 1 < d.tree.line_count() {
+                d.tree.line_start(p.line + 1) + right_on_line(d.tree.line(p.line + 1), seps, 0, stop, true)
+            } else { base + right_on_line(line, seps, p.col, stop, false) }
+        }
+        .PartLeft => if p.col == 0 { prev_offset(d, at) } else { base + part_stop_left(d.tree.line(p.line), seps, p.col) }
+        .PartRight => {
+            let line = d.tree.line(p.line)
+            if p.col >= line.len() { next_offset(d, at) } else { base + part_stop_right(line, seps, p.col) }
+        }
+    }
+    model.Sel { anchor: s.anchor, head }
+}
+
+/// Moves every cursor, or its end only when `extend` is set.
+pub fn Editor.go(mut e: Editor, mut d: model.Document, how: Move, extend: bool) {
+    let out: Vec<model.Sel> = []
+    for s in e.sels {
+        let t = e.target(d, s, how, extend)
+        if !extend { t.anchor = t.head }
+        out.push(t)
+    }
+    e.select(mut d, move out)
+}
+
+/// Adds a cursor on the line above or below every cursor.
+pub fn Editor.add_cursors(mut e: Editor, mut d: model.Document, down: bool) {
+    let out = e.sels.clone()
+    for s in e.sels {
+        if !e.can_step(d, s, down) { continue }
+        let step: i64 = if down { 1 } else { -1 }
+        let head = e.vertical(d, s, s.head, step)
+        let anchor = if s.is_empty() { head } else { e.vertical(d, model.Sel { anchor: s.anchor, head: s.anchor }, s.anchor, step) }
+        out.push(model.Sel { anchor: anchor.head, head: head.head, goal: head.goal, before: head.before })
+    }
+    e.select(mut d, move out)
+}
+
+/// Leaves only the main cursor, or without other cursors removes its selection.
+pub fn Editor.escape(mut e: Editor, mut d: model.Document) {
+    let first = e.sels[0]
+    let next: Vec<model.Sel> = if e.sels.len() > 1 { [first] } else { [model.Sel.at(first.head)] }
+    e.select(mut d, move next)
+}
+
+pub fn Editor.select_all(mut e: Editor, mut d: model.Document) { let n = d.len(); e.select(mut d, [model.Sel.range(0, n)]) }
+
+/// Extends every selection to whole lines, then to the next line.
+pub fn Editor.expand_lines(mut e: Editor, mut d: model.Document) {
+    let out: Vec<model.Sel> = []
+    for s in e.sels {
+        let a = d.tree.position_at(s.from()).line
+        let b = d.tree.position_at(s.to()).line
+        out.push(model.Sel.range(d.tree.line_start(a), if b + 1 < d.tree.line_count() { d.tree.line_start(b + 1) } else { d.len() }))
+    }
+    e.select(mut d, move out)
+}
+
+/// Puts a cursor at the end of every selected line.
+pub fn Editor.split_lines(mut e: Editor, mut d: model.Document) {
+    let out: Vec<model.Sel> = []
+    for s in e.sels {
+        if s.is_empty() { continue }
+        let a = d.tree.position_at(s.from()).line
+        let b = d.tree.position_at(s.to())
+        for l in a..b.line { out.push(model.Sel.at(d.tree.line_end(l))) }
+        if b.col > 0 { out.push(model.Sel.at(s.to())) }
+    }
+    if out.len() > 0 { e.select(mut d, move out) }
+}
+
+/// A rectangle of cursors between two points given as line and screen column.
+pub fn Editor.select_columns(mut e: Editor, mut d: model.Document, from: (u64, u64), to: (u64, u64)) {
+    let tab = e.options.tab_size
+    let out: Vec<model.Sel> = []
+    let down = to.0 >= from.0
+    let n = if down { to.0 - from.0 } else { from.0 - to.0 }
+    for i in 0..=n {
+        let l = if down { from.0 + i } else { from.0 - i }
+        if l >= d.tree.line_count() { continue }
+        let line = d.tree.line(l)
+        // Lines that end before the rectangle get no cursor, unless they are the first.
+        if i > 0 && visible_column(line, line.len(), tab) < std.num.min(from.1, to.1) { continue }
+        let base = d.tree.line_start(l)
+        out.push(model.Sel.range(base + column_at(line, from.1, tab), base + column_at(line, to.1, tab)))
+    }
+    // The cursor that was moved last is the main one.
+    out.reverse()
+    if out.len() > 0 { e.select(mut d, move out) }
+}
+
+/// The word at an offset, or the white space there.
+pub fn Editor.word_range(e: Editor, d: model.Document, at: u64) -> (u64, u64) {
+    let p = d.tree.position_at(at)
+    let (a, b) = word_span(d.tree.line(p.line), e.options.separators, p.col)
+    (at - p.col + a, at - p.col + b)
+}
+
+/// The word that touches an offset.
+pub fn Editor.word_text(e: Editor, d: model.Document, at: u64) -> Option<(u64, u64)> {
+    let p = d.tree.position_at(at)
+    if word_at(d.tree.line(p.line), e.options.separators, p.col) is .Some(w) { .Some((at - p.col + w.start, at - p.col + w.end)) } else { .None }
+}

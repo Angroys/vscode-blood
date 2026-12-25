@@ -1,0 +1,248 @@
+/// Cursors over a document. The commands in the other files of this folder change the document
+/// through `Editor.commit`, which moves every cursor and records one undo step.
+namespace editor
+
+pub struct Options {
+    pub tab_size: u64 = 4
+    pub insert_spaces: bool = true
+    pub separators: str = SEPARATORS
+    pub auto_close: bool = true
+    pub auto_surround: bool = true
+    pub auto_indent: bool = true
+    pub empty_copies_line: bool = true
+}
+
+/// Where the text around a cursor is, for pairs that do not close inside strings or comments.
+@derive(Copy, Eq)
+pub enum Place { Code, Comment, String }
+
+pub struct Editor {
+    /// The first cursor is the main one.
+    pub sels: Vec<model.Sel>
+    pub options: Options
+    /// Offsets of closing characters that were inserted automatically and can be typed over.
+    priv closers: Vec<u64>
+    /// Occurrences are added as whole words, because it began with a bare cursor.
+    priv whole_words: bool = false
+    /// How long lines are broken on screen, which moving up and down follows.
+    pub wrap: Option<WrapRule> = .None
+}
+
+pub fn Editor.new(move options: Options) -> Editor { Editor { sels: [model.Sel.at(0)], options, closers: [] } }
+
+/// What happens at one cursor: `text` replaces a range, and the selection afterwards is given in
+/// bytes from the start of `text`.
+struct Change {
+    /// Index of the cursor.
+    who: u64
+    from: u64
+    to: u64
+    text: str
+    anchor: u64
+    head: u64
+}
+
+/// A change that leaves the cursor behind the new text.
+fn put(who: u64, from: u64, to: u64, move text: str) -> Change {
+    let n = text.len()
+    Change { who, from, to, text, anchor: n, head: n }
+}
+
+/// Applies one change per cursor. Where two overlap, the later one starts at the end of the first.
+fn Editor.commit(mut e: Editor, mut d: model.Document, move changes: Vec<Change>, kind: model.EditKind) {
+    if changes.len() == 0 { return }
+    changes.sort_by { a, b => a.from.cmp(b.from).then(a.to.cmp(b.to)) }
+    let before = e.sels.clone()
+    let edits: Vec<model.Edit> = []
+    let added: i64 = 0
+    let past: u64 = 0
+    for c in changes {
+        let from = std.num.max(c.from, past)
+        let to = std.num.max(c.to, from)
+        past = to
+        let start = (from.to_i64() + added).to_u64()
+        e.sels[c.who] = model.Sel.range(start + c.anchor, start + c.head)
+        added += c.text.len().to_i64() - (to - from).to_i64()
+        if from != to || c.text.len() > 0 { edits.push(model.Edit { from, to, text: c.text.clone() }) }
+    }
+    // Cursors without a change of their own move with the text around them.
+    let own: Vec<bool> = Vec.filled(e.sels.len(), false)
+    for c in changes { own[c.who] = true }
+    for i in 0..e.sels.len() {
+        if own[i] { continue }
+        e.sels[i] = model.Sel.range(model.moved(edits, before[i].anchor), model.moved(edits, before[i].head))
+    }
+    e.settle()
+    e.move_closers(edits)
+    d.edit(move edits, kind, before, e.sels)
+}
+
+/// Applies edits that do not belong to single cursors; the cursors keep their place in the text.
+fn Editor.commit_edits(mut e: Editor, mut d: model.Document, move edits: Vec<model.Edit>, move after: Vec<model.Sel>) {
+    let before = e.sels.clone()
+    e.sels = after
+    e.closers.clear()
+    e.settle()
+    d.close_group()
+    d.edit(move edits, .Other, before, e.sels)
+    d.close_group()
+}
+
+/// Applies edits from outside, such as a formatter's; cursors stay at their text.
+pub fn Editor.apply(mut e: Editor, mut d: model.Document, move edits: Vec<model.Edit>) {
+    if edits.len() == 0 { return }
+    let after = [model.Sel.range(model.moved(edits, s.anchor), model.moved(edits, s.head)) for s in e.sels]
+    e.commit_edits(mut d, move edits, move after)
+}
+
+fn Editor.move_closers(mut e: Editor, edits: Vec<model.Edit>) {
+    let kept: Vec<u64> = []
+    for c in e.closers {
+        // A closer that was itself replaced is gone.
+        if edits.any({ x => x.from <= c && c < x.to }) { continue }
+        kept.push(model.moved(edits, c))
+    }
+    e.closers = kept
+}
+
+/// Merges cursors that overlap or touch, like `CursorCollection.normalize`. The order in which they
+/// were added stays, and a merged cursor takes the place of the oldest.
+pub fn Editor.settle(mut e: Editor) {
+    if e.sels.len() < 2 { return }
+    let order: Vec<u64> = [i for i in 0..e.sels.len()]
+    order.sort_by { a, b => e.sels[a].from().cmp(e.sels[b].from()).then(e.sels[a].to().cmp(e.sels[b].to())) }
+    let gone: Vec<bool> = Vec.filled(e.sels.len(), false)
+    let cur = order[0]
+    for k in 1..order.len() {
+        let next = order[k]
+        let a = e.sels[cur]
+        let b = e.sels[next]
+        let touch = b.from() < a.to() || (b.from() == a.to() && (a.is_empty() || b.is_empty()))
+        if !touch { cur = next; continue }
+        let old = std.num.min(cur, next)
+        let lost = std.num.max(cur, next)
+        let from = std.num.min(a.from(), b.from())
+        let to = std.num.max(a.to(), b.to())
+        let keep = e.sels[old]
+        let forward = if keep.is_empty() { e.sels[lost].anchor <= e.sels[lost].head } else { keep.anchor <= keep.head }
+        let joined = if forward { model.Sel.range(from, to) } else { model.Sel.range(to, from) }
+        joined.goal = keep.goal
+        e.sels[old] = joined
+        gone[lost] = true
+        cur = old
+    }
+    let left: Vec<model.Sel> = []
+    for i in 0..e.sels.len() { if !gone[i] { left.push(e.sels[i]) } }
+    e.sels = left
+}
+
+/// Sets the cursors, after which typing starts a new undo step.
+pub fn Editor.select(mut e: Editor, mut d: model.Document, move sels: Vec<model.Sel>) {
+    e.sels = sels
+    e.whole_words = false
+    e.settle()
+    d.close_group()
+    // Moving away from an automatic closer forgets it.
+    let line = d.tree.position_at(e.sels[0].head).line
+    e.closers.retain { c => d.tree.position_at(c).line == line }
+}
+
+pub fn Editor.undo(mut e: Editor, mut d: model.Document) -> bool {
+    let .Some(s) = d.undo() else { return false }
+    e.sels = s
+    e.closers.clear()
+    true
+}
+
+pub fn Editor.redo(mut e: Editor, mut d: model.Document) -> bool {
+    let .Some(s) = d.redo() else { return false }
+    e.sels = s
+    e.closers.clear()
+    true
+}
+
+/// Moves the cursors of a second view after another view changed the document.
+pub fn Editor.follow(mut e: Editor, d: model.Document, edits: Vec<model.Edit>) {
+    for s in mut e.sels {
+        s = model.Sel.range(std.num.min(model.moved(edits, s.anchor), d.len()), std.num.min(model.moved(edits, s.head), d.len()))
+    }
+    e.settle()
+}
+
+/// First and last line of every selection, in order and without repeats. A selection that ends at
+/// the start of a line does not count that line.
+fn Editor.line_ranges(e: Editor, d: model.Document) -> Vec<(u64, u64)> {
+    let out: Vec<(u64, u64)> = []
+    for s in e.sels {
+        let a = d.tree.position_at(s.from())
+        let b = d.tree.position_at(s.to())
+        out.push((a.line, if b.line > a.line && b.col == 0 { b.line - 1 } else { b.line }))
+    }
+    out.sort_by { x, y => x.0.cmp(y.0).then(x.1.cmp(y.1)) }
+    let merged: Vec<(u64, u64)> = []
+    for r in out {
+        let n = merged.len()
+        if n > 0 && r.0 <= merged[n - 1].1 { merged[n - 1].1 = std.num.max(merged[n - 1].1, r.1) }
+        else { merged.push(r) }
+    }
+    merged
+}
+
+/// Columns a character takes on screen at column `at`.
+pub fn cell_width(c: u32, at: u64, tab: u64) -> u64 {
+    if c == 9 { return tab - at % tab }
+    if c < 0x300 { return 1 }
+    std.text.char_width(std.text.scalar_char(1, 1, c, true))
+}
+
+/// Screen column of a byte column.
+pub fn visible_column(line: str, col: u64, tab: u64) -> u64 { column_from(line, 0, 0, col, tab) }
+
+/// The same, starting at byte `from`, whose column is known.
+pub fn column_from(line: str, from: u64, base: u64, col: u64, tab: u64) -> u64 {
+    let out = base
+    let i = from
+    while i < col && i < line.len() {
+        let c = line.byte(i)
+        if c < 128 { out += if c == '\t' { tab - out % tab } else { 1 }; i += 1; continue }
+        let next = std.text.next_grapheme(line, i)
+        out += std.text.str_width_range(line, i, next)
+        i = next
+    }
+    out
+}
+
+/// Byte column whose screen column is closest to `want`, on a character border.
+pub fn column_at(line: str, want: u64, tab: u64) -> u64 { byte_from(line, 0, 0, line.len(), want, tab) }
+
+/// The same between the bytes `from`, whose column is `base`, and `to`.
+pub fn byte_from(line: str, from: u64, base: u64, to: u64, want: u64, tab: u64) -> u64 {
+    let at = base
+    let i = from
+    while i < to {
+        let c = line.byte(i)
+        let next = if c < 128 { i + 1 } else { std.text.next_grapheme(line, i) }
+        let w = if c == '\t' { tab - at % tab } else if c < 128 { 1 } else { std.text.str_width_range(line, i, next) }
+        if at + w > want { return if want > at && (want - at) * 2 > w { next } else { i } }
+        at += w
+        i = next
+    }
+    to
+}
+
+/// How many bytes of white space a line starts with.
+pub fn indent_len(line: str) -> u64 {
+    let i: u64 = 0
+    while i < line.len() && (line.byte(i) == ' ' || line.byte(i) == '\t') { i += 1 }
+    i
+}
+
+/// White space for an indentation of so many screen columns.
+pub fn Options.indent(o: Options, columns: u64) -> str {
+    if o.insert_spaces { " ".repeat(columns) } else { "${"\t".repeat(columns / o.tab_size)}${" ".repeat(columns % o.tab_size)}" }
+}
+
+/// Rewrites white space with the tabs or spaces of these options.
+pub fn Options.normal(o: Options, white: str) -> str { o.indent(visible_column(white, white.len(), o.tab_size)) }
+
+fn min_max(a: u64, b: u64) -> (u64, u64) { if a <= b { (a, b) } else { (b, a) } }

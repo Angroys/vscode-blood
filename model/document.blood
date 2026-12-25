@@ -1,0 +1,365 @@
+/// An open file: its text, how it is stored on disk, and its undo history.
+namespace model
+
+@derive(Copy, Eq)
+pub enum Eol { Lf, CrLf }
+
+pub fn Eol.text(e: Eol) -> str {
+    match e {
+        .Lf => "\n"
+        .CrLf => "\r\n"
+    }
+}
+
+/// How a file was stored. Other encodings have to be added here and in `decode` and `encode`.
+@derive(Copy, Eq)
+pub enum Encoding { Utf8, Utf8Bom, Utf16Le, Utf16Be }
+
+/// The name in the status bar.
+pub fn Encoding.label(e: Encoding) -> str {
+    match e {
+        .Utf8 => "UTF-8"
+        .Utf8Bom => "UTF-8 with BOM"
+        .Utf16Le => "UTF-16 LE"
+        .Utf16Be => "UTF-16 BE"
+    }
+}
+
+/// Replaces the bytes from `from` to `to` with `text`.
+@derive(Eq)
+pub struct Edit {
+    pub from: u64
+    pub to: u64
+    pub text: str
+}
+
+/// No column is remembered.
+pub const NO_GOAL: u64 = 0xffffffffffffffff
+
+/// A cursor with its selection, in byte offsets.
+@derive(Copy, Eq)
+pub struct Sel {
+    /// Where the selection started.
+    pub anchor: u64
+    /// Where the cursor is.
+    pub head: u64
+    /// The column that moving up and down aims for.
+    pub goal: u64 = NO_GOAL
+    /// Where a long line is broken, the cursor stands at the end of the upper row and not at the
+    /// start of the lower one.
+    pub before: bool = false
+}
+
+pub fn Sel.at(offset: u64) -> Sel { Sel { anchor: offset, head: offset } }
+pub fn Sel.range(anchor: u64, head: u64) -> Sel { Sel { anchor, head } }
+pub fn Sel.from(s: Sel) -> u64 { std.num.min(s.anchor, s.head) }
+pub fn Sel.to(s: Sel) -> u64 { std.num.max(s.anchor, s.head) }
+pub fn Sel.is_empty(s: Sel) -> bool { s.anchor == s.head }
+
+/// What an edit was, which decides where undo stops.
+@derive(Copy, Eq)
+pub enum EditKind { Other, Typing, FirstSpace, MoreSpace, DeleteLeft, DeleteRight }
+
+/// One press of undo.
+struct Group {
+    /// Inverse edits, one list for every applied list, oldest first.
+    steps: Vec<Vec<Edit>>
+    before: Vec<Sel>
+    after: Vec<Sel>
+    /// Names the state of the text after this group.
+    id: u64
+}
+
+/// In `version`, `old` lines from `from` on became `new` lines.
+@derive(Copy, Eq)
+pub struct LineChange { pub version: u64, pub from: u64, pub old: u64, pub new: u64 }
+
+const KEPT_CHANGES: u64 = 64
+
+pub struct Document {
+    pub tree: PieceTree
+    pub eol: Eol
+    pub encoding: Encoding
+    /// Counts every change of the text.
+    pub version: u64
+    /// The first line that changed since someone last set this to `NO_GOAL`.
+    pub changed_line: u64
+    /// While more than one view shows this document, every applied list of edits is kept here
+    /// until the views have followed.
+    pub shared: bool = false
+    pub trail: Vec<Vec<Edit>> = []
+    /// The lines that the latest versions replaced, for those who keep something for every line.
+    pub changes: Vec<LineChange> = []
+    priv undos: Vec<Group>
+    priv redos: Vec<Group>
+    priv open: bool
+    priv last: EditKind
+    priv ids: u64
+    priv saved: u64
+}
+
+/// How many line breaks of each kind there are: `\r` alone, `\n` alone, `\r\n`.
+fn count_breaks(bytes: [u8]) -> (u64, u64, u64) {
+    let cr: u64 = 0
+    let lf: u64 = 0
+    let both: u64 = 0
+    let i: u64 = 0
+    while i < bytes.len() {
+        let c = bytes[i]
+        if c == '\n' { lf += 1 }
+        else if c == '\r' {
+            if i + 1 < bytes.len() && bytes[i + 1] == '\n' { both += 1; i += 1 } else { cr += 1 }
+        }
+        i += 1
+    }
+    (cr, lf, both)
+}
+
+/// Rewrites every line break as `eol`.
+pub fn with_eol(bytes: [u8], eol: str) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(bytes.len())
+    let from: u64 = 0
+    let i: u64 = 0
+    while i < bytes.len() {
+        let c = bytes[i]
+        if c != '\n' && c != '\r' { i += 1; continue }
+        out.push_bytes(bytes[from..i])
+        out.push_bytes(eol)
+        i += if c == '\r' && i + 1 < bytes.len() && bytes[i + 1] == '\n' { 2 } else { 1 }
+        from = i
+    }
+    out.push_bytes(bytes[from..])
+    out
+}
+
+fn from_utf16(bytes: [u8], big: bool) -> Vec<u8> {
+    let out = ""
+    let i: u64 = 0
+    let high: u32 = 0
+    while i + 1 < bytes.len() {
+        let a = bytes[i].to_u32()
+        let b = bytes[i + 1].to_u32()
+        let unit = if big { (a << 8) | b } else { (b << 8) | a }
+        i += 2
+        if unit >= 0xdc00 && unit < 0xe000 && high != 0 {
+            out.push_scalar(0x10000 + ((high - 0xd800) << 10) + (unit - 0xdc00))
+            high = 0
+            continue
+        }
+        if high != 0 { out.push_scalar(0xfffd); high = 0 }
+        if unit >= 0xd800 && unit < 0xdc00 { high = unit }
+        else if unit >= 0xdc00 && unit < 0xe000 { out.push_scalar(0xfffd) }
+        else { out.push_scalar(unit) }
+    }
+    if high != 0 { out.push_scalar(0xfffd) }
+    std.bytes.of_str(out)
+}
+
+fn to_utf16(text: str, big: bool) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(text.len() * 2)
+    let put: u32 = 0
+    for c in text.chars() {
+        let units: Vec<u32> = if c >= 0x10000 { [0xd800 + ((c - 0x10000) >> 10), 0xdc00 + ((c - 0x10000) & 0x3ff)] } else { [c] }
+        for u in units {
+            put = u
+            if big { out.push((put >> 8).to_u8()); out.push((put & 255).to_u8()) }
+            else { out.push((put & 255).to_u8()); out.push((put >> 8).to_u8()) }
+        }
+    }
+    out
+}
+
+/// Finds the encoding from the first bytes, and turns the rest into UTF-8.
+fn decode(move bytes: Vec<u8>) -> (Vec<u8>, Encoding) {
+    let n = bytes.len()
+    if n >= 3 && bytes[0] == 0xef && bytes[1] == 0xbb && bytes[2] == 0xbf {
+        bytes.drop_front(3)
+        return (bytes, .Utf8Bom)
+    }
+    if n >= 2 && bytes[0] == 0xff && bytes[1] == 0xfe { return (from_utf16(bytes.view_of()[2..], false), .Utf16Le) }
+    if n >= 2 && bytes[0] == 0xfe && bytes[1] == 0xff { return (from_utf16(bytes.view_of()[2..], true), .Utf16Be) }
+    (bytes, .Utf8)
+}
+
+pub fn Document.empty() -> Document { Document.from_bytes([]) }
+pub fn Document.from_text(text: str) -> Document { Document.from_bytes(std.bytes.of_str(text)) }
+
+/// Reads the bytes of a file. Bytes that are not valid UTF-8 stay as they are, and are saved again.
+/// Mixed line breaks become the kind that is used most, as in VS Code.
+pub fn Document.from_bytes(move bytes: Vec<u8>) -> Document {
+    let (text, encoding) = decode(move bytes)
+    let (cr, lf, both) = count_breaks(text)
+    let windows = cr + both > (cr + lf + both) / 2
+    let eol: Eol = if windows { .CrLf } else { .Lf }
+    if (windows && cr + lf > 0) || (!windows && cr + both > 0) { text = with_eol(text, eol.text()) }
+    Document {
+        tree: PieceTree.from_bytes(text), eol, encoding, version: 1, changed_line: 0
+        undos: [], redos: [], open: false, last: .Other, ids: 0, saved: 0
+    }
+}
+
+/// The bytes to write to disk.
+pub fn Document.to_bytes(d: Document) -> Vec<u8> {
+    match d.encoding {
+        .Utf8 => d.tree.slice(0, d.tree.len())
+        .Utf8Bom => {
+            let out: Vec<u8> = Vec.with_capacity(d.tree.len() + 3)
+            out.push_bytes(b"\xef\xbb\xbf")
+            d.tree.copy_to(0, d.tree.len(), mut out)
+            out
+        }
+        .Utf16Le => {
+            let out: Vec<u8> = b"\xff\xfe"
+            out.append_move(to_utf16(d.tree.all(), false))
+            out
+        }
+        .Utf16Be => {
+            let out: Vec<u8> = b"\xfe\xff"
+            out.append_move(to_utf16(d.tree.all(), true))
+            out
+        }
+    }
+}
+
+pub fn Document.len(d: Document) -> u64 { d.tree.len() }
+
+fn Document.state(d: Document) -> u64 { if d.undos.len() == 0 { 0 } else { d.undos[d.undos.len() - 1].id } }
+
+/// Whether the text differs from what was saved.
+pub fn Document.is_dirty(d: Document) -> bool { d.state() != d.saved }
+
+/// Call after the text was written to disk.
+pub fn Document.mark_saved(mut d: Document) {
+    d.close_group()
+    d.saved = d.state()
+}
+
+/// The text is not what is on disk, whatever is undone.
+pub fn Document.mark_unsaved(mut d: Document) { d.saved = std.u64.MAX }
+
+/// The next edit starts a new step for undo.
+pub fn Document.close_group(mut d: Document) { d.open = false; d.last = .Other }
+
+/// Applies edits without recording them. They must be in order and must not overlap.
+fn Document.apply(mut d: Document, edits: Vec<Edit>) -> Vec<Edit> {
+    let inverse: Vec<Edit> = Vec.with_capacity(edits.len())
+    let first = d.tree.position_at(edits[0].from).line
+    let old = d.tree.position_at(edits[edits.len() - 1].to).line - first + 1
+    let lines = d.tree.line_count()
+    let i = edits.len()
+    while i > 0 {
+        i -= 1
+        let e = edits[i]
+        // Text keeps its exact bytes here only if it is valid UTF-8; see `Edit.text`.
+        let gone = d.tree.text(e.from, e.to)
+        inverse.push(Edit { from: e.from, to: e.from + e.text.len(), text: gone })
+        d.tree.delete(e.from, e.to - e.from)
+        d.tree.insert(e.from, e.text)
+    }
+    inverse.reverse()
+    // Every inverse moves by what the edits before it added.
+    let added: i64 = 0
+    for k in 0..edits.len() {
+        inverse[k].from = (inverse[k].from.to_i64() + added).to_u64()
+        inverse[k].to = (inverse[k].to.to_i64() + added).to_u64()
+        added += edits[k].text.len().to_i64() - (edits[k].to - edits[k].from).to_i64()
+    }
+    d.version += 1
+    d.changed_line = std.num.min(d.changed_line, first)
+    if d.changes.len() >= 2 * KEPT_CHANGES { d.changes.drop_front(KEPT_CHANGES) }
+    d.changes.push(LineChange { version: d.version, from: first, old, new: old + d.tree.line_count() - lines })
+    if d.shared { d.trail.push(edits.clone()) }
+    inverse
+}
+
+/// VS Code's `shouldPushStackElementBetween`.
+fn stops_between(last: EditKind, next: EditKind) -> bool {
+    let typing = last is .Typing | .FirstSpace | .MoreSpace
+    if next is .DeleteLeft | .DeleteRight | .Other { return typing || last != next || next is .Other }
+    if last is .FirstSpace { return false }
+    let space = last is .MoreSpace
+    if next is .FirstSpace | .MoreSpace { return !space }
+    last != next
+}
+
+/// Applies edits and records them for undo. `before` and `after` are the selections around them.
+/// The edits must be in order and must not overlap; line breaks become those of the document.
+pub fn Document.edit(mut d: Document, move edits: Vec<Edit>, kind: EditKind, before: Vec<Sel>, after: Vec<Sel>) {
+    if edits.len() == 0 { return }
+    let eol = d.eol.text()
+    let inverse = d.apply(edits)
+    d.redos.clear()
+    d.ids += 1
+    if d.open && d.undos.len() > 0 && !stops_between(d.last, kind) {
+        let top = d.undos.len() - 1
+        d.undos[top].steps.push(inverse)
+        d.undos[top].after = after.clone()
+        d.undos[top].id = d.ids
+    } else {
+        d.undos.push(Group { steps: [inverse], before: before.clone(), after: after.clone(), id: d.ids })
+    }
+    d.open = true
+    d.last = kind
+}
+
+/// Text with the line breaks of this document.
+pub fn Document.fit(d: Document, text: str) -> str {
+    if !text.contains("\n") && !text.contains("\r") { return text.clone() }
+    std.text.from_utf8_lossy(with_eol(text, d.eol.text()))
+}
+
+/// Takes back one step; returns the selections from before it.
+pub fn Document.undo(mut d: Document) -> Option<Vec<Sel>> {
+    d.close_group()
+    let .Some(g) = d.undos.try_pop() else { return .None }
+    let back: Vec<Vec<Edit>> = []
+    let i = g.steps.len()
+    while i > 0 {
+        i -= 1
+        back.push(d.apply(g.steps[i]))
+    }
+    let before = g.before.clone()
+    g.steps = back
+    d.redos.push(g)
+    .Some(before)
+}
+
+pub fn Document.redo(mut d: Document) -> Option<Vec<Sel>> {
+    d.close_group()
+    let .Some(g) = d.redos.try_pop() else { return .None }
+    let back: Vec<Vec<Edit>> = []
+    let i = g.steps.len()
+    while i > 0 {
+        i -= 1
+        back.push(d.apply(g.steps[i]))
+    }
+    let after = g.after.clone()
+    g.steps = back
+    d.undos.push(g)
+    .Some(after)
+}
+
+/// Changes all line breaks as one edit.
+pub fn Document.set_eol(mut d: Document, eol: Eol, sels: Vec<Sel>) -> Vec<Sel> {
+    let spots: Vec<(Pos, Pos)> = [(d.tree.position_at(s.anchor), d.tree.position_at(s.head)) for s in sels]
+    let text = std.text.from_utf8_lossy(with_eol(d.tree.slice(0, d.tree.len()), eol.text()))
+    let len = d.tree.len()
+    d.eol = eol
+    d.edit([Edit { from: 0, to: len, text }], .Other, sels, sels)
+    [Sel.range(d.tree.offset_at(p.0), d.tree.offset_at(p.1)) for p in spots]
+}
+
+/// Where an offset lies after `edits`. A point inside a replaced range, or at its end, goes to the
+/// end of the new text.
+pub fn moved(edits: Vec<Edit>, offset: u64) -> u64 {
+    let added: i64 = 0
+    for e in edits {
+        if e.from > offset { break }
+        if offset <= e.to { return (e.from.to_i64() + added).to_u64() + e.text.len() }
+        added += e.text.len().to_i64() - (e.to - e.from).to_i64()
+    }
+    (offset.to_i64() + added).to_u64()
+}
+
+/// Whether the last recorded edit typed a space.
+pub fn Document.ends_with_space(d: Document) -> bool { d.open && d.last is .FirstSpace | .MoreSpace }

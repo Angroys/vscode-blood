@@ -1,0 +1,94 @@
+8B949E 6E7781 6A9955	source.r comment.line.number-sign.r punctuation.definition.comment.r	#
+8B949E 6E7781 6A9955	source.r comment.line.number-sign.r	 © Microsoft. All rights reserved.
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 Add together two numbers.
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FF7B72 CF222E 569CD6	source.r comment.line.roxygen.r keyword.other.r	@param
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FFA657 953800 9CDCFE	source.r comment.line.roxygen.r variable.parameter.r	x
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 A number.
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FF7B72 CF222E 569CD6	source.r comment.line.roxygen.r keyword.other.r	@param
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FFA657 953800 9CDCFE	source.r comment.line.roxygen.r variable.parameter.r	y
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 A number.
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FF7B72 CF222E 569CD6	source.r comment.line.roxygen.r keyword.other.r	@return
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 The sum of \code{x} and \code{y}.
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 
+FF7B72 CF222E 569CD6	source.r comment.line.roxygen.r keyword.other.r	@examples
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 add(1, 1)
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r punctuation.definition.comment.r	#'
+8B949E 6E7781 6A9955	source.r comment.line.roxygen.r	 add(10, 1)
+D2A8FF 8250DF DCDCAA	source.r meta.function.r entity.name.function.r	add
+BBBEBF 202020 CCCCCC	source.r meta.function.r	 
+D4D4D4 000000 D4D4D4	source.r meta.function.r keyword.operator.assignment.r	<-
+BBBEBF 202020 CCCCCC	source.r meta.function.r	 
+C586C0 AF00DB C586C0	source.r meta.function.r keyword.control.r	function
+BBBEBF 202020 CCCCCC	source.r meta.function.r punctuation.definition.parameters.begin.r	(
+C9D1D9 1F2328 9CDCFE	source.r meta.function.r meta.function.parameters.r variable.parameter.function.language.r	x
+BBBEBF 202020 CCCCCC	source.r meta.function.r meta.function.parameters.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function.r meta.function.parameters.r	 
+C9D1D9 1F2328 9CDCFE	source.r meta.function.r meta.function.parameters.r variable.parameter.function.language.r	y
+BBBEBF 202020 CCCCCC	source.r meta.function.r punctuation.definition.parameters.end.r	)
+BBBEBF 202020 CCCCCC	source.r	 
+BBBEBF 202020 CCCCCC	source.r punctuation.section.block.begin.bracket.curly.r	{
+BBBEBF 202020 CCCCCC	source.r	  x 
+D4D4D4 000000 D4D4D4	source.r keyword.operator.arithmetic.r	+
+BBBEBF 202020 CCCCCC	source.r	 y
+BBBEBF 202020 CCCCCC	source.r punctuation.section.block.end.bracket.curly.r	}
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r	add
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.begin.r	(
+B5CEA8 098658 B5CEA8	source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r	1
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	 
+D4D4D4 000000 D4D4D4	source.r meta.function-call.r meta.function-call.arguments.r keyword.operator.arithmetic.r	-
+B5CEA8 098658 B5CEA8	source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r	2
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	 
+B5CEA8 098658 B5CEA8	source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r	2.0
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.end.r	)
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r	add
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.begin.r	(
+B5CEA8 098658 B5CEA8	source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r	1.0e10
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	 
+B5CEA8 098658 B5CEA8	source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r	2.0e10
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.end.r	)
+DCDCAA 795E26 DCDCAA	source.r meta.function-call.r support.function.r	paste
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.begin.r	(
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.begin.r	"
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r	one
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.end.r	"
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	 
+569CD6 0000FF 569CD6	source.r meta.function-call.r meta.function-call.arguments.r constant.language.r	NULL
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.end.r	)
+DCDCAA 795E26 DCDCAA	source.r meta.function-call.r support.function.r	paste
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.begin.r	(
+569CD6 0000FF 569CD6	source.r meta.function-call.r meta.function-call.arguments.r constant.language.r	NA
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	 
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.begin.r	'
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r	two
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.end.r	'
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.end.r	)
+DCDCAA 795E26 DCDCAA	source.r meta.function-call.r support.function.r	paste
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.begin.r	(
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.begin.r	"
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r	multi-
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r	      line
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.end.r	"
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r	,
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r meta.function-call.arguments.r	      
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.begin.r	'
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r	multi-
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r	      line
+A5D6FF 0A3069 CE9178	source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.end.r	'
+BBBEBF 202020 CCCCCC	source.r meta.function-call.r punctuation.definition.arguments.end.r	)

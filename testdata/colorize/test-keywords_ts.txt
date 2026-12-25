@@ -1,0 +1,21 @@
+C586C0 AF00DB C586C0	source.ts meta.var.expr.ts keyword.control.export.ts	export
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts storage.type.ts	var
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts entity.name.function.ts	foo
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.var-single-variable.expr.ts	 
+D4D4D4 000000 D4D4D4	source.ts meta.var.expr.ts keyword.operator.assignment.ts	=
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.arrow.ts	 
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.begin.ts	(
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.arrow.ts meta.parameters.ts punctuation.definition.parameters.end.ts	)
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.arrow.ts	 
+FF7B72 CF222E 569CD6	source.ts meta.var.expr.ts meta.arrow.ts storage.type.function.arrow.ts	=>
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts meta.arrow.ts	 
+569CD6 0000FF 569CD6	source.ts meta.var.expr.ts new.expr.ts keyword.operator.new.ts	new
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts	 
+D2A8FF 8250DF DCDCAA	source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts entity.name.function.ts	RegExp
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts	(
+A5D6FF 0A3069 CE9178	source.ts meta.var.expr.ts new.expr.ts string.quoted.single.ts punctuation.definition.string.begin.ts	'
+A5D6FF 0A3069 CE9178	source.ts meta.var.expr.ts new.expr.ts string.quoted.single.ts punctuation.definition.string.end.ts	'
+BBBEBF 202020 CCCCCC	source.ts meta.var.expr.ts new.expr.ts meta.brace.round.ts	)
+BBBEBF 202020 CCCCCC	source.ts punctuation.terminator.statement.ts	;

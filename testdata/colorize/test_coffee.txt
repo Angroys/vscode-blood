@@ -1,0 +1,146 @@
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.heredoc.coffee punctuation.definition.string.begin.coffee	"""
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.heredoc.coffee	A CoffeeScript sample.
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.heredoc.coffee punctuation.definition.string.end.coffee	"""
+FF7B72 CF222E 569CD6	source.coffee meta.class.coffee storage.type.class.coffee	class
+BBBEBF 202020 CCCCCC	source.coffee meta.class.coffee	 
+4EC9B0 267F99 4EC9B0	source.coffee meta.class.coffee entity.name.type.class.coffee	Vehicle
+BBBEBF 202020 CCCCCC	source.coffee	  
+D2A8FF 8250DF DCDCAA	source.coffee meta.function.coffee entity.name.function.coffee	constructor
+D4D4D4 000000 D4D4D4	source.coffee meta.function.coffee keyword.operator.assignment.coffee	:
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee	(
+C9D1D9 1F2328 9CDCFE	source.coffee meta.function.coffee meta.parameters.coffee variable.parameter.function.readwrite.instance.coffee	@name
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+FF7B72 CF222E 569CD6	source.coffee meta.function.coffee storage.type.function.coffee	=>
+BBBEBF 202020 CCCCCC	source.coffee	  
+D2A8FF 8250DF DCDCAA	source.coffee meta.function.coffee entity.name.function.coffee	drive
+D4D4D4 000000 D4D4D4	source.coffee meta.function.coffee keyword.operator.assignment.coffee	:
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+FF7B72 CF222E 569CD6	source.coffee meta.function.coffee storage.type.function.coffee	=>
+BBBEBF 202020 CCCCCC	source.coffee	    
+D2A8FF 8250DF DCDCAA	source.coffee meta.function-call.coffee entity.name.function.coffee	alert
+BBBEBF 202020 CCCCCC	source.coffee meta.function-call.coffee	 
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee	"
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee	Drive 
+FF7B72 CF222E 569CD6	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	#{
+C9D1D9 1F2328 9CDCFE	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source variable.other.readwrite.instance.coffee	@name
+FF7B72 CF222E 569CD6	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	}
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee	"
+FF7B72 CF222E 569CD6	source.coffee meta.class.coffee storage.type.class.coffee	class
+BBBEBF 202020 CCCCCC	source.coffee meta.class.coffee	 
+4EC9B0 267F99 4EC9B0	source.coffee meta.class.coffee entity.name.type.class.coffee	Car
+BBBEBF 202020 CCCCCC	source.coffee meta.class.coffee	 
+C586C0 AF00DB C586C0	source.coffee meta.class.coffee keyword.control.inheritance.coffee	extends
+BBBEBF 202020 CCCCCC	source.coffee meta.class.coffee	 
+4EC9B0 267F99 4EC9B0	source.coffee meta.class.coffee entity.other.inherited-class.coffee	Vehicle
+BBBEBF 202020 CCCCCC	source.coffee	  
+D2A8FF 8250DF DCDCAA	source.coffee meta.function.coffee entity.name.function.coffee	drive
+D4D4D4 000000 D4D4D4	source.coffee meta.function.coffee keyword.operator.assignment.coffee	:
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+FF7B72 CF222E 569CD6	source.coffee meta.function.coffee storage.type.function.coffee	=>
+BBBEBF 202020 CCCCCC	source.coffee	    
+D2A8FF 8250DF DCDCAA	source.coffee meta.function-call.coffee entity.name.function.coffee	alert
+BBBEBF 202020 CCCCCC	source.coffee meta.function-call.coffee	 
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee	"
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee	Driving 
+FF7B72 CF222E 569CD6	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	#{
+C9D1D9 1F2328 9CDCFE	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source variable.other.readwrite.instance.coffee	@name
+FF7B72 CF222E 569CD6	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee	}
+A5D6FF 0A3069 CE9178	source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee	"
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	c
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee	 
+569CD6 0000FF 569CD6	source.coffee meta.class.instance.constructor.coffee keyword.operator.new.coffee	new
+BBBEBF 202020 CCCCCC	source.coffee meta.class.instance.constructor.coffee	 
+4EC9B0 267F99 4EC9B0	source.coffee meta.class.instance.constructor.coffee entity.name.type.instance.coffee	Car
+BBBEBF 202020 CCCCCC	source.coffee	 
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee	"
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee	Volvo
+A5D6FF 0A3069 CE9178	source.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee	"
+C586C0 AF00DB C586C0	source.coffee keyword.control.coffee	while
+BBBEBF 202020 CCCCCC	source.coffee	 
+D2A8FF 8250DF DCDCAA	source.coffee meta.function-call.coffee entity.name.function.coffee	onTheRoad
+BBBEBF 202020 CCCCCC	source.coffee meta.function-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee meta.function-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee	  
+C9D1D9 1F2328 9CDCFE	source.coffee variable.other.object.coffee	c
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee punctuation.separator.method.period.coffee	.
+D2A8FF 8250DF DCDCAA	source.coffee meta.method-call.coffee entity.name.function.coffee	drive
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee	)
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	vehicles
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	(
+569CD6 0000FF 569CD6	source.coffee meta.class.instance.constructor.coffee keyword.operator.new.coffee	new
+BBBEBF 202020 CCCCCC	source.coffee meta.class.instance.constructor.coffee	 
+4EC9B0 267F99 4EC9B0	source.coffee meta.class.instance.constructor.coffee entity.name.type.instance.coffee	Car
+BBBEBF 202020 CCCCCC	source.coffee	 
+C586C0 AF00DB C586C0	source.coffee keyword.control.coffee	for
+BBBEBF 202020 CCCCCC	source.coffee	 i 
+C586C0 AF00DB C586C0	source.coffee keyword.control.coffee	in
+BBBEBF 202020 CCCCCC	source.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee punctuation.definition.array.begin.bracket.square.coffee	[
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	1
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.slice.inclusive.coffee	..
+B5CEA8 098658 B5CEA8	source.coffee constant.numeric.decimal.coffee	100
+BBBEBF 202020 CCCCCC	source.coffee punctuation.definition.array.end.bracket.square.coffee	]
+BBBEBF 202020 CCCCCC	source.coffee meta.brace.round.coffee	)
+D2A8FF 8250DF DCDCAA	source.coffee meta.function.coffee entity.name.function.coffee	startRace
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee meta.function.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee	(
+C9D1D9 1F2328 9CDCFE	source.coffee meta.function.coffee meta.parameters.coffee variable.parameter.function.coffee	vehicles
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee meta.function.coffee	 
+FF7B72 CF222E 569CD6	source.coffee meta.function.coffee storage.type.function.coffee	->
+BBBEBF 202020 CCCCCC	source.coffee	 
+BBBEBF 202020 CCCCCC	source.coffee punctuation.definition.array.begin.bracket.square.coffee	[
+C9D1D9 1F2328 9CDCFE	source.coffee variable.other.object.coffee	vehicle
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee punctuation.separator.method.period.coffee	.
+D2A8FF 8250DF DCDCAA	source.coffee meta.method-call.coffee entity.name.function.coffee	drive
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee	(
+BBBEBF 202020 CCCCCC	source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee	)
+BBBEBF 202020 CCCCCC	source.coffee	 
+C586C0 AF00DB C586C0	source.coffee keyword.control.coffee	for
+BBBEBF 202020 CCCCCC	source.coffee	 vehicle 
+C586C0 AF00DB C586C0	source.coffee keyword.control.coffee	in
+BBBEBF 202020 CCCCCC	source.coffee	 vehicles
+BBBEBF 202020 CCCCCC	source.coffee punctuation.definition.array.end.bracket.square.coffee	]
+FFA657 953800 9CDCFE	source.coffee variable.assignment.coffee	fancyRegExp
+BBBEBF 202020 CCCCCC	source.coffee	 
+D4D4D4 000000 D4D4D4	source.coffee keyword.operator.assignment.coffee	=
+BBBEBF 202020 CCCCCC	source.coffee	 
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee punctuation.definition.string.begin.coffee	///
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+CE9178 D16969 CE9178	source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp	(
+D16969 811F3F D16969	source.coffee string.regexp.multiline.coffee meta.group.regexp constant.character.character-class.regexp	\d
+D7BA7D 000000 D7BA7D	source.coffee string.regexp.multiline.coffee meta.group.regexp keyword.operator.quantifier.regexp	+
+CE9178 D16969 CE9178	source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp	)
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee	 numbers
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+CE9178 D16969 CE9178	source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp	(
+D16969 811F3F D16969	source.coffee string.regexp.multiline.coffee meta.group.regexp constant.character.character-class.regexp	\w
+D7BA7D 000000 D7BA7D	source.coffee string.regexp.multiline.coffee meta.group.regexp keyword.operator.quantifier.regexp	*
+CE9178 D16969 CE9178	source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp	)
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee	 letters
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+DCDCAA EE0000 DCDCAA	source.coffee string.regexp.multiline.coffee keyword.control.anchor.regexp	$
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee	
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee	#
+8B949E 6E7781 6A9955	source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee	 the end
+A5D6FF 0A3069 D16969	source.coffee string.regexp.multiline.coffee punctuation.definition.string.end.coffee	///

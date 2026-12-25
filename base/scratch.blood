@@ -1,0 +1,14 @@
+/// Temporary folders for tests and the smoke run.
+namespace base
+
+pub fn scratch_dir(name: str) -> str needs { std.sys.Env, std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
+    let root = std.sys.Env.var("TMPDIR") ?? "/tmp"
+    if root.ends_with("/") { root = root[..root.len() - 1].clone() }
+    // Copies that start together can see the same time, so the folder must not exist yet.
+    let time = std.sys.Clock.wall().ns
+    for n in 0..1000u64 {
+        let dir = "$root/vscode-blood-$name-$time-$n"
+        if (try std.sys.Fs.create_dir_mode(dir, 0o700)) is .Ok(_) { return std.sys.Fs.resolve(dir)? }
+    }
+    fail std.sys.io(.Exists, root)
+}

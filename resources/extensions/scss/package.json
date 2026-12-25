@@ -1,0 +1,38 @@
+{
+ "name": "scss",
+ "displayName": "SCSS Language Basics",
+ "description": "Provides syntax highlighting, bracket matching and folding in SCSS files.",
+ "version": "10.0.0",
+ "publisher": "vscode",
+ "license": "MIT",
+ "contributes": {
+  "languages": [
+   {
+    "id": "scss",
+    "aliases": [
+     "SCSS",
+     "scss"
+    ],
+    "extensions": [
+     ".scss"
+    ],
+    "mimetypes": [
+     "text/x-scss",
+     "text/scss"
+    ],
+    "configuration": "./language-configuration.json"
+   }
+  ],
+  "grammars": [
+   {
+    "language": "scss",
+    "scopeName": "source.css.scss",
+    "path": "./syntaxes/scss.tmLanguage.json"
+   },
+   {
+    "scopeName": "source.sassdoc",
+    "path": "./syntaxes/sassdoc.tmLanguage.json"
+   }
+  ]
+ }
+}

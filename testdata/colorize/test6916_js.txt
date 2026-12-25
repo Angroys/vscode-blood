@@ -1,0 +1,46 @@
+C586C0 AF00DB C586C0	source.js keyword.control.loop.js	for
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	(
+FF7B72 CF222E 569CD6	source.js meta.var.expr.js storage.type.js	var
+BBBEBF 202020 CCCCCC	source.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js meta.var.expr.js keyword.operator.assignment.js	=
+B5CEA8 098658 B5CEA8	source.js meta.var.expr.js constant.numeric.decimal.js	0
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js keyword.operator.relational.js	<
+B5CEA8 098658 B5CEA8	source.js constant.numeric.decimal.js	9
+BBBEBF 202020 CCCCCC	source.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js keyword.operator.increment.js	++
+BBBEBF 202020 CCCCCC	source.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js punctuation.definition.block.js	{
+C586C0 AF00DB C586C0	source.js meta.block.js keyword.control.loop.js	for
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.brace.round.js	(
+FF7B72 CF222E 569CD6	source.js meta.block.js meta.var.expr.js storage.type.js	var
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.var.expr.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js	j
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js variable.other.readwrite.js	j
+D4D4D4 000000 D4D4D4	source.js meta.block.js keyword.operator.relational.js	<
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js variable.other.readwrite.js	i
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js variable.other.readwrite.js	j
+D4D4D4 000000 D4D4D4	source.js meta.block.js keyword.operator.increment.js	++
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.brace.round.js	)
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js punctuation.definition.block.js	{
+C586C0 AF00DB C586C0	source.js meta.block.js meta.block.js keyword.control.conditional.js	if
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js meta.brace.round.js	(
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js meta.block.js variable.other.readwrite.js	j
+D4D4D4 000000 D4D4D4	source.js meta.block.js meta.block.js keyword.operator.arithmetic.js	+
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js meta.block.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js meta.block.js meta.block.js keyword.operator.relational.js	<
+B5CEA8 098658 B5CEA8	source.js meta.block.js meta.block.js constant.numeric.decimal.js	3
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js meta.brace.round.js	)
+C586C0 AF00DB C586C0	source.js meta.block.js meta.block.js keyword.control.flow.js	return
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js	 
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js meta.block.js variable.other.readwrite.js	i
+D4D4D4 000000 D4D4D4	source.js meta.block.js meta.block.js keyword.operator.relational.js	<
+C9D1D9 1F2328 9CDCFE	source.js meta.block.js meta.block.js variable.other.readwrite.js	j
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js punctuation.terminator.statement.js	;
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js meta.block.js punctuation.definition.block.js	}
+C9D1D9 1F2328 CCCCCC	source.js meta.block.js punctuation.definition.block.js	}

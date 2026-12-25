@@ -1,0 +1,269 @@
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.1.markdown punctuation.definition.heading.markdown	#
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.1.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.1.markdown entity.name.section.markdown	Header 1
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.1.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.1.markdown punctuation.definition.heading.markdown	#
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown	Header 2
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown	###
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown	Header 3 ###             (Hashes on right are optional)
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown	Markdown plus h2 with a custom ID ##   {#id-goes-here}
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.link.title.begin.markdown	[
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown string.other.link.title.markdown	Link back to H2
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.link.title.end.markdown	]
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown	(
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown markup.underline.link.markdown	#id-goes-here
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown	)
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown	###
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown	Alternate heading styles:
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Alternate Header 1
+79C0FF 0550AE 569CD6	text.html.markdown meta.paragraph.markdown markup.heading.setext.1.markdown	==================
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Alternate Header 2
+79C0FF 0550AE 569CD6	text.html.markdown meta.paragraph.markdown markup.heading.setext.2.markdown	------------------
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	<!--
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html	 html madness 
+8B949E 6E7781 6A9955	text.html.markdown comment.block.html punctuation.definition.comment.html	-->
+808080 800000 808080	text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.tag.structure.div.start.html entity.name.tag.html	div
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.structure.div.start.html	 
+9CDCFE E50000 9CDCFE	text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html	custom-class
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html	"
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.structure.div.start.html	 
+9CDCFE E50000 9CDCFE	text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html entity.other.attribute-name.html	markdown
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html	1
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown	  
+808080 800000 808080	text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.tag.structure.div.start.html entity.name.tag.html	div
+808080 800000 808080	text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown	    nested div
+BBBEBF 202020 CCCCCC	text.html.markdown	  
+808080 800000 808080	text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.markdown meta.tag.structure.div.end.html entity.name.tag.html	div
+808080 800000 808080	text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown punctuation.whitespace.embedded.leading.html	  
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html	script
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html	 
+9CDCFE E50000 9CDCFE	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html entity.other.attribute-name.html	type
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html punctuation.definition.string.begin.html	'
+A5D6FF 0000FF CE9178	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html	text/x-koka
+A5D6FF 0000FF CE9178	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html punctuation.definition.string.end.html	'
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html	>
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.unknown	    function( x: int ) { return x*x; }
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.unknown	  
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html	script
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown	  This is a div _with_ underscores
+BBBEBF 202020 CCCCCC	text.html.markdown	  and a & 
+808080 800000 808080	text.html.markdown meta.tag.inline.b.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.tag.inline.b.start.html entity.name.tag.html	b
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.inline.b.start.html	 
+9CDCFE E50000 9CDCFE	text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html entity.other.attribute-name.html	class
+BBBEBF 202020 CCCCCC	text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html	bold
+A5D6FF 0000FF CE9178	text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.markdown meta.tag.inline.b.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown	bold
+808080 800000 808080	text.html.markdown meta.tag.inline.b.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.markdown meta.tag.inline.b.end.html entity.name.tag.html	b
+808080 800000 808080	text.html.markdown meta.tag.inline.b.end.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown	 element.
+BBBEBF 202020 CCCCCC	text.html.markdown punctuation.whitespace.embedded.leading.html	  
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html entity.name.tag.html	style
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.end.html	>
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css	    
+D7BA7D 116329 D7BA7D	text.html.markdown meta.embedded.block.html source.css meta.selector.css entity.name.tag.css	body
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css	 
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css	{
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css	 
+9CDCFE E50000 9CDCFE	text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-name.css support.type.property-name.css	font
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.separator.key-value.css	:
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css	 
+A5D6FF 0A3069 CE9178	text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css punctuation.definition.string.begin.css	"
+A5D6FF 0A3069 CE9178	text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css	Consolas
+A5D6FF 0A3069 CE9178	text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css punctuation.definition.string.end.css	"
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css	 
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css	}
+D4D4D4 000000 D4D4D4	text.html.markdown meta.embedded.block.html source.css	  
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html source.css-ignored-vscode	<
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html	/
+7EE787 116329 569CD6	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html entity.name.tag.html	style
+808080 800000 808080	text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.end.html	>
+808080 800000 808080	text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.begin.html	</
+7EE787 116329 569CD6	text.html.markdown meta.tag.structure.div.end.html entity.name.tag.html	div
+808080 800000 808080	text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.end.html	>
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Bullet lists are easy too
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	-
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Another one
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	+
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Another one
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	    
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	+
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	nested list
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	This is a paragraph, which is text surrounded by
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	whitespace. Paragraphs can be on one
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	line (or many), and can drone on for hours.
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Now some inline markup like 
+C9D1D9 1F2328 C586C0	text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown	_
+C9D1D9 1F2328 C586C0	text.html.markdown meta.paragraph.markdown markup.italic.markdown	italics
+C9D1D9 1F2328 C586C0	text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown	_
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	,  
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown	bold
+C9D1D9 1F2328 569CD6	text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown	**
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	,
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	and 
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown	code()
+79C0FF 0550AE CE9178	text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown	`
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	. Note that underscores
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	in_words_are ignored.
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	````
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language	application/json
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	  { value: ["or with a mime type"] }
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	````
+6A9955 0451A5 6A9955	text.html.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown	>
+7EE787 116329 CCCCCC	text.html.markdown markup.quote.markdown	 
+7EE787 116329 CCCCCC	text.html.markdown markup.quote.markdown meta.paragraph.markdown	Blockquotes are like quoted text in email replies
+6A9955 0451A5 6A9955	text.html.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown	>
+6A9955 0451A5 6A9955	text.html.markdown markup.quote.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown	>
+7EE787 116329 CCCCCC	text.html.markdown markup.quote.markdown markup.quote.markdown	 
+7EE787 116329 CCCCCC	text.html.markdown markup.quote.markdown markup.quote.markdown meta.paragraph.markdown	And, they can be nested
+FFA657 953800 6796E6	text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown	1.
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown	A numbered list
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown	    
+6A9955 0451A5 6A9955	text.html.markdown markup.list.numbered.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown	>
+7EE787 116329 CCCCCC	text.html.markdown markup.list.numbered.markdown markup.quote.markdown	 
+7EE787 116329 CCCCCC	text.html.markdown markup.list.numbered.markdown markup.quote.markdown meta.paragraph.markdown	Block quotes in list
+FFA657 953800 6796E6	text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown	2.
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown	Which is numbered
+FFA657 953800 6796E6	text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown	3.
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown	With periods and a space
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	And now some code:
+BBBEBF 202020 CCCCCC	text.html.markdown markup.raw.block.markdown	    // Code is just text indented a bit
+BBBEBF 202020 CCCCCC	text.html.markdown markup.raw.block.markdown	    which(is_easy) to_remember();
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	And a block
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	~~~
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	// Markdown extra adds un-indented code blocks too
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	if (this_is_more_code == true && !indented) {
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	    // tild wrapped code blocks, also not indented
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown	}
+BBBEBF 202020 CCCCCC	text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown	~~~
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Text with
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	two trailing spaces
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	(on the right)
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	can be used
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	for things like poems
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown	###
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown	Horizontal rules
+79C0FF 0550AE CCCCCC	text.html.markdown meta.separator.markdown	* * * *
+79C0FF 0550AE CCCCCC	text.html.markdown meta.separator.markdown	****
+79C0FF 0550AE CCCCCC	text.html.markdown meta.separator.markdown	--------------------------
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.link.description.begin.markdown	![
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.markdown	picture alt
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.link.description.end.markdown	]
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.metadata.markdown	(
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown markup.underline.link.image.markdown	/images/photo.jpeg
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown	 
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown punctuation.definition.string.begin.markdown	"
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown	Title is optional
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown punctuation.definition.string.end.markdown	"
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.metadata.markdown	)
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown	Markdown plus tables
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 Header 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 Header 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 Right  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.separator.table.markdown	------
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.separator.table.markdown	------
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.separator.table.markdown	-----:
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	  Cell  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	  Cell  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	   $10  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	  Cell  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	  Cell  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown	   $20  
+BBBEBF 202020 CCCCCC	text.html.markdown markup.table.markdown punctuation.definition.table.markdown	|
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Outer pipes on tables are optional
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Colon used for alignment (right versus left)
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown	Markdown plus definition lists
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown	 
+79C0FF 0550AE 569CD6	text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown	##
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Bottled water
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	: $ 1.25
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	: $ 1.55 (Large)
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Milk
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	Pop
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	: $ 1.75
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Multiple definitions and terms are possible
+FFA657 953800 6796E6	text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown	 
+BBBEBF 202020 CCCCCC	text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown	Definitions can include multiple paragraphs too
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	*
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.reference.markdown punctuation.definition.link.title.begin.markdown	[
+A5D6FF 0A3069 CE9178	text.html.markdown meta.paragraph.markdown meta.link.reference.markdown string.other.link.title.markdown	ABBR
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown meta.link.reference.markdown punctuation.definition.link.title.end.markdown	]
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	: Markdown plus abbreviations (produces an 
+808080 800000 808080	text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html punctuation.definition.tag.begin.html	<
+7EE787 116329 569CD6	text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html entity.name.tag.html	abbr
+808080 800000 808080	text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html punctuation.definition.tag.end.html	>
+BBBEBF 202020 CCCCCC	text.html.markdown meta.paragraph.markdown	 tag)

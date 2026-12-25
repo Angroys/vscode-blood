@@ -1,0 +1,179 @@
+/// A program in a pseudo-terminal: started, fed, resized and ended without ever waiting for it.
+namespace terminal
+
+/// What `pkg/pty` leaves out: finding out what runs in a terminal, and what is left of it.
+/// A slice becomes two arguments, its address and its length, as these functions want it.
+pub extern service Sys {
+    fn list_pids(kind: u32, info: u32, mut out: [u8]) -> i32 = "proc_listpids"
+    fn name_of(pid: i32, mut out: [u8]) -> i32 = "proc_name"
+    fn front_group(fd: i32) -> i32 = "tcgetpgrp"
+    fn session_of(pid: i32) -> i32 = "getsid"
+    fn kill(pid: i32, signal: i32) -> i32 = "kill"
+}
+
+const KILL: i32 = 9
+/// Bytes that are read at once.
+const CHUNK: u64 = 65536
+
+/// What to start, and where.
+@derive(Eq)
+pub struct Launch {
+    pub program: str
+    pub args: Vec<str> = []
+    pub cwd: str = ""
+    /// Added to the environment of this program, and taken out of it.
+    pub set: Vec<(str, str)> = []
+    pub unset: Vec<str> = []
+}
+
+@derive(Copy, Eq, Show)
+pub enum Got { Bytes, Nothing, End }
+
+@derive(Copy, Eq, Show)
+pub enum End { Code(u32), Signal(u32), Unknown }
+
+pub struct Shell {
+    /// A `pty.Pty` must be given back exactly once, which no plain struct can promise, so it lives
+    /// in a box and `close` empties that.
+    priv box: u64
+    /// To wait for output.
+    pub fd: i32
+    /// Also the number of its session.
+    pub pid: i32
+    /// Typed or pasted, but not taken by the program yet.
+    priv out: Vec<u8> = []
+    priv scratch: Vec<u8> = []
+    pub closed: bool = false
+}
+
+fn size_of(rows: u64, cols: u64) -> pty.WinSize { pty.WinSize.new(std.num.min(std.num.max(rows, 1), 4096).to_u16(), std.num.min(std.num.max(cols, 1), 4096).to_u16()) }
+
+/// Starts a program. The error says what went wrong in words for the user.
+pub fn Shell.start(l: Launch, rows: u64, cols: u64) -> std.Result<Shell, str> needs { pty.PtySys, std.os.Libc } {
+    let options = pty.SpawnOptions { cwd: l.cwd.clone(), env: .Overlay { set: l.set.clone(), unset: l.unset.clone() }, size: size_of(rows, cols) }
+    let p = pty.Pty.spawn(l.program, l.args, options) catch {
+        std.sys.IoError { kind, .. } => {
+            let why = if kind is .NotFound { if l.cwd.len() > 0 { "Path to shell executable \"${l.program}\" does not exist, or the starting directory (cwd) \"${l.cwd}\" does not exist" } else { "Path to shell executable \"${l.program}\" does not exist" } } else { "\"${l.program}\" cannot be started" }
+            return .Err(why)
+        }
+    }
+    let fd = p.wait_handle().as_raw_fd() ?? -1
+    let pid = p.process_id().raw().to_i32()
+    // Writing never waits for a program that does not read.
+    let _ = try std.os.fcntl_nonblocking(fd, true)
+    match std.hot.try_box_new<pty.Pty>(move p) {
+        .Ok(box) => .Ok(Shell { box, fd, pid })
+        .Err(p) => { let _ = p.kill_and_close(); .Err("Too many terminals") }
+    }
+}
+
+/// Reads what is there. `End` when nothing can come any more.
+pub fn Shell.read(mut s: Shell, mut into: Vec<u8>) -> Got needs { std.os.Libc } {
+    if s.closed { return .End }
+    if s.scratch.len() == 0 { s.scratch = Vec.filled(CHUNK, 0) }
+    loop {
+        let got: std.Result<i64, i32> = try { .Ok(std.os.Libc.read(s.fd, mut s.scratch)?) } catch { std.os.Errno { code } => .Err(code) }
+        match got {
+            .Ok(n) => { if n <= 0 { return .End }; into.push_bytes(s.scratch[..n.to_u64()]); return .Bytes }
+            .Err(code) => { if code == std.os.EINTR { continue }; return if code == std.os.EAGAIN { .Nothing } else { .End } }
+        }
+    }
+}
+
+/// Waits until there is something to read, but at most `ms`.
+pub fn Shell.wait(s: Shell, ms: i32) -> bool needs { std.os.Libc } {
+    if s.closed { return false }
+    let fds = std.os.poll_batch(s.fd, std.os.POLLIN)
+    let n: std.Result<i32, i32> = try { .Ok(std.os.Libc.poll(mut fds, std.ffi.CNfds.from_u64(1), ms)?) } catch { std.os.Errno { code } => .Err(code) }
+    if n is .Ok(k) { k > 0 } else { false }
+}
+
+/// Queues what was typed or pasted.
+pub fn Shell.send(mut s: Shell, what: [u8]) { if !s.closed { s.out.push_bytes(what) } }
+
+/// Hands over as much of the queue as the program takes. True if something is left.
+pub fn Shell.flush(mut s: Shell) -> bool needs { std.os.Libc } {
+    let at: u64 = 0
+    while at < s.out.len() {
+        let end = std.num.min(at + CHUNK, s.out.len())
+        let done: std.Result<i64, i32> = try { .Ok(std.os.Libc.write(s.fd, s.out[at..end])?) } catch { std.os.Errno { code } => .Err(code) }
+        match done {
+            .Ok(n) => { if n <= 0 { break }; at += n.to_u64() }
+            .Err(code) => { if code == std.os.EINTR { continue }; if code != std.os.EAGAIN { at = s.out.len() }; break }
+        }
+    }
+    if at >= s.out.len() { s.out.clear() } else if at > 0 { s.out.drop_front(at) }
+    s.out.len() > 0
+}
+
+pub fn Shell.resize(s: Shell, rows: u64, cols: u64) needs { pty.PtySys } {
+    if s.closed { return }
+    let p = std.hot.box_take<pty.Pty>(s.box)
+    let _ = try p.resize(size_of(rows, cols))
+    std.hot.box_put<pty.Pty>(s.box, move p)
+}
+
+/// How the program ended, if it did.
+pub fn Shell.ended(s: Shell) -> Option<End> needs { pty.PtySys } {
+    if s.closed { return .Some(.Unknown) }
+    let p = std.hot.box_take<pty.Pty>(s.box)
+    let e = p.try_wait()
+    std.hot.box_put<pty.Pty>(s.box, move p)
+    match e { .Some(.Exited(n)) => .Some(.Code(n)), .Some(.Signaled(n)) => .Some(.Signal(n)), .Some(.Unknown) => .Some(.Unknown), .None => .None }
+}
+
+/// Tells everything in the terminal that it goes away.
+pub fn Shell.hang_up(s: Shell) needs { pty.PtySys } {
+    if s.closed { return }
+    let p = std.hot.box_take<pty.Pty>(s.box)
+    let _ = try p.signal(.Hangup)
+    std.hot.box_put<pty.Pty>(s.box, move p)
+}
+
+/// Lets go of the terminal of a program that ended. What it left running on purpose stays.
+pub fn Shell.close(mut s: Shell) needs { pty.PtySys, std.os.Libc } {
+    if s.closed { return }
+    s.closed = true
+    s.out.clear()
+    let p = std.hot.box_into_inner<pty.Pty>(s.box)
+    let _ = p.kill_and_close()
+}
+
+/// Ends the program and everything else in its terminal, whether it wants to or not.
+pub fn Shell.kill(mut s: Shell) needs { pty.PtySys, std.os.Libc, Sys } {
+    if s.closed { return }
+    // A program may start another one while the list is made, so it is made again.
+    for _ in 0..5 { if kill_session(s.pid) == 0 { break } }
+    s.close()
+    for _ in 0..5 { if kill_session(s.pid) == 0 { break } }
+}
+
+/// Every process of a session.
+pub fn session(sid: i32) -> Vec<i32> needs { Sys } {
+    let out: Vec<i32> = []
+    if sid <= 1 { return out }
+    let all: Vec<u8> = Vec.filled(65536, 0)
+    let n = Sys.list_pids(1, 0, mut all)
+    let i: u64 = 0
+    while n > 0 && i + 4 <= n.to_u64() {
+        let pid = (all[i].to_u32() | all[i + 1].to_u32() << 8 | all[i + 2].to_u32() << 16 | all[i + 3].to_u32() << 24).to_i32()
+        if pid > 1 && Sys.session_of(pid) == sid { out.push(pid) }
+        i += 4
+    }
+    out
+}
+
+fn kill_session(sid: i32) -> u64 needs { Sys } {
+    let n: u64 = 0
+    for pid in session(sid) { if Sys.kill(pid, KILL) == 0 { n += 1 } }
+    n
+}
+
+/// The name of the program in front, as `ps` shows it.
+pub fn Shell.front(s: Shell) -> str needs { Sys } {
+    if s.closed { return "" }
+    let group = Sys.front_group(s.fd)
+    let name: Vec<u8> = Vec.filled(256, 0)
+    let n = Sys.name_of(if group > 1 { group } else { s.pid }, mut name)
+    if n <= 0 { "" } else { std.text.from_utf8_lossy(name[..n.to_u64()]) }
+}

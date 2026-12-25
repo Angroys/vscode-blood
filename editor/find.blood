@@ -1,0 +1,245 @@
+/// Find and replace in one document, and the commands that select more occurrences.
+namespace editor
+
+@derive(Eq)
+pub struct Query { pub text: str, pub regex: bool = false, pub match_case: bool = false, pub whole_word: bool = false }
+
+@derive(Copy, Eq)
+pub struct Hit { pub from: u64, pub to: u64 }
+
+pub struct Finder { priv m: regex.PcreMatcher, priv several_lines: bool, priv whole_word: bool }
+
+/// Hits beyond this many are not listed, as in VS Code.
+pub const HIT_LIMIT: u64 = 19999
+
+fn quote(s: str) -> str {
+    let out = ""
+    for c in s.chars() {
+        if c < 128 && !std.text.is_ascii_alnum(c.to_u8()) && c != '_' && c != '\n' { out.push("\\") }
+        out.push_char(c)
+    }
+    out
+}
+
+/// `Err` says what is wrong with the expression.
+pub fn Finder.new(q: Query) -> Result<Finder, str> {
+    let source = if q.regex { q.text.clone() } else { quote(q.text) }
+    let several_lines = if q.regex { q.text.contains("\\n") || q.text.contains("\\r") || q.text.contains("\\W") || q.text.contains("[^") || q.text.contains("\n") } else { q.text.contains("\n") }
+    match try regex.compile_pcre_with(source, regex.PcreOptions { case_insensitive: !q.match_case, multi_line: true, crlf: false }) {
+        .Ok(m) => .Ok(Finder { m, several_lines, whole_word: q.whole_word })
+        .Err(e) => .Err(e.why.clone())
+    }
+}
+
+fn in_word(c: u8) -> bool { c >= 128 || c != '\n' && c != '\r' && class_of(SEPARATORS, c) is .Word }
+
+fn word_edge(text: [u8], from: u64, to: u64) -> bool {
+    if from == to { return false }
+    (from == 0 || !in_word(text[from - 1]) || !in_word(text[from])) && (to == text.len() || !in_word(text[to]) || !in_word(text[to - 1]))
+}
+
+/// Calls `f` with every hit in `text`; it returns false to stop.
+pub fn Finder.each(f: Finder, text: [u8], each: (u64, u64) -> bool) {
+    let sc = f.m.scratch()
+    let at: u64 = 0
+    while at <= text.len() {
+        let .Some(s) = f.m.find_at_scratch(text, at, mut sc) else { return }
+        let ok = !f.whole_word || word_edge(text, s.lo, s.hi)
+        if ok && !each(s.lo, s.hi) { return }
+        at = if s.hi > s.lo { s.hi } else {
+            let k = s.hi + 1
+            while k < text.len() && text[k] >= 0x80 && text[k] < 0xc0 { k += 1 }
+            k
+        }
+    }
+}
+
+const BLOCK: u64 = 1 << 20
+
+/// Every hit in a range. Unless a hit can span lines, the text is read in blocks, so a large
+/// file is never copied as a whole.
+pub fn Finder.all(f: Finder, d: model.Document, from: u64, to: u64, limit: u64) -> Vec<Hit> {
+    let out: Vec<Hit> = []
+    let at = from
+    while at <= to && out.len() < limit {
+        let end = to
+        if !f.several_lines && to - at > BLOCK {
+            let line = d.tree.position_at(at + BLOCK).line + 1
+            end = std.num.min(to, if line < d.tree.line_count() { d.tree.line_start(line) } else { to })
+        }
+        let text = d.tree.slice(at, end)
+        // The empty line behind the last break belongs to the next block.
+        f.each(text) { a, b =>
+            if a == b && a == text.len() && end < to { return false }
+            out.push(Hit { from: at + a, to: at + b })
+            out.len() < limit
+        }
+        if end >= to { break }
+        at = end
+    }
+    out
+}
+
+/// The hit after `offset`, going around at the end. `touching` also takes one that starts there.
+pub fn next_hit(hits: Vec<Hit>, offset: u64) -> Option<u64> {
+    if hits.len() == 0 { return .None }
+    for i in 0..hits.len() { if hits[i].from >= offset { return .Some(i) } }
+    .Some(0)
+}
+
+pub fn previous_hit(hits: Vec<Hit>, offset: u64) -> Option<u64> {
+    if hits.len() == 0 { return .None }
+    let i = hits.len()
+    while i > 0 { i -= 1; if hits[i].to <= offset { return .Some(i) } }
+    .Some(hits.len() - 1)
+}
+
+fn Finder.groups(f: Finder, text: [u8], at: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    if f.m.captures_at(text, at) is .Some(c) {
+        for i in 0..c.len() { out.push(if c[i] is .Some(s) { std.text.from_utf8_lossy(text[s.lo..s.hi]) } else { "" }) }
+    }
+    out
+}
+
+/// Replaces these hits in one undo step and returns how many there were.
+pub fn Editor.replace_hits(mut e: Editor, mut d: model.Document, f: Finder, hits: Vec<Hit>, with: str, is_regex: bool, keep_case: bool) -> u64 {
+    if hits.len() == 0 { return 0 }
+    let r = if is_regex { Replacement.read(with) } else { Replacement.plain(with) }
+    let edits: Vec<model.Edit> = []
+    for h in hits {
+        // The lines around the hit let the expression look around.
+        let a = d.tree.line_start(d.tree.position_at(h.from).line)
+        let b = d.tree.line_end(d.tree.position_at(h.to).line)
+        let text = d.tree.slice(a, b)
+        let groups = f.groups(text, h.from - a)
+        if groups.len() == 0 { groups.push(d.tree.text(h.from, h.to)) }
+        edits.push(model.Edit { from: h.from, to: h.to, text: r.build(groups, keep_case) })
+    }
+    let n = edits.len()
+    let after = [model.Sel.range(model.moved(edits, s.anchor), model.moved(edits, s.head)) for s in e.sels]
+    e.commit_edits(mut d, move edits, move after)
+    n
+}
+
+/// What "add next occurrence" looks for: the selected text, or the whole word at the cursor.
+fn Editor.wanted(e: Editor, d: model.Document) -> Option<Query> {
+    let s = e.sels[0]
+    if s.is_empty() {
+        let (a, b) = e.word_text(d, s.head) ?? return .None
+        return .Some(Query { text: d.tree.text(a, b), match_case: true, whole_word: true })
+    }
+    let text = d.tree.text(s.from(), s.to())
+    .Some(Query { text, match_case: e.whole_words, whole_word: e.whole_words })
+}
+
+/// Selects the next (or previous) occurrence too. With only cursors, first selects their words.
+pub fn Editor.add_occurrence(mut e: Editor, mut d: model.Document, forward: bool) {
+    let any_empty = false
+    for s in e.sels { if s.is_empty() { any_empty = true } }
+    if any_empty {
+        let sels: Vec<model.Sel> = []
+        for s in e.sels {
+            if s.is_empty() { if e.word_text(d, s.head) is .Some((a, b)) { sels.push(model.Sel.range(a, b)); continue } }
+            sels.push(s)
+        }
+        e.select(mut d, sels)
+        e.whole_words = true
+        return
+    }
+    let .Some(q) = e.wanted(d) else { return }
+    let .Ok(f) = Finder.new(q) else { return }
+    let hits = f.all(d, 0, d.len(), HIT_LIMIT)
+    // The newest selection is the last one in the list.
+    let last = e.sels[e.sels.len() - 1]
+    let start = if forward { next_hit(hits, last.to()) } else { previous_hit(hits, last.from()) }
+    let i = start ?? return
+    for _ in 0..hits.len() {
+        let h = hits[i]
+        let taken = false
+        for s in e.sels { if s.from() < h.to && h.from < s.to() { taken = true; break } }
+        if !taken {
+            let keep = e.whole_words
+            let sels = e.sels.clone()
+            sels.push(model.Sel.range(h.from, h.to))
+            e.select(mut d, sels)
+            e.whole_words = keep
+            return
+        }
+        i = if forward { (i + 1) % hits.len() } else { (i + hits.len() - 1) % hits.len() }
+    }
+}
+
+pub fn Editor.select_occurrences(mut e: Editor, mut d: model.Document) {
+    let .Some(q) = e.wanted(d) else { return }
+    let .Ok(f) = Finder.new(q) else { return }
+    let at = e.sels[0].from()
+    let sels: Vec<model.Sel> = []
+    let main: u64 = 0
+    for h in f.all(d, 0, d.len(), HIT_LIMIT) {
+        if h.from <= at && at <= h.to { main = sels.len() }
+        sels.push(model.Sel.range(h.from, h.to))
+    }
+    if sels.len() == 0 { return }
+    let first = sels[main]
+    sels[main] = sels[0]
+    sels[0] = first
+    e.select(mut d, sels)
+}
+
+fn found(text: str, q: Query) -> str {
+    let d = model.Document.from_text(text)
+    let .Ok(f) = Finder.new(q) else { return "broken" }
+    std.text.join(["${h.from}-${h.to}" for h in f.all(d, 0, d.len(), 1000)], " ")
+}
+
+test "finding text" {
+    let t = "one two One\ntwo.one\n"
+    assert found(t, Query { text: "one" }) == "0-3 8-11 16-19"
+    assert found(t, Query { text: "one", match_case: true }) == "0-3 16-19"
+    assert found(t, Query { text: "tw", whole_word: true }) == ""
+    assert found(t, Query { text: "two", whole_word: true }) == "4-7 12-15"
+    assert found(t, Query { text: "." }) == "15-16"
+    assert found(t, Query { text: "^two|e$$", regex: true }) == "10-11 12-15 18-19"
+    assert found(t, Query { text: "One\\ntwo", regex: true }) == "8-15"
+    assert found(t, Query { text: "One\ntwo" }) == "8-15"
+    assert found("a\n\nb", Query { text: "^$$", regex: true }) == "2-2"
+    assert found(t, Query { text: "(", regex: true }) == "broken"
+    let big = ""
+    for i in 0..200000 { big.push("line $i\n") }
+    big.push("needle")
+    let d = model.Document.from_text(big)
+    let .Ok(f) = Finder.new(Query { text: "^needle$$", regex: true }) else { assert false; return }
+    assert f.all(d, 0, d.len(), 10).len() == 1
+    let .Ok(g) = Finder.new(Query { text: "^line \\d+$$", regex: true }) else { assert false; return }
+    assert g.all(d, 0, d.len(), 1000000).len() == 200000
+}
+
+test "replacing hits is one undo step" {
+    let d = model.Document.from_text("let fs = require('fs')\nlet a = require('b')\n")
+    let e = Editor.new(Options {})
+    let .Ok(f) = Finder.new(Query { text: r"let\s+(\w+)\s*=\s*require\('(.*)'\)", regex: true }) else { assert false; return }
+    let hits = f.all(d, 0, d.len(), 100)
+    assert e.replace_hits(mut d, f, hits, "import * as $$1 from '$$2'", true, false) == 2
+    assert d.tree.all() == "import * as fs from 'fs'\nimport * as a from 'b'\n"
+    assert e.undo(mut d)
+    assert d.tree.all() == "let fs = require('fs')\nlet a = require('b')\n"
+}
+
+test "adding occurrences" {
+    let d = model.Document.from_text("abc pizza\nabc house\nabcd ABC\nabc bar\n")
+    let e = Editor.new(Options {})
+    e.sels = [model.Sel.at(1)]
+    e.add_occurrence(mut d, true)
+    assert e.sels.len() == 1 && e.sels[0] == model.Sel.range(0, 3)
+    e.add_occurrence(mut d, true)
+    e.add_occurrence(mut d, true)
+    // Whole words in the same case, because it began with a bare cursor.
+    assert e.sels.len() == 3 && e.sels[2].from() == 29
+    e.add_occurrence(mut d, true)
+    assert e.sels.len() == 3
+    e.sels = [model.Sel.range(0, 3)]
+    e.whole_words = false
+    e.select_occurrences(mut d)
+    assert e.sels.len() == 5
+}

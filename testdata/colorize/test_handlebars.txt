@@ -1,0 +1,192 @@
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.block.any.html	 
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html	class
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars	entry
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h1
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	title
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h1
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control	#if
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.function.block.start.handlebars	 
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars	author
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	author.firstName
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	 
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	author.lastName
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars keyword.control	else
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	Unknown Author
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control	/if
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	contentBody
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control	#unless
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.function.block.start.handlebars	 
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars	license
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	  
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h3
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.block.any.html	 
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html	class
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars	warning
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	WARNING: This entry does not have a license!
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h3
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control	/unless
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.block.any.html	 
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html	class
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars	footnotes
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	ul
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control	#each
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.function.block.start.handlebars	 
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars	footnotes
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html	li
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	this
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html	li
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control	/each
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	ul
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h1
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	Comments
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h1
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.block.any.html	 
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.block.any.html meta.attribute-with-value.id.html entity.other.attribute-name.id.html	id
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.block.any.html meta.attribute-with-value.id.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars	comments
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control	#each
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.function.block.start.handlebars	 
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars	comments
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars	}}
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html	a
+BBBEBF 202020 CCCCCC	text.html.handlebars meta.tag.inline.any.html	 
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.inline.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html	href
+9CDCFE E50000 9CDCFE	text.html.handlebars meta.tag.inline.any.html entity.other.attribute-name.html punctuation.separator.key-value.html	=
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html	"
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars	/posts/
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+79C0FF 0550AE 9CDCFE	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	../permalink
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars	#
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+79C0FF 0550AE 9CDCFE	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	id
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+A5D6FF 0000FF CE9178	text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars punctuation.definition.string.end.html	"
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	title
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html	a
+808080 800000 808080	text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html	>
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	h2
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	<
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	{{
+FFA657 953800 9CDCFE	text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars	body
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>
+BBBEBF 202020 CCCCCC	text.html.handlebars	
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	{{
+C586C0 AF00DB C586C0	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control	/each
+DCDCAA 795E26 DCDCAA	text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars	}}
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	</
+7EE787 116329 569CD6	text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html	div
+808080 800000 808080	text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html	>

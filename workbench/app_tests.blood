@@ -1,0 +1,657 @@
+/// The window driven as a person would: keys, clicks and what is drawn afterwards.
+namespace workbench
+
+fn press(mut a: App, keys: str) needs { std.sys.Fs } {
+    for k in keys.split(" ") { let _ = a.key(platform.Key.read(k) ?? continue, "") }
+}
+
+fn write(mut a: App, text: str) needs { std.sys.Fs } { for c in text.chars() { let s = ""; s.push_char(c); let _ = a.key(platform.Key { code: s.clone() }, s) } }
+
+fn text(a: App) -> str { if a.active() is .Some((_, _, b)) { a.buffers[b].d.tree.all() } else { "none" } }
+
+/// Clicks the middle of the last place of this kind.
+fn click(mut a: App, z: Zone, times: u64) needs { std.sys.Fs } {
+    let _ = a.draw()
+    for i in 0..a.zones.len() {
+        if a.zones[i].1 == z { let r = a.zones[i].0; a.mouse_down(r.x + r.w / 2.0, r.y + r.h / 2.0, times, Mods {}); a.mouse_up(); return }
+    }
+    let _ = dbg("nothing to click")
+}
+
+fn start(dir: str) -> App needs { std.sys.Fs, std.sys.Env } fails { std.sys.IoError } {
+    sample("$dir/work")?
+    App.new("resources", "$dir/user", "$dir/work", paint.Metrics.fixed())
+}
+
+fn say(a: App) -> str { std.text.join(["${s.anchor}-${s.head}" for s in a.groups[a.group].tabs[a.groups[a.group].at].e.sels], " ") }
+
+test "typing, saving and closing" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("app")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        assert a.theme_label == "Dark 2026"
+        press(mut a, "cmd+n")
+        write(mut a, "def f(x:")
+        assert text(a) == "def f(x:)"
+        press(mut a, "cmd+z cmd+z cmd+z")
+        assert text(a) == ""
+        press(mut a, "cmd+w")
+        assert a.buffers.len() == 0
+        click(mut a, .TreeRow(4), 2)
+        assert a.active() is .Some(_)
+        write(mut a, "hi ")
+        assert text(a) == "hi two" && a.dirty_count() == 1
+        assert a.title() == "● File2.txt — work"
+        press(mut a, "cmd+w")
+        assert a.dialog is .Some(_)
+        press(mut a, "escape")
+        assert a.buffers.len() == 1
+        press(mut a, "cmd+s")
+        assert a.dirty_count() == 0
+        assert std.text.from_utf8_lossy(std.sys.Fs.read("$dir/work/File2.txt")?) == "hi two"
+        press(mut a, "cmd+w")
+        assert a.buffers.len() == 0
+        press(mut a, "shift+cmd+t")
+        assert text(a) == "hi two"
+    }
+}
+
+test "quick open, the palette and go to line" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("quick")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        press(mut a, "cmd+p")
+        while a.step_quick(10) {}
+        write(mut a, "main")
+        let words = a.draw().words()
+        assert words.contains("main.py\n")
+        press(mut a, "enter")
+        assert text(a) == "print(1)\n"
+        press(mut a, "shift+cmd+p")
+        write(mut a, "transform to upper")
+        press(mut a, "enter")
+        assert text(a) == "PRINT(1)\n" || say(a) == "0-0"
+        press(mut a, "cmd+a shift+cmd+p")
+        write(mut a, "transform to upper")
+        press(mut a, "enter")
+        assert text(a) == "PRINT(1)\n"
+        press(mut a, "ctrl+g")
+        write(mut a, "2")
+        press(mut a, "enter")
+        assert say(a) == "9-9"
+        press(mut a, "cmd+k cmd+t")
+        assert a.quick is .Some(_)
+        let old = a.theme_label.clone()
+        press(mut a, "down")
+        assert a.theme_label != old
+        press(mut a, "escape")
+        assert a.theme_label == old
+    }
+}
+
+test "find and replace in a file and in all files" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("find")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        std.sys.Fs.write("$dir/work/n.txt", std.bytes.of_str("one two one\ntwo one\n"))?
+        let _ = a.open_file("$dir/work/n.txt", false)
+        press(mut a, "cmd+f")
+        a.find.q.set("")
+        write(mut a, "two")
+        assert a.find.hits.len() == 2 && say(a) == "4-7"
+        press(mut a, "enter")
+        assert say(a) == "12-15"
+        assert a.draw().words().contains("2 of 2\n")
+        press(mut a, "alt+cmd+f")
+        write(mut a, "2")
+        press(mut a, "cmd+enter")
+        assert text(a) == "one 2 one\n2 one\n"
+        press(mut a, "escape")
+        assert !a.find.open && a.focus is .Editor
+        press(mut a, "cmd+z cmd+s shift+cmd+f")
+        a.search.q.set("")
+        write(mut a, "two")
+        while a.step_search(10) {}
+        assert a.search.total == 3
+        assert a.draw().words().contains("3 results in 2 files\n")
+        press(mut a, "down down enter")
+        assert a.focus is .Editor
+        a.search.r.put("zwei")
+        assert a.replace_everywhere() == 3
+        assert std.text.from_utf8_lossy(std.sys.Fs.read("$dir/work/n.txt")?) == "one zwei one\nzwei one\n"
+        assert std.text.from_utf8_lossy(std.sys.Fs.read("$dir/work/File2.txt")?) == "zwei"
+    }
+}
+
+test "the mouse selects, adds cursors, folds and scrolls" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("mouse")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        std.sys.Fs.write("$dir/work/m.py", std.bytes.of_str("def f():\n    return 1\n    # x\nprint(2)\n"))?
+        let _ = a.open_file("$dir/work/m.py", false)
+        let _ = a.draw()
+        let r = a.areas[0]
+        let x = r.text.x + r.gutter
+        let cw = 0.6 * 12.0
+        a.mouse_down(x + cw * 6.0, r.text.y + 27.0, 2, Mods {})
+        a.mouse_up()
+        assert say(a) == "13-19"
+        a.mouse_down(x + cw * 1.0, r.text.y + 9.0, 1, Mods { alt: true })
+        a.mouse_up()
+        assert say(a) == "13-19 1-1"
+        a.mouse_down(x, r.text.y + 9.0, 1, Mods {})
+        a.mouse_drag(x + cw * 3.0, r.text.y + 27.0)
+        a.mouse_up()
+        assert say(a) == "0-12"
+        a.mouse_down(x, r.text.y + 9.0, 1, Mods {})
+        a.mouse_up()
+        press(mut a, "alt+cmd+[")
+        assert a.draw().words().contains("print") && !a.draw().words().contains("return")
+        press(mut a, "down")
+        assert say(a) == "30-30"
+        press(mut a, "up alt+cmd+]")
+        assert a.draw().words().contains("return")
+        a.scroll(x + 5.0, r.text.y + 5.0, 0.0, 18.0)
+        assert !a.draw().words().contains("def")
+    }
+}
+
+test "the same file in two groups" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("split")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        let _ = a.open_file("$dir/work/file10.txt", false)
+        press(mut a, "end cmd+\\")
+        assert a.groups.len() == 2 && a.buffers.len() == 1
+        press(mut a, "cmd+up")
+        write(mut a, "ab")
+        assert text(a) == "abten"
+        assert a.groups[0].tabs[0].e.sels[0].head == 5
+        press(mut a, "cmd+1 cmd+z")
+        assert text(a) == "ten"
+        press(mut a, "cmd+2 cmd+w")
+        assert a.groups.len() == 1
+    }
+}
+
+test "settings and key bindings of the user" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("settings")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        press(mut a, "shift+cmd+p")
+        write(mut a, "open user settings")
+        press(mut a, "enter cmd+a")
+        a.type_text("{\n  // mine\n  \"editor.fontSize\": 20, \"files.insertFinalNewline\": true, \"workbench.colorTheme\": \"Light Modern\"\n}")
+        press(mut a, "cmd+s")
+        assert a.font_size() == 20.0 && a.theme_label == "Light Modern"
+        a.change_setting("workbench.colorTheme", "\"Dark+\"")
+        assert a.theme_label == "Dark+"
+        assert std.text.from_utf8_lossy(std.sys.Fs.read("$dir/user/settings.json")?).contains("// mine")
+        std.sys.Fs.write("$dir/user/keybindings.json", std.bytes.of_str("[{\"key\": \"cmd+j\", \"command\": \"workbench.action.files.newUntitledFile\"}, {\"key\": \"cmd+n\", \"command\": \"-workbench.action.files.newUntitledFile\"}]"))?
+        a.load_settings()
+        let n = a.buffers.len()
+        press(mut a, "cmd+n")
+        assert a.buffers.len() == n
+        press(mut a, "cmd+j")
+        assert a.buffers.len() == n + 1
+    }
+}
+
+test "files are made and renamed in the explorer" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("naming")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        a.files.at = .Some(1)
+        let _ = a.run("explorer.newFile")
+        write(mut a, "z.js")
+        assert a.draw().words().contains("z.js")
+        press(mut a, "enter")
+        assert std.sys.Fs.read("$dir/work/src/z.js")?.len() == 0
+        assert a.buffers.len() == 1 && a.buffers[0].language == "javascript"
+        a.focus = .Explorer
+        press(mut a, "enter")
+        assert a.naming is .Some(_)
+        write(mut a, "y")
+        press(mut a, "enter")
+        assert a.buffers[0].path == "$dir/work/src/y.js"
+        a.focus = .Explorer
+        press(mut a, "cmd+backspace enter")
+        assert a.requests == [Request.Trash("$dir/work/src/y.js")]
+    }
+}
+
+test "cursor undo and redo" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("cursor")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        let _ = a.open_file("$dir/work/src/main.py", false)
+        press(mut a, "right right cmd+right")
+        assert say(a) == "8-8"
+        press(mut a, "cmd+u")
+        assert say(a) == "2-2"
+        press(mut a, "cmd+u")
+        assert say(a) == "1-1"
+        let _ = a.run("cursorRedo")
+        assert say(a) == "2-2"
+        write(mut a, "x")
+        press(mut a, "cmd+u")
+        assert say(a) == "3-3" && text(a) == "prxint(1)\n"
+    }
+}
+
+test "every command in the palette does something" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("commands")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let ids = [c.id.clone() for c in start(dir)?.commands]
+        assert ids.len() > 150
+        let a = start(dir)?
+        for id in ids {
+            a.dialog = .None
+            a.quick = .None
+            a.naming = .None
+            a.requests.clear()
+            if a.folder.len() == 0 { a.open_folder("$dir/work") }
+            let _ = a.open_file("$dir/work/src/main.py", false)
+            a.focus = .Editor
+            a.files.at = .Some(1)
+            if !a.run(id) { assert id == "is not handled" }
+            let _ = a.draw()
+        }
+    }
+}
+
+test "input methods and dead keys" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("compose")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        let _ = a.open_file("$dir/work/src/main.py", false)
+        // Unfinished text is shown, but is not part of the file.
+        press(mut a, "cmd+right")
+        a.compose("か", 0, 3)
+        assert text(a) == "print(1)\n" && a.dirty_count() == 0
+        assert a.draw().words().contains("か\n")
+        let caret = a.draw().caret
+        a.compose("かん", 0, 6)
+        assert a.draw().caret.x > caret.x
+        assert text(a) == "print(1)\n"
+        a.commit("漢", .None)
+        assert text(a) == "print(1)漢\n" && a.marked.text == ""
+        press(mut a, "cmd+z")
+        assert text(a) == "print(1)\n"
+        // Giving up leaves nothing behind.
+        a.compose("´", 0, 2)
+        a.compose("", 0, 0)
+        assert text(a) == "print(1)\n" && !a.draw().words().contains("´")
+        // It takes the place of a selection, and works at every cursor.
+        press(mut a, "cmd+left shift+right")
+        a.compose("´", 0, 2)
+        assert text(a) == "rint(1)\n"
+        a.commit("é", .None)
+        assert text(a) == "érint(1)\n"
+        // Replacing what was typed before, as the list of accents does.
+        a.commit("ê", .Some((0, 2)))
+        assert text(a) == "êrint(1)\n"
+        assert a.spot().line == "êrint(1)" && a.spot().from == 2
+        // A click finishes it.
+        a.compose("ü", 0, 2)
+        a.mouse_down(a.areas[0].text.x + a.areas[0].gutter + 200.0, a.areas[0].text.y + 5.0, 1, Mods {})
+        a.mouse_up()
+        assert text(a) == "êürint(1)\n"
+        // Text boxes work the same way.
+        press(mut a, "cmd+f")
+        a.find.q.set("")
+        a.compose("ü", 0, 2)
+        assert a.find.q.text() == "" && a.draw().words().contains("ü\n")
+        a.commit("ü", .None)
+        assert a.find.q.text() == "ü" && a.find.hits.len() == 1
+        // Lists take no text.
+        press(mut a, "escape shift+cmd+e")
+        assert !a.takes_text()
+    }
+}
+
+/// The rows of text in the editor, without the line numbers.
+fn rows_of(mut a: App) -> Vec<str> needs { std.sys.Fs } {
+    let out: Vec<str> = []
+    let at = -1.0
+    let _ = a.draw()
+    let edge = a.areas[0].text.x + a.areas[0].gutter
+    for o in a.draw().ops { if o is .Text { x, y, face, text, .. } {
+        if face is .Icon | .Ui || x < edge || y < a.areas[0].text.y { continue }
+        if y != at { out.push(""); at = y }
+        let k = out.len() - 1
+        out[k].push(text)
+    } }
+    out
+}
+
+test "long lines are broken, and everything finds its row" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("wrap")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        std.sys.Fs.make_dir_all(a.user)?
+        std.sys.Fs.write("${a.user}/settings.json", std.bytes.of_str("{\"editor.wordWrap\": \"wordWrapColumn\", \"editor.wordWrapColumn\": 9}"))?
+        a.load_settings()
+        std.sys.Fs.write("$dir/work/w.txt", std.bytes.of_str("one two three four\nx\n    five six"))?
+        let _ = a.open_file("$dir/work/w.txt", false)
+        assert rows_of(mut a) == ["one two ", "three ", "four", "x", "    five ", "six"]
+        let r = a.areas[0]
+        let x = r.text.x + r.gutter
+        let cw = 0.6 * 12.0
+        // The second row, and behind the end of the first.
+        a.mouse_down(x + cw * 2.0, r.text.y + 27.0, 1, Mods {})
+        assert say(a) == "10-10"
+        a.mouse_down(x + cw * 30.0, r.text.y + 9.0, 1, Mods {})
+        assert say(a) == "8-8"
+        assert a.draw().caret.y == r.text.y
+        press(mut a, "right left")
+        assert a.draw().caret.y == r.text.y + 18.0
+        // The last row stands under the text of its line.
+        a.mouse_down(x + cw * 5.0, r.text.y + 99.0, 1, Mods {})
+        assert say(a) == "31-31"
+        assert a.draw().caret.x == (x + cw * 5.0).round()
+        press(mut a, "alt+z")
+        assert rows_of(mut a) == ["one two three four", "x", "    five six"]
+        assert a.draw().caret.y == r.text.y + 36.0
+        press(mut a, "alt+z cmd+up")
+        write(mut a, "a new start ")
+        assert rows_of(mut a)[..3] == ["a new ", "start ", "one two "]
+        press(mut a, "shift+cmd+down backspace")
+        assert rows_of(mut a) == ["a new ", "start "]
+    }
+}
+
+test "markdown is wrapped at the edge of the editor" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("wrap2")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        let a = start(dir)?
+        let long = "word ".repeat(100)
+        std.sys.Fs.write("$dir/work/w.md", std.bytes.of_str(long))?
+        std.sys.Fs.write("$dir/work/w.txt", std.bytes.of_str(long))?
+        let _ = a.open_file("$dir/work/w.md", false)
+        let n = rows_of(mut a).len()
+        assert n > 3
+        press(mut a, "cmd+down")
+        assert a.groups[0].tabs[a.groups[0].at].left == 0.0
+        a.side_open = false
+        assert rows_of(mut a).len() < n
+        let _ = a.open_file("$dir/work/w.txt", false)
+        assert rows_of(mut a).len() == 1
+    }
+}
+
+/// Another start of the program on the same user folder.
+fn again(dir: str, folder: str) -> App needs { std.sys.Env, std.sys.Fs } {
+    let a = App.new("resources", "$dir/user", folder, paint.Metrics.fixed())
+    a.begin_backups(folder)
+    a
+}
+
+/// The program is gone without a word; the system lets go of its lock.
+fn crash(mut a: App) needs { std.sys.Fs } { a.end_backups() }
+
+fn names(a: App) -> str {
+    let out: Vec<str> = []
+    for g in a.groups { for t in g.tabs { let b = a.buffer_at(t.buffer) ?? 0; out.push("${a.buffers[b].name}${if a.buffers[b].d.is_dirty() { "*" } else { "" }}") } }
+    std.text.join(out, " ")
+}
+
+fn on_disk(path: str) -> str needs { std.sys.Fs } { if (try std.sys.Fs.read(path)) is .Ok(b) { std.text.from_utf8_lossy(b) } else { "gone" } }
+
+test "unsaved text comes back after a crash" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("crash")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        let a = again(dir, "$dir/work")
+        let _ = a.open_file("$dir/work/src/main.py", false)
+        let _ = a.open_file("$dir/work/File2.txt", false)
+        write(mut a, "new ")
+        press(mut a, "cmd+n")
+        write(mut a, "a poem\nwith ümläuts")
+        // One second after the last change, and not before.
+        assert a.step_backups(10_000) == 1000
+        write(mut a, "!")
+        assert a.step_backups(10_900) == 100
+        assert a.step_backups(11_000) == 900
+        assert a.step_backups(11_900) <= 100
+        assert a.step_backups(12_000) == NEVER
+        crash(mut a)
+
+        let b = again(dir, "")
+        assert b.folder == "$dir/work"
+        assert names(b) == "main.py File2.txt* Untitled-1*"
+        assert text(b) == "a poem\nwith ümläuts!" && say(b) == "22-22"
+        assert on_disk("$dir/work/File2.txt") == "two"
+        // Once more without touching anything, and then it is saved.
+        crash(mut b)
+        let c = again(dir, "$dir/work")
+        assert names(c) == "main.py File2.txt* Untitled-1*"
+        press(mut c, "shift+cmd+[")
+        assert text(c) == "new two" && say(c) == "4-4"
+        press(mut c, "cmd+s")
+        assert on_disk("$dir/work/File2.txt") == "new two"
+        assert c.step_backups(1) > 0
+        crash(mut c)
+        let d = again(dir, "")
+        assert names(d) == "main.py File2.txt Untitled-1*"
+        d.end_backups()
+    }
+}
+
+test "typing without a pause is kept, too" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("steady")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        let a = again(dir, "$dir/work")
+        press(mut a, "cmd+n")
+        for i in 0..60 { write(mut a, "x"); let _ = a.step_backups(1000 + i.to_i64() * 100) }
+        crash(mut a)
+        let b = again(dir, "")
+        assert text(b).len() >= 50
+        b.end_backups()
+    }
+}
+
+test "quitting keeps unsaved text, and not saving drops it" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("quit")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        let a = again(dir, "$dir/work")
+        press(mut a, "cmd+n")
+        write(mut a, "draft")
+        press(mut a, "cmd+q")
+        assert a.requests == [Request.Quit]
+        a.end_backups()
+        let b = again(dir, "")
+        assert text(b) == "draft"
+        // Closing the window asks, as VS Code does on macOS.
+        b.close_window()
+        assert b.requests.len() == 0 && b.dialog is .Some(_)
+        b.answer(1)
+        assert b.requests == [Request.Quit]
+        let c = again(dir, "")
+        assert names(c) == ""
+        // A closed tab and undone changes leave nothing behind.
+        press(mut c, "cmd+n")
+        write(mut c, "x")
+        assert c.keep_all()
+        press(mut c, "cmd+w cmd+d")
+        let _ = c.open_file("$dir/work/File2.txt", false)
+        write(mut c, "x")
+        assert c.keep_all()
+        press(mut c, "cmd+z")
+        let _ = c.step_backups(1)
+        c.end_backups()
+        for w in std.sys.Fs.list("$dir/Backups")? { assert copies_in("$dir/Backups/${w.name}").len() == 0 }
+        // With the setting off, quitting asks.
+        std.sys.Fs.make_dir_all("$dir/user")?
+        std.sys.Fs.write("$dir/user/settings.json", std.bytes.of_str("{\"files.hotExit\": \"off\"}"))?
+        let d = again(dir, "")
+        press(mut d, "cmd+n")
+        write(mut d, "y")
+        press(mut d, "cmd+q")
+        assert d.requests.len() == 0 && d.dialog is .Some(_)
+        d.end_backups()
+    }
+}
+
+test "quitting asks if the text could not be kept" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("full")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        let a = again(dir, "$dir/work")
+        std.sys.Fs.remove_tree(a.backups.slot)?
+        press(mut a, "cmd+n")
+        write(mut a, "draft")
+        let _ = a.step_backups(1000)
+        // It is tried again after a while.
+        assert a.step_backups(2000) <= 1000
+        assert a.message.contains("Cannot keep a copy")
+        press(mut a, "cmd+q")
+        assert a.requests.len() == 0 && a.dialog is .Some(_)
+        a.end_backups()
+    }
+}
+
+test "several running copies do not take each other's text" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("several")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        let a = again(dir, "$dir/work")
+        let b = again(dir, "$dir/work")
+        assert a.backups.slot != b.backups.slot
+        let _ = a.open_file("$dir/work/File2.txt", false)
+        write(mut a, "A ")
+        let _ = b.open_file("$dir/work/File2.txt", false)
+        write(mut b, "B ")
+        press(mut b, "cmd+n")
+        write(mut b, "note")
+        assert a.keep_all() && b.keep_all()
+        let c = again(dir, "")
+        assert names(c) == ""
+        c.end_backups()
+        crash(mut a)
+        crash(mut b)
+        // Both changes of the same file are there.
+        let d = again(dir, "$dir/work")
+        let all: Vec<str> = [x.d.tree.all() for x in d.buffers]
+        all.sort()
+        assert all == ["A two", "B two", "note"]
+        assert names(d).contains("File2.txt*") && names(d).contains("File2.txt (recovered)*")
+        crash(mut d)
+        let e = again(dir, "")
+        assert e.buffers.len() == 3 && e.dirty_count() == 3
+        e.end_backups()
+    }
+}
+
+test "a restored text does not overwrite a newer file unasked" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("newer")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        std.sys.Fs.write("$dir/work/dos.txt", b"\xff\xfea\x00\r\x00\n\x00")?
+        let a = again(dir, "$dir/work")
+        let _ = a.open_file("$dir/work/File2.txt", false)
+        write(mut a, "mine ")
+        let _ = a.open_file("$dir/work/dos.txt", false)
+        write(mut a, "x")
+        assert a.keep_all()
+        crash(mut a)
+        std.sys.Fs.write("$dir/work/File2.txt", std.bytes.of_str("theirs"))?
+        let b = again(dir, "")
+        // The encoding and the line breaks stay.
+        press(mut b, "cmd+s")
+        assert std.sys.Fs.read("$dir/work/dos.txt")? == b"\xff\xfex\x00a\x00\r\x00\n\x00"
+        press(mut b, "shift+cmd+[")
+        assert text(b) == "mine two"
+        press(mut b, "cmd+s")
+        assert b.dialog is .Some(_) && on_disk("$dir/work/File2.txt") == "theirs"
+        press(mut b, "escape")
+        assert b.keep_all()
+        // A copy that cannot be read is left alone.
+        std.sys.Fs.write("${b.backups.slot}/b77", std.bytes.of_str("no header"))?
+        crash(mut b)
+        let c = again(dir, "")
+        assert c.message.contains("b77") && text(c) == "mine two"
+        assert on_disk("${c.backups.slot}/b77") == "no header"
+        c.end_backups()
+    }
+}
+
+test "the settings for word wrap and for restoring windows" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("modes")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        sample("$dir/work")?
+        std.sys.Fs.make_dir_all("$dir/user")?
+        std.sys.Fs.write("$dir/work/w.txt", std.bytes.of_str("  ${"word ".repeat(100)}"))?
+        let a = again(dir, "$dir/work")
+        let _ = a.open_file("$dir/work/w.txt", false)
+        let seen: Vec<u64> = []
+        for s in ["\"off\"", "\"on\"", "\"bounded\"", "\"bounded\", \"editor.wordWrapColumn\": 12", "\"wordWrapColumn\", \"editor.wordWrapColumn\": 500"] {
+            std.sys.Fs.write("$dir/user/settings.json", std.bytes.of_str("{\"editor.wordWrap\": $s, \"window.restoreWindows\": \"none\"}"))?
+            a.load_settings()
+            let _ = a.draw()
+            seen.push(a.groups[0].tabs[a.groups[0].at].rows(1))
+        }
+        // Without word wrap one row. A window of 1200 points is wider than 80 columns.
+        assert seen[0] == 1 && seen[1] > 4 && seen[2] >= seen[1] && seen[3] == 50 && seen[4] == 2
+        press(mut a, "cmd+n")
+        write(mut a, "draft")
+        assert a.keep_all()
+        crash(mut a)
+        // Without restoring, only unsaved text comes back.
+        let b = again(dir, "")
+        assert names(b) == "Untitled-1*" && b.folder == "" && text(b) == "draft"
+        b.end_backups()
+    }
+}
+
+test "folders for tests are never shared" {
+    provide { std.sys.Host } {
+        let all: Vec<str> = []
+        defer { for d in all.clone() { let _ = try std.sys.Fs.remove_tree(d) } }
+        for _ in 0..200 {
+            let d = base.scratch_dir("same")?
+            assert !all.contains(d)
+            all.push(d)
+        }
+    }
+}
+
+test "a setting is never written over a file that cannot be read" {
+    provide { std.sys.Host } {
+        let dir = base.scratch_dir("setting")?
+        defer { let _ = try std.sys.Fs.remove_tree(dir) }
+        std.sys.Fs.make_dir_all("$dir/user")?
+        std.sys.Fs.make_dir_all("$dir/mine")?
+        std.sys.Fs.write("$dir/mine/s.json", std.bytes.of_str("{\n    \"editor.fontSize\": 17\n}\n"))?
+        std.sys.Fs.symlink("$dir/mine/s.json", "$dir/user/settings.json")?
+        let a = App.new("resources", "$dir/user", "", paint.Metrics.fixed())
+        a.change_setting("editor.tabSize", "3")
+        assert on_disk("$dir/mine/s.json").contains("17") && on_disk("$dir/mine/s.json").contains("\"editor.tabSize\": 3")
+        // A folder stands for anything that is there and cannot be read.
+        std.sys.Fs.remove("$dir/user/settings.json")?
+        std.sys.Fs.make_dir_all("$dir/user/settings.json")?
+        a.change_setting("editor.tabSize", "5")
+        assert a.message.starts_with("Unable to write into user settings")
+    }
+}

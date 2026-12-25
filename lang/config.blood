@@ -1,0 +1,170 @@
+/// Language settings: comments, brackets, automatic closing, indentation. They are read from the
+/// same `language-configuration.json` files as in VS Code.
+namespace lang
+
+/// A regular expression from a configuration file. An expression that is refused never matches.
+pub struct Pattern { priv m: Option<regex.PcreMatcher> }
+
+pub fn Pattern.none() -> Pattern { Pattern { m: .None } }
+
+pub fn Pattern.new(source: str, ignore_case: bool) -> Pattern {
+    Pattern { m: (try regex.compile_pcre_with(source, regex.PcreOptions { case_insensitive: ignore_case })).ok() }
+}
+
+pub fn Pattern.exists(p: Pattern) -> bool { p.m is .Some(_) }
+
+pub fn Pattern.matches(p: Pattern, text: str) -> bool { if p.m is .Some(m) { m.is_match(text) } else { false } }
+
+/// Reads a pattern given as a text or as `{ "pattern": .., "flags": .. }`.
+fn pattern_at(v: std.json.Value, key: str) -> Pattern {
+    let .Some(x) = v.get_view(key) else { return Pattern.none() }
+    if base.text_of(x) is .Some(s) { return Pattern.new(s, false) }
+    let flags = base.text_at(x, "flags") ?? ""
+    if base.text_at(x, "pattern") is .Some(s) { Pattern.new(s, flags.contains("i")) } else { Pattern.none() }
+}
+
+@derive(Eq)
+pub struct Pair {
+    pub open: str
+    pub close: str
+    pub not_in_string: bool = false
+    pub not_in_comment: bool = false
+}
+
+@derive(Copy, Eq)
+pub enum IndentAction { Keep, Indent, IndentOutdent, Outdent }
+
+pub struct EnterRule {
+    pub before: Pattern
+    pub after: Pattern
+    pub previous: Pattern
+    pub action: IndentAction
+    pub append: str
+    pub remove: u64
+}
+
+pub struct Config {
+    pub line_comment: str = ""
+    pub block_open: str = ""
+    pub block_close: str = ""
+    pub brackets: Vec<Pair>
+    pub auto_close: Vec<Pair>
+    pub surround: Vec<Pair>
+    /// Automatic closing happens only before one of these characters or at the end of a line.
+    pub close_before: str = ";:.,=}])> \n\t"
+    pub increase: Pattern
+    pub decrease: Pattern
+    pub indent_next: Pattern
+    pub unindented: Pattern
+    pub enter: Vec<EnterRule>
+    /// Folding by indentation ends before blank lines, as in Python.
+    pub off_side: bool = false
+    pub fold_start: Pattern
+    pub fold_end: Pattern
+}
+
+fn default_brackets() -> Vec<Pair> { [Pair { open: "{", close: "}" }, Pair { open: "[", close: "]" }, Pair { open: "(", close: ")" }] }
+
+/// What applies to a file of an unknown language.
+pub fn Config.plain() -> Config {
+    let quotes: Vec<Pair> = [Pair { open: "\"", close: "\"" }, Pair { open: "'", close: "'" }, Pair { open: "`", close: "`" }]
+    let surround = default_brackets()
+    surround.append_cloned(quotes)
+    Config {
+        brackets: default_brackets(), auto_close: default_brackets(), surround
+        increase: Pattern.none(), decrease: Pattern.none(), indent_next: Pattern.none(), unindented: Pattern.none()
+        enter: [], fold_start: Pattern.none(), fold_end: Pattern.none()
+    }
+}
+
+fn pairs_at(v: std.json.Value, key: str) -> Option<Vec<Pair>> {
+    let .Some(list) = v.get_view(key) else { return .None }
+    let .List(items) = list else { return .None }
+    let out: Vec<Pair> = []
+    for i in 0..items.len() {
+        let x = items.get(i)
+        if x is .List(two) {
+            if two.len() == 2 && two.get(0) is .Str(_) {
+                out.push(Pair { open: base.text_of(two.get(0)) ?? "", close: base.text_of(two.get(1)) ?? "" })
+            }
+            continue
+        }
+        let .Some(open) = base.text_at(x, "open") else { continue }
+        let string = false
+        let comment = false
+        if x.get_view("notIn") is .Some(n) {
+            if n is .List(names) {
+                for k in 0..names.len() {
+                    let name = base.text_of(names.get(k)) ?? ""
+                    if name == "string" { string = true }
+                    if name == "comment" { comment = true }
+                }
+            }
+        }
+        out.push(Pair { open, close: base.text_at(x, "close") ?? "", not_in_string: string, not_in_comment: comment })
+    }
+    .Some(out)
+}
+
+fn enter_rules(v: std.json.Value) -> Vec<EnterRule> {
+    let out: Vec<EnterRule> = []
+    let .Some(list) = v.get_view("onEnterRules") else { return out }
+    let .List(items) = list else { return out }
+    for i in 0..items.len() {
+        let x = items.get(i)
+        let .Some(a) = x.get_view("action") else { continue }
+        let action: IndentAction = match base.text_at(a, "indent") ?? "none" {
+            "indent" => .Indent
+            "indentOutdent" => .IndentOutdent
+            "outdent" => .Outdent
+            _ => .Keep
+        }
+        let remove = (base.number_at(a, "removeText") ?? 0.0).to_u64()
+        out.push(EnterRule {
+            before: pattern_at(x, "beforeText"), after: pattern_at(x, "afterText"), previous: pattern_at(x, "previousLineText")
+            action, append: base.text_at(a, "appendText") ?? "", remove
+        })
+    }
+    out
+}
+
+/// Reads a `language-configuration.json`; what it leaves out keeps the defaults.
+pub fn Config.read(text: [u8]) -> Config {
+    let c = Config.plain()
+    let .Some(v) = base.parse_jsonc(text) else { return c }
+    if v.get_view("comments") is .Some(k) {
+        // `lineComment` is a text, or an object with a `comment` text.
+        c.line_comment = base.text_at(k, "lineComment") ?? ""
+        if k.get_view("lineComment") is .Some(l) { if base.text_at(l, "comment") is .Some(s) { c.line_comment = s } }
+        if k.get_view("blockComment") is .Some(b) {
+            if b is .List(two) {
+                if two.len() == 2 { c.block_open = base.text_of(two.get(0)) ?? ""; c.block_close = base.text_of(two.get(1)) ?? "" }
+            }
+        }
+    }
+    if pairs_at(v, "brackets") is .Some(p) { c.brackets = p.clone(); c.auto_close = p.clone(); c.surround = p.clone() }
+    if pairs_at(v, "autoClosingPairs") is .Some(p) { c.auto_close = p.clone(); c.surround = p.clone() }
+    if pairs_at(v, "surroundingPairs") is .Some(p) { c.surround = p.clone() }
+    if base.text_at(v, "autoCloseBefore") is .Some(s) { c.close_before = s }
+    if v.get_view("indentationRules") is .Some(r) {
+        c.increase = pattern_at(r, "increaseIndentPattern")
+        c.decrease = pattern_at(r, "decreaseIndentPattern")
+        c.indent_next = pattern_at(r, "indentNextLinePattern")
+        c.unindented = pattern_at(r, "unIndentedLinePattern")
+    }
+    c.enter = enter_rules(v)
+    if v.get_view("folding") is .Some(f) {
+        c.off_side = base.bool_at(f, "offSide") ?? false
+        if f.get_view("markers") is .Some(m) { c.fold_start = pattern_at(m, "start"); c.fold_end = pattern_at(m, "end") }
+    }
+    c
+}
+
+/// The bracket that belongs to `text`, and whether `text` opens.
+pub fn Config.partner(c: Config, text: str) -> Option<(str, bool)> {
+    for b in c.brackets {
+        if b.open == text { return .Some((b.close.clone(), true)) }
+        if b.close == text { return .Some((b.open.clone(), false)) }
+    }
+    .None
+}
