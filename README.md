@@ -1,10 +1,6 @@
-# vscode-blood
+# vscode-blood: a macOS code editor in Blood modelled on Visual Studio Code
 
-A code editor for macOS that aims to behave exactly like Visual Studio Code, written in the
-[Blood](https://github.com/anomalyco/blood) language with AppKit and CoreText. No Electron, no
-JavaScript, no web view.
-
-This is an independent port. It is not made, endorsed or supported by Microsoft.
+vscode-blood is an independent first-stage macOS code editor written in [Blood](https://github.com/anomalyco/blood) with AppKit and CoreText that aims to behave like Visual Studio Code without Electron, JavaScript, or a web view. It is for macOS users who want a Visual Studio Code-style editor for opening folders, editing, searching, saving files with hot exit backups, and running integrated terminals, and it is not made, endorsed, or supported by Microsoft. This first version is not a full copy yet and has no source control, debugger, language server, or runnable extension code. Everything was tested without a visible window, so window features such as the menu bar, open and save panels, shared clipboard, opening web pages, moving files to the Trash, and dragging the window were never used in a real window; keep a copy of files that matter.
 
 **State: first stage.** You can open a folder, edit, search and save files, and unsaved text comes back
 after a crash or a restart. A panel holds terminals. There is no source control, debugger, language server or extension program yet.
@@ -18,6 +14,8 @@ but were never used in a real window. Keep a copy of files that matter.
 
 > **Not a full copy yet.** This first version does part of what Visual Studio Code does. The goal is an exact copy, and the missing parts
 > are listed in [FEATURES.md](FEATURES.md).
+
+Part of [Mac on Blood](https://github.com/Angroys/mac-on-blood), a collection of open source tools and Python libraries rebuilt in Blood.
 
 ## Build
 
@@ -101,6 +99,20 @@ colours, which is why the large file scrolls faster. VS Code itself was not meas
 comparison needs both programs on the same Mac with a visible window of the same size, the same
 folder, a new profile without extensions, and the sum over all of VS Code's processes. It would
 also have to say that VS Code does much more.
+
+## Questions
+
+### Can vscode-blood replace Visual Studio Code right now?
+
+No, vscode-blood is an independent first-stage port built with pre-alpha Blood 0.0.23 and is not a full copy of Visual Studio Code. It has no source control, debugger, language server, or runnable extension programs, and window features like menus, open and save panels, and the shared clipboard have never been tested in a visible window. Keep a copy of files that matter rather than relying on it for daily work.
+
+### Do Visual Studio Code settings and extensions work in vscode-blood?
+
+Settings and key bindings use Visual Studio Code's JSON formats inside a separate vscode-blood directory, so Visual Studio Code's own folder is never read or modified, and unsupported settings are kept but ignored. Extensions with themes, grammars, languages, or key bindings can be unpacked into User/extensions/NAME, but their programs do not run.
+
+### How much memory does vscode-blood use compared to Visual Studio Code?
+
+In measurements by this project on a MacBook with 8 GB of memory using an unshown 1200 x 800 point double-resolution window, memory at rest was 29 MB with no file, 33 MB with a 1 MB Python file (24 ms to open), and 93 MB with a 50 MB Python file (76 ms to open). Visual Studio Code itself was not measured by this project because a fair comparison needs a visible window and the sum across all of Visual Studio Code's processes.
 
 ## Licence
 
